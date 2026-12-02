@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../../shared/i18n';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
-import { Link, useLocation } from 'react-router-dom';
-import { Badge, Button, EmptyState, ErrorState, FormField, TextInput, TextareaField, FileInput, UploadFeedback, MediaImage, PageHeader, SectionHeader, SelectField } from '../../../shared/ui';
+import { useLocation } from 'react-router-dom';
+import { Badge, Button, ButtonLink, EmptyState, ErrorState, FileInput, FormField, Frame, Heading, MediaImage, PageHeader, SectionHeader, SelectField, Text, TextInput, TextareaField, UploadFeedback } from '../../../shared/ui';
 import { ArtworkStudioListSkeleton } from '../components/skeletons';
 
 const emptyArtwork = { title: '', title_en: '', description: '', description_en: '', city: '', city_en: '', category_id: '', medium: '', dimensions: '', year: '', price: '', availability: 'available' };
@@ -80,7 +80,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 
     if (user?.role !== 'artist') return null;
     if (profileLoading) return <ArtworkStudioListSkeleton count={3} />;
-    if (!hasProfile) return <EmptyState title={t("ابتدا پروفایل هنرمند را تکمیل کنید")} description={t("برای ثبت و مدیریت اثر، نام نمایشی پروفایل خود را ذخیره کنید.")} action={<Link to="/dashboard/artist/profile" className="text-sm font-bold text-terracotta-strong underline">{t("تکمیل پروفایل")}</Link>} />;
+    if (!hasProfile) return <EmptyState title={t("ابتدا پروفایل هنرمند را تکمیل کنید")} description={t("برای ثبت و مدیریت اثر، نام نمایشی پروفایل خود را ذخیره کنید.")} action={<ButtonLink to="/dashboard/artist/profile" variant="outline" size="sm">{t("تکمیل پروفایل")}</ButtonLink>} />;
 
     const updateForm = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
     const clearImageInput = () => {
@@ -162,7 +162,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             savingArtworkRef.current = false;
         }
     };
-    const fieldError = (name) => errors[name]?.map((item) => <span key={item} className="mt-1 block text-xs font-normal text-danger">{t(item)}</span>);
 
     return <section className="min-w-0 mx-auto w-full max-w-content space-y-7">
         <PageHeader bleed={false}
@@ -185,15 +184,20 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 <FormField label={t("توضیحات اثر به انگلیسی")} error={t(errors.description_en?.[0])} className="sm:col-span-2"><TextareaField name="description_en" value={form.description_en} onChange={updateForm} rows={4} maxLength={3000} dir="ltr" className="text-start" /></FormField>
                 <FormField label={t("شهر محل اثر")} error={t(errors.city?.[0])}><TextInput name="city" value={form.city} onChange={updateForm} maxLength={120} /></FormField>
                 <FormField label={t("شهر محل اثر به انگلیسی")} error={t(errors.city_en?.[0])}><TextInput name="city_en" value={form.city_en} onChange={updateForm} maxLength={120} dir="ltr" className="text-start" /></FormField>
-                <div className="sm:col-span-2">
-                    <label htmlFor="artwork-image" className="block text-sm font-semibold text-ink">{t("تصویر اثر")} {editingId ? t("(اختیاری؛ برای جایگزینی تصویر)") : '*'}</label>
-                    <FileInput id="artwork-image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId} onChange={chooseImage} aria-describedby="artwork-image-help" className="mt-2 bg-canvas px-3 py-3 file:ms-3" />
-                    <p id="artwork-image-help" className="mt-2 text-xs leading-6 text-muted">{t("JPG، JPEG، PNG یا WebP؛ حداکثر ۵ مگابایت و ۶۰۰۰ × ۶۰۰۰ پیکسل. ابعاد تصویر پیش از ارسال بررسی می‌شود.")}</p>
-                    {fieldError('image')}{imageError && <p role="alert" className="mt-1 text-xs text-danger">{imageError}</p>}
-                    {imagePreview && <div className="mt-4 max-w-sm border-y border-border bg-paper p-2"><MediaImage src={imagePreview} alt={t("پیش‌نمایش تصویر انتخاب‌شده")} className="aspect-artwork max-h-64 w-full" imageClassName="object-contain" loading="eager" /></div>}
+                <div className="grid gap-4 sm:col-span-2">
+                    <FormField
+                        id="artwork-image"
+                        label={t("تصویر اثر") + (editingId ? ' ' + t("(اختیاری؛ برای جایگزینی تصویر)") : '')}
+                        required={!editingId}
+                        hint={t("JPG، JPEG، PNG یا WebP؛ حداکثر ۵ مگابایت و ۶۰۰۰ × ۶۰۰۰ پیکسل. ابعاد تصویر پیش از ارسال بررسی می‌شود.")}
+                        error={imageError || errors.image?.map((item) => t(item)).join(' ') || undefined}
+                    >
+                        <FileInput accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId} onChange={chooseImage} className="bg-canvas px-3 py-3" />
+                    </FormField>
+                    {imagePreview && <Frame className="max-h-72 max-w-sm"><MediaImage src={imagePreview} alt={t("پیش‌نمایش تصویر انتخاب‌شده")} className="size-full" imageClassName="object-contain" loading="eager" /></Frame>}
                     <UploadFeedback fileName={image?.name} status={busy ? 'uploading' : uploadProgress === 100 ? 'success' : 'idle'} progress={uploadProgress} />
                 </div>
-                <div className="flex flex-wrap items-center gap-3 sm:col-span-2"><Button type="submit" disabled={busy || Boolean(imageError)} loading={busy}>{editingId ? t("ذخیره و ارسال دوباره برای بررسی") : t("ثبت اثر برای بررسی")}</Button>{message && <p role="status" className="text-sm text-muted">{message}</p>}</div>
+                <div className="flex flex-wrap items-center gap-3 sm:col-span-2"><Button type="submit" disabled={busy || Boolean(imageError)} loading={busy}>{editingId ? t("ذخیره و ارسال دوباره برای بررسی") : t("ثبت اثر برای بررسی")}</Button>{message && <Text role="status" size="sm" color="muted">{message}</Text>}</div>
             </form>
         </section>
         <section id="submitted-artworks" className="scroll-mt-24 space-y-4">
@@ -201,18 +205,18 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             {loadError && <ErrorState title={t("دریافت آثار ناموفق بود")} description={t(loadError)} onRetry={() => { artworksQuery.refetch(); categoriesQuery.refetch(); }} />}
             {loading ? <ArtworkStudioListSkeleton count={3} /> : artworks.length === 0 ? <EmptyState title={t("هنوز اثری ثبت نکرده‌اید")} description={t("با فرم بالا اولین اثر خود را برای بررسی ارسال کنید.")} /> :
                 <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">{artworks.map((item) => <article key={item.id} className="min-w-0 border-b border-border pb-6">
-                    <div className="relative flex aspect-artwork items-center justify-center overflow-hidden border border-border bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-4 sm:p-5"><MediaImage src={item.image_url} alt={locale === 'en' ? (item.title_en || item.title) : item.title} className="h-full w-full" imageClassName="object-contain" loading="lazy" decoding="async" /></div>
-                    <div className="space-y-3 pt-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{locale === 'en' ? (item.title_en || item.title) : item.title}</h3><Badge variant={item.status === 'approved' ? 'success' : item.status === 'rejected' ? 'danger' : item.status === 'changes_requested' ? 'warning' : 'neutral'}>{t(statusLabels[item.status] ?? item.status)}</Badge></div>
-                        <p className="text-xs text-muted">{locale === 'en' ? (item.category?.name_en || item.category?.name) : item.category?.name}</p>
-                        {(item.city || item.city_en) && <p className="text-xs text-muted">{locale === 'en' ? (item.city_en || item.city) : item.city}</p>}
-                        <p className="text-xs leading-6 text-muted">{t(statusGuidance[item.status] ?? "وضعیت این اثر از سوی سرور تعیین شده است.")}</p>
+                    <Frame className="bg-surface-muted"><MediaImage src={item.image_url} alt={locale === 'en' ? (item.title_en || item.title) : item.title} className="size-full" imageClassName="object-contain" loading="lazy" decoding="async" /></Frame>
+                    <div className="space-y-3 pt-4"><div className="flex flex-wrap items-start justify-between gap-2"><Heading as="h3" size="md">{locale === 'en' ? (item.title_en || item.title) : item.title}</Heading><Badge variant={item.status === 'approved' ? 'success' : item.status === 'rejected' ? 'danger' : item.status === 'changes_requested' ? 'warning' : 'neutral'}>{t(statusLabels[item.status] ?? item.status)}</Badge></div>
+                        <Text size="xs" color="muted">{locale === 'en' ? (item.category?.name_en || item.category?.name) : item.category?.name}</Text>
+                        {(item.city || item.city_en) && <Text size="xs" color="muted">{locale === 'en' ? (item.city_en || item.city) : item.city}</Text>}
+                        <Text size="xs" color="muted">{t(statusGuidance[item.status] ?? "وضعیت این اثر از سوی سرور تعیین شده است.")}</Text>
                         {item.rejection_note && <div className="border-s-2 border-danger bg-surface-muted p-3 text-xs leading-6 text-danger"><p className="mb-1 font-bold">{t("بازخورد مدیر")}</p>{item.rejection_note}</div>}
                         <Button variant="outline" size="sm" onClick={() => editArtwork(item)}>{t("ویرایش اثر")}</Button></div>
                 </article>)}</div>}
             {artworks.length > 0 && !loading && (
                 <nav aria-label={t("صفحه‌بندی آثار ثبت‌شده")} className="flex items-center justify-center gap-3 border-t border-border pt-6">
                     <Button variant="outline" size="sm" disabled={loading || artworkPage <= 1} onClick={() => setArtworkPage((current) => Math.max(1, current - 1))}>{t("قبلی")}</Button>
-                    <span className="text-xs text-muted">صفحه {(artworksQuery.data?.current_page ?? artworkPage).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span>
+                    <Text as="span" size="xs" color="muted">{t('صفحه')} {(artworksQuery.data?.current_page ?? artworkPage).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</Text>
                     <Button variant="outline" size="sm" disabled={loading || !hasMoreArtworks} onClick={() => setArtworkPage((current) => current + 1)}>{t("بعدی")}</Button>
                 </nav>
             )}

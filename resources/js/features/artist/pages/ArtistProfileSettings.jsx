@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../../shared/i18n';
 import axios from '../../../shared/api/httpClient';
 import { useMutation } from '@tanstack/react-query';
-import { Link, useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
 import { WorkspaceIdentitySkeleton } from '../components/skeletons';
-import { Button, Checkbox, FileInput, FormField, MediaImage, PageHeader, TextInput, TextareaField } from '../../../shared/ui';
+import { Avatar, Button, Checkbox, FileInput, FormField, PageHeader, Text, TextInput, TextLink, TextareaField } from '../../../shared/ui';
 
 const emptyProfile = { display_name: '', display_name_en: '', bio: '', bio_en: '', city: '', city_en: '', website_url: '', instagram_handle: '', is_public: true };
 
@@ -85,11 +85,13 @@ export function ArtistProfileSettings() {
                 title={t("پروفایل هنرمند")}
                 description={t("اطلاعات معرفی و وضعیت نمایش عمومی پروفایل خود را مدیریت کنید.")}
             />
-            {profileError && <p role="alert" className="mt-4 text-sm text-warning">{t(profileError)}</p>}
+            {profileError && <Text role="alert" size="sm" className="mt-4 text-warning">{t(profileError)}</Text>}
             <form onSubmit={save} encType="multipart/form-data" className="mt-6 grid gap-5 border-y border-border py-6 sm:grid-cols-2">
                 <div className="sm:col-span-2 flex flex-wrap items-center gap-5 border-b border-divider-group pb-5">
-                    <div className="h-24 w-24 shrink-0 overflow-hidden rounded-none border border-border bg-surface-muted">{(avatarPreview || profile?.avatar_url) ? <MediaImage src={avatarPreview || profile.avatar_url} alt={t("تصویر نمایه هنرمند")} className="h-full w-full" imageClassName="object-cover" loading="eager" /> : <div className="grid h-full w-full place-items-center text-3xl font-black text-terracotta-strong">{(profile?.display_name || "ه").slice(0, 1)}</div>}</div>
-                    <div className="min-w-0 flex-1"><label htmlFor="artist-avatar" className="mb-2 block text-sm font-semibold text-ink">{t("تصویر نمایه هنرمند")}</label><FileInput id="artist-avatar" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onChange={chooseAvatar} className="bg-canvas px-3 py-3 file:ms-3" aria-describedby="artist-avatar-help" /><p id="artist-avatar-help" className="mt-2 text-xs leading-6 text-muted">{t("JPG، PNG یا WebP؛ حداکثر ۲ مگابایت. تصویر در پروفایل عمومی شما نمایش داده می‌شود.")}</p>{avatarError && <p role="alert" className="mt-1 text-xs text-danger">{avatarError}</p>}</div>
+                    <Avatar src={avatarPreview || profile?.avatar_url} alt={(avatarPreview || profile?.avatar_url) ? t("تصویر نمایه هنرمند") : ''} fallback={(profile?.display_name || "ه").slice(0, 1)} className="size-24 text-3xl text-terracotta-strong" />
+                    <FormField id="artist-avatar" label={t("تصویر نمایه هنرمند")} hint={t("JPG، PNG یا WebP؛ حداکثر ۲ مگابایت. تصویر در پروفایل عمومی شما نمایش داده می‌شود.")} error={avatarError || undefined} className="min-w-0 flex-1">
+                        <FileInput accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onChange={chooseAvatar} className="bg-canvas px-3 py-3" />
+                    </FormField>
                 </div>
                 <FormField label={t("نام نمایشی")} required error={errors.display_name?.map(t).join(' ')}><TextInput name="display_name" value={form.display_name ?? ''} onChange={update} required maxLength="120" /></FormField>
                 <FormField label={t("نام هنری به انگلیسی")} error={errors.display_name_en?.map(t).join(' ')}><TextInput name="display_name_en" value={form.display_name_en ?? ''} onChange={update} maxLength="120" dir="ltr" className="text-start" /></FormField>
@@ -102,12 +104,12 @@ export function ArtistProfileSettings() {
                 <Checkbox name="is_public" checked={Boolean(form.is_public)} onChange={update} className="flex min-h-11 items-center gap-3 text-sm font-semibold sm:col-span-2">{t("نمایش عمومی پروفایل")}</Checkbox>
                 <div className="sm:col-span-2">
                     <Button type="submit" disabled={busy || Boolean(avatarError)} loading={busy}>{busy ? t('در حال ذخیره…') : t('ذخیره پروفایل')}</Button>
-                    {profile?.slug && <Link to={'/artists/' + profile.slug} className="ms-4 text-sm font-semibold text-terracotta-strong underline">{t(profile.is_public ? 'پیش‌نمایش پروفایل عمومی' : 'پیش‌نمایش خصوصی پروفایل')}</Link>}
-                    {profile?.slug && !profile.is_public && <p className="mt-3 text-xs leading-6 text-muted sm:col-span-2">{t("این پیش‌نمایش فقط برای شما و مدیران مجاز قابل مشاهده است؛ بازدیدکنندگان عمومی به پروفایل خصوصی دسترسی ندارند.")}</p>}
-                    <p className="mt-2 text-xs text-muted sm:col-span-2">{(form.bio?.length ?? 0).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('از ۲۰۰۰ نویسه برای معرفی هنری استفاده شده است.')}</p>
+                    {profile?.slug && <TextLink to={'/artists/' + profile.slug} className="ms-4 underline">{t(profile.is_public ? 'پیش‌نمایش پروفایل عمومی' : 'پیش‌نمایش خصوصی پروفایل')}</TextLink>}
+                    {profile?.slug && !profile.is_public && <Text size="xs" color="muted" className="mt-3 sm:col-span-2">{t("این پیش‌نمایش فقط برای شما و مدیران مجاز قابل مشاهده است؛ بازدیدکنندگان عمومی به پروفایل خصوصی دسترسی ندارند.")}</Text>}
+                    <Text size="xs" color="muted" className="mt-2 sm:col-span-2">{(form.bio?.length ?? 0).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('از ۲۰۰۰ نویسه برای معرفی هنری استفاده شده است.')}</Text>
                 </div>
             </form>
-            {message && <p role="status" className="mt-4 text-sm text-muted">{t(message)}</p>}
+            {message && <Text role="status" size="sm" color="muted" className="mt-4">{t(message)}</Text>}
         </section>
     );
 }
