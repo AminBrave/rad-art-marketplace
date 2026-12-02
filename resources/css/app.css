@@ -1,8 +1,145 @@
+@import 'tailwindcss';
 @import './tokens.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme inline {
+    --color-brand-ivory: var(--rd-brand-ivory);
+    --color-brand-charcoal: var(--rd-brand-charcoal);
+    --color-brand-terracotta: var(--rd-brand-terracotta);
+    --color-brand-sand: var(--rd-brand-sand);
+    --color-brand-olive: var(--rd-brand-olive);
+    --color-canvas: var(--rd-canvas);
+    --color-ink: var(--rd-text-primary);
+    --color-muted: var(--rd-text-secondary);
+    --color-subtle: var(--rd-text-tertiary);
+    --color-terracotta: var(--rd-action);
+    --color-terracotta-strong: var(--rd-action-hover);
+    --color-sand: var(--rd-brand-sand);
+    --color-olive: var(--rd-success);
+    --color-paper: var(--rd-surface);
+    --color-surface: var(--rd-surface);
+    --color-surface-muted: var(--rd-surface-muted);
+    --color-border: var(--rd-border-subtle);
+    --color-border-strong: var(--rd-border-strong);
+    --color-divider-section: var(--rd-divider-section);
+    --color-divider-group: var(--rd-divider-group);
+    --color-divider-nested: var(--rd-divider-nested);
+    --color-success: var(--rd-success);
+    --color-success-surface: var(--rd-success-surface);
+    --color-danger: var(--rd-danger);
+    --color-danger-surface: var(--rd-danger-surface);
+    --color-warning: var(--rd-warning);
+    --color-warning-surface: var(--rd-warning-surface);
+    --color-info: var(--rd-info);
+    --color-info-surface: var(--rd-info-surface);
+    --color-accent: var(--rd-action);
+    --color-accent-surface: var(--rd-accent-surface);
+    --color-inverse: var(--rd-inverse-text);
+    --color-focus: var(--rd-focus);
+
+    --font-sans: var(--rd-font-sans);
+    --font-persian: var(--rd-font-persian);
+    --font-latin: var(--rd-font-latin);
+
+    --leading-copy: var(--rd-leading-copy);
+    --leading-heading: var(--rd-leading-heading);
+
+    --aspect-artwork: var(--rd-artwork-ratio);
+    --aspect-portrait: var(--rd-portrait-ratio);
+
+    --shadow-soft: var(--rd-shadow-soft);
+    --shadow-raised: var(--rd-shadow-raised);
+
+    --container-content: var(--rd-content-width);
+    --container-content-reading: var(--rd-content-reading-width);
+    --spacing-page-gutter: var(--rd-page-gutter);
+
+    /* Square geometry is a brand rule: every radius step resolves to 0. */
+    --radius-xs: 0;
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-2xl: 0;
+    --radius-3xl: 0;
+    --radius-4xl: 0;
+
+    --text-xs: var(--rd-text-xs); --text-xs--line-height: inherit;
+    --text-sm: var(--rd-text-sm); --text-sm--line-height: inherit;
+    --text-base: var(--rd-text-base); --text-base--line-height: inherit;
+    --text-lg: var(--rd-text-lg); --text-lg--line-height: inherit;
+    --text-xl: var(--rd-text-xl); --text-xl--line-height: inherit;
+    --text-2xl: var(--rd-text-2xl); --text-2xl--line-height: inherit;
+    --text-3xl: var(--rd-text-3xl); --text-3xl--line-height: inherit;
+    --text-4xl: var(--rd-text-4xl); --text-4xl--line-height: inherit;
+    --text-5xl: var(--rd-text-5xl); --text-5xl--line-height: inherit;
+
+    --font-weight-regular: var(--rd-weight-regular);
+    --font-weight-medium: var(--rd-weight-medium);
+    --font-weight-semibold: var(--rd-weight-semibold);
+    --font-weight-bold: var(--rd-weight-bold);
+    --font-weight-extrabold: var(--rd-weight-extrabold);
+
+    --leading-tight: var(--rd-leading-tight);
+    --leading-relaxed: var(--rd-leading-relaxed);
+
+    --spacing-editorial-1: var(--rd-space-1); --spacing-editorial-2: var(--rd-space-2);
+    --spacing-editorial-3: var(--rd-space-3); --spacing-editorial-4: var(--rd-space-4);
+    --spacing-editorial-5: var(--rd-space-5); --spacing-editorial-6: var(--rd-space-6);
+    --spacing-editorial-8: var(--rd-space-8); --spacing-editorial-10: var(--rd-space-10);
+    --spacing-editorial-12: var(--rd-space-12); --spacing-editorial-16: var(--rd-space-16);
+    --spacing-editorial-20: var(--rd-space-20); --spacing-editorial-24: var(--rd-space-24);
+
+    --animate-skeleton-shimmer: skeleton-shimmer 1.35s ease-in-out infinite;
+    @keyframes skeleton-shimmer {
+        to { background-position-x: -200%; }
+    }
+}
+
+/* Design-system type roles. Letter-spacing stays 0: it breaks Persian letter joining. */
+@utility rd-type-display { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.3; font-weight: 800; letter-spacing: 0; }
+@utility rd-type-headline { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.3; font-weight: 800; letter-spacing: 0; }
+@utility rd-type-title { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.35; font-weight: 800; letter-spacing: 0; }
+@utility rd-type-subtitle { font-size: var(--rd-text-lg); line-height: 1.5; font-weight: 700; letter-spacing: 0; }
+@utility rd-type-label { font-size: var(--rd-text-sm); line-height: 1.5; font-weight: 700; letter-spacing: 0; }
+@utility rd-type-lead { font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 2; font-weight: 400; }
+@utility rd-type-body { font-size: var(--rd-text-base); line-height: var(--rd-leading-copy); font-weight: 400; }
+@utility rd-type-small { font-size: var(--rd-text-sm); line-height: 1.75; font-weight: 400; }
+@utility rd-type-caption { font-size: var(--rd-text-xs); line-height: 1.6; font-weight: 500; }
+
+/* Tone regions: re-map semantic tokens so children need no per-region colours. */
+@utility rd-tone-paper { background-color: var(--rd-surface); }
+@utility rd-tone-muted { background-color: var(--rd-surface-muted); }
+@utility rd-tone-hero {
+    color: var(--rd-hero-foreground);
+    background:
+        radial-gradient(ellipse at 88% 8%, var(--rd-hero-glow), transparent 38%),
+        linear-gradient(125deg, var(--rd-hero-background), var(--rd-hero-background-alt));
+    --rd-text-primary: var(--rd-hero-foreground);
+    --rd-text-secondary: var(--rd-hero-muted);
+    --rd-text-tertiary: var(--rd-hero-muted);
+    --rd-action-text: var(--rd-hero-accent);
+    --rd-action-hover: var(--rd-hero-accent);
+    --rd-border-subtle: var(--rd-hero-line);
+    --rd-border-strong: color-mix(in srgb, var(--rd-hero-foreground) 45%, transparent);
+    --rd-divider-section: var(--rd-hero-line);
+    --rd-divider-group: var(--rd-hero-line);
+    --rd-divider-nested: var(--rd-hero-line);
+    --rd-inverse-text: var(--rd-hero-background);
+}
+/* Compatibility for v3-only utilities still present in unmigrated files.
+   Remove after `node scripts/tailwind-v4-codemod.mjs --write` has been applied and reviewed. */
+@utility flex-shrink-0 { flex-shrink: 0; }
+@utility flex-shrink { flex-shrink: 1; }
+@utility flex-grow { flex-grow: 1; }
+@utility flex-grow-0 { flex-grow: 0; }
+@utility overflow-ellipsis { text-overflow: ellipsis; }
+
+/* v3 → v4 compatibility: v3 defaulted borders to the themed colour and buttons to pointer. */
+@layer base {
+    *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--rd-border-subtle); }
+    button:not(:disabled), [role='button']:not(:disabled) { cursor: pointer; }
+}
+
 
 
 
@@ -217,3 +354,10 @@ video {
         transform: translateX(var(--rd-workspace-bleed-offset));
     }
 }
+
+/* Square geometry is a brand rule. v4 hard-codes rounded-full, so neutralise it (unlayered rules beat layered utilities). */
+.rounded-full,
+.rounded-s-full,
+.rounded-e-full,
+.rounded-t-full,
+.rounded-b-full { border-radius: var(--rd-radius-0); }

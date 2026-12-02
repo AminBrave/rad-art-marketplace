@@ -116,7 +116,7 @@ export function PublicLayout() {
                             <p className="mt-5 text-sm leading-8 text-muted">
                                 {t('فضایی برای کشف آثار هنری مستقل، شناخت هنرمندان و ارتباط درباره هنر.')}
                             </p>
-                            <Link to="/artworks" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-control border border-border-strong px-4 text-sm font-bold text-ink no-underline transition-colors hover:border-terracotta hover:text-terracotta-strong">
+                            <Link to="/artworks" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-none border border-border-strong px-4 text-sm font-bold text-ink no-underline transition-colors hover:border-terracotta hover:text-terracotta-strong">
                                 {t('گشت‌وگذار در گالری')}
                                 <span aria-hidden="true">←</span>
                             </Link>

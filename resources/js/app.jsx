@@ -6,6 +6,7 @@ import { queryClient } from './lib/queryClient';
 import AppRouter from './app/AppRouter';
 import { ThemeProvider } from './shared/theme';
 import { LanguageProvider } from './shared/i18n';
+import { Toaster } from './shared/ui';
 import './bootstrap';
 import { auditColorAccessibility } from './lib/colorAccessibility';
 
@@ -38,5 +39,14 @@ const reactRoot = rootContainer[reactRootKey] ?? createRoot(rootContainer);
 rootContainer[reactRootKey] = reactRoot;
 
 reactRoot.render(
-    <React.StrictMode><QueryClientProvider client={queryClient}><LanguageProvider><ThemeProvider>{RootApp}</ThemeProvider></LanguageProvider></QueryClientProvider></React.StrictMode>,
+    <React.StrictMode>
+        <QueryClientProvider client={queryClient}>
+            <LanguageProvider>
+                <ThemeProvider>
+                    {RootApp}
+                    <Toaster />
+                </ThemeProvider>
+            </LanguageProvider>
+        </QueryClientProvider>
+    </React.StrictMode>,
 );

@@ -147,7 +147,7 @@ export function Toast({ open, title, description, variant = 'info', onDismiss, d
             <ToastPrimitive.Viewport
                 label={t("اعلان‌ها")}
                
-                className="fixed top-4 start-4 z-[100] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2 outline-none"
+                className="fixed top-4 start-4 z-[100] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2 outline-hidden"
             />
         </ToastPrimitive.Provider>
     );
@@ -190,7 +190,7 @@ export function MediaImage({
                     <span aria-hidden="true" className="pointer-events-none absolute -end-8 -top-10 h-36 w-36  border border-terracotta/20" />
                     <span aria-hidden="true" className="pointer-events-none absolute -start-10 -bottom-16 h-44 w-44  border border-sand/70" />
                     <span className="relative z-10 flex flex-col items-center gap-2 px-4 pb-10 text-sm font-semibold text-muted">
-                        <span className="grid h-14 w-14 place-items-center  border border-terracotta/30 bg-paper/80 text-terracotta shadow-sm">
+                        <span className="grid h-14 w-14 place-items-center  border border-terracotta/30 bg-paper/80 text-terracotta shadow-xs">
                             <ImageOff size={27} strokeWidth={1.5} aria-hidden="true" />
                         </span>
                         <span className="tracking-wide" >{t('تصویر در دسترس نیست')}</span>

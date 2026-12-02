@@ -11,8 +11,8 @@ export function BuyerDashboardHome() {
                 title={t("هنر مورد علاقه‌تان را کشف کنید و گفت‌وگو را ادامه دهید.")}
                 description={t("از میان آثار و هنرمندان مستقل جست‌وجو کنید و گفت‌وگوهای مستقیم خود را با هنرمندان در یک فضای منظم دنبال کنید.")}
                 actions={<>
-                    <Link to="/artworks" className="inline-flex min-h-11 items-center justify-center rounded-control border border-transparent bg-terracotta px-4 py-2 text-sm font-bold text-inverse no-underline transition-colors hover:bg-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{t("کشف آثار هنری")}</Link>
-                    <Link to="/artists" className="inline-flex min-h-11 items-center justify-center rounded-control border border-border-strong bg-paper px-4 py-2 text-sm font-semibold text-ink no-underline transition-colors hover:border-terracotta hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{t("آشنایی با هنرمندان")}</Link>
+                    <Link to="/artworks" className="inline-flex min-h-11 items-center justify-center rounded-none border border-transparent bg-terracotta px-4 py-2 text-sm font-bold text-inverse no-underline transition-colors hover:bg-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{t("کشف آثار هنری")}</Link>
+                    <Link to="/artists" className="inline-flex min-h-11 items-center justify-center rounded-none border border-border-strong bg-paper px-4 py-2 text-sm font-semibold text-ink no-underline transition-colors hover:border-terracotta hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{t("آشنایی با هنرمندان")}</Link>
                 </>}
             />
 

@@ -1,9 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { english, fa } from './dictionaries';
+import { designSystemEnglish } from './dictionaries.design-system';
 
 const STORAGE_KEY = 'rademan-locale';
 const LOCALES = ['fa', 'en'];
 const LanguageContext = createContext(null);
+const englishStrings = { ...english, ...designSystemEnglish };
 
 function readLocale() {
     if (typeof window === 'undefined') return 'fa';
@@ -20,7 +22,7 @@ export function LanguageProvider({ children }) {
     const setLocale = useCallback((nextLocale) => {
         if (LOCALES.includes(nextLocale)) setLocaleState(nextLocale);
     }, []);
-    const t = useCallback((value) => locale === 'en' ? (english[value] ?? value) : (fa[value] ?? value), [locale]);
+    const t = useCallback((value) => locale === 'en' ? (englishStrings[value] ?? value) : (fa[value] ?? value), [locale]);
 
     useEffect(() => {
         const root = document.documentElement;

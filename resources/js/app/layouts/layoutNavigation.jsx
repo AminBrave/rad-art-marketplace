@@ -22,7 +22,7 @@ export function SidebarNavigation({ sections, description, onNavigate, onLogout,
             role="region"
             aria-label={description}
             tabIndex={0}
-            className="h-0 min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain py-5 [touch-action:pan-y] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
+            className="h-0 min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain py-5 [touch-action:pan-y] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
         >
             <Link to="/" onClick={onNavigate} className="mb-6 flex min-h-32 flex-col items-center justify-center gap-2 border-b border-border pb-5 no-underline" aria-label="Rademan home">
                 <BrandLogo size="sidebar" />
@@ -42,7 +42,7 @@ export function SidebarNavigation({ sections, description, onNavigate, onLogout,
                                     <>
                                         <Icon size={19} strokeWidth={1.9} aria-hidden="true" className="shrink-0" />
                                         <span className="min-w-0 flex-1 truncate">{label}</span>
-                                        {unread > 0 && <span aria-hidden="true" className="ms-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta px-1 text-[10px] font-extrabold leading-none tabular-nums text-inverse">{unread > 99 ? (locale === 'fa' ? '۹۹+' : '99+') : unread.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span>}
+                                        {unread > 0 && <span aria-hidden="true" className="ms-auto inline-flex h-5 min-w-5 items-center justify-center rounded-none bg-terracotta px-1 text-[10px] font-extrabold leading-none tabular-nums text-inverse">{unread > 99 ? (locale === 'fa' ? '۹۹+' : '99+') : unread.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span>}
                                     </>
                                 );
                                 const className = 'flex min-h-11 w-full items-center gap-3 border-s-2 border-transparent px-3 text-start text-sm font-semibold no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus';
@@ -211,7 +211,7 @@ export function NotificationBell({ user, onNavigate }) {
                 >
                     <Bell aria-hidden="true" size={17} strokeWidth={1.8} />
                     <span className="hidden sm:inline">{t("اعلان‌ها")}</span>
-                    {unreadCount > 0 && <span className="min-w-5 rounded-full bg-terracotta px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-inverse" aria-live="polite">{unreadCount > 99 ? (locale === 'fa' ? '۹۹+' : '99+') : unreadCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span>}
+                    {unreadCount > 0 && <span className="min-w-5 rounded-none bg-terracotta px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-inverse" aria-live="polite">{unreadCount > 99 ? (locale === 'fa' ? '۹۹+' : '99+') : unreadCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span>}
                 </Button>
             </DialogTrigger>
             <DialogContent
@@ -257,7 +257,7 @@ export function NotificationBell({ user, onNavigate }) {
                         <div className="space-y-2 py-1"><NotificationListSkeleton count={3} /></div>
                     ) : items.length === 0 ? (
                         <div className="flex min-h-44 flex-col items-center justify-center rounded-lg border border-dashed border-border bg-surface-muted px-5 py-7 text-center">
-                            <span className="min-h-0 p-0 grid h-11 w-11 place-items-center rounded-full bg-paper text-muted shadow-soft"><Bell size={19} aria-hidden="true" /></span>
+                            <span className="min-h-0 p-0 grid h-11 w-11 place-items-center rounded-none bg-paper text-muted shadow-soft"><Bell size={19} aria-hidden="true" /></span>
                             <p className="mt-3 text-sm font-bold text-ink">{t("هنوز اعلانی ندارید")}</p>
                             <p className="mt-1 text-xs leading-6 text-muted">{t("فعالیت‌های تازه در این بخش نمایش داده می‌شوند.")}</p>
                         </div>
@@ -290,7 +290,7 @@ export function NotificationBell({ user, onNavigate }) {
                                                 {item.comment_preview && <span className="mt-1 block line-clamp-2 text-xs leading-6 text-muted">{item.comment_preview}</span>}
                                                 <span className="mt-1 block text-[11px] tabular-nums text-muted">{notificationDate(item.created_at, locale)}</span>
                                             </span>
-                                            {!item.read_at && <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-full bg-terracotta" />}
+                                            {!item.read_at && <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-none bg-terracotta" />}
                                         </Button>
                                     </li>
                                 );
@@ -345,7 +345,7 @@ export function PublicBottomNavigation({ user, unreadConversationCount = 0 }) {
                         ].join(' ')}>
                             <span className="relative inline-flex">
                                 <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
-                                {isMessagesLink && unreadConversationCount > 0 && <span aria-hidden="true" className="absolute -end-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta px-1 text-[9px] font-extrabold leading-none tabular-nums text-inverse">{unreadConversationCount > 99 ? (locale === 'fa' ? '۹۹+' : '99+') : localizedUnreadCount}</span>}
+                                {isMessagesLink && unreadConversationCount > 0 && <span aria-hidden="true" className="absolute -end-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-none bg-terracotta px-1 text-[9px] font-extrabold leading-none tabular-nums text-inverse">{unreadConversationCount > 99 ? (locale === 'fa' ? '۹۹+' : '99+') : localizedUnreadCount}</span>}
                             </span>
                             <span className="max-w-full truncate">{label}</span>
                         </NavLink>
@@ -383,13 +383,13 @@ export function AuthenticatedBottomNavigation({ mobileLinks, unreadConversationC
                             className={({ isActive }) => [
                                 'relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[10px] font-bold leading-tight no-underline transition-colors focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus motion-reduce:transition-none lg:text-xs',
                                 isActive
-                                    ? 'text-terracotta-strong after:absolute after:inset-x-1/4 after:top-0 after:h-0.5 after:rounded-full after:bg-terracotta'
+                                    ? 'text-terracotta-strong after:absolute after:inset-x-1/4 after:top-0 after:h-0.5 after:rounded-none after:bg-terracotta'
                                     : 'text-muted hover:text-ink',
                             ].join(' ')}
                         >
                             <span className="relative inline-flex">
                                 <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
-                                {isMessagesLink && unreadConversationCount > 0 && <span aria-hidden="true" className="absolute -end-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta px-1 text-[9px] font-extrabold leading-none tabular-nums text-inverse">{unreadConversationCount > 99 ? (locale === 'fa' ? '۹۹+' : '99+') : localizedUnreadCount}</span>}
+                                {isMessagesLink && unreadConversationCount > 0 && <span aria-hidden="true" className="absolute -end-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-none bg-terracotta px-1 text-[9px] font-extrabold leading-none tabular-nums text-inverse">{unreadConversationCount > 99 ? (locale === 'fa' ? '۹۹+' : '99+') : localizedUnreadCount}</span>}
                             </span>
                             <span className="max-w-full truncate">{visibleLabel}</span>
                         </NavLink>

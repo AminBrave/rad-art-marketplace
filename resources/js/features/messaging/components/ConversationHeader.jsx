@@ -24,7 +24,7 @@ export default function ConversationHeader({
                     <Button variant="ghost"
                         type="button"
                         aria-label={t("بازگشت به گفتگوها")}
-                        className="min-h-0 p-0 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-canvas text-ink transition hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus lg:hidden"
+                        className="min-h-0 p-0 flex h-9 w-9 shrink-0 items-center justify-center rounded-none bg-canvas text-ink transition hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus lg:hidden"
                         onClick={onBack}
                     >
                         <ChevronRight size={19} aria-hidden="true" />
@@ -81,7 +81,7 @@ export default function ConversationHeader({
                             <Button variant="ghost"
                                 type="button"
                                 aria-label={t("گزینه‌های بیشتر گفتگو")}
-                                className="min-h-0 p-0 flex h-10 w-10 items-center justify-center rounded-full border border-transparent bg-surface-muted text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
+                                className="min-h-0 p-0 flex h-10 w-10 items-center justify-center rounded-none border border-transparent bg-surface-muted text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
                             >
                                 <MoreVertical size={19} aria-hidden="true" />
                             </Button>
@@ -98,14 +98,14 @@ export default function ConversationHeader({
                         >
                             <DropdownMenu.Item
                                 onSelect={onReportConversation}
-                                className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md px-3 text-start text-xs font-semibold text-ink outline-none transition-colors data-[highlighted]:bg-surface-muted motion-reduce:transition-none"
+                                className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md px-3 text-start text-xs font-semibold text-ink outline-hidden transition-colors data-[highlighted]:bg-surface-muted motion-reduce:transition-none"
                             >
                                 <Flag size={15} className="shrink-0 text-muted" aria-hidden="true" />
                                 <span>{t("گزارش گفتگو")}</span>
                             </DropdownMenu.Item>
                             <DropdownMenu.Item
                                 onSelect={onToggleBlock}
-                                className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md px-3 text-start text-xs font-semibold text-danger outline-none transition-colors data-[highlighted]:bg-danger-surface motion-reduce:transition-none"
+                                className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md px-3 text-start text-xs font-semibold text-danger outline-hidden transition-colors data-[highlighted]:bg-danger-surface motion-reduce:transition-none"
                             >
                                 {safety.blocked_by_me ? (
                                     <ShieldCheck size={15} className="shrink-0" aria-hidden="true" />

@@ -44,7 +44,7 @@ export default function ArtworkGallery({ user }) {
         return (
             <main className="min-h-screen w-full bg-canvas py-12 text-ink">
                 <Container width="wide">
-                <article className="mx-auto max-w-4xl rounded-card border border-border bg-paper p-6 shadow-sm sm:p-10">
+                <article className="mx-auto max-w-4xl rounded-none border border-border bg-paper p-6 shadow-xs sm:p-10">
                     <a href="/" className="font-black text-terracotta-strong">{t('بازگشت به راد آرت')}</a>
                     {loading ? <p className="mt-10 text-muted">{t('در حال دریافت اثر…')}</p> : error || !detail ? (
                         <div className="mt-10"><h1 className="text-2xl font-black">{t('اثر در دسترس نیست')}</h1><p className="mt-3 text-muted">{t('این اثر وجود ندارد یا هنوز برای نمایش عمومی تأیید نشده است.')}</p></div>
@@ -58,7 +58,7 @@ export default function ArtworkGallery({ user }) {
                                 {localizedValue(detail, 'description', locale) && <p className="mt-6 whitespace-pre-line leading-8 text-ink">{localizedValue(detail, 'description', locale)}</p>}
                                 <p className="mt-6 font-bold">{formatArtworkPrice(detail.price, locale)}</p>
                                 <p className="mt-2 text-sm text-muted">{t(detail.availability === 'available' ? 'قابل استعلام' : detail.availability === 'sold' ? 'فروخته‌شده' : 'برای فروش نیست')}</p>
-                                <a href={'/artists/' + detail.artist.slug} className="mt-8 inline-block rounded-control bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('مشاهده پروفایل هنرمند:')} {localizedValue(detail.artist, 'display_name', locale)}</a>
+                                <a href={'/artists/' + detail.artist.slug} className="mt-8 inline-block rounded-none bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('مشاهده پروفایل هنرمند:')} {localizedValue(detail.artist, 'display_name', locale)}</a>
                                 {user?.role === 'buyer' && <a href={'/dashboard/buyer/messages?artist=' + encodeURIComponent(detail.artist.slug) + '&artwork=' + encodeURIComponent(detail.slug)} className="mt-7 inline-flex bg-ink px-5 py-3 text-sm font-bold text-inverse transition hover:bg-terracotta">{t('پیام مستقیم درباره این اثر')}</a>}
                                 {!user && <a href="/#account" className="mt-6 inline-block text-sm font-bold text-terracotta-strong underline">{t('برای تماس با هنرمند وارد شوید یا ثبت‌نام کنید')}</a>}
                             </div>
@@ -79,22 +79,22 @@ export default function ArtworkGallery({ user }) {
                     <p className="mt-3 text-sm leading-7 text-muted">{t('آثاری که بررسی و برای نمایش عمومی تأیید شده‌اند.')}</p>
                 </div>
                 <form onSubmit={(event) => { event.preventDefault(); setSearch(searchInput.trim()); }} className="flex flex-wrap gap-2">
-                    <TextInput value={searchInput} onChange={(event) => setSearchInput(event.target.value)} aria-label={t("جست‌وجو در آثار")} placeholder={t("جست‌وجوی عنوان یا تکنیک…")} className="min-w-[220px] rounded-control px-4 py-2.5" />
-                    <SelectField value={category} onChange={(event) => setCategory(event.target.value)} aria-label={t("فیلتر دسته‌بندی")} className="min-h-11 w-auto rounded-control border-border-strong bg-paper px-4 py-2.5 text-sm">
+                    <TextInput value={searchInput} onChange={(event) => setSearchInput(event.target.value)} aria-label={t("جست‌وجو در آثار")} placeholder={t("جست‌وجوی عنوان یا تکنیک…")} className="min-w-[220px] rounded-none px-4 py-2.5" />
+                    <SelectField value={category} onChange={(event) => setCategory(event.target.value)} aria-label={t("فیلتر دسته‌بندی")} className="min-h-11 w-auto rounded-none border-border-strong bg-paper px-4 py-2.5 text-sm">
                         <option value="">{t('همه دسته‌ها')}</option>
                         {categories.map((item) => <option key={item.id} value={item.slug}>{localizedValue(item, 'name', locale)}</option>)}
                     </SelectField>
-                    <Button variant="ghost" type="submit" className="rounded-control bg-ink px-5 py-2.5 text-sm font-bold text-inverse">{t('جست‌وجو')}</Button>
+                    <Button variant="ghost" type="submit" className="rounded-none bg-ink px-5 py-2.5 text-sm font-bold text-inverse">{t('جست‌وجو')}</Button>
                 </form>
             </div>
             {loading ? <p className="mt-8 text-sm text-muted">{t('در حال بارگذاری آثار…')}</p> : error ? (
-                <p role="alert" className="mt-8 rounded-card bg-paper p-5 text-sm text-danger">{t('دریافت کاتالوگ با خطا روبه‌رو شد.')}</p>
+                <p role="alert" className="mt-8 rounded-none bg-paper p-5 text-sm text-danger">{t('دریافت کاتالوگ با خطا روبه‌رو شد.')}</p>
             ) : artworks.length === 0 ? (
-                <p className="mt-8 rounded-card border border-border bg-paper p-8 text-sm text-muted">{t('هنوز اثری برای نمایش در این دسته‌بندی ثبت نشده است.')}</p>
+                <p className="mt-8 rounded-none border border-border bg-paper p-8 text-sm text-muted">{t('هنوز اثری برای نمایش در این دسته‌بندی ثبت نشده است.')}</p>
             ) : (
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {artworks.map((artwork) => (
-                        <a key={artwork.id} href={'/artworks/' + artwork.slug} className="group overflow-hidden rounded-card border border-border bg-paper transition hover:-translate-y-1 hover:shadow-lg">
+                        <a key={artwork.id} href={'/artworks/' + artwork.slug} className="group overflow-hidden rounded-none border border-border bg-paper transition hover:-translate-y-1 hover:shadow-lg">
                             <div className="aspect-artwork w-full bg-surface-muted p-3"><MediaImage src={artwork.image_url} alt={localizedValue(artwork, 'title', locale)} className="h-full w-full" imageClassName="object-contain transition-opacity duration-300" loading="lazy" decoding="async" /></div>
                             <div className="p-5">
                                 <p className="text-xs font-bold text-terracotta-strong">{localizedValue(artwork.category, 'name', locale)}</p>

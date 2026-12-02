@@ -151,7 +151,7 @@ export function SelectField({
                                 value={String(option.props.value)}
                                 disabled={option.props.disabled}
                                 textValue={typeof option.props.children === 'string' ? option.props.children : undefined}
-                                className="relative flex min-h-10 cursor-pointer select-none items-center  py-2 ps-3 pe-9 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
+                                className="relative flex min-h-10 cursor-pointer select-none items-center  py-2 ps-3 pe-9 text-sm outline-hidden data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
                             >
                                 <SelectPrimitive.ItemText>{option.props.children}</SelectPrimitive.ItemText>
                                 <SelectPrimitive.ItemIndicator className="absolute end-2 inline-flex items-center text-terracotta-strong">
@@ -162,7 +162,7 @@ export function SelectField({
                         {emptyOption && (
                             <SelectPrimitive.Item
                                 value={emptySelectValue}
-                                className="relative flex min-h-10 cursor-pointer select-none items-center  py-2 ps-3 pe-9 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink"
+                                className="relative flex min-h-10 cursor-pointer select-none items-center  py-2 ps-3 pe-9 text-sm outline-hidden data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink"
                             >
                                 <SelectPrimitive.ItemText>{emptyOption.props.children}</SelectPrimitive.ItemText>
                             </SelectPrimitive.Item>
@@ -201,8 +201,8 @@ export function Checkbox({
             disabled={disabled}
             className={cn(
                 hasLabel
-                    ? 'group inline-flex w-fit min-w-0 max-w-full min-h-11 items-center gap-3 text-start outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50'
-                    : 'group inline-flex h-5 w-5 shrink-0 items-center justify-center  outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+                    ? 'group inline-flex w-fit min-w-0 max-w-full min-h-11 items-center gap-3 text-start outline-hidden focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50'
+                    : 'group inline-flex h-5 w-5 shrink-0 items-center justify-center  outline-hidden focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50',
                 className,
             )}
             {...props}

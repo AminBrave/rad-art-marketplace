@@ -81,7 +81,7 @@ export default function DesignFoundation() {
                     </div>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                         {swatches.map((color) => (
-                            <article key={color.token} className="overflow-hidden rounded-card border border-border bg-paper">
+                            <article key={color.token} className="overflow-hidden rounded-none border border-border bg-paper">
                                 <div className="h-20 border-b border-border" style={{ backgroundColor: color.value }} />
                                 <div className="p-3"><p className="text-sm font-bold" dir="ltr">{color.name}</p><p className="mt-1 text-xs text-muted" dir="ltr">var(--color-{color.token})</p><p className="mt-1 text-[11px] text-subtle" dir="ltr">--{color.token}</p></div>
                             </article>
