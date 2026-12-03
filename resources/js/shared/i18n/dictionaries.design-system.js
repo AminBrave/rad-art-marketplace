@@ -17,5 +17,8 @@ export const designSystemEnglish = {
     'پیام خوانده‌نشده': 'unread messages',
     'پیوست انتخاب شد:': 'Attachment selected:',
     'کیلوبایت': 'KB',
+    'پیام جدید': 'new messages',
+    'رفتن به آخر گفتگو': 'Jump to the latest message',
+    'مشاهده جزئیات اثر': 'View artwork details',
     'برای آشنایی با مسیر هنری و آثار این هنرمند، پروفایل او را ببینید.': 'Explore this artist’s creative journey and portfolio.',
 };

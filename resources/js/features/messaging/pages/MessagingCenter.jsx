@@ -6,7 +6,7 @@ import MessageTimeline from '../components/MessageTimeline';
 import MessageComposer from '../components/MessageComposer';
 import RelatedArtworkStrip from '../components/RelatedArtworkStrip';
 import MessagingStatusBanners from '../components/MessagingStatusBanners';
-import { avatarInitial, avatarTone } from '../utils/messagingAvatarUtils';
+import { Notice, Text } from '../../../shared/ui';
 import axios from '../../../shared/api/httpClient';
 import { useMessagingQueries } from '../hooks/useMessagingQueries';
 import { useAuth } from '../../../shared/auth';
@@ -590,7 +590,7 @@ export default function MessagingCenter({ role }) {
     }, [role, artworkSlug, selected]);
 
     return (
-        <section aria-label="مرکز پیام‌ها" className="flex h-full min-h-0 min-w-0 w-full flex-col overflow-hidden font-sans">
+        <section aria-label={t("مرکز پیام‌ها")} className="flex h-full min-h-0 min-w-0 w-full flex-col overflow-hidden font-sans">
             <MessagingStatusBanners
                 notice={notice}
                 error={error}
@@ -632,11 +632,9 @@ export default function MessagingCenter({ role }) {
                     updateThreadSetting={updateThreadSetting}
                 />
                 <div className={active ? 'flex h-full min-h-0 min-w-0 flex-col bg-canvas' : 'hidden h-full min-h-0 min-w-0 flex-col bg-canvas lg:flex'}>
-                    {!active ? <div className="m-auto p-8 text-center text-sm text-muted">{t("برای مشاهده پیام‌ها یک گفتگو را انتخاب کنید.")}</div> : (
+                    {!active ? <Text size="sm" color="muted" className="m-auto p-8 text-center">{t("برای مشاهده پیام‌ها یک گفتگو را انتخاب کنید.")}</Text> : (
                         <>
                             <ConversationHeader
-                                avatarInitial={avatarInitial}
-                                avatarTone={avatarTone}
                                 onBack={() => {
                                     setActive(null);
                                     setPendingArtwork(null);
@@ -709,7 +707,7 @@ export default function MessagingCenter({ role }) {
                                 openPopover={openPopover}
                                 userId={user?.id}
                             />
-                            {safetyLoading ? <p role="status" className="rounded-none border-t border-border bg-surface-muted p-4 text-sm text-muted">{t("در حال بررسی وضعیت ایمنی گفتگو…")}</p> : safety.blocked_by_me || safety.blocked_by_other ? <p role="status" className="border-t border-border bg-surface-muted p-4 text-sm text-muted">{safety.blocked_by_me ? 'این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.' : 'این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد.'}</p> : <MessageComposer
+                            {safetyLoading ? <Notice tone="muted" role="status" className="border-x-0 border-b-0">{t("در حال بررسی وضعیت ایمنی گفتگو…")}</Notice> : safety.blocked_by_me || safety.blocked_by_other ? <Notice tone="muted" role="status" className="border-x-0 border-b-0">{safety.blocked_by_me ? t('این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.') : t('این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد.')}</Notice> : <MessageComposer
                                 draft={draft}
                                 draftRef={draftRef}
                                 fileInputRef={fileInputRef}
