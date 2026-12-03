@@ -16,8 +16,8 @@ export const badgeVariants = cva("inline-flex items-center gap-1 px-3 py-1 text-
     defaultVariants: { variant: "neutral" },
 });
 
-export function Badge({ children, variant, className }) {
-    return <span className={cn(badgeVariants({ variant }), className)}>{children}</span>;
+export function Badge({ children, variant, className, ...props }) {
+    return <span className={cn(badgeVariants({ variant }), className)} {...props}>{children}</span>;
 }
 
 const statusVariants = {

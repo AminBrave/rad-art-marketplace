@@ -24,6 +24,7 @@ export { FormField, SearchField } from './molecules/FormField';
 export { SectionHeader } from './molecules/SectionHeader';
 export { Surface, DashboardMetricCard } from './molecules/Surface';
 export { Frame, CaptionPlate, LinkTile } from './molecules/Gallery';
+export { Notice } from './molecules/Notice';
 export { Tabs, TabsList, TabsTrigger, TabsContent, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, Breadcrumbs, Pagination } from './molecules/Navigation';
 export { Toast, toast } from './molecules/Toast';
 

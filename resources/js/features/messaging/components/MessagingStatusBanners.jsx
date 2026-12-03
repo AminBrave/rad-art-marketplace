@@ -1,6 +1,6 @@
 import { LoaderCircle } from 'lucide-react';
 import { useLanguage } from '../../../shared/i18n';
-import { Button } from '../../../shared/ui';
+import { Button, Notice } from '../../../shared/ui';
 
 export default function MessagingStatusBanners({
     notice,
@@ -12,13 +12,19 @@ export default function MessagingStatusBanners({
     onRetryDirectStart,
 }) {
     const { t } = useLanguage();
+    const retry = (onClick) => <Button variant="ghost" size="sm" onClick={onClick} className="shrink-0 font-bold underline underline-offset-4">{t('تلاش دوباره')}</Button>;
+
     return (
         <>
-            {notice && <p role="status" className="rounded-md border border-border bg-surface-muted p-3 text-sm">{notice}</p>}
-            {error && <p role="alert" className="rounded-md border border-[color:color-mix(in_srgb,var(--color-danger)_30%,transparent)] bg-danger-surface p-3 text-sm text-danger" >{t(error)}</p>}
-            {inboxError && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[color:color-mix(in_srgb,var(--color-danger)_30%,transparent)] bg-danger-surface p-3 text-sm text-danger"><span>{t("دریافت گفتگوها انجام نشد. دوباره تلاش کنید.")}</span><Button variant="ghost" type="button" onClick={onRetryInbox} className="shrink-0 font-bold underline underline-offset-4">{t("تلاش دوباره")}</Button></div>}
-            {directStartLoading && <div role="status" className="flex items-center gap-3 rounded-md border border-border bg-surface-muted p-3 text-sm text-muted"><LoaderCircle size={16} className="animate-spin" aria-hidden="true" />{t('در حال آماده‌سازی گفتگوی مستقیم و اتصال آن به اثر…')}</div>}
-            {directStartError && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[color:color-mix(in_srgb,var(--color-danger)_30%,transparent)] bg-danger-surface p-3 text-sm text-ink"><span >{t(directStartError)}</span><Button variant="ghost" type="button" onClick={onRetryDirectStart} className="shrink-0 font-bold text-terracotta-strong underline underline-offset-4">{t("تلاش دوباره")}</Button></div>}
+            {notice && <Notice role="status">{notice}</Notice>}
+            {error && <Notice tone="danger" role="alert">{t(error)}</Notice>}
+            {inboxError && <Notice tone="danger" role="alert" action={retry(onRetryInbox)}>{t('دریافت گفتگوها انجام نشد. دوباره تلاش کنید.')}</Notice>}
+            {directStartLoading && (
+                <Notice tone="muted" role="status">
+                    <LoaderCircle size={16} className="animate-spin motion-reduce:animate-none" aria-hidden="true" />{t('در حال آماده‌سازی گفتگوی مستقیم و اتصال آن به اثر…')}
+                </Notice>
+            )}
+            {directStartError && <Notice tone="danger" role="alert" action={retry(onRetryDirectStart)}>{t(directStartError)}</Notice>}
         </>
     );
 }

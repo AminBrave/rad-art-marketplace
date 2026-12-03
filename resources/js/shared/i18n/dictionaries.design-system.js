@@ -13,5 +13,9 @@ export const designSystemEnglish = {
     'پسند': 'likes',
     'در پاسخ به': 'Replying to',
     'از': 'of',
+    'بازگردانی از بایگانی': 'Restore from archive',
+    'پیام خوانده‌نشده': 'unread messages',
+    'پیوست انتخاب شد:': 'Attachment selected:',
+    'کیلوبایت': 'KB',
     'برای آشنایی با مسیر هنری و آثار این هنرمند، پروفایل او را ببینید.': 'Explore this artist’s creative journey and portfolio.',
 };

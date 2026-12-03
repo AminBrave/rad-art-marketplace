@@ -1,11 +1,12 @@
-import { Tooltip, DropdownMenu, Button } from '../../../shared/ui';
+import { Tooltip, DropdownMenu, Button, IconButton, Text } from '../../../shared/ui';
 import { useLanguage } from '../../../shared/i18n';
 import { Link } from 'react-router-dom';
 import { Ban, ChevronRight, Flag, MoreVertical, ShieldCheck } from 'lucide-react';
+import { ParticipantAvatar } from './ParticipantAvatar';
+
+const menuItemClass = 'gap-2.5 text-xs font-semibold';
 
 export default function ConversationHeader({
-    avatarInitial,
-    avatarTone,
     onBack,
     onPopoverOpenChange,
     onReportConversation,
@@ -17,102 +18,53 @@ export default function ConversationHeader({
     children,
 }) {
     const { t } = useLanguage();
+    const participantName = selected?.participant?.name;
+    const artistSlug = selected?.artist?.slug;
+    const artistLabel = t('مشاهده صفحه هنرمند ') + (participantName ?? '');
+    const avatar = <ParticipantAvatar name={participantName} className="size-11 outline-3 outline-surface-muted outline-offset-1" />;
+
     return (
-        <header className="relative z-20 shrink-0 border-b border-border bg-[color:color-mix(in_srgb,var(--color-paper)_96%,transparent)] shadow-soft backdrop-blur after:absolute after:inset-x-0 after:top-0 after:h-1 after:bg-terracotta">
-            <div className="flex min-h-[3.5rem] min-w-0 items-center gap-2 px-3 py-2 pt-3 md:min-h-[3.75rem] md:gap-3 md:px-4">
-                <Tooltip content={t("بازگشت به گفتگوها")}>
-                    <Button variant="ghost"
-                        type="button"
-                        aria-label={t("بازگشت به گفتگوها")}
-                        className="min-h-0 p-0 flex h-9 w-9 shrink-0 items-center justify-center rounded-none bg-canvas text-ink transition hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus lg:hidden"
-                        onClick={onBack}
-                    >
-                        <ChevronRight size={19} aria-hidden="true" />
-                    </Button>
-                </Tooltip>
-                {selected?.artist?.slug ? (
-                    <Tooltip content={t("مشاهده پروفایل هنرمند")}>
-                        <Link
-                            to={'/artists/' + selected.artist.slug}
-                            aria-label={t("مشاهده صفحه هنرمند ") + (selected?.participant?.name ?? '')}
-                            className="min-h-0 p-0 group flex h-11 w-11 aspect-square shrink-0 items-center justify-center text-inherit no-underline transition-[transform,opacity] hover:-translate-y-px hover:opacity-[.88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
-                        >
-                            <span
-                                aria-hidden="true"
-                                className={'relative flex h-full w-full items-center justify-center overflow-hidden border border-border-strong outline outline-[3px] outline-surface-muted [outline-offset:1px] text-sm font-black [box-shadow:0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] ' + avatarTone(selected?.participant?.name)}
-                            >
-                                {avatarInitial(selected?.participant?.name)}
-                            </span>
-                        </Link>
+        <header className="relative z-20 shrink-0 border-b border-border bg-paper/95 shadow-soft backdrop-blur after:absolute after:inset-x-0 after:top-0 after:h-1 after:bg-terracotta">
+            <div className="flex min-h-14 min-w-0 items-center gap-2 px-3 py-2 pt-3 md:min-h-15 md:gap-3 md:px-4">
+                <IconButton label={t('بازگشت به گفتگوها')} variant="secondary" className="size-9 lg:hidden" onClick={onBack}>
+                    <ChevronRight size={19} aria-hidden="true" />
+                </IconButton>
+                {artistSlug ? (
+                    <Tooltip content={t('مشاهده پروفایل هنرمند')}>
+                        <Link to={'/artists/' + artistSlug} aria-label={artistLabel} className="shrink-0 transition-opacity hover:opacity-90 motion-reduce:transition-none">{avatar}</Link>
                     </Tooltip>
-                ) : (
-                    <div
-                        aria-hidden="true"
-                        className={'relative flex h-11 w-11 aspect-square shrink-0 items-center justify-center overflow-hidden border border-border-strong outline outline-[3px] outline-surface-muted [outline-offset:1px] text-sm font-black [box-shadow:0_1px_2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] ' + avatarTone(selected?.participant?.name)}
-                    >
-                        {avatarInitial(selected?.participant?.name)}
-                    </div>
-                )}
+                ) : avatar}
                 <div className="min-w-0 flex-1">
-                    {role === 'buyer' && selected?.artist?.slug ? (
-                        <Tooltip content={t("مشاهده صفحه هنرمند ") + (selected.participant.name ?? '')}>
-                            <Link
-                                to={'/artists/' + selected.artist.slug}
-                                dir="auto"
-                                className="block w-fit max-w-full truncate text-sm font-extrabold leading-6 text-ink transition hover:text-terracotta-strong focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus sm:text-base"
-                            >
-                                {selected.participant.name ?? t("مشاهده هنرمند")}
+                    {role === 'buyer' && artistSlug ? (
+                        <Tooltip content={artistLabel}>
+                            <Link to={'/artists/' + artistSlug} dir="auto" className="block w-fit max-w-full truncate text-sm font-extrabold leading-6 text-ink no-underline transition-colors hover:text-terracotta-strong sm:text-base">
+                                {participantName ?? t('مشاهده هنرمند')}
                             </Link>
                         </Tooltip>
                     ) : (
-                        <h2
-                            dir="auto"
-                            title={selected?.participant?.name ?? t('گفتگوی خصوصی')}
-                            className="truncate text-sm font-extrabold leading-6 text-ink sm:text-base"
-                        >
-                            {selected?.participant?.name ?? 'گفتگوی خصوصی'}
+                        <h2 dir="auto" title={participantName ?? t('گفتگوی خصوصی')} className="truncate text-sm font-extrabold leading-6 text-ink sm:text-base">
+                            {participantName ?? t('گفتگوی خصوصی')}
                         </h2>
                     )}
-                    <p className="truncate text-[11px] leading-5 text-muted">{t("گفتگوی خصوصی مستقیم")}</p>
+                    <Text size="xs" color="muted" className="truncate">{t('گفتگوی خصوصی مستقیم')}</Text>
                 </div>
                 <DropdownMenu.Root open={openPopover === 'conversation'} onOpenChange={onPopoverOpenChange}>
-                    <Tooltip content={t("گزینه‌های بیشتر")}>
+                    <Tooltip content={t('گزینه‌های بیشتر')}>
                         <DropdownMenu.Trigger asChild>
-                            <Button variant="ghost"
-                                type="button"
-                                aria-label={t("گزینه‌های بیشتر گفتگو")}
-                                className="min-h-0 p-0 flex h-10 w-10 items-center justify-center rounded-none border border-transparent bg-surface-muted text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
-                            >
+                            <Button variant="secondary" size="icon" aria-label={t('گزینه‌های بیشتر گفتگو')} className="size-10 border-transparent text-muted hover:text-ink">
                                 <MoreVertical size={19} aria-hidden="true" />
                             </Button>
                         </DropdownMenu.Trigger>
                     </Tooltip>
                     <DropdownMenu.Portal>
-                        <DropdownMenu.Content
-                           
-                            side="bottom"
-                            align="end"
-                            sideOffset={8}
-                            collisionPadding={8}
-                            className="z-[60] max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] min-w-52 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg border border-border bg-paper p-1 shadow-soft"
-                        >
-                            <DropdownMenu.Item
-                                onSelect={onReportConversation}
-                                className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md px-3 text-start text-xs font-semibold text-ink outline-hidden transition-colors data-[highlighted]:bg-surface-muted motion-reduce:transition-none"
-                            >
+                        <DropdownMenu.Content side="bottom" align="end" sideOffset={8} collisionPadding={8} className="z-60 max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] min-w-52 max-w-[calc(100vw-1rem)] overflow-y-auto">
+                            <DropdownMenu.Item onSelect={onReportConversation} className={menuItemClass}>
                                 <Flag size={15} className="shrink-0 text-muted" aria-hidden="true" />
-                                <span>{t("گزارش گفتگو")}</span>
+                                <span>{t('گزارش گفتگو')}</span>
                             </DropdownMenu.Item>
-                            <DropdownMenu.Item
-                                onSelect={onToggleBlock}
-                                className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md px-3 text-start text-xs font-semibold text-danger outline-hidden transition-colors data-[highlighted]:bg-danger-surface motion-reduce:transition-none"
-                            >
-                                {safety.blocked_by_me ? (
-                                    <ShieldCheck size={15} className="shrink-0" aria-hidden="true" />
-                                ) : (
-                                    <Ban size={15} className="shrink-0" aria-hidden="true" />
-                                )}
-                                <span>{safety.blocked_by_me ? t("رفع مسدودسازی کاربر") : t("مسدودسازی کاربر")}</span>
+                            <DropdownMenu.Item onSelect={onToggleBlock} className={menuItemClass + ' text-danger focus:bg-danger-surface focus:text-danger'}>
+                                {safety.blocked_by_me ? <ShieldCheck size={15} className="shrink-0" aria-hidden="true" /> : <Ban size={15} className="shrink-0" aria-hidden="true" />}
+                                <span>{safety.blocked_by_me ? t('رفع مسدودسازی کاربر') : t('مسدودسازی کاربر')}</span>
                             </DropdownMenu.Item>
                         </DropdownMenu.Content>
                     </DropdownMenu.Portal>
