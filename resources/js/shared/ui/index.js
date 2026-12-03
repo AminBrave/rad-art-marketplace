@@ -25,11 +25,14 @@ export { SectionHeader } from './molecules/SectionHeader';
 export { Surface, DashboardMetricCard } from './molecules/Surface';
 export { Frame, CaptionPlate, LinkTile } from './molecules/Gallery';
 export { Notice } from './molecules/Notice';
+export { Fact, StatGroup } from './molecules/StatGroup';
+export { FilterTabs } from './molecules/FilterTabs';
 export { Tabs, TabsList, TabsTrigger, TabsContent, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, Breadcrumbs, Pagination } from './molecules/Navigation';
 export { Toast, toast } from './molecules/Toast';
 
 // Organisms
 export { Band } from './organisms/Band';
+export { WorkspacePage } from './organisms/WorkspacePage';
 export { Toaster } from './organisms/Toaster';
 export { PageHero, PageHeader, WorkspaceHero } from './organisms/PageHero';
 export { Container as PageContainer } from './layout';
