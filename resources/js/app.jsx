@@ -6,7 +6,7 @@ import { queryClient } from './lib/queryClient';
 import AppRouter from './app/AppRouter';
 import { ThemeProvider } from './shared/theme';
 import { LanguageProvider } from './shared/i18n';
-import { Toaster } from './shared/ui';
+import { Toaster, TooltipProvider } from './shared/ui';
 import './bootstrap';
 import { auditColorAccessibility } from './lib/colorAccessibility';
 
@@ -43,7 +43,7 @@ reactRoot.render(
         <QueryClientProvider client={queryClient}>
             <LanguageProvider>
                 <ThemeProvider>
-                    {RootApp}
+                    <TooltipProvider>{RootApp}</TooltipProvider>
                     <Toaster />
                 </ThemeProvider>
             </LanguageProvider>

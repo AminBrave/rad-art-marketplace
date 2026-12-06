@@ -1,49 +1,44 @@
 # Shared UI component contract
 
-`resources/js/shared/ui/index.js` is the public import surface for domain-independent UI. Import generic UI from `../../shared/ui` (or the equivalent relative path); do not import new code through the deprecated `resources/js/components/ui` compatibility facade.
+`resources/js/shared/ui/index.js` is the only public import surface for domain-independent UI. Import from `../../shared/ui` (or the equivalent relative path). The design system is documented in `docs/design-system/ATOMIC.md`; this file is the contract for contributors.
 
-## Layers and ownership
+## Layers (Atomic Design)
 
-- **Controls — `controls.jsx`:** low-level actions and inputs. Controls own native semantics, forwarded refs where focus management needs them, disabled/busy/invalid states, keyboard focus visibility and baseline visual treatment.
-- **Forms — `forms.jsx`:** `FormField` and `SearchField` compose controls with labels, hints, errors and submit behavior. A page should pass content and behavior, not rebuild the control chrome.
-- **Compositions — `compositions.jsx`:** reusable page and information patterns such as `PageHeader`, `SectionHeader`, `WorkspaceHero`, `DashboardMetricCard`, `Surface` and `StatusBadge`. They remain domain-independent.
-- **Layout — `layout.jsx`:** semantic layout, typography, media framing, data display and structural primitives.
-- **Navigation — `navigation.jsx`:** tabs, menus, breadcrumbs and pagination.
-- **Feedback — `feedback.jsx` and `skeletons.jsx`:** generic loading, empty, error, success, permission, upload and toast feedback.
-- **Overlays — `Dialog.jsx`, `AlertDialog.jsx`, `Tooltip.jsx`:** accessible overlay/trigger contracts built on Radix.
-- **Brand — `BrandLogo.jsx`:** shared identity presentation.
-- **Features:** artwork/artist cards and route/workflow-specific skeletons belong to their owning feature, not shared UI. Cross-feature reuse must use a feature's public `index.js` entry point.
+| Folder | Holds | Rule |
+|---|---|---|
+| `atoms/` | Button, ButtonLink, IconButton, Heading, Text, Eyebrow, TextLink, Badge, StatusBadge, CountBadge, TextInput, TextareaField, FileInput, NativeSelect, SelectField, Checkbox, Avatar, Separator, Progress, Skeleton, Tooltip, ForwardIcon | One element, no layout, no domain knowledge. Variants through `cva`. |
+| `molecules/` | FormField, SearchField, SectionHeader, Surface, DashboardMetricCard, StatGroup/Fact, FilterTabs, Notice, Frame, CaptionPlate, LinkTile, Tabs, DropdownMenu, Breadcrumbs, Pagination, EmptyState/ErrorState/SuccessState/PermissionState, UploadFeedback, MediaImage, Toast, skeletons | A small group with one job, built from atoms. |
+| `organisms/` | Band, PageHero, WorkspacePage, Dialog, AlertDialog, Toaster | Page sections and overlays; own rhythm, width, tone and focus handling. |
+| `layout.jsx` | Container, Section, Card, Callout, Spinner, Table, DataList and a few thin wrappers | Legacy structural wrappers kept until their callers move to plain Tailwind. Prefer `flex`/`grid`/`p-*` utilities in new code. |
+| `BrandLogo.jsx` | Brand identity presentation | |
+
+Domain cards (artwork, artist), route-specific skeletons and feature screens belong to their feature, composed from these layers. Cross-feature reuse goes through a feature's public `index.js`.
 
 ## Component API rules
 
-1. Prefer semantic HTML and preserve native attributes. Use buttons for actions and links for navigation; do not turn a non-interactive container into a control.
-2. Use explicit, finite variants and sizes for visual differences. Avoid unrelated boolean props and page-local copies of shared control styles.
-3. Controlled and uncontrolled behavior should be supported where it is meaningful. Callbacks should preserve familiar native event contracts unless the component documents otherwise.
-4. Forward refs for controls that consumers may need to focus or measure.
-5. Expose disabled, busy, invalid and selected states through native attributes or ARIA as appropriate; do not rely on color alone.
-6. Provide accessible names and programmatic label/help/error associations. Icon-only actions require a label.
-7. Preserve keyboard behavior and visible focus. Radix-backed dialogs and menus should retain expected arrow-key, Escape and focus-return behavior.
-8. Use logical CSS properties and shared locale/theme contracts. Components must not set document direction; the locale provider owns the root `lang` and `dir`.
-9. Keep motion restrained and respect reduced-motion preferences.
-10. Avoid adding domain knowledge, API calls or feature imports to shared UI.
+1. Prefer semantic HTML and preserve native attributes. Buttons are for actions, links for navigation (`ButtonLink` for link-styled actions).
+2. Visual differences are explicit, finite variants (`cva`). No page-local copies of shared styles, no raw `[color:var(--rd-*)]`, `text-[10px]` or `tracking-[...]` in pages (Persian script must not be letter-spaced).
+3. Support controlled and uncontrolled use where meaningful; keep familiar native event shapes unless documented (`SelectField` and `Checkbox` pass `{ target: { name, value } }`).
+4. Forward refs for anything a consumer may need to focus or measure.
+5. Expose disabled, busy, invalid and selected state through native attributes or ARIA; never colour alone.
+6. Give every control an accessible name and a programmatic label/hint/error association (`FormField`). Icon-only actions need a label.
+7. Preserve keyboard behaviour and visible focus. Radix-backed overlays keep arrow-key, Escape and focus-return behaviour.
+8. Use logical properties (`ms-`, `ps-`, `start-`, `end-`) and the locale/theme providers. Components never set document direction. Direction-dependent glyphs use `ForwardIcon` or `rtl:`/`ltr:` variants.
+9. Respect reduced motion.
+10. No API calls, feature imports or domain knowledge in shared UI.
 
-## Composition and Gestalt guidance
+## Surfaces, tone and geometry
 
-- **Proximity:** group labels with controls and artwork metadata with the image before adding dividers.
-- **Similarity:** keep equivalent controls, states and actions visually consistent.
-- **Common region:** use a surface/card only when it clarifies a meaningful information group.
-- **Continuity:** maintain a clear reading and navigation path through page headings and sections.
-- **Figure-ground:** keep the focal content legible with semantic contrast roles in both themes.
-- **Closure:** use restrained borders and tonal grouping; avoid nested boxes around the same content.
-- **Prägnanz:** prefer the simplest composition that communicates the task and hierarchy.
+- Square geometry is a brand rule: every radius step resolves to 0 in `resources/css/app.css`. Do not add rounded variants.
+- Colours come from semantic tokens (`text-ink`, `text-muted`, `bg-paper`, `border-border`). A region that needs a different palette uses a tone utility (`rd-tone-hero`, `rd-tone-muted`, `rd-tone-paper`), which re-maps those tokens for its children.
+- Type sizes come from the `rd-type-*` roles via `Heading` and `Text`.
+- Use `Band` for page sections, `Surface`/`Card` only for a coherent group, and whitespace before borders.
 
-## Surface and geometry contract
+## Gestalt guidance
 
-- The current product direction intentionally uses square geometry. Tailwind's legacy radius utilities map to `--rd-radius-0` for compatibility; new components should omit radius utilities rather than encode rounded variants.
-- Use `Card` only for a coherent information group. Prefer whitespace and alignment over wrapping every section in a card.
-- Use semantic border/divider tokens and keep the one-pixel hierarchy consistent.
-- Keep page loading skeletons structurally aligned with the owning page/feature; generic shared skeletons are not substitutes for a page-specific composition.
-
-## Compatibility
-
-`resources/js/components/ui/` remains a temporary re-export facade so existing imports continue to resolve. New code should import from `shared/ui` and feature-owned components from the relevant feature entry point. Remove the facade only after a later migration confirms there are no remaining callers.
+- **Proximity:** group labels with controls and metadata with the image before adding dividers.
+- **Similarity:** one recipe per role (`buttonVariants`, `controlStyles`).
+- **Common region:** a surface only when it clarifies a group; avoid boxes inside boxes.
+- **Continuity:** shared `Container` widths and `SectionHeader` rules give each page one reading path.
+- **Figure-ground:** `Frame` isolates the work from the page.
+- **Closure / Prägnanz:** restrained borders and tonal grouping; remove decoration that carries no information.

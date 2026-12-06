@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import { Link } from "react-router-dom";
-import { Tooltip } from "../Tooltip";
+import { Tooltip } from "./Tooltip";
 import { cn } from "../../../lib/utils";
 
 /**

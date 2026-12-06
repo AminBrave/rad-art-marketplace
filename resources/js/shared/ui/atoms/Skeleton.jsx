@@ -15,3 +15,16 @@ export function Skeleton({ className, width, height }) {
         />
     );
 }
+
+/** A short paragraph placeholder; the last line is shorter. Announces itself as loading. */
+export function SkeletonLines({ lines = 3, className }) {
+    const { t } = useLanguage();
+    return (
+        <div aria-label={t("در حال بارگذاری")} role="status" className={cn("grid gap-3", className)}>
+            {Array.from({ length: lines }, (_, index) => (
+                <Skeleton key={index} width={index === lines - 1 ? "68%" : "100%"} height="0.8rem" />
+            ))}
+            <span className="sr-only">{t("در حال بارگذاری…")}</span>
+        </div>
+    );
+}

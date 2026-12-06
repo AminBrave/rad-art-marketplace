@@ -24,7 +24,11 @@ Proximity: SectionHeader/CaptionPlate group related text. Similarity: one recipe
 
 ## Migration status
 Done: ArtworkCard, ArtistCard, card skeletons, Navigation (i18n), Toast→sonner, Tailwind v4 CSS-first theme, atoms (cva + Radix), molecules, organisms, public index, HomePage.
-Next (phase 2, in order): ArtworkCard/ArtistCard/skeletons → Frame+CaptionPlate; AuthPage, ArtworkCatalogue, ArtworkDetail; Artist studio; Buyer; Messaging; Admin pages. Move layout/feedback/navigation/overlays into the layers, then delete legacy files with `scripts/design-system-cleanup.sh`.
+Done since: catalogue/detail/directory/profile pages, comments, artist workspace, buyer, collections, public info pages, messaging, all admin pages, app shell (layouts, navigation, notifications), legacy controls/feedback/overlays rehomed.
+
+Remaining: `layout.jsx` wrappers, `guards.jsx` screens, role layouts, `navigationConfig.js`, messaging skeletons, run `node scripts/remove-dead-code.mjs`.
+
+Historical plan (phase 2, in order): ArtworkCard/ArtistCard/skeletons → Frame+CaptionPlate; AuthPage, ArtworkCatalogue, ArtworkDetail; Artist studio; Buyer; Messaging; Admin pages. Move layout/feedback/navigation/overlays into the layers, then delete legacy files with `scripts/design-system-cleanup.sh`.
 
 ## Stack decisions (use the platform, don't reinvent)
 | Need | Use | Replaces |
