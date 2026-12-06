@@ -11,6 +11,7 @@
 export { Button, ButtonLink, IconButton, buttonVariants, buttonStyles } from './atoms/Button';
 export { Heading, Text, Eyebrow, TextLink } from './atoms/Typography';
 export { Badge, StatusBadge, badgeVariants } from './atoms/Badge';
+export { CountBadge } from './atoms/CountBadge';
 export { TextInput, TextareaField, FileInput, NativeSelect, controlStyles } from './atoms/Inputs';
 export { Avatar } from './atoms/Avatar';
 export { Separator } from './atoms/Separator';

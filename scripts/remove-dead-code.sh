@@ -10,6 +10,7 @@ candidates=(
   resources/js/shared/ui/controls.jsx
   resources/js/features/artworks/pages/ArtworkGallery.jsx
   resources/js/app/ArtworkGallery.jsx
+  resources/js/app/layouts/layoutNavigation.jsx
 )
 for file in "${candidates[@]}"; do
   [ -f "$file" ] || continue
