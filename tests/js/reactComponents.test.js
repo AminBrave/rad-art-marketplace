@@ -108,6 +108,29 @@ test('SearchField renders a labelled search landmark and submit control', () => 
     assert.match(html, /جست‌وجو/);
 });
 
+test('SelectField renders the shared accessible Base UI select trigger and selected option', () => {
+    const html = renderToStaticMarkup(
+        React.createElement(
+            primitives.SelectField,
+            {
+                id: 'artwork-category',
+                name: 'category',
+                value: 'painting',
+                required: true,
+                'aria-label': 'فیلتر دسته‌بندی',
+            },
+            React.createElement('option', { value: '' }, 'همه دسته‌ها'),
+            React.createElement('option', { value: 'painting' }, 'نقاشی'),
+            React.createElement('option', { value: 'sculpture' }, 'مجسمه'),
+        ),
+    );
+
+    assert.match(html, /role="combobox"/);
+    assert.match(html, /id="artwork-category"/);
+    assert.match(html, /aria-label="فیلتر دسته‌بندی"/);
+    assert.match(html, /نقاشی/);
+});
+
 test('ErrorState announces errors and provides an actionable retry control', () => {
     const html = renderToStaticMarkup(
         React.createElement(feedback.ErrorState, {
