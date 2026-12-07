@@ -50,11 +50,13 @@ export function SectionHeader({ id, eyebrow, title, description, actions, classN
 }
 
 export function WorkspaceHero({ eyebrow, title, description, actions, className = '' }) {
+    const breadcrumbs = useContext(PublicBreadcrumbContext);
     return (
         <section className="rd-hero-surface rd-bleed relative isolate my-3 overflow-hidden border-y border-[color:var(--rd-hero-line)] sm:my-4">
             <span aria-hidden="true" className="rd-hero-grid pointer-events-none absolute inset-0" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[color:var(--rd-hero-accent)] opacity-40" />
             <Container width="wide" className="relative py-5 sm:py-7 lg:py-8">
+                {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} className="relative z-10 mb-5 border-b border-[color:var(--rd-hero-line)] pb-3" />}
                 <header className={cn('relative isolate flex min-w-0 items-end justify-between gap-8 text-[color:var(--rd-hero-foreground)] max-md:items-stretch max-md:flex-col max-md:gap-5', className)}>
                     <div className="relative z-10 min-w-0 max-w-[48rem]">
                         {eyebrow && <p className="flex items-center gap-3 text-[10px] font-extrabold tracking-[.16em] text-[color:var(--rd-hero-accent)]"><span aria-hidden="true" className="h-px w-7 bg-[color:var(--rd-hero-accent)]" />{eyebrow}</p>}

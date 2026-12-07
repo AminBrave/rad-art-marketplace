@@ -1,4 +1,5 @@
 import { useLanguage } from '../LanguageContext';
+import { PublicLayout } from '../layouts/PublicLayout';
 import { useAuth } from '../AuthContext';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import {
@@ -17,46 +18,7 @@ import { CollectionCardSkeleton, CollectionDetailSkeleton } from '../../features
 import { HomePageSkeleton } from '../../features/home';
 
 function WorkspaceAuthLoading({ children }) {
-    const { pathname } = useLocation();
-    const isMessagingRoute = pathname.endsWith('/messages');
-    const navigationCount = pathname.startsWith('/dashboard/buyer') ? 3 : 5;
-    const navigationItems = Array.from({ length: navigationCount }, (_, index) => index);
-
-    return (
-        <div
-            className={isMessagingRoute ? 'flex h-dvh flex-col overflow-hidden bg-canvas text-ink' : 'min-h-screen bg-canvas text-ink'}
-            aria-busy="true"
-        >
-            <header className="sticky top-0 z-40 shrink-0 border-b border-border bg-paper shadow-soft">
-                <div className="mx-auto flex min-h-[4.5rem] max-w-content items-center justify-between gap-3 px-page-gutter sm:min-h-20 sm:gap-4" aria-hidden="true">
-                    <div className="flex min-w-0 items-center gap-2">
-                        <Skeleton className="h-10 w-10 shrink-0 sm:h-11 sm:w-11" />
-                        <Skeleton className="h-5 w-24" />
-                    </div>
-                    <Skeleton className="h-11 w-11 shrink-0" />
-                </div>
-            </header>
-
-            <div className={isMessagingRoute
-                ? 'mx-auto flex h-[calc(100dvh-4.5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] w-full min-w-0 max-w-content px-page-gutter py-3 sm:py-4 lg:py-6'
-                : 'mx-auto w-full max-w-content px-page-gutter py-5 pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)] sm:py-8 sm:pb-[calc(var(--workspace-bottom-nav-height)+2rem)]'}>
-                <main className={isMessagingRoute ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : 'min-w-0'}>
-                    {children}
-                </main>
-            </div>
-
-            <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-paper pb-[env(safe-area-inset-bottom)] shadow-raised lg:inset-x-auto lg:left-1/2 lg:bottom-6 lg:w-[min(54rem,calc(100vw_-_3rem))] lg:-translate-x-1/2 lg:border lg:pb-0" aria-hidden="true">
-                <div className="mx-auto grid h-[var(--workspace-bottom-nav-primary-height)] w-full grid-flow-col auto-cols-fr gap-1 px-2 lg:h-16 lg:px-3">
-                    {navigationItems.map((item) => (
-                        <div key={item} className="flex flex-col items-center justify-center gap-1">
-                            <Skeleton className="h-5 w-5" />
-                            <Skeleton className="h-2 w-10" />
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
-    );
+    return <PublicLayout>{children}</PublicLayout>;
 }
 
 export function RouteLoading({ label = 'در حال آماده‌سازی صفحه…' }) {

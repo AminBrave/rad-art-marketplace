@@ -14,7 +14,7 @@ import {
 import { getPublicWorkspaceLinks, publicDiscoveryLinks, publicInfoLinks } from './navigationConfig';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
 
-export function PublicLayout() {
+export function PublicLayout({ children, outletContext }) {
     const { user, logout } = useAuth();
     const { t, locale } = useLanguage();
     const artistProfileQuery = useQuery({
@@ -23,10 +23,11 @@ export function PublicLayout() {
             const { data } = await axios.get('/api/v1/artist-profile/me', { signal });
             return data.data ?? null;
         },
-        enabled: user?.role === 'artist' && Boolean(user?.id),
+        enabled: user?.role === 'artist' && !outletContext?.profile && Boolean(user?.id),
         staleTime: 60_000,
     });
-    const profileHref = artistProfileQuery.data?.slug ? '/artists/' + artistProfileQuery.data.slug : '/dashboard/artist/profile';
+    const profileSlug = outletContext?.profile?.slug ?? artistProfileQuery.data?.slug;
+    const profileHref = profileSlug ? '/artists/' + profileSlug : '/dashboard/artist/profile';
     const [logoutError, setLogoutError] = useState('');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { pathname } = useLocation();
@@ -44,6 +45,7 @@ export function PublicLayout() {
         refetchOnWindowFocus: true,
     });
     const unreadConversationCount = unreadInboxQuery.data ?? 0;
+    const isMessagingRoute = pathname.endsWith('/messages');
     const breadcrumbItems = (() => {
         const path = pathname.replace(/\/$/, '') || '/';
         const routes = [
@@ -56,6 +58,22 @@ export function PublicLayout() {
             [/^\/about$/, [{ label: t('درباره ما') }]],
             [/^\/help$/, [{ label: t('راهنما') }]],
             [/^\/contact$/, [{ label: t('تماس با ما') }]],
+            [/^\/dashboard\/artist$/, [{ label: t('داشبورد هنرمند') }]],
+            [/^\/dashboard\/artist\/profile$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('پروفایل') }]],
+            [/^\/dashboard\/artist\/settings$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('تنظیمات') }]],
+            [/^\/dashboard\/artist\/artworks$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('مدیریت آثار') }]],
+            [/^\/dashboard\/artist\/artworks\/new$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('ثبت اثر') }]],
+            [/^\/dashboard\/artist\/messages$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('پیام‌ها') }]],
+            [/^\/dashboard\/buyer$/, [{ label: t('داشبورد خریدار') }]],
+            [/^\/dashboard\/buyer\/messages$/, [{ label: t('داشبورد خریدار'), to: '/dashboard/buyer' }, { label: t('پیام‌ها') }]],
+            [/^\/dashboard\/buyer\/settings$/, [{ label: t('داشبورد خریدار'), to: '/dashboard/buyer' }, { label: t('تنظیمات') }]],
+            [/^\/admin$/, [{ label: t('داشبورد مدیریت') }]],
+            [/^\/admin\/users$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('کاربران') }]],
+            [/^\/admin\/artworks$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('بررسی آثار') }]],
+            [/^\/admin\/message-reports$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('گزارش‌های پیام') }]],
+            [/^\/admin\/artwork-comment-reports$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('گزارش دیدگاه‌ها') }]],
+            [/^\/admin\/editorial$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('سردبیری') }]],
+            [/^\/admin\/settings$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('تنظیمات') }]],
         ];
         const match = routes.find(([pattern]) => pattern.test(path));
         return match ? [{ label: t('خانه'), to: '/' }, ...match[1]] : [];
@@ -75,7 +93,7 @@ export function PublicLayout() {
 
     return (
         <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-        <div data-experience="discover" className="min-h-screen bg-canvas text-ink pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)]">
+        <div data-experience="discover" className={isMessagingRoute ? "flex h-dvh flex-col overflow-hidden bg-canvas text-ink" : "min-h-screen bg-canvas text-ink pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)]"}>
             <a href="#main-content" className="sr-only z-[60] bg-paper px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:inset-x-4 focus:top-4">
                 {t("رفتن به محتوای اصلی")}
             </a>
@@ -121,13 +139,15 @@ export function PublicLayout() {
                 {logoutError && <p role="alert" className="mx-auto max-w-content px-page-gutter pb-3 text-xs text-danger">{t(logoutError)}</p>}
             </header>
 
-            <main id="main-content" className="rd-page-frame">
+            <main id="main-content" className={isMessagingRoute ? "rd-page-frame flex min-h-0 flex-1 flex-col overflow-hidden" : "rd-page-frame"}>
                 <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
-                    <Outlet />
+                    {children ?? (isMessagingRoute
+                        ? <div className="mx-auto flex h-full w-full max-w-content min-w-0 flex-1 px-page-gutter py-3 sm:py-4 lg:py-6"><Outlet context={outletContext} /></div>
+                        : <Outlet context={outletContext} />)}
                 </PublicBreadcrumbContext.Provider>
             </main>
 
-            <footer className="border-t border-border bg-surface-muted">
+            {!isMessagingRoute && <footer className="border-t border-border bg-surface-muted">
                 <div className="mx-auto max-w-content px-page-gutter pb-10 pt-14 sm:pb-14 sm:pt-20">
                     <div className="grid gap-10 border-b border-divider-section pb-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-16 lg:pb-14">
                         <div className="max-w-md">
@@ -161,7 +181,7 @@ export function PublicLayout() {
                         <p className="font-latin tracking-wide">RAD ART · DISCOVER INDEPENDENT ART</p>
                     </div>
                 </div>
-            </footer>
+            </footer>}
             <PublicBottomNavigation user={user} unreadConversationCount={unreadConversationCount} />
         </div>
         </Dialog>
