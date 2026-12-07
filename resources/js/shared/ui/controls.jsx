@@ -4,6 +4,7 @@ import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { Check, ChevronDown } from 'lucide-react';
 import { Tooltip } from './Tooltip';
 import { cn } from '../../lib/utils';
+import { useLanguage } from '../i18n';
 
 const buttonVariants = {
     primary: 'bg-terracotta text-inverse enabled:hover:bg-terracotta-strong',
@@ -93,7 +94,7 @@ export const FileInput = forwardRef(function FileInput({ className = '', ...prop
     return <input ref={ref} type="file" className={cn(controlClass, 'cursor-pointer file:ms-3 file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:font-semibold', className)} {...props} />;
 });
 
-const emptySelectValue = '__base_ui_empty_option__';
+const EMPTY_SELECT_VALUE = '__rademan_internal_empty_select_value__';
 
 export function SelectField({
     className = '',
@@ -107,6 +108,7 @@ export function SelectField({
     placeholder,
     ...triggerProps
 }) {
+    const { t } = useLanguage();
     const options = Children.toArray(children).filter((child) => isValidElement(child) && child.type === 'option');
     const emptyOption = options.find((option) => String(option.props.value ?? '') === '');
     const selectableOptions = options.filter((option) => String(option.props.value ?? '') !== '');
@@ -114,16 +116,16 @@ export function SelectField({
     const controlledValue = value === undefined
         ? undefined
         : value === '' || value === null
-            ? emptySelectValue
+            ? EMPTY_SELECT_VALUE
             : String(value);
     const initialValue = defaultValue === undefined
         ? undefined
         : defaultValue === '' || defaultValue === null
-            ? emptySelectValue
+            ? EMPTY_SELECT_VALUE
             : String(defaultValue);
 
     const handleValueChange = (nextValue) => {
-        const next = nextValue === emptySelectValue || nextValue == null ? '' : String(nextValue);
+        const next = nextValue === EMPTY_SELECT_VALUE || nextValue == null ? '' : String(nextValue);
         onChange?.({ target: { name, value: next } });
     };
 
@@ -140,7 +142,7 @@ export function SelectField({
                 className={cn(controlClass, 'flex items-center justify-between gap-3 text-start', className)}
                 {...triggerProps}
             >
-                <SelectPrimitive.Value placeholder={placeholder ?? emptyOption?.props.children} />
+                <SelectPrimitive.Value placeholder={placeholder ?? emptyOption?.props.children ?? t('base_ui_empty_option')} />
                 <SelectPrimitive.Icon>
                     <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-muted" />
                 </SelectPrimitive.Icon>
@@ -151,7 +153,7 @@ export function SelectField({
                         <SelectPrimitive.List className="max-h-[var(--available-height)] overflow-y-auto p-1.5">
                             {emptyOption && (
                                 <SelectPrimitive.Item
-                                    value={emptySelectValue}
+                                    value={EMPTY_SELECT_VALUE}
                                     disabled={emptyOption.props.disabled}
                                     className="relative flex min-h-10 cursor-pointer select-none items-center py-2 ps-3 pe-9 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
                                 >
