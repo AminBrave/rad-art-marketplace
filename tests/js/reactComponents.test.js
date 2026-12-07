@@ -54,6 +54,7 @@ const renderToStaticMarkup = (element) => renderToStaticMarkupRaw(
 );
 
 const primitives = await vite.ssrLoadModule('/resources/js/components/ui/primitives.jsx');
+const dictionaries = await vite.ssrLoadModule('/resources/js/shared/i18n/dictionaries.js');
 const feedback = await vite.ssrLoadModule('/resources/js/components/ui/feedback.jsx');
 const navigation = await vite.ssrLoadModule('/resources/js/components/ui/navigation.jsx');
 const skeletons = await vite.ssrLoadModule('/resources/js/components/ui/skeletons.jsx');
@@ -128,6 +129,23 @@ test('SelectField renders the shared accessible Base UI select trigger and selec
     assert.match(html, /role="combobox"/);
     assert.match(html, /id="artwork-category"/);
     assert.match(html, /aria-label="فیلتر دسته‌بندی"/);
+});
+
+test('SelectField uses localized fallback text and keeps its internal empty value private', () => {
+    const html = renderToStaticMarkup(
+        React.createElement(primitives.SelectField, {
+            name: 'category',
+            value: '',
+            'aria-label': 'دسته‌بندی',
+        },
+            React.createElement('option', { value: 'painting' }, 'نقاشی'),
+        ),
+    );
+
+    assert.equal(dictionaries.english.base_ui_empty_option, 'Select an option');
+    assert.equal(dictionaries.fa.base_ui_empty_option, 'یک گزینه را انتخاب کنید');
+    assert.match(html, /یک گزینه را انتخاب کنید/);
+    assert.doesNotMatch(html, /__rademan_internal_empty_select_value__/);
 });
 
 test('ErrorState announces errors and provides an actionable retry control', () => {
@@ -479,7 +497,7 @@ test('WorkspaceHero inherits global direction and renders a primary page heading
     assert.match(html, /آثار و پروفایل خود را مدیریت کنید/);
 });
 
-test('TextInput and TextareaField preserve native form semantics while SelectField uses Radix Select', () => {
+test('TextInput and TextareaField preserve native form semantics while SelectField uses Base UI Select', () => {
     const input = renderToStaticMarkup(
         React.createElement(primitives.TextInput, { type: 'email', name: 'email', dir: 'ltr', required: true }),
     );
