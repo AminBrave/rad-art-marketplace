@@ -89,12 +89,6 @@ export default function ArtistProfilePage() {
 
     return (
         <Container as="div" width="wide" className="min-h-[65vh] overflow-x-clip pb-16 pt-8 sm:pt-12">
-            <nav aria-label={t("مسیر صفحه")} className="flex min-w-0 max-w-full flex-wrap items-center break-words text-xs text-muted">
-                <Link to="/" className="hover:text-terracotta-strong">{t("خانه")}</Link><span className="mx-2" aria-hidden="true">/</span>
-                <Link to="/artists" className="hover:text-terracotta-strong">{t("هنرمندان")}</Link><span className="mx-2" aria-hidden="true">/</span>
-                <span aria-current="page" className="text-ink">{t("پروفایل هنرمند")}</span>
-            </nav>
-
             {profile ? (
                 <>
                     <section aria-label={t("پروفایل هنرمند")} className="mt-7 grid min-w-0 gap-6 border-y border-border bg-paper p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8 sm:p-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:p-10">
