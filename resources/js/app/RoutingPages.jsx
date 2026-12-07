@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLanguage } from './LanguageContext';
 import { httpClient } from '../shared/api';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useAuth } from './AuthContext';
+import { useAuth } from '../shared/auth';
 import { useTheme } from './useTheme';
 import { Button, Checkbox, PageHeader, SectionHeader, Surface, Text } from '../shared/ui';
 

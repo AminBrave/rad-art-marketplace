@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../AuthContext';
+import { useAuth } from '../../shared/auth';
 import { useLanguage } from '../LanguageContext';
 import { Dialog } from '../../shared/ui';
 import { PublicBottomNavigation } from './BottomNavigation';

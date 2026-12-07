@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useAuth } from '../AuthContext';
+import { useAuth } from '../../shared/auth';
 import { WorkspaceLayout } from './WorkspaceLayout';
 import { getWorkspacePrimaryLinks } from '../workspaceNavigation';
 import { artistProfileKey, useArtistProfile } from './useArtistProfile';

@@ -1,5 +1,5 @@
 import { useLanguage } from '../LanguageContext';
-import { useAuth } from '../AuthContext';
+import { useAuth } from '../../shared/auth';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { Button, ButtonLink, Container, Heading, Text } from '../../shared/ui';
 import { cn } from '../../lib/utils';

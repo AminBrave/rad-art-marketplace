@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
-import { AuthProvider } from '../AuthContext';
+import { AuthProvider } from '../../shared/auth';
 import { AppRoutes } from './routes';
 
 function RouteScrollRestoration() {

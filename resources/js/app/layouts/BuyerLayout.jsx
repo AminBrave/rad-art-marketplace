@@ -1,4 +1,4 @@
-import { useAuth } from '../AuthContext';
+import { useAuth } from '../../shared/auth';
 import { WorkspaceLayout } from './WorkspaceLayout';
 import { getWorkspacePrimaryLinks } from '../workspaceNavigation';
 

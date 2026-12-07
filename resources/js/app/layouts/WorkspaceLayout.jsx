@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { LogOut } from 'lucide-react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../AuthContext';
+import { useAuth } from '../../shared/auth';
 import { useLanguage } from '../LanguageContext';
 import { Dialog } from '../../shared/ui';
 import { cn } from '../../lib/utils';
