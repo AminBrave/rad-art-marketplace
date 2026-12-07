@@ -1,7 +1,7 @@
 import { Bookmark, Compass, Flag, House, LayoutDashboard, MessageCircle, UserRound, Users } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { CountBadge } from '../../shared/ui';
-import { useLanguage } from '../LanguageContext';
+import { useLanguage } from '../../shared/i18n';
 
 import { workspaceNavigationIcons, workspaceNavigationLabels } from './navigationConfig';
 
