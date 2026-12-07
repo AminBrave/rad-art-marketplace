@@ -1,10 +1,26 @@
+import { forwardRef, isValidElement } from 'react';
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import { cn } from '../../lib/utils';
 
 export const AlertDialog = AlertDialogPrimitive.Root;
-export const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
-export const AlertDialogCancel = AlertDialogPrimitive.Close;
-export const AlertDialogAction = AlertDialogPrimitive.Close;
+function createAlertDialogAction(Primitive) {
+    return forwardRef(function AlertDialogActionComponent({ asChild = false, children, render, ...props }, ref) {
+        const child = asChild && isValidElement(children) ? children : null;
+        return (
+            <Primitive
+                ref={ref}
+                {...props}
+                render={render ?? child ?? undefined}
+            >
+                {child ? undefined : children}
+            </Primitive>
+        );
+    });
+}
+
+export const AlertDialogTrigger = createAlertDialogAction(AlertDialogPrimitive.Trigger);
+export const AlertDialogCancel = createAlertDialogAction(AlertDialogPrimitive.Close);
+export const AlertDialogAction = createAlertDialogAction(AlertDialogPrimitive.Close);
 
 export function AlertDialogContent({ className = '', overlayClassName = '', ...props }) {
     return (
