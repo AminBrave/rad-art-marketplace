@@ -8,9 +8,9 @@ export const PageContainer = Container;
 
 export const PublicBreadcrumbContext = createContext([]);
 
-export function PublicBreadcrumbs({ className = '' }) {
+export function PublicBreadcrumbs() {
     const items = useContext(PublicBreadcrumbContext);
-    return items.length ? <Breadcrumbs items={items} className={className} /> : null;
+    return items.length ? <Breadcrumbs items={items} className="col-span-full border-b border-divider-group pb-3" /> : null;
 }
 
 export function PageHeader({ eyebrow, title, description, actions, level = 1 }) {
