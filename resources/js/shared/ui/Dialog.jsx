@@ -1,9 +1,25 @@
+import { forwardRef, isValidElement } from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { cn } from '../../lib/utils';
 
 export const Dialog = DialogPrimitive.Root;
-export const DialogTrigger = DialogPrimitive.Trigger;
-export const DialogClose = DialogPrimitive.Close;
+function createDialogAction(Primitive, displayName) {
+    return forwardRef(function DialogAction({ asChild = false, children, render, ...props }, ref) {
+        const child = asChild && isValidElement(children) ? children : null;
+        return (
+            <Primitive
+                ref={ref}
+                {...props}
+                render={render ?? child ?? undefined}
+            >
+                {child ? undefined : children}
+            </Primitive>
+        );
+    });
+}
+
+export const DialogTrigger = createDialogAction(DialogPrimitive.Trigger, 'DialogTrigger');
+export const DialogClose = createDialogAction(DialogPrimitive.Close, 'DialogClose');
 
 export function DialogContent({ children, className = '', overlayClassName = '', placement = 'center', ...props }) {
     return (
