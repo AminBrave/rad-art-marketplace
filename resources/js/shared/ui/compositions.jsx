@@ -24,7 +24,7 @@ export function PageHeader({ title, description, actions, level = 1 }) {
                 {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} className="mb-5 border-b border-[color:var(--rd-hero-line)] pb-3" />}
                 <header className="relative isolate flex min-w-0 items-end justify-between gap-6 max-sm:items-stretch max-sm:flex-col max-sm:gap-4">
                     <div className="relative z-10 min-w-0 max-w-[58rem]">
-                        <Heading className="mt-3 max-w-4xl text-[clamp(1.8rem,3.8vw,3.15rem)] font-black leading-[1.16] tracking-[-.055em] text-[color:var(--rd-hero-foreground)]">{title}</Heading>
+                        <Heading className="mt-0 max-w-4xl text-[clamp(1.8rem,3.8vw,3.15rem)] font-black leading-[1.16] tracking-[-.055em] text-[color:var(--rd-hero-foreground)]">{title}</Heading>
                         {description && <p className="mt-3 max-w-2xl whitespace-pre-line text-sm leading-7 text-[color:var(--rd-hero-muted)] sm:text-[.95rem] sm:leading-8">{description}</p>}
                     </div>
                     {actions && <div className="relative z-10 flex min-w-0 max-w-full flex-wrap items-center gap-2 pb-1 max-sm:w-full max-sm:pb-0">{actions}</div>}
