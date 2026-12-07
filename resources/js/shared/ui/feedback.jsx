@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlertTriangle, ImageOff } from 'lucide-react';
 import { Button } from './controls';
 import { useLanguage } from '../i18n';
-import * as ToastPrimitive from '@radix-ui/react-toast';
+
 
 const skeletonClasses = 'block bg-[linear-gradient(100deg,var(--color-skeleton-base)_25%,var(--color-skeleton-highlight)_42%,var(--color-skeleton-base)_62%)] [background-size:200%_100%] animate-skeleton-shimmer motion-reduce:animate-none';
 
@@ -116,40 +116,44 @@ export function Toast({ open, title, description, variant = 'info', onDismiss, d
         info: 'border-s-terracotta',
     };
 
-    const handleOpenChange = (nextOpen) => {
-        if (open === undefined) setInternalOpen(nextOpen);
-        if (!nextOpen) onDismiss?.();
+    const dismiss = () => {
+        if (open === undefined) setInternalOpen(false);
+        onDismiss?.();
     };
+
+    useEffect(() => {
+        if (!isOpen || !Number.isFinite(duration) || duration <= 0) return undefined;
+        const timeoutId = window.setTimeout(() => {
+            if (open === undefined) setInternalOpen(false);
+            onDismiss?.();
+        }, duration);
+        return () => window.clearTimeout(timeoutId);
+    }, [duration, isOpen, onDismiss, open]);
 
     if (!isOpen) return null;
 
     return (
-        <ToastPrimitive.Provider duration={duration}>
-            <ToastPrimitive.Root
-                open={isOpen}
-                onOpenChange={handleOpenChange}
-                type={variant === 'error' ? 'foreground' : 'background'}
-               
-                className={`flex w-full items-start justify-between gap-4  border-s-4 border-border bg-paper p-4 text-ink shadow-soft ${variants[variant] ?? variants.info}`}
-            >
-                <div>
-                    <ToastPrimitive.Title className="font-bold text-ink">{t(title)}</ToastPrimitive.Title>
-                    {description && <ToastPrimitive.Description className="mt-1 text-sm leading-6 text-muted">{t(description)}</ToastPrimitive.Description>}
-                </div>
-                {onDismiss && (
-                    <ToastPrimitive.Close asChild>
-                        <Button variant="ghost" type="button" aria-label={t("بستن اعلان")} className="min-h-0  px-2 py-1 text-muted hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus">
-                            ×
-                        </Button>
-                    </ToastPrimitive.Close>
-                )}
-            </ToastPrimitive.Root>
-            <ToastPrimitive.Viewport
-                label={t("اعلان‌ها")}
-               
-                className="fixed top-4 start-4 z-[100] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2 outline-none"
-            />
-        </ToastPrimitive.Provider>
+        <div
+            role={variant === 'error' ? 'alert' : 'status'}
+            aria-live={variant === 'error' ? 'assertive' : 'polite'}
+            className={`fixed top-4 start-4 z-[100] flex w-[min(24rem,calc(100vw-2rem))] items-start justify-between gap-4 border-s-4 border-border bg-paper p-4 text-ink shadow-soft ${variants[variant] ?? variants.info}`}
+        >
+            <div>
+                <p className="font-bold text-ink">{t(title)}</p>
+                {description && <p className="mt-1 text-sm leading-6 text-muted">{t(description)}</p>}
+            </div>
+            {onDismiss && (
+                <Button
+                    variant="ghost"
+                    type="button"
+                    onClick={dismiss}
+                    aria-label={t("بستن اعلان")}
+                    className="min-h-0 px-2 py-1 text-muted hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+                >
+                    ×
+                </Button>
+            )}
+        </div>
     );
 }
 

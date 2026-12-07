@@ -1,5 +1,5 @@
-import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import * as TabsPrimitive from '@radix-ui/react-tabs';
+import { Menu as DropdownMenuPrimitive } from '@base-ui/react/menu';
+import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { Link } from 'react-router-dom';
 import { Button } from './controls';
 import { cn } from '../../lib/utils';
@@ -17,42 +17,41 @@ export function TabsList({ className = '', ...props }) {
 
 export function TabsTrigger({ className = '', ...props }) {
     return (
-        <TabsPrimitive.Trigger
-            className={cn('min-h-11 border-b-2 border-transparent px-4 py-2 text-sm font-semibold text-muted outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-terracotta-strong data-[state=active]:border-terracotta data-[state=active]:text-ink disabled:cursor-not-allowed disabled:opacity-50', className)}
+        <TabsPrimitive.Tab
+            className={cn('min-h-11 border-b-2 border-transparent px-4 py-2 text-sm font-semibold text-muted outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-terracotta-strong data-[active]:border-terracotta data-[active]:text-ink disabled:cursor-not-allowed disabled:opacity-50', className)}
             {...props}
         />
     );
 }
 
 export function TabsContent({ className = '', ...props }) {
-    return <TabsPrimitive.Content className={cn('pt-5 outline-none focus-visible:ring-2 focus-visible:ring-terracotta-strong', className)} {...props} />;
+    return <TabsPrimitive.Panel className={cn('pt-5 outline-none focus-visible:ring-2 focus-visible:ring-terracotta-strong', className)} {...props} />;
 }
 
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
 
-export function DropdownMenuContent({ className = '', sideOffset = 6, ...props }) {
+export function DropdownMenuContent({ className = '', side = 'bottom', sideOffset = 6, align = 'end', ...props }) {
     return (
-        <DropdownMenuPrimitive.Content
-            sideOffset={sideOffset}
-            align="end"
-           
-            className={cn('z-50 min-w-44  border border-border bg-paper p-1.5 text-ink shadow-raised outline-none', className)}
-            {...props}
-        />
+        <DropdownMenuPrimitive.Positioner side={side} sideOffset={sideOffset} align={align} className="z-50">
+            <DropdownMenuPrimitive.Popup
+                className={cn('min-w-44 border border-border bg-paper p-1.5 text-ink shadow-raised outline-none', className)}
+                {...props}
+            />
+        </DropdownMenuPrimitive.Positioner>
     );
 }
 
 export function DropdownMenuItem({ className = '', ...props }) {
     return (
         <DropdownMenuPrimitive.Item
-            className={cn('flex min-h-10 cursor-pointer items-center  px-3 py-2 text-sm outline-none focus:bg-surface-muted focus:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40', className)}
+            className={cn('flex min-h-10 cursor-pointer items-center px-3 py-2 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40', className)}
             {...props}
         />
     );
 }
 
 export function DropdownMenuLabel({ className = '', ...props }) {
-    return <DropdownMenuPrimitive.Label className={cn('px-3 py-2 text-xs font-bold text-muted', className)} {...props} />;
+    return <div className={cn('px-3 py-2 text-xs font-bold text-muted', className)} {...props} />;
 }
 
 export function DropdownMenuSeparator({ className = '', ...props }) {
@@ -116,7 +115,7 @@ export function Pagination({ currentPage = 1, lastPage = 1, onPageChange, disabl
                             aria-current={number === page ? 'page' : undefined}
                             disabled={disabled}
                             onClick={() => onPageChange(number)}
-                            className={cn('h-9 min-h-9 min-w-9  px-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-terracotta-strong disabled:opacity-50', number === page ? 'bg-ink text-inverse' : 'text-ink hover:bg-surface-muted')}
+                            className={cn('h-9 min-h-9 min-w-9 px-2 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-terracotta-strong disabled:opacity-50', number === page ? 'bg-ink text-inverse' : 'text-ink hover:bg-surface-muted')}
                         >
                             {number}
                         </Button>
