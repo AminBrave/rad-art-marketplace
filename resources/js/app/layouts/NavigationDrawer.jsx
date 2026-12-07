@@ -2,7 +2,7 @@ import { X } from 'lucide-react';
 import { Button, DialogClose, DialogContent, DialogDescription, DialogTitle } from '../../shared/ui';
 import { LanguageControl, ThemeControl } from './HeaderControls';
 import { NotificationBell } from './NotificationBell';
-import { useLanguage } from '../LanguageContext';
+import { useLanguage } from '../../shared/i18n';
 
 /** The slide-in navigation drawer: title, language/theme/notification controls, then the navigation itself. */
 export function NavigationDrawer({ title, user, onNavigate, children }) {
