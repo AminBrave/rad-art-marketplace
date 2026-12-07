@@ -75,7 +75,9 @@ export default function ArtistProfilePage() {
     };
     const canFollow = Boolean(profile) && ['buyer', 'artist'].includes(user?.role) && !followState.is_own_profile;
     const followMutation = useMutation({
-        mutationFn: () => followState.is_following ? unfollowArtist({ slug }) : followArtist({ slug }),
+        mutationFn: () => followState.is_following
+            ? unfollowArtist({ slug })
+            : followArtist({ slug }),
         onSuccess: () => queryClient.invalidateQueries({ queryKey: artistKeys.profilePrefix(slug) }),
     });
 
@@ -117,20 +119,44 @@ export default function ArtistProfilePage() {
                             </div>
                         </div>
                     </section>
-                    {user && user.role !== 'buyer' && <p className="mt-4 text-xs leading-6 text-muted">{t("برای ارسال پیام مستقیم، از حساب خریدار استفاده کنید.")}</p>}
+                    {user && user.role !== 'buyer' && (
+                        <p className="mt-4 text-xs leading-6 text-muted">{t("برای ارسال پیام مستقیم، از حساب خریدار استفاده کنید.")}</p>
+                    )}
                     {followMutation.isError && <p role="alert" className="mt-3 text-xs text-danger">{t("به‌روزرسانی دنبال‌کردن هنرمند انجام نشد. دوباره تلاش کنید.")}</p>}
                     <div className="mt-5 flex min-w-0 max-w-full flex-wrap items-center gap-x-3 gap-y-2 break-words text-xs text-muted">
-                        <span className="inline-flex items-center gap-2 border border-border bg-surface-muted px-3 py-1.5"><span className="h-1.5 w-1.5 rounded-full bg-olive" aria-hidden="true" />{t('پورتفولیوی عمومی')}</span>
-                        <span className="font-semibold tabular-nums">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('اثر بارگذاری‌شده')}</span>
-                        {followState.followers_count !== undefined && followState.followers_count !== null && <span className="font-semibold tabular-nums">{Number(followState.followers_count).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('دنبال‌کننده')}</span>}
+                            <span className="inline-flex items-center gap-2 border border-border bg-surface-muted px-3 py-1.5">
+                                <span className="h-1.5 w-1.5 rounded-full bg-olive" aria-hidden="true" />
+                                {t('پورتفولیوی عمومی')}
+                            </span>
+                            <span className="font-semibold tabular-nums">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('اثر بارگذاری‌شده')}</span>
+                            {followState.followers_count !== undefined && followState.followers_count !== null && <span className="font-semibold tabular-nums">{Number(followState.followers_count).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('دنبال‌کننده')}</span>}
                     </div>
+
                     <section className="mt-12 min-w-0 max-w-full" aria-labelledby="artist-portfolio-heading">
-                        <SectionHeader id="artist-portfolio-heading" eyebrow={t("منتخب آثار")} title={t("آثار تأییدشده")} description={t("نگاهی به آثار عمومی و تازه‌ترین تجربه‌های هنری این هنرمند.")} actions={<span className="text-xs font-semibold tabular-nums text-muted">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('اثر')}</span>} />
-                        {portfolioCategories.length > 1 && <div className="mt-6 flex flex-wrap gap-2" aria-label={t("فیلتر آثار بر اساس دسته")}>
-                            <Button variant="outline" type="button" aria-pressed={!categoryFilter} onClick={() => setCategoryFilter('')} className={`min-h-10 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${!categoryFilter ? 'border-ink bg-ink text-inverse' : 'border-border bg-paper text-ink hover:border-terracotta'}`}>{t("همه دسته‌ها")}</Button>
-                            {portfolioCategories.map((category) => <Button variant="outline" type="button" key={category.slug} aria-pressed={categoryFilter === category.slug} onClick={() => setCategoryFilter(category.slug)} className={`min-h-10 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${categoryFilter === category.slug ? 'border-ink bg-ink text-inverse' : 'border-border bg-paper text-ink hover:border-terracotta'}`}>{localizedValue(category, 'name', locale)}</Button>)}
-                        </div>}
-                        {visibleArtworks.length ? <div className="mt-7 grid min-w-0 max-w-full grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{visibleArtworks.map((item) => <ArtworkCard key={item.id} className="min-w-0 [overflow-wrap:anywhere]" artwork={{ ...item, artist: { display_name: profile.display_name, display_name_en: profile.display_name_en, slug: profile.slug } }} />)}</div> : <EmptyState className="mt-7" title={t(categoryFilter ? 'در این دسته اثری بارگذاری نشده' : 'هنوز اثری برای نمایش وجود ندارد')} description={t('آثار تأییدشده این هنرمند در این بخش نمایش داده می‌شوند.')} />}
+                        <SectionHeader
+                            id="artist-portfolio-heading"
+                            eyebrow={t("منتخب آثار")}
+                            title={t("آثار تأییدشده")}
+                            description={t("نگاهی به آثار عمومی و تازه‌ترین تجربه‌های هنری این هنرمند.")}
+                            actions={<span className="text-xs font-semibold tabular-nums text-muted">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('اثر')}</span>}
+                        />
+
+                        {portfolioCategories.length > 1 && (
+                            <div className="mt-6 flex flex-wrap gap-2" aria-label={t("فیلتر آثار بر اساس دسته")}>
+                                <Button variant="outline" type="button" aria-pressed={!categoryFilter} onClick={() => setCategoryFilter('')} className={`min-h-10 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${!categoryFilter ? 'border-ink bg-ink text-inverse' : 'border-border bg-paper text-ink hover:border-terracotta'}`}>{t("همه دسته‌ها")}</Button>
+                                {portfolioCategories.map((category) => (
+                                    <Button variant="outline" type="button" key={category.slug} aria-pressed={categoryFilter === category.slug} onClick={() => setCategoryFilter(category.slug)} className={`min-h-10 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${categoryFilter === category.slug ? 'border-ink bg-ink text-inverse' : 'border-border bg-paper text-ink hover:border-terracotta'}`}>{localizedValue(category, 'name', locale)}</Button>
+                                ))}
+                            </div>
+                        )}
+
+                        {visibleArtworks.length ? (
+                            <div className="mt-7 grid min-w-0 max-w-full grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                                {visibleArtworks.map((item) => <ArtworkCard key={item.id} className="min-w-0 [overflow-wrap:anywhere]" artwork={{ ...item, artist: { display_name: profile.display_name, display_name_en: profile.display_name_en, slug: profile.slug } }} />)}
+                            </div>
+                        ) : (
+                            <EmptyState className="mt-7" title={t(categoryFilter ? 'در این دسته اثری بارگذاری نشده' : 'هنوز اثری برای نمایش وجود ندارد')} description={t('آثار تأییدشده این هنرمند در این بخش نمایش داده می‌شوند.')} />
+                        )}
                         {profileQuery.isFetchNextPageError && <ErrorState className="mt-7" title={t("دریافت آثار بیشتر ناموفق بود")} description={t("دریافت آثار بیشتر انجام نشد. دوباره تلاش کنید.")} onRetry={() => profileQuery.fetchNextPage()} />}
                         {pagination?.has_more && <div className="mt-9 flex justify-center"><Button variant="outline" type="button" onClick={() => profileQuery.fetchNextPage()} disabled={profileQuery.isFetchingNextPage} className="min-h-11 rounded-md border border-border bg-paper px-7 py-3 text-sm font-bold text-ink transition-colors hover:border-terracotta disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{profileQuery.isFetchingNextPage ? t('در حال دریافت…') : t('نمایش آثار بیشتر')}</Button></div>}
                     </section>
