@@ -7,13 +7,15 @@ export const PageContainer = Container;
 export function PageHeader({ eyebrow, title, description, actions, level = 1, bleed = true, className = '', titleClassName = '', descriptionClassName = '' }) {
     const Heading = level === 2 ? 'h2' : 'h1';
     return (
-        <section className={cn("rd-hero-surface border-y border-[color:var(--rd-hero-line)]", bleed && "rd-bleed")}>
-            <Container className="py-6 sm:py-8">
-                <header className={cn('relative isolate flex min-w-0 items-end justify-between gap-6 max-sm:items-stretch max-sm:flex-col max-sm:gap-4', className)}>
-                    <div className="relative z-10 min-w-0 max-w-[56rem]">
-                        {eyebrow && <p className="inline-flex items-center gap-2 border-s-2 border-[color:var(--rd-hero-accent)] bg-transparent px-3 py-1 text-[11px] font-extrabold leading-none tracking-[.06em] text-[color:var(--rd-hero-accent)]">{eyebrow}</p>}
-                        <Heading className={cn('mt-3 text-[clamp(1.75rem,3.2vw,2.6rem)] font-extrabold leading-heading tracking-[-.035em] text-[color:var(--rd-hero-foreground)]', titleClassName)}>{title}</Heading>
-                        {description && <p className={cn('mt-3 max-w-2xl text-sm leading-8 text-[color:var(--rd-hero-muted)] sm:text-[.95rem]', descriptionClassName)}>{description}</p>}
+        <section className={cn("rd-hero-surface relative isolate overflow-hidden border-y border-[color:var(--rd-hero-line)]", bleed && "rd-bleed")}>
+            <span aria-hidden="true" className="pointer-events-none absolute -end-16 -top-24 h-64 w-64 rounded-full border border-[color:var(--rd-hero-line)] sm:-end-8 sm:-top-32 sm:h-96 sm:w-96" />
+            <span aria-hidden="true" className="pointer-events-none absolute end-8 top-8 hidden h-24 w-24 border-e border-t border-[color:var(--rd-hero-accent)] sm:block" />
+            <Container className="relative py-9 sm:py-12 lg:py-16">
+                <header className={cn('relative isolate flex min-w-0 items-end justify-between gap-8 max-sm:items-stretch max-sm:flex-col max-sm:gap-5', className)}>
+                    <div className="relative z-10 min-w-0 max-w-[58rem]">
+                        {eyebrow && <p className="inline-flex items-center gap-3 text-[10px] font-extrabold leading-none tracking-[.16em] text-[color:var(--rd-hero-accent)]"><span aria-hidden="true" className="h-px w-8 bg-[color:var(--rd-hero-accent)]" />{eyebrow}</p>}
+                        <Heading className={cn('mt-5 max-w-4xl text-[clamp(2.15rem,5.2vw,4.35rem)] font-black leading-[1.16] tracking-[-.055em] text-[color:var(--rd-hero-foreground)]', titleClassName)}>{title}</Heading>
+                        {description && <p className={cn('mt-5 max-w-2xl text-sm leading-8 text-[color:var(--rd-hero-muted)] sm:text-base sm:leading-9', descriptionClassName)}>{description}</p>}
                     </div>
                     {actions && <div className="relative z-10 flex min-w-0 max-w-full flex-wrap items-center gap-2 pb-1 max-sm:w-full max-sm:pb-0">{actions}</div>}
                 </header>
@@ -38,13 +40,14 @@ export function SectionHeader({ id, eyebrow, title, description, actions, classN
 
 export function WorkspaceHero({ eyebrow, title, description, actions, className = '' }) {
     return (
-        <section className="rd-hero-surface my-3 border-y border-[color:var(--rd-hero-line)] sm:my-4">
-            <Container width="wide" className="py-8 sm:py-10 lg:py-12">
-                <header className={cn('relative isolate flex min-w-0 items-center justify-between gap-8 text-[color:var(--rd-hero-foreground)] max-md:items-stretch max-md:flex-col max-md:gap-5', className)}>
-                    <div className="relative z-10 min-w-0 max-w-[46rem]">
-                        {eyebrow && <p className="text-xs font-bold tracking-wide text-[color:var(--rd-hero-accent)]">{eyebrow}</p>}
-                        <h1 className="mt-2 break-words text-[clamp(1.5rem,3vw,2.25rem)] font-extrabold leading-heading tracking-[-.025em] text-[color:var(--rd-hero-foreground)]">{title}</h1>
-                        {description && <p className="mt-3 max-w-3xl text-sm leading-copy text-[color:var(--rd-hero-muted)]">{description}</p>}
+        <section className="rd-hero-surface relative isolate my-3 overflow-hidden border-y border-[color:var(--rd-hero-line)] sm:my-4">
+            <span aria-hidden="true" className="pointer-events-none absolute -end-12 -top-20 h-56 w-56 rounded-full border border-[color:var(--rd-hero-line)] sm:h-72 sm:w-72" />
+            <Container width="wide" className="relative py-9 sm:py-11 lg:py-14">
+                <header className={cn('relative isolate flex min-w-0 items-end justify-between gap-8 text-[color:var(--rd-hero-foreground)] max-md:items-stretch max-md:flex-col max-md:gap-5', className)}>
+                    <div className="relative z-10 min-w-0 max-w-[48rem]">
+                        {eyebrow && <p className="flex items-center gap-3 text-[10px] font-extrabold tracking-[.16em] text-[color:var(--rd-hero-accent)]"><span aria-hidden="true" className="h-px w-7 bg-[color:var(--rd-hero-accent)]" />{eyebrow}</p>}
+                        <h1 className="mt-4 break-words text-[clamp(1.8rem,4vw,3.25rem)] font-black leading-[1.18] tracking-[-.045em] text-[color:var(--rd-hero-foreground)]">{title}</h1>
+                        {description && <p className="mt-4 max-w-3xl text-sm leading-8 text-[color:var(--rd-hero-muted)] sm:text-base">{description}</p>}
                     </div>
                     {actions && <div className="relative z-10 flex min-w-0 max-w-full flex-wrap items-center gap-2 max-md:w-full">{actions}</div>}
                 </header>
