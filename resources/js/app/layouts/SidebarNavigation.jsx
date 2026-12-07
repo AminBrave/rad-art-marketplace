@@ -50,7 +50,7 @@ export function SidebarNavigation({ sections, description, onNavigate, onLogout,
                                         end={item.end}
                                         onClick={onNavigate}
                                         aria-label={unread > 0 ? label + '، ' + unread.toLocaleString(numberLocale) + ' ' + t('گفتگوهای خوانده‌نشده') : label}
-                                        className={({ isActive }) => cn(itemClass, isActive ? 'border-terracotta bg-accent-surface font-bold text-action-text' : 'text-muted hover:bg-surface-muted hover:text-ink')}
+                                        className={({ isActive }) => cn(itemClass, isActive ? 'border-terracotta font-bold text-action-text' : 'text-muted hover:border-terracotta/60 hover:text-action-text')}
                                     >
                                         {content}
                                     </NavLink>
