@@ -1,4 +1,4 @@
-import { Children, forwardRef, isValidElement } from 'react';
+import { Children, cloneElement, forwardRef, isValidElement } from 'react';
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { Check, ChevronDown } from 'lucide-react';
@@ -96,6 +96,17 @@ export const FileInput = forwardRef(function FileInput({ className = '', ...prop
 
 const EMPTY_SELECT_VALUE = '__rademan_internal_empty_select_value__';
 
+function translateSelectLabel(content, translate) {
+    return Children.map(content, (child) => {
+        if (typeof child === 'string') return translate(child);
+        if (typeof child === 'number') return String(child);
+        if (isValidElement(child) && child.props.children !== undefined) {
+            return cloneElement(child, undefined, translateSelectLabel(child.props.children, translate));
+        }
+        return child;
+    });
+}
+
 export function SelectField({
     className = '',
     children,
@@ -112,6 +123,13 @@ export function SelectField({
     const options = Children.toArray(children).filter((child) => isValidElement(child) && child.type === 'option');
     const emptyOption = options.find((option) => String(option.props.value ?? '') === '');
     const selectableOptions = options.filter((option) => String(option.props.value ?? '') !== '');
+    const getOptionLabel = (option) => translateSelectLabel(option.props.children, t);
+    const selectItems = options.map((option) => ({
+        value: String(option.props.value ?? '') === ''
+            ? EMPTY_SELECT_VALUE
+            : String(option.props.value),
+        label: getOptionLabel(option),
+    }));
 
     const controlledValue = value === undefined
         ? undefined
@@ -137,12 +155,21 @@ export function SelectField({
             name={name}
             required={required}
             disabled={disabled}
+            items={selectItems}
         >
             <SelectPrimitive.Trigger
                 className={cn(controlClass, 'flex items-center justify-between gap-3 text-start', className)}
                 {...triggerProps}
             >
-                <SelectPrimitive.Value placeholder={placeholder ?? emptyOption?.props.children ?? t('base_ui_empty_option')} />
+                <SelectPrimitive.Value
+                    placeholder={
+                        placeholder !== undefined
+                            ? (typeof placeholder === 'string' ? t(placeholder) : placeholder)
+                            : emptyOption
+                                ? getOptionLabel(emptyOption)
+                                : t('base_ui_empty_option')
+                    }
+                />
                 <SelectPrimitive.Icon>
                     <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-muted" />
                 </SelectPrimitive.Icon>
@@ -157,7 +184,7 @@ export function SelectField({
                                     disabled={emptyOption.props.disabled}
                                     className="relative flex min-h-10 cursor-pointer select-none items-center py-2 ps-3 pe-9 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
                                 >
-                                    <SelectPrimitive.ItemText>{emptyOption.props.children}</SelectPrimitive.ItemText>
+                                    <SelectPrimitive.ItemText>{getOptionLabel(emptyOption)}</SelectPrimitive.ItemText>
                                     <SelectPrimitive.ItemIndicator className="absolute end-2 inline-flex items-center text-terracotta-strong">
                                         <Check size={15} aria-hidden="true" />
                                     </SelectPrimitive.ItemIndicator>
@@ -170,7 +197,7 @@ export function SelectField({
                                     disabled={option.props.disabled}
                                     className="relative flex min-h-10 cursor-pointer select-none items-center py-2 ps-3 pe-9 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
                                 >
-                                    <SelectPrimitive.ItemText>{option.props.children}</SelectPrimitive.ItemText>
+                                    <SelectPrimitive.ItemText>{getOptionLabel(option)}</SelectPrimitive.ItemText>
                                     <SelectPrimitive.ItemIndicator className="absolute end-2 inline-flex items-center text-terracotta-strong">
                                         <Check size={15} aria-hidden="true" />
                                     </SelectPrimitive.ItemIndicator>
