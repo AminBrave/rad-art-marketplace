@@ -17,16 +17,7 @@ function ArtworkImage({ artwork }) {
     return (
         <div className="relative flex aspect-artwork items-center justify-center overflow-hidden border border-ink bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-3 sm:p-6 lg:p-8">
             <span aria-hidden="true" className="absolute inset-3 border border-ink/15 sm:inset-5" />
-            <MediaImage
-                src={artwork.image_url}
-                alt={localizedValue(artwork, 'title', locale)}
-                variant="detail"
-                className="h-full max-h-[78vh] w-full"
-                imageClassName="object-contain"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-            />
+            <MediaImage src={artwork.image_url} alt={localizedValue(artwork, 'title', locale)} variant="detail" className="h-full max-h-[78vh] w-full" imageClassName="object-contain" loading="eager" fetchPriority="high" decoding="async" />
         </div>
     );
 }
@@ -82,7 +73,7 @@ export default function ArtworkDetailPage() {
             ) : (
                 <>
                     <article className="mt-4 grid items-start gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
-                        <PublicBreadcrumbs className="col-span-full border-b border-divider-group pb-3" />
+                        <PublicBreadcrumbs />
                         <div className="min-w-0">
                             <ArtworkImage artwork={artwork} />
                             <p className="mt-3 text-xs leading-6 text-muted">{t("تصویر اثر با حفظ نسبت و جزئیات اصلی نمایش داده شده است.")}</p>
@@ -100,16 +91,12 @@ export default function ArtworkDetailPage() {
                                 <div><dt className="text-xs text-muted">{t("قیمت")}</dt><dd className="mt-1 font-semibold">{formatArtworkPrice(artwork.price, locale)}</dd></div>
                             </dl>
                             <p className="mt-5 inline-flex items-center gap-2 text-sm text-muted"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-olive" />{t('وضعیت')}: {availabilityLabel(artwork.availability, t)}</p>
-                            {user?.role === 'buyer' && <div className="mt-8 flex flex-wrap gap-3">
-                                <Link to={'/dashboard/buyer/messages?artist=' + encodeURIComponent(artwork.artist.slug) + '&artwork=' + encodeURIComponent(artwork.slug)} className="inline-flex items-center bg-ink px-5 py-3 text-sm font-bold text-inverse hover:bg-terracotta">{t("پیام مستقیم درباره این اثر")}</Link>
-                            </div>}
+                            {user?.role === 'buyer' && <div className="mt-8 flex flex-wrap gap-3"><Link to={'/dashboard/buyer/messages?artist=' + encodeURIComponent(artwork.artist.slug) + '&artwork=' + encodeURIComponent(artwork.slug)} className="inline-flex items-center bg-ink px-5 py-3 text-sm font-bold text-inverse hover:bg-terracotta">{t("پیام مستقیم درباره این اثر")}</Link></div>}
                             {!user && <Link to="/login" state={{ from: { pathname: '/artworks/' + slug } }} className="mt-7 inline-block text-sm font-bold text-terracotta-strong underline">{t("برای ارسال پیام مستقیم وارد شوید")}</Link>}
                             {user && user.role !== 'buyer' && <p className="mt-7 text-xs leading-6 text-muted">{t("ارسال پیام مستقیم از حساب خریدار امکان‌پذیر است.")}</p>}
                         </div>
                     </article>
-                    {typeof artwork.likes_count === 'number' && typeof artwork.comments_count === 'number' && (
-                        <ArtworkEngagement artwork={artwork} slug={slug} />
-                    )}
+                    {typeof artwork.likes_count === 'number' && typeof artwork.comments_count === 'number' && <ArtworkEngagement artwork={artwork} slug={slug} />}
                     {artwork.related_artworks?.length > 0 && (
                         <section className="mt-16 border-t border-border pt-10 lg:mt-20 lg:pt-14">
                             <div className="flex flex-wrap items-end justify-between gap-3">
