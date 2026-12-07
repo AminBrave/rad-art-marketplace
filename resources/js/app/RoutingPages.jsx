@@ -5,14 +5,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useOutletContext } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { useTheme } from './useTheme';
-import { Button, Checkbox, Container, PageHeader, SectionHeader, WorkspaceHero } from '../shared/ui';
+import { Button, Checkbox, Container, PageHeader, SectionHeader } from '../shared/ui';
 
 export function ArtistDashboardHome() {
     const { t } = useLanguage();
     const { user, profile, profileLoading, profileError } = useOutletContext();
     return (
         <div className="w-full space-y-6">
-            <WorkspaceHero
+            <PageHeader
                 eyebrow={t('فضای هنرمند')}
                 title={<>{t('خوش آمدید، ')}{user.name}</>}
                 description={t('پروفایل و آثار ارسالی خود را مدیریت کنید و از بخش پیام‌های مستقیم با خریداران در ارتباط باشید.')}
@@ -92,7 +92,7 @@ export function WorkspaceSettingsPage() {
 
     return (
         <section className="min-w-0 mx-auto w-full max-w-content space-y-8">
-            <PageHeader bleed={false} eyebrow={t('حساب کاربری')} title={t('تنظیمات')} description={t('ترجیحات نمایش و اعلان‌های فضای کاربری را از یک بخش مدیریت کنید.')} />
+            <PageHeader eyebrow={t('حساب کاربری')} title={t('تنظیمات')} description={t('ترجیحات نمایش و اعلان‌های فضای کاربری را از یک بخش مدیریت کنید.')} />
 
             <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_16rem]" aria-labelledby="appearance-settings-title">
                 <div className="min-w-0 border border-divider-group bg-paper p-5 sm:p-6">
