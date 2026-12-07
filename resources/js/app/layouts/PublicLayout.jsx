@@ -140,7 +140,7 @@ export function PublicLayout({ children, outletContext }) {
                 {logoutError && <p role="alert" className="mx-auto max-w-content px-page-gutter pb-3 text-xs text-danger">{t(logoutError)}</p>}
             </header>
 
-            <main id="main-content" className={isMessagingRoute ? "rd-page-frame flex min-h-0 flex-1 flex-col overflow-hidden" : isWorkspaceRoute ? "rd-page-frame rd-workspace-main" : "rd-page-frame"}>
+            <main id="main-content" className={isMessagingRoute ? "rd-page-frame flex min-h-0 flex-1 flex-col overflow-hidden pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom))]" : isWorkspaceRoute ? "rd-page-frame rd-workspace-main" : "rd-page-frame"}>
                 <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
                     {children ?? (isMessagingRoute
                         ? <div className="mx-auto flex h-full w-full max-w-content min-w-0 flex-1 px-page-gutter py-3 sm:py-4 lg:py-6"><Outlet context={outletContext} /></div>
