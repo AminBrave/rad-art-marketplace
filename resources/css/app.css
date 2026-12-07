@@ -269,35 +269,6 @@ a {
     text-underline-offset: 0.2em;
 }
 
-/* Navigation colors are intentionally enforced outside Tailwind's utility layer:
-   the global anchor rule otherwise wins over layered text-color utilities. */
-.rd-navigation-link {
-    color: var(--rd-text-secondary);
-}
-.rd-navigation-link:hover,
-.rd-navigation-link:focus-visible,
-.rd-navigation-link[aria-current='page'] {
-    color: var(--rd-action-text);
-}
-.rd-navigation-link :where(svg) {
-    color: inherit;
-    stroke: currentColor;
-}
-.rd-navigation-link--sidebar {
-    border-inline-start-color: transparent;
-}
-.rd-navigation-link--sidebar:hover,
-.rd-navigation-link--sidebar[aria-current='page'] {
-    border-inline-start-color: var(--rd-action);
-}
-.rd-navigation-link--bottom {
-    border-block-start-color: transparent;
-}
-.rd-navigation-link--bottom:hover,
-.rd-navigation-link--bottom[aria-current='page'] {
-    border-block-start-color: var(--rd-action);
-}
-
 :focus-visible {
     outline: var(--rd-focus-ring-width) solid var(--rd-focus);
     outline-offset: var(--rd-focus-ring-offset);
