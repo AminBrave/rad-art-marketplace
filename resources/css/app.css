@@ -4,8 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
-
 /* Shared editorial hero surface adapts through the semantic theme tokens above. */
 @layer components {
     .rd-hero-surface {
@@ -18,10 +16,7 @@
 
 /* Explicit dark choice. Brand anchors remain unchanged; semantic roles adapt. */
 
-
-
 /* System preference applies only when the user has not selected light/dark. */
-
 
 .rd-bleed {
     /*
@@ -35,26 +30,9 @@
     margin-inline: calc(50% - 50vw);
 }
 
-.rd-workspace-main {
-    --rd-workspace-bleed-offset: 0px;
-}
-
 /* Each shared section owns its horizontal gutter; full-bleed sections opt out. */
 .rd-container:not(.rd-container--full) {
     padding-inline: var(--rd-page-gutter);
-}
-
-
-@media (min-width: 1024px) {
-    .rd-workspace-main .rd-bleed {
-        margin-inline: calc(50% - 50vw);
-    }
-
-    .rd-workspace-main .rd-bleed .rd-container:not(.rd-container--reading):not(.rd-container--full) {
-        width: min(100vw, var(--rd-content-width));
-        max-width: none;
-        margin-inline: auto;
-    }
 }
 
 /*
@@ -163,7 +141,6 @@ a {
     min-width: 0;
 }
 
-
 .rd-hero-surface :where(img, picture, video, canvas, svg) {
     display: block;
     max-width: 100%;
@@ -187,7 +164,6 @@ video {
     }
 }
 
-
 .rd-message-bubble::before {
     content: "";
     position: absolute;
@@ -209,17 +185,4 @@ video {
     inset-inline-start: -6px;
     border-inline-start: var(--rd-line-width) solid var(--rd-border-subtle);
     border-block-start: var(--rd-line-width) solid var(--rd-border-subtle);
-}
-
-
-
-
-
-/* In RTL the workspace content column is on the left, so full-bleed inner
-   content shifts right to remain centered on the viewport. */
-@media (min-width: 1024px) {
-    [dir='rtl'] .rd-workspace-main .rd-bleed .rd-container:not(.rd-container--reading):not(.rd-container--full),
-    [dir='rtl'] .rd-workspace-main .rd-bleed .rd-container--reading {
-        transform: translateX(var(--rd-workspace-bleed-offset));
-    }
 }
