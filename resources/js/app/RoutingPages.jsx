@@ -3,7 +3,7 @@ import { useLanguage } from '../shared/i18n';
 import { httpClient } from '../shared/api';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../shared/auth';
-import { useTheme } from './useTheme';
+import { useTheme } from '../shared/theme';
 import { Button, Checkbox, PageHeader, SectionHeader, Surface, Text } from '../shared/ui';
 
 export function WorkspaceSettingsPage() {
