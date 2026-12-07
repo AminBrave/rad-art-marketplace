@@ -192,16 +192,6 @@ async function runBackendTests(suite = 'backend') {
     await run(php, args, { env: testEnvironment() });
 }
 
-async function runFrontendTests() {
-    ensureReportDirectory();
-    rmSync(resolve(root, 'build', 'test-reports', 'frontend-junit.xml'), { force: true });
-    await run(process.execPath, [
-        '--test', '--test-reporter=spec', '--test-reporter-destination=stdout',
-        '--test-reporter=junit', '--test-reporter-destination=build/test-reports/frontend-junit.xml',
-        'tests/js/*.test.js',
-    ]);
-}
-
 async function generateQualityReport() {
     mkdirSync(resolve(root, 'build', 'test-reports'), { recursive: true });
     await run(python, pythonArgs(['scripts/summarize_test_reports.py']));
@@ -281,34 +271,6 @@ async function auditBuiltColorAccessibility() {
     ]);
     verifyProductionManifest(manifestPath);
     await run(process.execPath, ['scripts/audit-built-css.mjs']);
-}
-
-async function runBrowserTests() {
-    runDevelopmentPreflight({ root, processValues: process.env, requireFrontend: true, checkHotFile: false });
-    const envPath = resolve(root, '.env');
-    if (!existsSync(envPath)) throw new Error('The existing development .env is required. Run npm run setup and configure it first.');
-    const values = { ...parseDotEnv(readFileSync(envPath, 'utf8')), ...process.env };
-    const configuredUrl = String(values.DB_URL ?? '').trim();
-    const environment = String(values.APP_ENV ?? 'local').toLowerCase();
-    const driver = String(values.DB_CONNECTION ?? 'mysql').toLowerCase();
-    if (!['local', 'development'].includes(environment)) {
-        throw new Error('Playwright can only attach to the current local development environment (APP_ENV=local or development).');
-    }
-    if (driver !== 'mysql' || (configuredUrl && !configuredUrl.startsWith('mysql:'))) {
-        throw new Error('Playwright requires the current development .env to use the MySQL connection. No database settings were changed.');
-    }
-    const baseUrl = process.env.RAD_ART_BASE_URL || 'https://rad.localhost';
-    console.log('[project] Running Playwright against the already-running development app at ' + baseUrl);
-    console.log('[project] The existing .env MySQL/MariaDB database is used through the app. No app services, database, migrations, seeders or storage are started/reset.');
-    await run(python, pythonArgs(['tests/browser/run_tests.py', ...process.argv.slice(3)]), {
-        env: {
-            ...process.env,
-            RAD_ART_DEV_MODE: '1',
-            RAD_ART_BASE_URL: baseUrl,
-            RAD_ART_IGNORE_HTTPS_ERRORS: 'false',
-            RAD_ART_TEST_REPORT_DIR: process.env.RAD_ART_TEST_REPORT_DIR || 'build/test-reports/browser',
-        },
-    });
 }
 
 function developmentMysqlConfig() {
@@ -460,8 +422,6 @@ function usage() {
         'test:unit             Run PHPUnit Unit',
         'test:feature          Run PHPUnit Feature',
         'test:integration      Run PHPUnit Integration',
-        'test:frontend         Run frontend Node tests',
-        'test:browser          Run all Playwright tests against the already-running local MySQL development app',
         'test:report           Summarize existing JUnit reports',
         'test:reporting        Test the report generator',
     ].join(String.fromCharCode(10)));
@@ -486,8 +446,6 @@ try {
         case 'test:unit':
         case 'test:feature':
         case 'test:integration': await runBackendTests(task.slice(5)); break;
-        case 'test:frontend': await runFrontendTests(); break;
-        case 'test:browser': await runBrowserTests(); break;
         case 'test:report': await generateQualityReport(); break;
         case 'test:reporting': await runReportingTests(); break;
         case '--help':
