@@ -5,7 +5,7 @@ import { artistKeys } from '../model/queryKeys';
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../../shared/i18n';
 import { ArtistCard } from '../components/ArtistCard';
-import { EmptyState, ErrorState, SearchField, SectionHeader, Button, Section, Container, PublicBreadcrumbs } from '../../../shared/ui';
+import { EmptyState, ErrorState, SearchField, SectionHeader, Button, Container, PageHeader } from '../../../shared/ui';
 import { ArtistCardSkeleton } from '../components/skeletons';
 
 export default function ArtistDirectoryPage() {
@@ -43,26 +43,16 @@ export default function ArtistDirectoryPage() {
     const submitSearch = (value) => setParams(value.trim() ? { q: value.trim() } : {});
 
     return (
-        <div className="w-full min-w-0 min-h-[65vh] pb-16 pt-3 sm:pt-5">
-            <Section bleed className="mt-2 border-y border-[color:var(--rd-hero-line)] rd-hero-surface">
-                <Container width="wide">
-                    <header className="relative isolate px-5 py-5 sm:px-8 sm:py-8 lg:px-10">
-                <div aria-hidden="true" className="pointer-events-none absolute -start-10 -top-16 h-56 w-56 border border-[color:var(--rd-hero-line)]" />
-                <div aria-hidden="true" className="pointer-events-none absolute -start-2 -top-8 h-40 w-40 border border-[color:var(--rd-hero-accent)]" />
-                <div className="relative z-10 max-w-3xl">
-                    <PublicBreadcrumbs />
-                    <p className="text-xs font-bold tracking-[.12em] text-[color:var(--rd-hero-accent)]">{t("جامعه خلاق راد آرت")}</p>
-                    <h1 className="mt-3 text-[clamp(1.8rem,3.8vw,3.1rem)] font-black leading-[1.16] tracking-[-.05em] text-[color:var(--rd-hero-foreground)]">{t("هنرمند را کشف کنید.")}</h1>
-                    <p className="mt-3 max-w-2xl text-sm leading-7 text-[color:var(--rd-hero-muted)] sm:text-base">
-                        {t("با هنرمندان مستقل آشنا شوید؛ از نگاه و مسیر هنری آن‌ها بخوانید و مجموعه آثار تأییدشده‌شان را ببینید.")}
-                    </p>
-                    <div className="mt-5 max-w-2xl">
-                        <SearchField value={input} onChange={(event) => setInput(event.target.value)} onSearch={submitSearch} label={t("جست‌وجوی هنرمند")} placeholder={t("نام هنرمند یا شهر…")} />
-                    </div>
+        <div className="w-full min-w-0 min-h-[65vh] pb-16">
+            <PageHeader
+                title={t("هنرمند را کشف کنید.")}
+                description={t("با هنرمندان مستقل آشنا شوید؛ از نگاه و مسیر هنری آن‌ها بخوانید و مجموعه آثار تأییدشده‌شان را ببینید.")}
+            />
+            <Container as="div" width="wide" className="mt-6">
+                <div className="max-w-2xl">
+                    <SearchField value={input} onChange={(event) => setInput(event.target.value)} onSearch={submitSearch} label={t("جست‌وجوی هنرمند")} placeholder={t("نام هنرمند یا شهر…")} />
                 </div>
-                    </header>
-                </Container>
-            </Section>
+            </Container>
 
             <Container as="section" width="wide" className="mt-10" aria-labelledby="artist-directory-heading">
                 <SectionHeader
