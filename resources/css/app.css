@@ -44,16 +44,6 @@
     padding-inline: var(--rd-page-gutter);
 }
 
-/* Workspace shell supplies the page gutter, so nested section containers do not add it again. */
-.rd-page-frame--workspace .rd-container {
-    padding: 0;
-}
-
-/* Full-bleed workspace heroes escape the shell gutter; restore the shared
-   section gutter inside their content container so it aligns with the sections below. */
-.rd-workspace-main .rd-bleed .rd-container:not(.rd-container--full) {
-    padding-inline: var(--rd-page-gutter);
-}
 
 @media (min-width: 1024px) {
     .rd-workspace-main .rd-bleed {
