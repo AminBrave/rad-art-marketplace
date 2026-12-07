@@ -50,7 +50,7 @@ export default function ArtistDirectoryPage() {
                 <div aria-hidden="true" className="pointer-events-none absolute -start-10 -top-16 h-56 w-56 border border-[color:var(--rd-hero-line)]" />
                 <div aria-hidden="true" className="pointer-events-none absolute -start-2 -top-8 h-40 w-40 border border-[color:var(--rd-hero-accent)]" />
                 <div className="relative z-10 max-w-3xl">
-                    <PublicBreadcrumbs className="mb-4 border-b border-[color:var(--rd-hero-line)] pb-3" />
+                    <PublicBreadcrumbs />
                     <p className="text-xs font-bold tracking-[.12em] text-[color:var(--rd-hero-accent)]">{t("جامعه خلاق راد آرت")}</p>
                     <h1 className="mt-3 text-[clamp(1.8rem,3.8vw,3.1rem)] font-black leading-[1.16] tracking-[-.05em] text-[color:var(--rd-hero-foreground)]">{t("هنرمند را کشف کنید.")}</h1>
                     <p className="mt-3 max-w-2xl text-sm leading-7 text-[color:var(--rd-hero-muted)] sm:text-base">
