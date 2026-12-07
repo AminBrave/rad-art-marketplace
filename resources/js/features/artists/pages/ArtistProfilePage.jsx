@@ -6,7 +6,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../../../shared/auth';
 import { useLanguage } from '../../../shared/i18n';
 import { ArtworkCard } from '../../artworks';
-import { EmptyState, ErrorState, SectionHeader, Button, Container } from '../../../shared/ui';
+import { EmptyState, ErrorState, SectionHeader, Button, Container, PublicBreadcrumbs } from '../../../shared/ui';
 import { ArtistProfileSkeleton } from '../components/skeletons';
 import { localizedValue } from '../../../utils/localizedContent';
 
@@ -91,7 +91,7 @@ export default function ArtistProfilePage() {
         <Container as="div" width="wide" className="min-h-[65vh] overflow-x-clip pb-16 pt-8 sm:pt-12">
             {profile ? (
                 <>
-                    <section aria-label={t("پروفایل هنرمند")} className="mt-7 grid min-w-0 gap-6 border-y border-border bg-paper p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8 sm:p-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:p-10">
+                    <section aria-label={t("پروفایل هنرمند")} className="mt-4 grid min-w-0 gap-6 border-y border-border bg-paper p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8 sm:p-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:p-10">\n                        <PublicBreadcrumbs className="col-span-full border-b border-divider-group pb-3" />
                         <div className="flex items-start justify-center sm:justify-start">
                             <div className="aspect-square w-28 overflow-hidden border border-[color:var(--rd-hero-line)] bg-[color:var(--rd-hero-background)] text-5xl font-black text-[color:var(--rd-hero-accent)] sm:w-36 lg:w-44">
                                 {profile.avatar_url ? <img src={profile.avatar_url} alt={t("تصویر نمایه هنرمند")} className="h-full w-full object-cover" /> : <div aria-hidden="true" className="grid h-full w-full place-items-center">{(localizedValue(profile, "display_name", locale) || (locale === "en" ? "A" : "ه")).trim().slice(0, 1)}</div>}
