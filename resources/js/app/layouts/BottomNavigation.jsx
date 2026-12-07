@@ -2,7 +2,7 @@ import { Bookmark, Compass, Flag, House, LayoutDashboard, MessageCircle, UserRou
 import { NavLink } from 'react-router-dom';
 import { CountBadge } from '../../shared/ui';
 import { useLanguage } from '../LanguageContext';
-import { cn } from '../../lib/utils';
+
 import { workspaceNavigationIcons, workspaceNavigationLabels } from './navigationConfig';
 
 /**
@@ -26,9 +26,7 @@ function BottomNavigation({ testId, label, items, unreadConversationCount }) {
                             end={end}
                             aria-label={accessibleLabel}
                             title={accessibleLabel}
-                            className={({ isActive }) => cn(
-                                'relative flex min-w-0 flex-col items-center justify-center gap-0.5 border-t-2 border-transparent px-1 text-xs font-bold leading-tight text-muted! no-underline transition-colors hover:text-terracotta! focus-visible:text-terracotta! aria-[current=page]:text-terracotta! hover:border-t-terracotta! aria-[current=page]:border-t-terracotta! focus-visible:z-10 focus-visible:-outline-offset-2 motion-reduce:transition-none',
-                            )}
+                            className="relative flex min-w-0 flex-col items-center justify-center gap-0.5 border-t-2 border-transparent px-1 text-xs font-bold leading-tight text-muted! no-underline transition-colors hover:text-terracotta! focus-visible:text-terracotta! aria-[current=page]:text-terracotta! hover:border-t-terracotta! aria-[current=page]:border-t-terracotta! focus-visible:z-10 focus-visible:-outline-offset-2 motion-reduce:transition-none"
                         >
                             <span className="relative inline-flex">
                                 <Icon size={20} strokeWidth={1.9} aria-hidden="true" />

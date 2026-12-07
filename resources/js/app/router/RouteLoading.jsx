@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { useLanguage } from '../LanguageContext';
+import { useLanguage } from '../../shared/i18n';
 import { Container, FormFieldSkeleton, Section, Skeleton } from '../../shared/ui';
 import { cn } from '../../lib/utils';
 import { ArtworkCardSkeleton, ArtworkDetailSkeleton } from '../../features/artworks';

@@ -1,4 +1,5 @@
 import { cn } from '../../../lib/utils';
+import { useLanguage } from '../../i18n';
 
 /**
  * ATOM — Skeleton. Size with Tailwind classes (`h-5 w-2/3`). Inline width/height
