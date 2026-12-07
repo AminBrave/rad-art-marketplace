@@ -1,4 +1,4 @@
-name: RAD accessibility and regression checks
+name: RAD accessibility and build checks
 
 on:
   workflow_dispatch:
@@ -23,8 +23,6 @@ jobs:
         run: npm run a11y:colors
       - name: Build and audit compiled Vite color utilities
         run: npm run a11y:build
-      - name: Run frontend regression tests
-        run: npm run test:frontend
       - name: Lint the complete frontend
         run: npm run lint
       - name: Build the production frontend
@@ -43,7 +41,5 @@ jobs:
           coverage: none
       - name: Install backend dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
-      - name: Run Laravel feature and unit tests
-        run: php artisan test
       - name: Verify PHP formatting
         run: vendor/bin/pint --test

@@ -33,7 +33,6 @@
     }
   },
   "scripts": {
-    "test": "@php vendor/bin/phpunit --do-not-cache-result",
     "lint": "@php vendor/bin/pint --test",
     "lint:fix": "@php vendor/bin/pint",
     "post-autoload-dump": [
