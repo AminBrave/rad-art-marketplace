@@ -42,7 +42,7 @@ export function CollectionDetailPage() {
     if (collectionQuery.isError || !item) return <Container as="div" width="wide" className="py-12"><ErrorState title={t("این مجموعه در دسترس نیست")} description={t("ممکن است انتشار آن متوقف شده باشد یا نشانی تغییر کرده باشد.")} onRetry={() => collectionQuery.refetch()} /><Link className="mt-5 inline-block text-sm font-bold underline" to="/collections">{t("بازگشت به مجموعه‌ها")}</Link></Container>;
 
     return <Container as="div" width="wide" className="min-h-[65vh] py-12">
-        <PageHeader eyebrow={t("روایت منتخب راد آرت")} title={localizedValue(item, 'title', locale)} description={localizedValue(item, 'intro', locale)} className="mt-7 max-w-3xl" descriptionClassName="whitespace-pre-line leading-8" />
+        <PageHeader eyebrow={t("روایت منتخب راد آرت")} title={localizedValue(item, 'title', locale)} description={localizedValue(item, 'intro', locale)} />
         {item.artworks?.length ? <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{item.artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}</div> : <EmptyState className="mt-8" title={t("اثری در این مجموعه موجود نیست")} />}
     </Container>;
 }
