@@ -17,7 +17,7 @@ const candidates = [
     // legacy shared/ui modules, now rehomed into atoms/, molecules/ and organisms/
     'shared/ui/controls.jsx', 'shared/ui/feedback.jsx', 'shared/ui/forms.jsx', 'shared/ui/compositions.jsx',
     'shared/ui/navigation.jsx', 'shared/ui/Dialog.jsx', 'shared/ui/AlertDialog.jsx', 'shared/ui/Tooltip.jsx',
-    'shared/ui/skeletons.jsx', 'shared/ui/primitives.jsx',
+    'shared/ui/skeletons.jsx', 'shared/ui/primitives.jsx', 'shared/ui/layout.jsx',
     // old components/ui facade
     'components/ui/AlertDialog.jsx', 'components/ui/BrandLogo.jsx', 'components/ui/Dialog.jsx', 'components/ui/Tooltip.jsx',
     'components/ui/feedback.jsx', 'components/ui/index.js', 'components/ui/layout.jsx', 'components/ui/navigation.jsx',

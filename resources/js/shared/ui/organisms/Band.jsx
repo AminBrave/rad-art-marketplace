@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { cn } from '../../../lib/utils';
-import { Container } from '../layout';
+import { Container } from './Container';
 
 /**
  * ORGANISM — Band: one horizontal section of a page. It owns vertical rhythm,

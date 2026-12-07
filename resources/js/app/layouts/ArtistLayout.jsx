@@ -1,8 +1,8 @@
-import axios from 'axios';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../AuthContext';
 import { WorkspaceLayout } from './WorkspaceLayout';
 import { getWorkspacePrimaryLinks } from '../workspaceNavigation';
+import { artistProfileKey, useArtistProfile } from './useArtistProfile';
 
 const emptyProfile = {
     display_name: '', display_name_en: '', bio: '', bio_en: '', city: '', city_en: '',
@@ -12,16 +12,8 @@ const emptyProfile = {
 export function ArtistWorkspaceLayout() {
     const { user } = useAuth();
     const queryClient = useQueryClient();
-    const profileKey = ['artist-profile', 'me', user?.id];
-    const profileQuery = useQuery({
-        queryKey: profileKey,
-        queryFn: async ({ signal }) => {
-            const { data } = await axios.get('/api/v1/artist-profile/me', { signal });
-            return data.data ?? emptyProfile;
-        },
-        enabled: Boolean(user?.id),
-        staleTime: 60_000,
-    });
+    const profileKey = artistProfileKey(user?.id);
+    const profileQuery = useArtistProfile(user, { select: (data) => data ?? emptyProfile });
     const profile = profileQuery.data ?? (profileQuery.isError ? emptyProfile : null);
     const profileLoading = profileQuery.isPending;
     const hasProfile = Boolean(profile?.display_name?.trim());

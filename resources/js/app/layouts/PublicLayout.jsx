@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { Outlet, useLocation } from 'react-router-dom';
-import { httpClient } from '../../shared/api';
 import { useAuth } from '../AuthContext';
 import { useLanguage } from '../LanguageContext';
 import { Dialog } from '../../shared/ui';
@@ -12,20 +10,13 @@ import { AppHeader } from './AppHeader';
 import { NavigationDrawer } from './NavigationDrawer';
 import { SiteFooter } from './SiteFooter';
 import { useUnreadConversations } from './useUnreadConversations';
+import { useArtistProfile } from './useArtistProfile';
 
 export function PublicLayout() {
     const { user, logout } = useAuth();
     const { t, locale } = useLanguage();
     const { pathname } = useLocation();
-    const artistProfileQuery = useQuery({
-        queryKey: ['artist-profile', 'me', user?.id],
-        queryFn: async ({ signal }) => {
-            const { data } = await httpClient.get('/api/v1/artist-profile/me', { signal });
-            return data.data ?? null;
-        },
-        enabled: user?.role === 'artist' && Boolean(user?.id),
-        staleTime: 60_000,
-    });
+    const artistProfileQuery = useArtistProfile(user);
     const profileHref = artistProfileQuery.data?.slug ? '/artists/' + artistProfileQuery.data.slug : '/dashboard/artist/profile';
     const [logoutError, setLogoutError] = useState('');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

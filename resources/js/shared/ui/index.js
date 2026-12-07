@@ -3,7 +3,7 @@
  *   atoms/       Button, Heading, Text, Badge, inputs, Avatar, Separator, Progress
  *   molecules/   FormField, SectionHeader, Frame, CaptionPlate, LinkTile…
  *   organisms/   Band, PageHero
- * Only the layout wrappers (layout.jsx) and BrandLogo remain as legacy modules.
+ * Only BrandLogo remains outside the layers; deprecated.jsx holds thin wrappers pending removal.
  */
 
 // Atoms
@@ -36,7 +36,8 @@ export { Band } from './organisms/Band';
 export { WorkspacePage } from './organisms/WorkspacePage';
 export { Toaster } from './organisms/Toaster';
 export { PageHero, PageHeader, WorkspaceHero } from './organisms/PageHero';
-export { Container as PageContainer } from './layout';
+export { Container, Section } from './organisms/Container';
+export { Container as PageContainer } from './organisms/Container';
 
 // Legacy modules awaiting migration
 export { Dialog, DialogTrigger, DialogClose, DialogContent, DialogTitle, DialogDescription } from './organisms/Dialog';
@@ -46,6 +47,9 @@ export { EmptyState, ErrorState, SuccessState, PermissionState } from './molecul
 export { UploadFeedback } from './molecules/UploadFeedback';
 export { MediaImage } from './molecules/MediaImage';
 export { FormFieldSkeleton, DashboardMetricSkeleton } from './molecules/Skeletons';
-// Deprecated wrappers: prefer plain Tailwind (flex/grid/p-4/font-bold/<em>/<kbd>/sr-only).
-export { Box, Flex, Grid, Container, Section, Inset, Strong, Em, Code, Quote, Blockquote, AspectRatio, Card, Callout, Spinner, Kbd, AccessibleIcon, VisuallyHidden, Table, DataList, DataListItem } from './layout';
+export { Card, Callout } from './molecules/Card';
+export { Spinner } from './atoms/Spinner';
+export { Table, DataList, DataListItem } from './molecules/DataDisplay';
+// Deprecated wrappers: prefer plain Tailwind and HTML (see deprecated.jsx).
+export { Box, Flex, Grid, Inset, Strong, Em, Code, Quote, Blockquote, AspectRatio, Kbd, AccessibleIcon, VisuallyHidden } from './deprecated';
 export { BrandLogo } from './BrandLogo';
