@@ -7,7 +7,7 @@ import { useAuth } from '../../../shared/auth';
 import { useLanguage } from '../../../shared/i18n';
 import ArtworkEngagement from '../components/ArtworkEngagement';
 import { ArtworkCard } from '../components/ArtworkCard';
-import { MediaImage, Container, Button } from '../../../shared/ui';
+import { MediaImage, Container, Button, PublicBreadcrumbs } from '../../../shared/ui';
 import { ArtworkDetailSkeleton } from '../components/skeletons';
 import { formatArtworkPrice } from '../../../utils/formatArtworkPrice';
 import { localizedValue } from '../../../utils/localizedContent';
@@ -81,7 +81,7 @@ export default function ArtworkDetailPage() {
                 </section>
             ) : (
                 <>
-                    <article className="mt-8 grid items-start gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
+                    <article className="mt-4 grid items-start gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">\n                        <PublicBreadcrumbs className="col-span-full border-b border-divider-group pb-3" />
                         <div className="min-w-0">
                             <ArtworkImage artwork={artwork} />
                             <p className="mt-3 text-xs leading-6 text-muted">{t("تصویر اثر با حفظ نسبت و جزئیات اصلی نمایش داده شده است.")}</p>
