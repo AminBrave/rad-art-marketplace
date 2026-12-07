@@ -68,7 +68,7 @@ Feature consumers should use each feature's public `index.js` entry point. Cross
 
 - `resources/css/tokens.css` is the canonical primitive, semantic and component token source.
 - `resources/css/app.css` imports tokens and owns global/base/application styles.
-- `tailwind.config.js` maps utilities to canonical tokens; it must not become a competing token source.
+- `resources/css/app.css` uses Tailwind v4's CSS-first `@theme inline` mapping to expose canonical tokens as utilities; do not introduce a competing token source or a legacy Tailwind config.
 - Artwork media uses the 3:4 artwork ratio and `object-contain` where the complete artwork should remain visible. Cropping is role-specific (for example, avatars).
 
 See [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) for token and component usage.

@@ -14,7 +14,7 @@ This document describes the visual foundations and shared UI implementation curr
 
 ## Token source and layers
 
-Canonical source: `resources/css/tokens.css`. It is imported by `resources/css/app.css`; `tailwind.config.js` maps utilities to the CSS variables.
+Canonical source: `resources/css/tokens.css`. It is imported by `resources/css/app.css`, which defines Tailwind v4 theme mappings and shared type/tone utilities. Keep `tokens.css` as the sole source of design values; do not introduce a parallel Tailwind configuration token map.
 
 The token file has three layers:
 
