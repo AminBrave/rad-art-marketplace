@@ -111,15 +111,26 @@ export function SelectField({
     const emptyOption = options.find((option) => String(option.props.value ?? '') === '');
     const selectableOptions = options.filter((option) => String(option.props.value ?? '') !== '');
 
+    const controlledValue = value === undefined
+        ? undefined
+        : value === '' || value === null
+            ? emptySelectValue
+            : String(value);
+    const initialValue = defaultValue === undefined
+        ? undefined
+        : defaultValue === '' || defaultValue === null
+            ? emptySelectValue
+            : String(defaultValue);
+
     const handleValueChange = (nextValue) => {
-        const next = nextValue === emptySelectValue || nextValue == null ? '' : nextValue;
+        const next = nextValue === emptySelectValue || nextValue == null ? '' : String(nextValue);
         onChange?.({ target: { name, value: next } });
     };
 
     return (
         <SelectPrimitive.Root
-            value={value === '' ? emptySelectValue : value}
-            defaultValue={defaultValue === '' ? emptySelectValue : defaultValue}
+            value={controlledValue}
+            defaultValue={initialValue}
             onValueChange={handleValueChange}
             name={name}
             required={required}
@@ -138,6 +149,18 @@ export function SelectField({
                 <SelectPrimitive.Positioner sideOffset={4} alignItemWithTrigger={false} className="z-[90]">
                     <SelectPrimitive.Popup className="max-h-[var(--available-height)] min-w-[var(--anchor-width)] overflow-hidden border border-border bg-paper text-ink shadow-raised">
                         <SelectPrimitive.List className="max-h-[var(--available-height)] overflow-y-auto p-1.5">
+                            {emptyOption && (
+                                <SelectPrimitive.Item
+                                    value={emptySelectValue}
+                                    disabled={emptyOption.props.disabled}
+                                    className="relative flex min-h-10 cursor-pointer select-none items-center py-2 ps-3 pe-9 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
+                                >
+                                    <SelectPrimitive.ItemText>{emptyOption.props.children}</SelectPrimitive.ItemText>
+                                    <SelectPrimitive.ItemIndicator className="absolute end-2 inline-flex items-center text-terracotta-strong">
+                                        <Check size={15} aria-hidden="true" />
+                                    </SelectPrimitive.ItemIndicator>
+                                </SelectPrimitive.Item>
+                            )}
                             {selectableOptions.map((option) => (
                                 <SelectPrimitive.Item
                                     key={option.key ?? String(option.props.value)}
@@ -151,14 +174,6 @@ export function SelectField({
                                     </SelectPrimitive.ItemIndicator>
                                 </SelectPrimitive.Item>
                             ))}
-                            {emptyOption && (
-                                <SelectPrimitive.Item
-                                    value={emptySelectValue}
-                                    className="relative flex min-h-10 cursor-pointer select-none items-center py-2 ps-3 pe-9 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink"
-                                >
-                                    <SelectPrimitive.ItemText>{emptyOption.props.children}</SelectPrimitive.ItemText>
-                                </SelectPrimitive.Item>
-                            )}
                         </SelectPrimitive.List>
                     </SelectPrimitive.Popup>
                 </SelectPrimitive.Positioner>
