@@ -43,8 +43,8 @@ export default function ArtistDirectoryPage() {
     const submitSearch = (value) => setParams(value.trim() ? { q: value.trim() } : {});
 
     return (
-        <div className="w-full min-w-0 min-h-[65vh] pb-16 pt-8 sm:pt-12">
-            <Section bleed className="mt-6 border-y border-[color:var(--rd-hero-line)] rd-hero-surface">
+        <div className="w-full min-w-0 min-h-[65vh] pb-16 pt-3 sm:pt-5">
+            <Section bleed className="mt-2 border-y border-[color:var(--rd-hero-line)] rd-hero-surface">
                 <Container width="wide">
                     <header className="relative isolate px-5 py-5 sm:px-8 sm:py-8 lg:px-10">
                 <div aria-hidden="true" className="pointer-events-none absolute -start-10 -top-16 h-56 w-56 border border-[color:var(--rd-hero-line)]" />
