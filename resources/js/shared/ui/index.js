@@ -1,6 +1,6 @@
 export { Button, IconButton, Badge, TextInput, TextareaField, FileInput, SelectField, Checkbox } from './controls';
 export { FormField, SearchField } from './forms';
-export { PageContainer, PageHeader, SectionHeader, Surface, StatusBadge, WorkspaceHero, DashboardMetricCard } from './compositions';
+export { PageContainer, PageHeader, PublicBreadcrumbs, SectionHeader, Surface, StatusBadge, WorkspaceHero, DashboardMetricCard } from './compositions';
 export { Tabs, TabsList, TabsTrigger, TabsContent, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, Breadcrumbs, Pagination } from './navigation';
 export { Dialog, DialogTrigger, DialogClose, DialogContent, DialogTitle, DialogDescription } from './Dialog';
 export { Tooltip } from './Tooltip';
