@@ -3,7 +3,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { cn } from '../../lib/utils';
 
 export const Dialog = DialogPrimitive.Root;
-function createDialogAction(Primitive, displayName) {
+function createDialogAction(Primitive) {
     return forwardRef(function DialogAction({ asChild = false, children, render, ...props }, ref) {
         const child = asChild && isValidElement(children) ? children : null;
         return (
@@ -18,8 +18,8 @@ function createDialogAction(Primitive, displayName) {
     });
 }
 
-export const DialogTrigger = createDialogAction(DialogPrimitive.Trigger, 'DialogTrigger');
-export const DialogClose = createDialogAction(DialogPrimitive.Close, 'DialogClose');
+export const DialogTrigger = createDialogAction(DialogPrimitive.Trigger);
+export const DialogClose = createDialogAction(DialogPrimitive.Close);
 
 export function DialogContent({ children, className = '', overlayClassName = '', placement = 'center', ...props }) {
     return (
