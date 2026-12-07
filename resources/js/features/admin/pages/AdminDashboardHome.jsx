@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../../shared/auth';
-import { Badge, Button, ErrorState, Skeleton, SkeletonLines, WorkspaceHero, SectionHeader, DashboardMetricCard, DashboardMetricSkeleton, MediaImage, Container } from '../../../shared/ui';
+import { Badge, Button, ErrorState, Skeleton, SkeletonLines, PageHeader, SectionHeader, DashboardMetricCard, DashboardMetricSkeleton, MediaImage, Container } from '../../../shared/ui';
 import { localizedValue } from '../../../utils/localizedContent';
 import { api, statusLabels, dateLabel } from '../model/adminUtils';
 
@@ -48,7 +48,7 @@ export function AdminDashboardHome() {
 
     return (
         <div className="w-full space-y-8">
-            <WorkspaceHero
+            <PageHeader
                 eyebrow={t('مرکز کنترل راد آرت')}
                 title={<>{t('خوش آمدید، ')}{user?.name ?? t('مدیر')}</>}
                 description={t("از اینجا صف انتشار، حساب‌های کاربری، مجموعه‌های سردبیری و گزارش‌های ایمنی را مدیریت کنید. شاخص‌ها از داده‌های واقعی سامانه دریافت می‌شوند.")}
