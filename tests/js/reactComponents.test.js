@@ -129,6 +129,23 @@ test('SelectField renders the shared accessible Base UI select trigger and selec
     assert.match(html, /role="combobox"/);
     assert.match(html, /id="artwork-category"/);
     assert.match(html, /aria-label="فیلتر دسته‌بندی"/);
+    assert.match(html, /نقاشی/, 'The trigger must display the selected option label, not its raw value.');
+});
+
+test('SelectField displays labels for numeric option values', () => {
+    const html = renderToStaticMarkup(
+        React.createElement(primitives.SelectField, {
+            name: 'artist_id',
+            value: '42',
+            'aria-label': 'هنرمند',
+        },
+            React.createElement('option', { value: '42' }, 'هنرمند منتخب'),
+            React.createElement('option', { value: '73' }, 'هنرمند دوم'),
+        ),
+    );
+
+    assert.match(html, /هنرمند منتخب/);
+    assert.doesNotMatch(html, />42</);
 });
 
 test('SelectField uses localized fallback text and keeps its internal empty value private', () => {
