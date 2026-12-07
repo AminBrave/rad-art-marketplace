@@ -45,7 +45,7 @@
 }
 
 /* Workspace shell supplies the page gutter, so nested section containers do not add it again. */
-.rd-workspace-content .rd-container {
+.rd-page-frame--workspace .rd-container {
     padding: 0;
 }
 

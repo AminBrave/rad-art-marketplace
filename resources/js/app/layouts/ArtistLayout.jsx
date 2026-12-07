@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../AuthContext';
-import { PublicLayout } from './PublicLayout';
+import { WorkspaceLayout } from './WorkspaceLayout';
+import { getWorkspacePrimaryLinks } from '../workspaceNavigation';
 
 const emptyProfile = {
     display_name: '', display_name_en: '', bio: '', bio_en: '', city: '', city_en: '',
@@ -30,5 +31,13 @@ export function ArtistWorkspaceLayout() {
             : 'دریافت پروفایل هنرمند انجام نشد. می‌توانید دوباره تلاش کنید.')
         : '';
     const setProfile = (nextProfile) => queryClient.setQueryData(profileKey, nextProfile);
-    return <PublicLayout outletContext={{ user, profile, setProfile, profileLoading, profileError, hasProfile }} />;
+    const links = getWorkspacePrimaryLinks('artist');
+
+    return (
+        <WorkspaceLayout
+            title="فضای هنرمند"
+            links={links}
+            outletContext={{ user, profile, setProfile, profileLoading, profileError, hasProfile }}
+        />
+    );
 }

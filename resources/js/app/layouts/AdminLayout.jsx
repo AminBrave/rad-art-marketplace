@@ -1,5 +1,7 @@
-import { PublicLayout } from './PublicLayout';
+import { WorkspaceLayout } from './WorkspaceLayout';
+import { getWorkspacePrimaryLinks } from '../workspaceNavigation';
 
 export function AdminWorkspaceLayout() {
-    return <PublicLayout />;
+    const links = getWorkspacePrimaryLinks('admin');
+    return <WorkspaceLayout title="پنل مدیریت" links={links} />;
 }

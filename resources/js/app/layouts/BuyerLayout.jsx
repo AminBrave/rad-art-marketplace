@@ -1,7 +1,9 @@
 import { useAuth } from '../AuthContext';
-import { PublicLayout } from './PublicLayout';
+import { WorkspaceLayout } from './WorkspaceLayout';
+import { getWorkspacePrimaryLinks } from '../workspaceNavigation';
 
 export function BuyerWorkspaceLayout() {
     const { user } = useAuth();
-    return <PublicLayout outletContext={{ user }} />;
+    const links = getWorkspacePrimaryLinks('buyer');
+    return <WorkspaceLayout title="فضای خریدار" links={links} outletContext={{ user }} />;
 }
