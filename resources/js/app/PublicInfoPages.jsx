@@ -9,7 +9,6 @@ export default function PublicInfoPage({ page }) {
     return (
         <div className="min-h-[65vh] pb-16">
             <PageHeader
-                eyebrow={t(content.eyebrow)}
                 title={t(content.title)}
                 description={t(content.intro)}
             />
