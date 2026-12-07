@@ -44,12 +44,6 @@ export default function ArtistDirectoryPage() {
 
     return (
         <div className="w-full min-w-0 min-h-[65vh] pb-16 pt-8 sm:pt-12">
-            <Container width="wide">
-            <nav aria-label={t("مسیر صفحه")} className="text-xs text-muted">
-                <span>{t("خانه")}</span><span className="mx-2" aria-hidden="true">/</span><span aria-current="page" className="text-ink">{t("هنرمندان")}</span>
-            </nav>
-            </Container>
-
             <Section bleed className="mt-6 border-y border-[color:var(--rd-hero-line)] rd-hero-surface">
                 <Container width="wide">
                     <header className="relative isolate px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
