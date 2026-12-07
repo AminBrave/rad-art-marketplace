@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../../shared/i18n';
-import { WorkspaceHero, SectionHeader, Container } from '../../../shared/ui';
+import { PageHeader, SectionHeader, Container } from '../../../shared/ui';
 
 export function BuyerDashboardHome() {
     const { t } = useLanguage();
     return (
         <div className="w-full space-y-7">
-            <WorkspaceHero
+            <PageHeader
                 eyebrow={t("فضای اختصاصی خریدار")}
                 title={t("هنر مورد علاقه‌تان را کشف کنید و گفت‌وگو را ادامه دهید.")}
                 description={t("از میان آثار و هنرمندان مستقل جست‌وجو کنید و گفت‌وگوهای مستقیم خود را با هنرمندان در یک فضای منظم دنبال کنید.")}
