@@ -34,10 +34,10 @@ export function BrandLogo({ className = '', size = 'default' }) {
     const name = locale === 'fa' ? 'ردّمن' : 'Rademan';
     const [formatIndex, setFormatIndex] = useState(0);
     const imageSize = {
-        default: 'h-14 w-auto max-w-52 sm:h-16',
-        footer: 'h-28 w-auto max-w-80 sm:h-32',
-        sidebar: 'h-24 w-auto max-w-72 sm:h-28',
-    }[size] ?? 'h-14 w-auto max-w-52 sm:h-16';
+        default: 'rd-brand-logo',
+        footer: 'rd-brand-logo rd-brand-logo--footer',
+        sidebar: 'rd-brand-logo rd-brand-logo--sidebar',
+    }[size] ?? 'rd-brand-logo';
 
     useEffect(() => {
         setFormatIndex(0);
