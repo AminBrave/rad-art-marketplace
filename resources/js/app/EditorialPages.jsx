@@ -83,5 +83,3 @@ export function CollectionDetailPage() {
         </Container>
     );
 }
-
-export { AdminEditorialPage } from '../features/admin';
