@@ -6,12 +6,13 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useLanguage } from '../LanguageContext';
 import {
-    Button, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger, BrandLogo, Breadcrumbs,
+    Button, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger, BrandLogo,
 } from '../../shared/ui';
 import {
     LanguageControl, NotificationBell, PublicBottomNavigation, SidebarNavigation, ThemeControl,
 } from './layoutNavigation';
 import { getPublicWorkspaceLinks, publicDiscoveryLinks, publicInfoLinks } from './navigationConfig';
+import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
 
 export function PublicLayout() {
     const { user, logout } = useAuth();
@@ -121,8 +122,9 @@ export function PublicLayout() {
             </header>
 
             <main id="main-content" className="rd-page-frame">
-                {breadcrumbItems.length > 0 && <div className="mx-auto max-w-content px-page-gutter pt-5 sm:pt-7"><Breadcrumbs items={breadcrumbItems} /></div>}
-                <Outlet />
+                <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
+                    <Outlet />
+                </PublicBreadcrumbContext.Provider>
             </main>
 
             <footer className="border-t border-border bg-surface-muted">
