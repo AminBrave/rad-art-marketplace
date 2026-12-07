@@ -27,8 +27,8 @@ function BottomNavigation({ testId, label, items, unreadConversationCount }) {
                             aria-label={accessibleLabel}
                             title={accessibleLabel}
                             className={({ isActive }) => cn(
-                                'relative flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 text-xs font-bold leading-tight no-underline transition-colors focus-visible:z-10 focus-visible:-outline-offset-2 motion-reduce:transition-none',
-                                isActive ? 'text-terracotta-strong after:absolute after:inset-x-1/3 after:top-0 after:h-0.5 after:bg-terracotta' : 'text-muted hover:text-ink',
+                                'relative flex min-w-0 flex-col items-center justify-center gap-0.5 border-t-2 border-transparent px-1 text-xs font-bold leading-tight no-underline transition-colors focus-visible:z-10 focus-visible:-outline-offset-2 motion-reduce:transition-none',
+                                isActive ? 'border-terracotta bg-accent-surface text-action-text' : 'text-muted hover:bg-surface-muted hover:text-ink',
                             )}
                         >
                             <span className="relative inline-flex">

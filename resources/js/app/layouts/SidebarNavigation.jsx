@@ -5,7 +5,7 @@ import { useLanguage } from '../LanguageContext';
 import { cn } from '../../lib/utils';
 import { workspaceNavigationIcons } from './navigationConfig';
 
-const itemClass = 'flex min-h-11 w-full items-center gap-3 border-s-2 border-transparent px-3 text-start text-sm font-semibold no-underline transition-colors';
+const itemClass = 'flex min-h-11 w-full items-center gap-3 border-s-2 border-transparent px-3 text-start text-sm font-semibold no-underline transition-colors motion-reduce:transition-none';
 
 export function SidebarNavigation({ sections, description, onNavigate, onLogout, unreadConversationCount = 0, locale = 'fa' }) {
     const { t } = useLanguage();
@@ -50,7 +50,7 @@ export function SidebarNavigation({ sections, description, onNavigate, onLogout,
                                         end={item.end}
                                         onClick={onNavigate}
                                         aria-label={unread > 0 ? label + '، ' + unread.toLocaleString(numberLocale) + ' ' + t('گفتگوهای خوانده‌نشده') : label}
-                                        className={({ isActive }) => cn(itemClass, isActive ? 'text-terracotta-strong' : 'text-muted hover:text-ink')}
+                                        className={({ isActive }) => cn(itemClass, isActive ? 'border-terracotta bg-accent-surface font-bold text-action-text' : 'text-muted hover:bg-surface-muted hover:text-ink')}
                                     >
                                         {content}
                                     </NavLink>
