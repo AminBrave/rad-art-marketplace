@@ -131,15 +131,16 @@ export function SelectField({
         label: getOptionLabel(option),
     }));
 
+    const emptySelectionValue = emptyOption ? EMPTY_SELECT_VALUE : null;
     const controlledValue = value === undefined
         ? undefined
         : value === '' || value === null
-            ? EMPTY_SELECT_VALUE
+            ? emptySelectionValue
             : String(value);
     const initialValue = defaultValue === undefined
         ? undefined
         : defaultValue === '' || defaultValue === null
-            ? EMPTY_SELECT_VALUE
+            ? emptySelectionValue
             : String(defaultValue);
 
     const handleValueChange = (nextValue) => {
