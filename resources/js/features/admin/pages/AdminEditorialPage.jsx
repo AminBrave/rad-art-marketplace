@@ -119,7 +119,7 @@ export function AdminEditorialPage() {
         } catch (e) { setActionError(t(e.response?.data?.message || 'ذخیره انتخاب هنرمندان انجام نشد.')); }
     };
     return <section className="min-w-0 mx-auto w-full max-w-content space-y-8">
-        <PageHeader bleed={false} eyebrow={t("سردبیری راد آرت")} title={t("مجموعه‌ها و هنرمندان منتخب")} description={t("فقط آثار تأییدشده و پروفایل‌های عمومی در خروجی عمومی نمایش داده می‌شوند. تغییرات انتشار ثبت رویداد می‌شوند.")} />
+        <PageHeader eyebrow={t("سردبیری راد آرت")} title={t("مجموعه‌ها و هنرمندان منتخب")} description={t("فقط آثار تأییدشده و پروفایل‌های عمومی در خروجی عمومی نمایش داده می‌شوند. تغییرات انتشار ثبت رویداد می‌شوند.")} />
         {message && <SuccessState title={message} />}{error && <ErrorState title={t("عملیات انجام نشد")} description={t(error)} onRetry={load} />}
         {loading ? <AdminEditorialSkeleton /> : <>
             <section className="space-y-5 border-y border-border bg-transparent py-6 sm:py-8">

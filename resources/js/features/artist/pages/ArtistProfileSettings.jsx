@@ -80,7 +80,7 @@ export function ArtistProfileSettings() {
 
     return (
         <section className="min-w-0 mx-auto w-full max-w-content space-y-6">
-            <PageHeader bleed={false}
+            <PageHeader
                 eyebrow={t("استودیوی هنرمند")}
                 title={t("پروفایل هنرمند")}
                 description={t("اطلاعات معرفی و وضعیت نمایش عمومی پروفایل خود را مدیریت کنید.")}

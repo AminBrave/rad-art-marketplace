@@ -50,7 +50,7 @@ export default function ArtistWorkspaceOverview() {
         <div className="w-full">
             <div className="min-w-0 w-full space-y-7">
                 <PageHeader
-                    bleed={false}
+                    
                     eyebrow={t("استودیوی هنرمند")}
                     title={<>{t('خوش آمدید، ')}{user?.name}</>}
                     description={t("وضعیت آثار و ارتباط‌های خود را در یک نگاه دنبال کنید.")}

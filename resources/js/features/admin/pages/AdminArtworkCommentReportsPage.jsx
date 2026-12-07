@@ -70,7 +70,7 @@ export function AdminArtworkCommentReportsPage() {
     };
 
     return <section className="min-w-0 mx-auto w-full max-w-content space-y-6">
-        <PageHeader bleed={false}
+        <PageHeader
             eyebrow={t("اعتماد و ایمنی محتوا")}
             title={t("گزارش دیدگاه‌های آثار")}
             description={t("گزارش‌ها را با توجه به متن دیدگاه و زمینه اثر بررسی کنید. حذف دیدگاه پس از تأیید نهایی انجام می‌شود و سابقه رسیدگی ثبت خواهد شد.")}

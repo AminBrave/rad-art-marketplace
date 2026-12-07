@@ -152,6 +152,16 @@ a {
     max-width: 100%;
 }
 
+.rd-hero-grid {
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--rd-hero-line) 58%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--rd-hero-line) 58%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: .3;
+    -webkit-mask-image: radial-gradient(ellipse at 74% 42%, #000 0%, transparent 76%);
+    mask-image: radial-gradient(ellipse at 74% 42%, #000 0%, transparent 76%);
+}
+
 .rd-hero-surface,
 .rd-hero-surface :where(*, *::before, *::after) {
     min-width: 0;
