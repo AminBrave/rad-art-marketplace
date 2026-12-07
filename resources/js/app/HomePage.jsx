@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { httpClient } from '../shared/api';
 import { Link } from 'react-router-dom';
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 import { Band, ButtonLink, CaptionPlate, Card, EmptyState, ErrorState, ForwardIcon, Frame, Heading, LinkTile, MediaImage, SectionHeader, Skeleton, Text, TextLink } from '../shared/ui';
 import { ArtworkCard, ArtworkCardSkeleton } from '../features/artworks';
 import { ArtistCard, ArtistCardSkeleton } from '../features/artists';

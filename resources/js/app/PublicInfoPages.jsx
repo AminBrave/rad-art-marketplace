@@ -1,5 +1,5 @@
 import { Container, Eyebrow, Heading, ButtonLink, Text } from '../shared/ui';
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 
 const pages = {
     "about": {

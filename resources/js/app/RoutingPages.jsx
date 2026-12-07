@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 import { httpClient } from '../shared/api';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../shared/auth';

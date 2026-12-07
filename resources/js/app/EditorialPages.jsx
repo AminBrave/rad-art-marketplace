@@ -1,4 +1,4 @@
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import { httpClient } from '../shared/api';

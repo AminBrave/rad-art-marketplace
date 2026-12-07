@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { Controller, useForm } from 'react-hook-form';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../shared/auth';
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 import { RouteLoading } from './RoutingPages';
 import { Button, Container, FormField, Heading, SelectField, Tabs, TabsList, TabsTrigger, Text, TextInput, TextLink } from '../shared/ui';
 

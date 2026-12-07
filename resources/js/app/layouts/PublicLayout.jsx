@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../shared/auth';
-import { useLanguage } from '../LanguageContext';
+import { useLanguage } from '../../shared/i18n';
 import { Dialog } from '../../shared/ui';
 import { PublicBottomNavigation } from './BottomNavigation';
 import { SidebarNavigation } from './SidebarNavigation';
