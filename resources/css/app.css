@@ -176,6 +176,13 @@
     --rd-workspace-bleed-offset: 0px;
 }
 
+/* Adjacent surface bands share one divider instead of stacking two one-pixel rules. */
+.rd-band--paper + .rd-band,
+.rd-band--muted + .rd-band,
+.rd-band--hero + .rd-band {
+    border-block-start: 0;
+}
+
 /* Each shared section owns its horizontal gutter; full-bleed sections opt out. */
 .rd-container:not(.rd-container--full) {
     padding-inline: var(--rd-page-gutter);
@@ -305,6 +312,26 @@ picture,
 video {
     max-width: 100%;
     height: auto;
+}
+
+/* Brand marks need an explicit rendered height: the global media rule above
+   otherwise lets intrinsic asset dimensions expand the sticky site header. */
+.rd-brand-logo {
+    display: block;
+    width: auto;
+    height: 3rem;
+    max-width: 10rem;
+    object-fit: contain;
+}
+
+.rd-brand-logo--footer {
+    height: 3.5rem;
+    max-width: 14rem;
+}
+
+.rd-brand-logo--sidebar {
+    height: 3rem;
+    max-width: 12rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -79,8 +79,12 @@ export default function HomePage() {
     const artists = artistsQuery.data ?? [];
     const collections = collectionsQuery.data ?? [];
     const featured = featuredQuery.data ?? [];
-    const loading = artworksQuery.isPending || categoriesQuery.isPending || artistsQuery.isPending || (artworksQuery.isFetching && !artworksQuery.data);
-    const failed = artworksQuery.isError && !artworksQuery.data && !loading && !artworksQuery.isFetching;
+    // Keep each section's loading state local: a slow secondary request must not
+    // replace already-loaded artwork or artist content with unrelated skeletons.
+    const artworksLoading = artworksQuery.isPending || (artworksQuery.isFetching && !artworksQuery.data);
+    const categoriesLoading = categoriesQuery.isPending;
+    const artistsLoading = artistsQuery.isPending;
+    const failed = artworksQuery.isError && !artworksQuery.data && !artworksLoading;
     const [hero, ...recent] = artworks;
 
     return (
@@ -119,7 +123,7 @@ export default function HomePage() {
                 <SectionHeader id="recent-works-title" title={t('تازه در گالری')} description={t('آثاری که به‌تازگی برای نمایش عمومی تأیید شده‌اند.')}
                     actions={<TextLink to="/artworks">{t('دیدن همه آثار')}<ForwardIcon size={16} /></TextLink>} />
                 {failed ? <ErrorState className="mt-8" title={t('دریافت محتوای گالری ممکن نشد')} description={t('برای دریافت دوباره تلاش کنید.')} onRetry={() => artworksQuery.refetch()} />
-                    : loading ? <div className={gridClass}>{range(6).map((i) => <ArtworkCardSkeleton key={i} />)}</div>
+                    : artworksLoading ? <div className={gridClass}>{range(6).map((i) => <ArtworkCardSkeleton key={i} />)}</div>
                     : recent.length ? <div className={gridClass}>{recent.map((item) => <ArtworkCard key={item.id} artwork={item} />)}</div>
                     : <EmptyState className="mt-8" title={t('هنوز اثر دیگری برای نمایش نیست')} description={t('آثار تازه پس از تأیید در این بخش قرار می‌گیرند.')} />}
             </Band>
@@ -127,7 +131,7 @@ export default function HomePage() {
             <Band tone="paper" aria-labelledby="categories-title">
                 <SectionHeader id="categories-title" title={t('از کجا شروع کنیم؟')} description={t('دسته‌بندی‌های فعال گالری را مرور کنید و به جهان هر شاخه هنری وارد شوید.')} />
                 <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    {loading ? range(4).map((i) => <Skeleton key={i} height={null} className="h-32 w-full" />)
+                    {categoriesLoading ? range(4).map((i) => <Skeleton key={i} height={null} className="h-32 w-full" />)
                         : categories.length ? categories.slice(0, 8).map((c) => <LinkTile key={c.id} to={`/artworks?category=${encodeURIComponent(c.slug)}`} title={localizedValue(c, 'name', locale)} />)
                         : <Text size="sm" color="muted">{t('دسته‌بندی فعالی برای نمایش وجود ندارد.')}</Text>}
                 </div>
@@ -136,7 +140,7 @@ export default function HomePage() {
             <Band aria-labelledby="artists-title">
                 <SectionHeader id="artists-title" title={t('هنرمندان، فراتر از آثار')} description={t('با هنرمندانی آشنا شوید که پروفایل عمومی خود را در راد آرت منتشر کرده‌اند.')}
                     actions={<TextLink to="/artists">{t('دیدن همه هنرمندان')}<ForwardIcon size={16} /></TextLink>} />
-                {loading ? <div className="mt-8 grid gap-4 sm:grid-cols-3">{range(3).map((i) => <ArtistCardSkeleton key={i} />)}</div>
+                {artistsLoading ? <div className="mt-8 grid gap-4 sm:grid-cols-3">{range(3).map((i) => <ArtistCardSkeleton key={i} />)}</div>
                     : artists.length ? <div className="mt-8 grid gap-4 sm:grid-cols-3">{artists.map((a) => <ArtistCard key={a.id} artist={a} />)}</div>
                     : <Text size="sm" color="muted" className="mt-6">{t('هنرمندان دارای پروفایل عمومی در این بخش معرفی می‌شوند.')}</Text>}
                 {artists[0] && <ArtistSpotlight artist={artists[0]} locale={locale} />}
