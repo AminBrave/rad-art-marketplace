@@ -13,7 +13,6 @@ export function ArtistDashboardHome() {
     return (
         <div className="w-full space-y-6">
             <PageHeader
-                eyebrow={t('فضای هنرمند')}
                 title={<>{t('خوش آمدید، ')}{user.name}</>}
                 description={t('پروفایل و آثار ارسالی خود را مدیریت کنید و از بخش پیام‌های مستقیم با خریداران در ارتباط باشید.')}
             />
@@ -92,11 +91,11 @@ export function WorkspaceSettingsPage() {
 
     return (
         <section className="min-w-0 mx-auto w-full max-w-content space-y-8">
-            <PageHeader eyebrow={t('حساب کاربری')} title={t('تنظیمات')} description={t('ترجیحات نمایش و اعلان‌های فضای کاربری را از یک بخش مدیریت کنید.')} />
+            <PageHeader title={t('تنظیمات')} description={t('ترجیحات نمایش و اعلان‌های فضای کاربری را از یک بخش مدیریت کنید.')} />
 
             <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_16rem]" aria-labelledby="appearance-settings-title">
                 <div className="min-w-0 border border-divider-group bg-paper p-5 sm:p-6">
-                    <SectionHeader id="appearance-settings-title" eyebrow={t('نمایش')} title={t('پوسته محیط کاربری')} description={t('ظاهر راد آرت را با نور محیط یا ترجیح خود هماهنگ کنید.')} />
+                    <SectionHeader id="appearance-settings-title" title={t('پوسته محیط کاربری')} description={t('ظاهر راد آرت را با نور محیط یا ترجیح خود هماهنگ کنید.')} />
                 </div>
                 <div className="flex flex-col justify-center gap-3 border border-divider-group bg-surface-muted p-5">
                     <div>
@@ -111,7 +110,6 @@ export function WorkspaceSettingsPage() {
                 <section className="space-y-4" aria-labelledby="notification-settings-title">
                     <SectionHeader
                         id="notification-settings-title"
-                        eyebrow={t('اعلان‌ها')}
                         title={t('اعلان‌های درون‌برنامه‌ای')}
                         description={t('رویدادهایی را که می‌خواهید در صندوق اعلان‌ها ببینید انتخاب کنید.')}
                         actions={<span className="text-[11px] font-semibold text-muted">{updatePreference.isPending ? 'در حال ذخیره…' : t('ذخیره خودکار')}</span>}
