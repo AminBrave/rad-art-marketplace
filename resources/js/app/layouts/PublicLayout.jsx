@@ -121,7 +121,8 @@ export function PublicLayout() {
             </header>
 
             <main id="main-content" className="rd-page-frame">
-                {breadcrumbItems.length > 0 && <div className="mx-auto max-w-content px-page-gutter pt-5 sm:pt-7"><Breadcrumbs items={breadcrumbItems} /></div>}\n                <Outlet />
+                {breadcrumbItems.length > 0 && <div className="mx-auto max-w-content px-page-gutter pt-5 sm:pt-7"><Breadcrumbs items={breadcrumbItems} /></div>}
+                <Outlet />
             </main>
 
             <footer className="border-t border-border bg-surface-muted">
