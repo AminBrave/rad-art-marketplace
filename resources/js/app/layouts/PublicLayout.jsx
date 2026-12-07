@@ -23,7 +23,7 @@ export function PublicLayout({ children, outletContext }) {
             const { data } = await axios.get('/api/v1/artist-profile/me', { signal });
             return data.data ?? null;
         },
-        enabled: user?.role === 'artist' && !outletContext?.profile && Boolean(user?.id),
+        enabled: user?.role === 'artist' && !outletContext && Boolean(user?.id),
         staleTime: 60_000,
     });
     const profileSlug = outletContext?.profile?.slug ?? artistProfileQuery.data?.slug;
@@ -46,6 +46,7 @@ export function PublicLayout({ children, outletContext }) {
     });
     const unreadConversationCount = unreadInboxQuery.data ?? 0;
     const isMessagingRoute = pathname.endsWith('/messages');
+    const isWorkspaceRoute = /^\/(dashboard|admin)(\/|$)/.test(pathname);
     const breadcrumbItems = (() => {
         const path = pathname.replace(/\/$/, '') || '/';
         const routes = [
@@ -139,11 +140,13 @@ export function PublicLayout({ children, outletContext }) {
                 {logoutError && <p role="alert" className="mx-auto max-w-content px-page-gutter pb-3 text-xs text-danger">{t(logoutError)}</p>}
             </header>
 
-            <main id="main-content" className={isMessagingRoute ? "rd-page-frame flex min-h-0 flex-1 flex-col overflow-hidden" : "rd-page-frame"}>
+            <main id="main-content" className={isMessagingRoute ? "rd-page-frame flex min-h-0 flex-1 flex-col overflow-hidden" : isWorkspaceRoute ? "rd-page-frame rd-workspace-main" : "rd-page-frame"}>
                 <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
                     {children ?? (isMessagingRoute
                         ? <div className="mx-auto flex h-full w-full max-w-content min-w-0 flex-1 px-page-gutter py-3 sm:py-4 lg:py-6"><Outlet context={outletContext} /></div>
-                        : <Outlet context={outletContext} />)}
+                        : isWorkspaceRoute
+                            ? <div className="rd-workspace-content mx-auto w-full max-w-content px-page-gutter py-5 pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)] sm:py-8 sm:pb-[calc(var(--workspace-bottom-nav-height)+2rem)]">{children ?? <Outlet context={outletContext} />}</div>
+                            : <Outlet context={outletContext} />)}
                 </PublicBreadcrumbContext.Provider>
             </main>
 
