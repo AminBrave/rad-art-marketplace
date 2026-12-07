@@ -13,7 +13,7 @@ export function PublicBreadcrumbs() {
     return items.length ? <Breadcrumbs items={items} className="col-span-full mb-4 border-b border-[color:var(--rd-hero-line)] pb-3" /> : null;
 }
 
-export function PageHeader({ eyebrow, title, description, actions, level = 1 }) {
+export function PageHeader({ title, description, actions, level = 1 }) {
     const Heading = level === 2 ? 'h2' : 'h1';
     const breadcrumbs = useContext(PublicBreadcrumbContext);
     return (
@@ -24,7 +24,6 @@ export function PageHeader({ eyebrow, title, description, actions, level = 1 }) 
                 {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} className="mb-5 border-b border-[color:var(--rd-hero-line)] pb-3" />}
                 <header className="relative isolate flex min-w-0 items-end justify-between gap-6 max-sm:items-stretch max-sm:flex-col max-sm:gap-4">
                     <div className="relative z-10 min-w-0 max-w-[58rem]">
-                        {eyebrow && <p className="inline-flex items-center gap-3 text-[10px] font-extrabold leading-none tracking-[.16em] text-[color:var(--rd-hero-accent)]"><span aria-hidden="true" className="h-px w-8 bg-[color:var(--rd-hero-accent)]" />{eyebrow}</p>}
                         <Heading className="mt-3 max-w-4xl text-[clamp(1.8rem,3.8vw,3.15rem)] font-black leading-[1.16] tracking-[-.055em] text-[color:var(--rd-hero-foreground)]">{title}</Heading>
                         {description && <p className="mt-3 max-w-2xl whitespace-pre-line text-sm leading-7 text-[color:var(--rd-hero-muted)] sm:text-[.95rem] sm:leading-8">{description}</p>}
                     </div>
@@ -49,8 +48,8 @@ export function SectionHeader({ id, eyebrow, title, description, actions, classN
     );
 }
 
-export function WorkspaceHero({ eyebrow, title, description, actions }) {
-    return <PageHeader eyebrow={eyebrow} title={title} description={description} actions={actions} />;
+export function WorkspaceHero({ title, description, actions }) {
+    return <PageHeader title={title} description={description} actions={actions} />;
 }
 
 export function DashboardMetricCard({ as, label, value, detail, to, eyebrow, className = '' }) {
