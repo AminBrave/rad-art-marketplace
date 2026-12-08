@@ -6,7 +6,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useLanguage } from '../LanguageContext';
 import {
-    Button, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger, BrandLogo,
+    Button, Container, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger, BrandLogo,
 } from '../../shared/ui';
 import {
     LanguageControl, NotificationBell, PublicBottomNavigation, SidebarNavigation, ThemeControl,
@@ -80,7 +80,7 @@ export function PublicLayout() {
                 {t("رفتن به محتوای اصلی")}
             </a>
             <header data-site-header className="sticky top-0 z-40 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-canvas)_96%,transparent)] backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-canvas)_90%,transparent)]">
-                <div className="mx-auto flex min-h-[var(--header-height)] max-w-content items-center justify-between gap-2 px-page-gutter sm:gap-5">
+                <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5">
                     <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo /></Link>
 
                     <div className="flex shrink-0 items-center">
@@ -91,7 +91,7 @@ export function PublicLayout() {
                             </Button>
                         </DialogTrigger>
                     </div>
-                </div>
+                </Container>
 
                 <DialogContent placement="drawer" className="flex min-h-0 flex-col px-4 py-5">
                     <div className="mb-5 flex shrink-0 items-center justify-between border-b border-border pb-4">
@@ -118,7 +118,7 @@ export function PublicLayout() {
                         locale={locale}
                     />
                 </DialogContent>
-                {logoutError && <p role="alert" className="mx-auto max-w-content px-page-gutter pb-3 text-xs text-danger">{t(logoutError)}</p>}
+                {logoutError && <Container width="wide" className="pb-3"><p role="alert" className="text-xs text-danger">{t(logoutError)}</p></Container>}
             </header>
 
             <main id="main-content" className="rd-page-frame">
@@ -128,7 +128,7 @@ export function PublicLayout() {
             </main>
 
             <footer className="border-t border-border bg-surface-muted">
-                <div className="mx-auto max-w-content px-page-gutter pb-10 pt-14 sm:pb-14 sm:pt-20">
+                <Container width="wide" className="pb-10 pt-14 sm:pb-14 sm:pt-20">
                     <div className="grid gap-10 border-b border-divider-section pb-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-16 lg:pb-14">
                         <div className="max-w-md">
                             <Link to="/" className="inline-flex text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo size="footer" /></Link>
@@ -160,7 +160,7 @@ export function PublicLayout() {
                         <p>{t('راد آرت — گالری هنر مستقل معاصر')}</p>
                         <p className="font-latin tracking-wide">RAD ART · DISCOVER INDEPENDENT ART</p>
                     </div>
-                </div>
+                </Container>
             </footer>
             <PublicBottomNavigation user={user} unreadConversationCount={unreadConversationCount} />
         </div>

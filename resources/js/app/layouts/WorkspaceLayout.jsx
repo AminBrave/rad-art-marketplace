@@ -6,7 +6,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useLanguage } from '../LanguageContext';
 import {
-    Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle,
+    Button, Container, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle,
     DialogTrigger, BrandLogo,
 } from '../../shared/ui';
 import {
@@ -93,7 +93,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
         <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <div data-experience={user?.role ?? 'workspace'} className={isMessagingRoute ? "flex h-dvh flex-col overflow-hidden bg-canvas text-ink" : "min-h-screen bg-canvas text-ink"}>
             <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-canvas)_96%,transparent)] backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-canvas)_90%,transparent)]">
-                <div className="mx-auto flex min-h-[var(--header-height)] max-w-content items-center justify-between gap-2 px-page-gutter sm:gap-5">
+                <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5">
                     <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo /></Link>
 
                     <div className="flex shrink-0 items-center">
@@ -104,8 +104,8 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                             </Button>
                         </DialogTrigger>
                     </div>
-                </div>
-                {logoutError && <p role="alert" className="mx-auto max-w-content px-page-gutter pb-3 text-xs text-danger">{logoutError}</p>}
+                </Container>
+                {logoutError && <Container width="wide" className="pb-3"><p role="alert" className="text-xs text-danger">{logoutError}</p></Container>}
             </header>
 
             <DialogContent

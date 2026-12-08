@@ -9,7 +9,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useTheme } from '../useTheme';
 import { useLanguage } from '../LanguageContext';
 import {
-    Badge, Button, Dialog, DialogClose, DialogContent, DialogDescription,
+    Badge, Button, Container, Dialog, DialogClose, DialogContent, DialogDescription,
     DialogTitle, DialogTrigger, BrandLogo,
 } from '../../shared/ui';
 import { NotificationListSkeleton } from '../../features/messaging';
@@ -331,7 +331,7 @@ export function PublicBottomNavigation({ user, unreadConversationCount = 0 }) {
     ];
     return (
         <div data-testid="public-bottom-navigation" className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-[color:color-mix(in_srgb,var(--color-paper)_94%,transparent)] pb-[env(safe-area-inset-bottom)] backdrop-blur shadow-raised">
-            <nav aria-label={t('ناوبری بخش‌های عمومی')} data-nav-priority="primary" className="mx-auto grid h-[var(--workspace-bottom-nav-primary-height)] w-full grid-flow-col auto-cols-fr gap-0 px-1 lg:h-16 lg:w-fit lg:grid-flow-col lg:auto-cols-[7rem]">
+            <Container width="wide" className="py-0"><nav aria-label={t('ناوبری بخش‌های عمومی')} data-nav-priority="primary" className="mx-auto grid h-[var(--workspace-bottom-nav-primary-height)] w-full grid-flow-col auto-cols-fr gap-0 px-1 lg:h-16 lg:w-fit lg:grid-flow-col lg:auto-cols-[7rem]">
                 {items.map(({ to, label, Icon, end }) => {
                     const isMessagesLink = to.endsWith('/messages');
                     const localizedUnreadCount = unreadConversationCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US');
@@ -351,7 +351,7 @@ export function PublicBottomNavigation({ user, unreadConversationCount = 0 }) {
                         </NavLink>
                     );
                 })}
-            </nav>
+            </nav></Container>
         </div>
     );
 }
@@ -363,7 +363,7 @@ export function AuthenticatedBottomNavigation({ mobileLinks, unreadConversationC
             data-testid="authenticated-bottom-navigation"
             className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-[color:color-mix(in_srgb,var(--color-paper)_92%,transparent)] pb-[env(safe-area-inset-bottom)] shadow-raised backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-paper)_86%,transparent)]"
         >
-            <nav aria-label={t("بخش‌های اصلی حساب کاربری")} data-nav-priority="primary" className="mx-auto grid h-[var(--workspace-bottom-nav-primary-height)] w-full grid-flow-col auto-cols-fr gap-0 px-1 lg:h-16 lg:w-fit lg:grid-flow-col lg:auto-cols-[7rem]">
+            <Container width="wide" className="py-0"><nav aria-label={t("بخش‌های اصلی حساب کاربری")} data-nav-priority="primary" className="mx-auto grid h-[var(--workspace-bottom-nav-primary-height)] w-full grid-flow-col auto-cols-fr gap-0 px-1 lg:h-16 lg:w-fit lg:grid-flow-col lg:auto-cols-[7rem]">
                 {mobileLinks.map((item) => {
                     const Icon = item.to.startsWith('/artists/') ? UserRound : workspaceNavigationIcons[item.to] ?? LayoutDashboard;
                     const accessibleLabel = t(item.label);
@@ -395,7 +395,7 @@ export function AuthenticatedBottomNavigation({ mobileLinks, unreadConversationC
                         </NavLink>
                     );
                 })}
-            </nav>
+            </nav></Container>
         </div>
     );
 }
