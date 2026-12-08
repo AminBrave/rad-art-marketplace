@@ -68,6 +68,7 @@ Feature consumers should use each feature's public `index.js` entry point. Cross
 
 - `resources/css/tokens.css` is the canonical primitive, semantic and component token source.
 - `resources/css/app.css` imports tokens and owns global/base/application styles.
+- `--rd-container-gutter` is the shared responsive inline gutter; `--rd-section-space-block` is the shared page-section block rhythm. `Container` owns width/gutters, while `Section` and `Container as="section"` opt into section rhythm. `PageHeader` owns hero spacing.
 - `tailwind.config.js` maps utilities to canonical tokens; it must not become a competing token source.
 - Artwork media uses the 3:4 artwork ratio and `object-contain` where the complete artwork should remain visible. Cropping is role-specific (for example, avatars).
 
