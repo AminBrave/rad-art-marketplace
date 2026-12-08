@@ -54,7 +54,7 @@ export function AdminMessageReportsPage() {
             setActionError(t(e.response?.data?.message ?? "ثبت تصمیم انجام نشد."));
         }
     };
-    return <div className="w-full space-y-6">
+    return <div className="w-full">
         <PageHeader title={t("گزارش‌های پیام")} description={t("گزارش‌ها را با توجه به زمینه گفتگو بررسی کنید. حذف پیام یک اقدام برگشت‌ناپذیر در این پنل است و پیش از اجرا تأیید جداگانه می‌خواهد.")} actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("به‌روزرسانی")}</Button>} />
         <Container as="section" width="wide" className="space-y-6">
         <div className="grid gap-3 sm:grid-cols-2">
