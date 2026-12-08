@@ -57,7 +57,6 @@ export default function ArtistDirectoryPage() {
             <Container as="section" width="wide" className="mt-10" aria-labelledby="artist-directory-heading">
                 <SectionHeader
                     id="artist-directory-heading"
-                    eyebrow={t("جامعه هنرمندان")}
                     title={query ? t('نتایج جست‌وجو') : t('چهره‌های خلاق')}
                     actions={<p className="text-xs text-muted" aria-live="polite">{loading ? t('در حال دریافت هنرمندان…') : meta.total.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('هنرمند')}{artistsQuery.isFetching && !loading ? ' · ' + t('به‌روزرسانی…') : ''}</p>}
                 />

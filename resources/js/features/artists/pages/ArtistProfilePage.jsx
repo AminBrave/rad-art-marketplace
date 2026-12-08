@@ -135,7 +135,6 @@ export default function ArtistProfilePage() {
                     <section className="mt-12 min-w-0 max-w-full" aria-labelledby="artist-portfolio-heading">
                         <SectionHeader
                             id="artist-portfolio-heading"
-                            eyebrow={t("منتخب آثار")}
                             title={t("آثار تأییدشده")}
                             description={t("نگاهی به آثار عمومی و تازه‌ترین تجربه‌های هنری این هنرمند.")}
                             actions={<span className="text-xs font-semibold tabular-nums text-muted">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('اثر')}</span>}

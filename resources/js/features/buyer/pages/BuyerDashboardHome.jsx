@@ -7,7 +7,6 @@ export function BuyerDashboardHome() {
     return (
         <div className="w-full space-y-7">
             <PageHeader
-                eyebrow={t("فضای اختصاصی خریدار")}
                 title={t("هنر مورد علاقه‌تان را کشف کنید و گفت‌وگو را ادامه دهید.")}
                 description={t("از میان آثار و هنرمندان مستقل جست‌وجو کنید و گفت‌وگوهای مستقیم خود را با هنرمندان در یک فضای منظم دنبال کنید.")}
                 actions={<>
@@ -27,7 +26,7 @@ export function BuyerDashboardHome() {
             </section>
 
             <section className="border-t border-border pt-6">
-                <SectionHeader eyebrow={t("شروع یک تجربه تازه")} title={t("از کجا شروع کنید؟")} actions={<Link to="/artworks" className="text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("رفتن به گالری")}</Link>} />
+                <SectionHeader title={t("از کجا شروع کنید؟")} actions={<Link to="/artworks" className="text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("رفتن به گالری")}</Link>} />
                 <ol className="mt-6 grid gap-6 md:grid-cols-3 md:gap-7">
                     <li className="border-t border-ink pt-4"><span className="text-xs font-extrabold tracking-[.12em] text-terracotta-strong">{t("۰۱ / کشف")}</span><h3 className="mt-3 font-bold">{t("آثار و سبک‌ها را ببینید")}</h3><p className="mt-2 text-sm leading-7 text-muted">{t("در گالری جست‌وجو کنید و جزئیات هر اثر را بخوانید.")}</p></li>
                     <li className="border-t border-ink pt-4"><span className="text-xs font-extrabold tracking-[.12em] text-terracotta-strong">{t("۰۲ / ارتباط")}</span><h3 className="mt-3 font-bold">{t("به هنرمند پیام بدهید")}</h3><p className="mt-2 text-sm leading-7 text-muted">{t("از صفحه اثر یا پروفایل عمومی هنرمند، گفت‌وگوی مستقیم را آغاز کنید.")}</p></li>

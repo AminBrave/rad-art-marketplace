@@ -166,7 +166,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 
     return <section className="min-w-0 mx-auto w-full max-w-content space-y-7">
         <PageHeader
-            eyebrow={t("گالری شخصی")}
             title={t("مدیریت آثار")}
             description={t("آثار جدید و ویرایش‌شده پس از ثبت دوباره برای بررسی مدیر ارسال می‌شوند. فقط آثار تأییدشده در گالری عمومی نمایش داده می‌شوند.")}
         />
