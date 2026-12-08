@@ -414,7 +414,7 @@ export default function ArtworkCatalogue() {
     };
 
     return (
-        <div className="w-full min-w-0 min-h-[65vh] ">
+        <div className="w-full min-w-0 min-h-[65vh]">
             <Container width="wide">
                 <PageHeader
                     eyebrow={t('آرشیو عمومی راد آرت')}
