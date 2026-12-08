@@ -69,7 +69,7 @@ export function AdminArtworkCommentReportsPage() {
         }
     };
 
-    return <div className="w-full space-y-6">
+    return <div className="w-full">
         <PageHeader
             title={t("گزارش دیدگاه‌های آثار")}
             description={t("گزارش‌ها را با توجه به متن دیدگاه و زمینه اثر بررسی کنید. حذف دیدگاه پس از تأیید نهایی انجام می‌شود و سابقه رسیدگی ثبت خواهد شد.")}
