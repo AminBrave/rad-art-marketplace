@@ -102,7 +102,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
 
     if (pathname === '/dashboard/artist/profile') {
         return (
-            <Container as="div" width="wide" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={t(label)}>
+            <Container as="div" width="full" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={t(label)}>
                 <span className="sr-only">{t(label)}</span>
                 <div className="mb-8 grid gap-3 border-b border-ink pb-6"><Skeleton className="h-3 w-28 rounded-sm" /><Skeleton className="h-9 w-2/3 max-w-sm rounded-sm" /><Skeleton className="h-4 w-full max-w-xl rounded-sm" /></div>
                 <section className="grid gap-4 sm:grid-cols-2">
@@ -145,7 +145,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
     }
 
     return (
-        <Container as="div" width="wide" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
+        <Container as="div" width="full" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
             <span className="sr-only">{label}</span>
             <div className="mb-8 flex items-center justify-between gap-5 border-b border-border pb-6">
                 <div className="grid min-w-0 flex-1 gap-3">
