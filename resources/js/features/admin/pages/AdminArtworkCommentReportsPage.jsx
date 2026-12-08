@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../../shared/auth';
-import { Badge, Button, EmptyState, ErrorState, FormField, Pagination, SuccessState, TextareaField, PageHeader } from '../../../shared/ui';
+import { Badge, Button, EmptyState, ErrorState, FormField, Pagination, SuccessState, TextareaField, PageHeader, Container } from '../../../shared/ui';
 import { MessageReportsSkeleton } from '../components/skeletons';
 import { localizedValue } from '../../../utils/localizedContent';
 import { api, dateLabel } from '../model/adminUtils';
@@ -69,12 +69,13 @@ export function AdminArtworkCommentReportsPage() {
         }
     };
 
-    return <section className="min-w-0 mx-auto w-full max-w-content space-y-6">
+    return <div className="w-full space-y-6">
         <PageHeader
             title={t("گزارش دیدگاه‌های آثار")}
             description={t("گزارش‌ها را با توجه به متن دیدگاه و زمینه اثر بررسی کنید. حذف دیدگاه پس از تأیید نهایی انجام می‌شود و سابقه رسیدگی ثبت خواهد شد.")}
             actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("به‌روزرسانی")}</Button>}
         />
+        <Container width="wide" className="space-y-6">
         <div className="grid gap-3 sm:grid-cols-2">
             <div className="border border-border bg-paper p-4">
                 <p className="text-xs text-muted">{t("گزارش‌های این صفحه")}</p>
@@ -143,5 +144,6 @@ export function AdminArtworkCommentReportsPage() {
                 disabled={loading || busyId !== null}
             />
         </>}
-    </section>;
+        </Container>
+    </div>;
 }

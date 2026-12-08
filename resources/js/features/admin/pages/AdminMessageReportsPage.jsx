@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../../shared/auth';
-import { Badge, Button, EmptyState, ErrorState, FormField, Pagination, SuccessState, TextareaField, PageHeader } from '../../../shared/ui';
+import { Badge, Button, EmptyState, ErrorState, FormField, Pagination, SuccessState, TextareaField, PageHeader, Container } from '../../../shared/ui';
 import { MessageReportsSkeleton } from '../components/skeletons';
 import { api, dateLabel } from '../model/adminUtils';
 
@@ -54,8 +54,9 @@ export function AdminMessageReportsPage() {
             setActionError(t(e.response?.data?.message ?? "ثبت تصمیم انجام نشد."));
         }
     };
-    return <section className="min-w-0 mx-auto w-full max-w-content space-y-6">
+    return <div className="w-full space-y-6">
         <PageHeader title={t("گزارش‌های پیام")} description={t("گزارش‌ها را با توجه به زمینه گفتگو بررسی کنید. حذف پیام یک اقدام برگشت‌ناپذیر در این پنل است و پیش از اجرا تأیید جداگانه می‌خواهد.")} actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("به‌روزرسانی")}</Button>} />
+        <Container width="wide" className="space-y-6">
         <div className="grid gap-3 sm:grid-cols-2">
             <div className="border-y border-border bg-transparent py-4"><p className="text-xs text-muted">{t("گزارش‌های این صفحه")}</p><p className="mt-2 text-2xl font-black tabular-nums">{result?.data?.length?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</p></div>
             <div className="border border-border bg-paper p-4"><p className="text-xs text-muted">{t("کل گزارش‌ها")}</p><p className="mt-2 text-2xl font-black tabular-nums">{result?.total?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</p></div>
@@ -91,5 +92,6 @@ export function AdminMessageReportsPage() {
             })}</div>
             <Pagination currentPage={result.current_page ?? page} lastPage={result.last_page ?? 1} onPageChange={(next) => { setConfirmRemovalId(null); setParams(next > 1 ? { page: String(next) } : {}); }} disabled={loading || busyId !== null} />
         </>}
-    </section>;
+        </Container>
+    </div>;
 }

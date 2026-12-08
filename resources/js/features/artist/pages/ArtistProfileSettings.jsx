@@ -4,7 +4,7 @@ import axios from '../../../shared/api/httpClient';
 import { useMutation } from '@tanstack/react-query';
 import { Link, useOutletContext } from 'react-router-dom';
 import { WorkspaceIdentitySkeleton } from '../components/skeletons';
-import { Button, Checkbox, FileInput, FormField, MediaImage, PageHeader, TextInput, TextareaField } from '../../../shared/ui';
+import { Button, Checkbox, FileInput, FormField, MediaImage, PageHeader, TextInput, TextareaField, Container } from '../../../shared/ui';
 
 const emptyProfile = { display_name: '', display_name_en: '', bio: '', bio_en: '', city: '', city_en: '', website_url: '', instagram_handle: '', is_public: true };
 
@@ -79,11 +79,12 @@ export function ArtistProfileSettings() {
     if (profileLoading) return <WorkspaceIdentitySkeleton />;
 
     return (
-        <section className="min-w-0 mx-auto w-full max-w-content space-y-6">
+        <div className="w-full space-y-6">
             <PageHeader
                 title={t("پروفایل هنرمند")}
                 description={t("اطلاعات معرفی و وضعیت نمایش عمومی پروفایل خود را مدیریت کنید.")}
             />
+            <Container width="wide" className="space-y-6">
             {profileError && <p role="alert" className="mt-4 text-sm text-warning">{t(profileError)}</p>}
             <form onSubmit={save} encType="multipart/form-data" className="mt-6 grid gap-5 border-y border-border py-6 sm:grid-cols-2">
                 <div className="sm:col-span-2 flex flex-wrap items-center gap-5 border-b border-divider-group pb-5">
@@ -107,6 +108,7 @@ export function ArtistProfileSettings() {
                 </div>
             </form>
             {message && <p role="status" className="mt-4 text-sm text-muted">{t(message)}</p>}
-        </section>
+            </Container>
+        </div>
     );
 }

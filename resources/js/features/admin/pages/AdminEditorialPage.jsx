@@ -3,7 +3,7 @@ import { useLanguage } from '../../../shared/i18n';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { useAuth } from '../../../shared/auth';
-import { EmptyState, ErrorState, Button, FormField, TextInput, TextareaField, SuccessState, Checkbox, AlertDialog, AlertDialogTrigger, AlertDialogCancel, AlertDialogAction, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, PageHeader, SectionHeader } from '../../../shared/ui';
+import { EmptyState, ErrorState, Button, FormField, TextInput, TextareaField, SuccessState, Checkbox, AlertDialog, AlertDialogTrigger, AlertDialogCancel, AlertDialogAction, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, PageHeader, SectionHeader, Container } from '../../../shared/ui';
 import { AdminEditorialSkeleton } from '../components/skeletons';
 import { localizedValue } from '../../../utils/localizedContent';
 
@@ -118,8 +118,9 @@ export function AdminEditorialPage() {
             setMessage(t(data.message)); await refreshEditorialQueries();
         } catch (e) { setActionError(t(e.response?.data?.message || 'ذخیره انتخاب هنرمندان انجام نشد.')); }
     };
-    return <section className="min-w-0 mx-auto w-full max-w-content space-y-8">
+    return <div className="w-full space-y-8">
         <PageHeader title={t("مجموعه‌ها و هنرمندان منتخب")} description={t("فقط آثار تأییدشده و پروفایل‌های عمومی در خروجی عمومی نمایش داده می‌شوند. تغییرات انتشار ثبت رویداد می‌شوند.")} />
+        <Container width="wide" className="space-y-8">
         {message && <SuccessState title={message} />}{error && <ErrorState title={t("عملیات انجام نشد")} description={t(error)} onRetry={load} />}
         {loading ? <AdminEditorialSkeleton /> : <>
             <section className="space-y-5 border-y border-border bg-transparent py-6 sm:py-8">
@@ -193,5 +194,6 @@ export function AdminEditorialPage() {
                 <Button onClick={saveFeatured} loading={busy}>{t('ذخیره هنرمندان منتخب')}</Button>
             </section>
         </>}
-    </section>;
+        </Container>
+    </div>;
 }
