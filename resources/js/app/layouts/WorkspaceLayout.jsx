@@ -144,8 +144,8 @@ export function WorkspaceLayout({ title, links, outletContext }) {
             </DialogContent>
 
             <div className={isMessagingRoute
-                ? 'flex h-[calc(100dvh-4.5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] w-full min-w-0'
-                : 'w-full min-w-0 pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)] sm:pb-[calc(var(--workspace-bottom-nav-height)+2rem)]'}>
+                ? 'flex h-[calc(100dvh-4.5rem-var(--rd-bottom-nav-height)-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-5rem-var(--rd-bottom-nav-height)-env(safe-area-inset-bottom))] w-full min-w-0'
+                : 'w-full min-w-0 pb-[var(--rd-bottom-nav-clearance)]'}>
                 <main className={isMessagingRoute ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : 'rd-workspace-main min-w-0 w-full'}>
                     {isMessagingRoute
                         ? <Outlet context={outletContext} />

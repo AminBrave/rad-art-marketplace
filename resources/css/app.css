@@ -4,6 +4,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Shared clearance for fixed bottom navigation, including device safe areas. */
+:root {
+    --rd-bottom-nav-height: var(--rd-workspace-nav-height);
+    --rd-bottom-nav-clearance: calc(var(--rd-bottom-nav-height) + env(safe-area-inset-bottom) + var(--rd-space-4));
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --rd-bottom-nav-height: 4rem;
+    }
+}
+
 /* Shared editorial hero surface adapts through the semantic theme tokens above. */
 @layer components {
     .rd-hero-surface {
