@@ -21,8 +21,8 @@ export function BrandLogo({ className = '', size = 'default' }) {
                 src="/rademan-logo-light.png"
                 alt={name}
                 lang={locale}
-                width="208"
-                height="64"
+                width="256"
+                height="256"
                 decoding="async"
                 fetchPriority="high"
                 className={`brand-logo-light ${imageClassName}`}
@@ -31,8 +31,8 @@ export function BrandLogo({ className = '', size = 'default' }) {
                 src="/rademan-logo-dark.png"
                 alt={name}
                 lang={locale}
-                width="208"
-                height="64"
+                width="256"
+                height="256"
                 decoding="async"
                 fetchPriority="high"
                 className={`brand-logo-dark ${imageClassName}`}
