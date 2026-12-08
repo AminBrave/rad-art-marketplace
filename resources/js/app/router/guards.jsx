@@ -82,7 +82,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
     if (pathname === '/login' || pathname === '/register') {
         const registering = pathname === '/register';
         return (
-            <Container as="div" width="reading" className="py-12" role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی فرم حساب کاربری">
+            <Container as="div" width="reading" className="" role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی فرم حساب کاربری">
                 <section className="border-y border-ink bg-paper p-6 sm:p-9">
                     <Skeleton className="h-4 w-32 rounded-sm" />
                     <Skeleton className="mt-5 h-8 w-2/3 rounded-sm" />
@@ -271,7 +271,7 @@ export function UnauthorizedPage() {
     const { t } = useLanguage();
     const { user } = useAuth();
     return (
-        <Container as="div" width="reading" className="py-24 text-center">
+        <Container as="div" width="reading" className="text-center">
             <p className="text-sm font-bold text-terracotta-strong">۴۰۳</p>
             <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('دسترسی به این بخش مجاز نیست')}</h1>
             <p className="mt-4 leading-8 text-muted">{t('نقش این حساب اجازه ورود به این فضای کاربری را ندارد. مجوزهای واقعی همچنان در سمت سرور بررسی می‌شوند.')}</p>
@@ -283,7 +283,7 @@ export function UnauthorizedPage() {
 export function NotFoundPage() {
     const { t } = useLanguage();
     return (
-        <Container as="div" width="reading" className="py-20 text-center">
+        <Container as="div" width="reading" className="text-center">
             <p className="text-sm font-bold text-terracotta-strong">۴۰۴</p>
             <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('این صفحه پیدا نشد')}</h1>
             <p className="mt-4 leading-8 text-muted">{t('نشانی واردشده معتبر نیست یا صفحه جابه‌جا شده است.')}</p>
