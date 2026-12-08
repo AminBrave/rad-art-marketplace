@@ -420,9 +420,9 @@ export default function ArtworkCatalogue() {
                     title={t('گالری آثار')}
                     description={t('در میان آثار تأییدشده هنرمندان جست‌وجو کنید؛ بر اساس دسته، تکنیک و وضعیت اثر مسیر کشف خود را دقیق‌تر کنید.')}
                 />
-                <Container width="wide">
+                <Container as="section" width="wide">
 
-                <div className="mt-8 grid min-w-0 gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-9">
+                <div className="grid min-w-0 gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-9">
                     <div
                         className="relative hidden min-w-0 lg:sticky lg:block lg:self-start"
                         style={{
@@ -530,7 +530,7 @@ export default function ArtworkCatalogue() {
                         )}
 
                         {!loading && !error && artworks.length > 0 && (
-                            <div className="mt-10 flex min-h-16 flex-col items-center justify-center gap-3 border-t border-border pt-6" aria-live="polite">
+                            <div className="mt-8 flex min-h-16 flex-col items-center justify-center gap-3 border-t border-border pt-6" aria-live="polite">
                                 {artworksQuery.isFetchNextPageError && <p role="alert" className="text-sm text-danger">{t('دریافت آثار بیشتر انجام نشد.')}</p>}
                                 {artworksQuery.hasNextPage ? (
                                     <>
