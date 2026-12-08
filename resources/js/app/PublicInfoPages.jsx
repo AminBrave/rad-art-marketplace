@@ -12,7 +12,7 @@ export default function PublicInfoPage({ page }) {
                 title={t(content.title)}
                 description={t(content.intro)}
             />
-            <Container as="div" width="reading" className="pt-10 sm:pt-14">
+            <Container as="div" width="reading" >
                 <div className="divide-y divide-border border-y-2 border-ink">
                     {content.sections.map(([title, body], index) => (
                         <section key={title} className="grid gap-3 py-7 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-8 sm:py-9">
