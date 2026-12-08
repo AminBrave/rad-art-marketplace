@@ -33,7 +33,11 @@ const routeLabels = [
 export function getRouteBreadcrumbItems(pathname, t) {
     const path = pathname.replace(/\/$/, '') || '/';
     const match = routeLabels.find(([pattern]) => pattern.test(path));
-    const labels = match ? match[1] : ['این صفحه پیدا نشد'];
+    const labels = match ? match[1]
+        : path.startsWith('/dashboard/artist/') ? ['داشبورد هنرمند', 'این صفحه پیدا نشد']
+            : path.startsWith('/dashboard/buyer/') ? ['داشبورد خریدار', 'این صفحه پیدا نشد']
+                : path.startsWith('/admin/') ? ['داشبورد مدیریت', 'این صفحه پیدا نشد']
+                    : ['این صفحه پیدا نشد'];
 
     if (path === '/') return [{ label: t('خانه') }];
 
