@@ -39,7 +39,7 @@ export function CollectionDetailPage() {
     const item = collectionQuery.data ?? null;
 
     if (collectionQuery.isPending) return <CollectionDetailSkeleton />;
-    if (collectionQuery.isError || !item) return <Container as="div" width="wide" className=""><ErrorState title={t("این مجموعه در دسترس نیست")} description={t("ممکن است انتشار آن متوقف شده باشد یا نشانی تغییر کرده باشد.")} onRetry={() => collectionQuery.refetch()} /><Link className="mt-5 inline-block text-sm font-bold underline" to="/collections">{t("بازگشت به مجموعه‌ها")}</Link></Container>;
+    if (collectionQuery.isError || !item) return <Container as="div" width="wide" ><ErrorState title={t("این مجموعه در دسترس نیست")} description={t("ممکن است انتشار آن متوقف شده باشد یا نشانی تغییر کرده باشد.")} onRetry={() => collectionQuery.refetch()} /><Link className="mt-5 inline-block text-sm font-bold underline" to="/collections">{t("بازگشت به مجموعه‌ها")}</Link></Container>;
 
     return <Container as="div" width="wide" className="min-h-[65vh]">
         <PageHeader title={localizedValue(item, 'title', locale)} description={localizedValue(item, 'intro', locale)} />
