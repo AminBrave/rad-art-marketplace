@@ -90,7 +90,7 @@ export function WorkspaceSettingsPage() {
     };
 
     return (
-        <div className="w-full space-y-8">
+        <div className="w-full">
             <PageHeader title={t('تنظیمات')} description={t('ترجیحات نمایش و اعلان‌های فضای کاربری را از یک بخش مدیریت کنید.')} />
             <Container as="section" width="wide" className="space-y-8">
 
