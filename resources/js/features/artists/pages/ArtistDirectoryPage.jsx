@@ -43,7 +43,7 @@ export default function ArtistDirectoryPage() {
     const submitSearch = (value) => setParams(value.trim() ? { q: value.trim() } : {});
 
     return (
-        <div className="w-full min-w-0 min-h-[65vh] pb-16">
+        <div className="w-full min-w-0 min-h-[65vh] ">
             <PageHeader
                 title={t("هنرمند را کشف کنید.")}
                 description={t("با هنرمندان مستقل آشنا شوید؛ از نگاه و مسیر هنری آن‌ها بخوانید و مجموعه آثار تأییدشده‌شان را ببینید.")}
