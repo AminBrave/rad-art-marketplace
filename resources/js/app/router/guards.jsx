@@ -119,6 +119,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
 
     if (isMessaging) {
         return (
+            <Container width="wide" className="flex h-full min-h-0 flex-col">
             <section className="flex h-full min-h-0 min-w-0 w-full flex-col overflow-hidden font-sans" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
                 <div className="grid h-full min-h-0 w-full min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] overflow-hidden border-y border-border bg-surface lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1fr)]">
                     <aside className={hasRequestedConversation ? 'hidden h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e lg:flex' : 'flex h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e'}>
@@ -141,6 +142,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
                     </div>
                 </div>
             </section>
+            </Container>
         );
     }
 
