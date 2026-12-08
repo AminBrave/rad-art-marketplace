@@ -71,11 +71,11 @@ DropdownMenu.Item = DropdownMenuItem;
 DropdownMenu.Label = DropdownMenuLabel;
 DropdownMenu.Separator = DropdownMenuSeparator;
 
-export function Breadcrumbs({ items = [], className = '' }) {
+export function Breadcrumbs({ items = [], ariaLabel = 'Breadcrumb', className = '' }) {
     if (!items.length) return null;
 
     return (
-        <nav aria-label="مسیر صفحه" className={cn('flex min-w-0 items-center', className)}>
+        <nav aria-label={ariaLabel} className={cn('flex min-w-0 items-center', className)}>
             <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                 {items.map((item, index) => {
                     const current = index === items.length - 1;
