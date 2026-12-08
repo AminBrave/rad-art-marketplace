@@ -52,6 +52,8 @@
 - Raw full-width page sections should use the `rd-section` class and put readable content in an inner Container.
 - `PageHeader` owns its hero padding. Do not apply `rd-section` to hero/header surfaces.
 - Use grid/flex `gap` or a local `space-y-*` stack for relationships inside a section. Do not use page-level `mt-*` values or independent `py-*` values to imitate section spacing.
+- `Breadcrumbs` is a minimal route-level navigation primitive. Public and workspace layouts render it once before route content; full-screen messaging renders it inside its own constrained frame. `PageHeader` must not render a duplicate breadcrumb.
+- `SidebarNavigation` owns the shared `px-4 py-5` inset used by public discovery and authenticated workspace drawers. Drawer shells use zero padding; headers and utility rows align to the same `px-4` gutter.
 
 Canonical spacing tokens live in `resources/css/tokens.css`: `--rd-container-gutter` and `--rd-section-space-block`. Keep these rules centralized; do not add selector heuristics that infer section ownership from DOM position.
 
