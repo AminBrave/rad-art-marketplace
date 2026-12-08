@@ -127,7 +127,7 @@ export default function ArtistProfilePage() {
                     </section>
                     {followMutation.isError && <Container width="wide" className="mt-3"><p role="alert" className="text-xs text-danger">{t("به‌روزرسانی دنبال‌کردن هنرمند انجام نشد. دوباره تلاش کنید.")}</p></Container>}
 
-                    <Container width="wide" className="mt-12">
+                    <Container as="section" width="wide">
                     <section className="min-w-0 max-w-full" aria-labelledby="artist-portfolio-heading">
                         <SectionHeader
                             id="artist-portfolio-heading"
@@ -158,7 +158,7 @@ export default function ArtistProfilePage() {
                     </Container>
                 </>
             ) : (
-                <Container width="wide" className="mt-8">
+                <Container as="section" width="wide">
                 <section className="border border-border bg-paper p-8">
                     <h1 className="text-2xl font-black">{t(status === 403 ? 'دسترسی به پروفایل مجاز نیست' : 'پروفایل در دسترس نیست')}</h1>
                     <p className="mt-3 text-sm leading-7 text-muted">{t("این پروفایل وجود ندارد یا نمایش عمومی آن غیرفعال شده است.")}</p>
