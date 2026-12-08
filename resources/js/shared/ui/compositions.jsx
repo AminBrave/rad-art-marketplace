@@ -3,6 +3,7 @@ import { cn } from '../../lib/utils';
 import { Breadcrumbs } from './navigation';
 import { Container } from './layout';
 import { Badge } from './controls';
+import { useLanguage } from '../i18n';
 
 export const PageContainer = Container;
 
@@ -10,7 +11,8 @@ export const PublicBreadcrumbContext = createContext([]);
 
 export function PublicBreadcrumbs() {
     const items = useContext(PublicBreadcrumbContext);
-    return items.length ? <Breadcrumbs items={items} /> : null;
+    const { t } = useLanguage();
+    return items.length ? <Breadcrumbs items={items} ariaLabel={t('مسیر صفحه')} /> : null;
 }
 
 export function PageHeader({ title, description, actions, level = 1 }) {
