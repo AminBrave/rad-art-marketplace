@@ -7,7 +7,7 @@ export default function PublicInfoPage({ page }) {
     const content = pages[page] ?? pages.about;
 
     return (
-        <div className="min-h-[65vh] pb-16">
+        <div className="min-h-[65vh]">
             <PageHeader
                 title={t(content.title)}
                 description={t(content.intro)}
