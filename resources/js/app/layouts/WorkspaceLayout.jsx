@@ -133,7 +133,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                         : <div className="rd-page-frame rd-page-frame--workspace">
                             <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
                                 <Container width="wide" className="py-3">
-                                    <Breadcrumbs items={breadcrumbItems} />
+                                    <Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} />
                                 </Container>
                                 <Outlet context={outletContext} />
                             </PublicBreadcrumbContext.Provider>
