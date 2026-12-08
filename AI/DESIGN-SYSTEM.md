@@ -53,6 +53,20 @@ The public entry point currently exports:
 
 Check the live public export before relying on a component name or adding another shared abstraction. Domain-specific cards and workflow components belong to their owning feature, not shared UI. `resources/js/components/ui/` is a deprecated compatibility facade; new code should not import from it.
 
+## Layout and spacing
+
+The page frame remains full-width so section backgrounds can reach the viewport edges. Layout ownership is explicit:
+
+- **Page shell:** route layouts own the full-width page frame; they do not add generic horizontal or vertical padding around route content.
+- **Page headers and heroes:** `PageHeader` owns its own inner Container and hero padding. Do not add the standard section rhythm to a hero.
+- **Container:** `Container` owns content width and responsive inline gutters. Use `wide` for general page content, `reading` for long-form text and `full` only for intentionally edge-to-edge content. Containers do not add vertical spacing by default.
+- **Sections:** use `Section` or `Container as="section"` for page-level semantic sections. These receive the shared `--rd-section-space-block` rhythm. Raw full-width sections should opt in explicitly with the `rd-section` class and place a shared Container inside.
+- **Nested content:** use grid/flex `gap` or a local `space-y-*` stack for related elements inside a section. Do not use page-level `mt-*` utilities to simulate section spacing or stack multiple competing vertical padding utilities.
+- **Full bleed:** use `rd-bleed` for a deliberate viewport-wide background and keep the readable content in an inner Container. `width="full"` is an intentional gutter opt-out, not a general page default.
+- **Exceptions:** loading shells, messaging workspaces and compact utility flows may own their own layout when their interaction model requires it. Keep those exceptions local and documented rather than adding global selector heuristics.
+
+Use the same section token for ordinary page sections. Keep spacing differences inside a section for actual content hierarchy, not as unrelated page-shell overrides.
+
 ## Composition and interaction
 
 - Prefer semantic HTML for headings, paragraphs, lists, tables and landmarks.
