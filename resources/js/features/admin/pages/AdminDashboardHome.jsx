@@ -54,7 +54,7 @@ export function AdminDashboardHome() {
                 actions={<Button variant="secondary" onClick={load} loading={loading}>{t("به‌روزرسانی آمار")}</Button>}
             />
 
-            <Container width="wide" className="space-y-8">
+            <Container as="section" width="wide" className="space-y-8">
             {errors.length > 0 && <ErrorState title={t("بخشی از اطلاعات دریافت نشد")} description={errors.map(t).join(' ')} onRetry={load} />}
 
             <section aria-label={t("شاخص‌های عملیاتی")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
