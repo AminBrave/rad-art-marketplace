@@ -46,8 +46,8 @@ export default function ArtworkGallery({ user }) {
                 <Container width="reading">
                 <article className="rounded-card border border-border bg-paper p-6 shadow-sm sm:p-10">
                     <a href="/" className="font-black text-terracotta-strong">{t('بازگشت به راد آرت')}</a>
-                    {loading ? <p className="mt-10 text-muted">{t('در حال دریافت اثر…')}</p> : error || !detail ? (
-                        <div className="mt-10"><h1 className="text-2xl font-black">{t('اثر در دسترس نیست')}</h1><p className="mt-3 text-muted">{t('این اثر وجود ندارد یا هنوز برای نمایش عمومی تأیید نشده است.')}</p></div>
+                    {loading ? <p className="mt-8 text-muted">{t('در حال دریافت اثر…')}</p> : error || !detail ? (
+                        <div className="mt-8"><h1 className="text-2xl font-black">{t('اثر در دسترس نیست')}</h1><p className="mt-3 text-muted">{t('این اثر وجود ندارد یا هنوز برای نمایش عمومی تأیید نشده است.')}</p></div>
                     ) : (
                         <div className="mt-8 grid gap-8 md:grid-cols-[1.1fr_.9fr]">
                             <div className="aspect-artwork w-full bg-surface-muted p-3 sm:p-5"><MediaImage src={detail.image_url} alt={localizedValue(detail, 'title', locale)} className="h-full w-full" imageClassName="object-contain" loading="eager" fetchPriority="high" /></div>
