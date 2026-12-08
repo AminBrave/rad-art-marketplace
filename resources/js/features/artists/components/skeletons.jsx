@@ -16,7 +16,7 @@ export function ArtistCardSkeleton({ className = '' }) {
 
 export function ArtistProfileSkeleton() {
     return (
-        <Container as="div" width="wide" className="min-h-[65vh] pb-16 pt-8 sm:pt-12" role="status" aria-busy="true" aria-label="در حال دریافت پروفایل هنرمند">
+        <Container as="div" width="wide" className="min-h-[65vh]" role="status" aria-busy="true" aria-label="در حال دریافت پروفایل هنرمند">
             <span className="sr-only">در حال دریافت پروفایل هنرمند…</span>
             <nav aria-hidden="true" className="flex items-center gap-2"><Skeleton className="h-3 w-10 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-16 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-24 " /></nav>
             <section className="relative mt-6 overflow-hidden border-y border-divider-section bg-paper">
