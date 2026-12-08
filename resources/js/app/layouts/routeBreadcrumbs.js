@@ -12,6 +12,7 @@ const routeLabels = [
     [/^\/login$/, ['ورود به حساب']],
     [/^\/register$/, ['ثبت‌نام']],
     [/^\/unauthorized$/, ['دسترسی غیرمجاز']],
+    [/^\/dashboard$/, ['داشبورد']],
     [/^\/dashboard\/artist$/, ['داشبورد هنرمند']],
     [/^\/dashboard\/artist\/profile$/, ['داشبورد هنرمند', 'پروفایل']],
     [/^\/dashboard\/artist\/settings$/, ['داشبورد هنرمند', 'تنظیمات']],
