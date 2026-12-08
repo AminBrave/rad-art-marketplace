@@ -88,10 +88,11 @@ export default function ArtistProfilePage() {
     const primaryActionClass = 'inline-flex min-h-11 items-center justify-center rounded-control border border-transparent bg-terracotta px-5 py-2.5 text-sm font-bold text-inverse no-underline transition-colors hover:bg-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
     return (
-        <Container as="div" width="wide" className="min-h-[65vh] overflow-x-clip">
+        <div className="w-full min-h-[65vh] overflow-x-clip">
             {profile ? (
                 <>
-                    <section aria-label={t("پروفایل هنرمند")} className="mt-4 grid min-w-0 gap-6 border-y border-border bg-paper p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8 sm:p-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:p-10">
+                    <Container width="wide" className="mt-4">
+                    <section aria-label={t("پروفایل هنرمند")} className="grid min-w-0 gap-6 border-y border-border bg-paper p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8 sm:p-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:p-10">
                         <PublicBreadcrumbs />
                         <div className="flex items-start justify-center sm:justify-start">
                             <div className="aspect-square w-28 overflow-hidden border border-[color:var(--rd-hero-line)] bg-[color:var(--rd-hero-background)] text-5xl font-black text-[color:var(--rd-hero-accent)] sm:w-36 lg:w-44">
@@ -119,9 +120,11 @@ export default function ArtistProfilePage() {
                             </div>
                         </div>
                     </section>
-                    {followMutation.isError && <p role="alert" className="mt-3 text-xs text-danger">{t("به‌روزرسانی دنبال‌کردن هنرمند انجام نشد. دوباره تلاش کنید.")}</p>}
+                    </Container>
+                    {followMutation.isError && <Container width="wide" className="mt-3"><p role="alert" className="text-xs text-danger">{t("به‌روزرسانی دنبال‌کردن هنرمند انجام نشد. دوباره تلاش کنید.")}</p></Container>}
 
-                    <section className="mt-12 min-w-0 max-w-full" aria-labelledby="artist-portfolio-heading">
+                    <Container width="wide" className="mt-12">
+                    <section className="min-w-0 max-w-full" aria-labelledby="artist-portfolio-heading">
                         <SectionHeader
                             id="artist-portfolio-heading"
                             title={t("آثار تأییدشده")}
@@ -148,14 +151,17 @@ export default function ArtistProfilePage() {
                         {profileQuery.isFetchNextPageError && <ErrorState className="mt-7" title={t("دریافت آثار بیشتر ناموفق بود")} description={t("دریافت آثار بیشتر انجام نشد. دوباره تلاش کنید.")} onRetry={() => profileQuery.fetchNextPage()} />}
                         {pagination?.has_more && <div className="mt-9 flex justify-center"><Button variant="outline" type="button" onClick={() => profileQuery.fetchNextPage()} disabled={profileQuery.isFetchingNextPage} className="min-h-11 rounded-md border border-border bg-paper px-7 py-3 text-sm font-bold text-ink transition-colors hover:border-terracotta disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{profileQuery.isFetchingNextPage ? t('در حال دریافت…') : t('نمایش آثار بیشتر')}</Button></div>}
                     </section>
+                    </Container>
                 </>
             ) : (
-                <section className="mt-8 border border-border bg-paper p-8">
+                <Container width="wide" className="mt-8">
+                <section className="border border-border bg-paper p-8">
                     <h1 className="text-2xl font-black">{t(status === 403 ? 'دسترسی به پروفایل مجاز نیست' : 'پروفایل در دسترس نیست')}</h1>
                     <p className="mt-3 text-sm leading-7 text-muted">{t("این پروفایل وجود ندارد یا نمایش عمومی آن غیرفعال شده است.")}</p>
                     {profileQuery.isError && status !== 403 && status !== 404 && <p role="alert" className="mt-3 text-sm text-danger">{t("ارتباط با سرور برقرار نشد.")} <Button variant="outline" type="button" onClick={() => profileQuery.refetch()} className="font-bold underline">{t("تلاش دوباره")}</Button></p>}
                 </section>
+                </Container>
             )}
-        </Container>
+        </div>
     );
 }
