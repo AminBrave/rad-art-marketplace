@@ -7,7 +7,7 @@ import { useAuth } from '../AuthContext';
 import { useLanguage } from '../LanguageContext';
 import {
     Button, Container, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle,
-    DialogTrigger, BrandLogo,
+    DialogTrigger, BrandLogo, Breadcrumbs,
 } from '../../shared/ui';
 import {
     AuthenticatedBottomNavigation, LanguageControl, NotificationBell, SidebarNavigation, ThemeControl,
@@ -15,6 +15,7 @@ import {
 } from './layoutNavigation';
 import { publicDiscoveryLinks, publicInfoLinks, workspaceNavigationLabels } from './navigationConfig';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
+import { getRouteBreadcrumbItems } from './routeBreadcrumbs';
 
 export function WorkspaceLayout({ title, links, outletContext }) {
     useBottomNavigationHeight();
@@ -37,29 +38,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
         refetchOnWindowFocus: true,
     });
     const unreadConversationCount = unreadInboxQuery.data ?? 0;
-    const breadcrumbItems = (() => {
-        const path = pathname.replace(/\/$/, '') || '/';
-        const routes = [
-            [/^\/dashboard\/artist$/, [{ label: t('داشبورد هنرمند') }]],
-            [/^\/dashboard\/artist\/profile$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('پروفایل') }]],
-            [/^\/dashboard\/artist\/settings$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('تنظیمات') }]],
-            [/^\/dashboard\/artist\/artworks$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('مدیریت آثار') }]],
-            [/^\/dashboard\/artist\/artworks\/new$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('ثبت اثر') }]],
-            [/^\/dashboard\/artist\/messages$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('پیام‌ها') }]],
-            [/^\/dashboard\/buyer$/, [{ label: t('داشبورد خریدار') }]],
-            [/^\/dashboard\/buyer\/messages$/, [{ label: t('داشبورد خریدار'), to: '/dashboard/buyer' }, { label: t('پیام‌ها') }]],
-            [/^\/dashboard\/buyer\/settings$/, [{ label: t('داشبورد خریدار'), to: '/dashboard/buyer' }, { label: t('تنظیمات') }]],
-            [/^\/admin$/, [{ label: t('داشبورد مدیریت') }]],
-            [/^\/admin\/users$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('کاربران') }]],
-            [/^\/admin\/artworks$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('بررسی آثار') }]],
-            [/^\/admin\/message-reports$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('گزارش‌های پیام') }]],
-            [/^\/admin\/artwork-comment-reports$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('گزارش دیدگاه‌ها') }]],
-            [/^\/admin\/editorial$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('سردبیری') }]],
-            [/^\/admin\/settings$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('تنظیمات') }]],
-        ];
-        const match = routes.find(([pattern]) => pattern.test(path));
-        return match ? [{ label: t('خانه'), to: '/' }, ...match[1]] : [];
-    })();
+    const breadcrumbItems = getRouteBreadcrumbItems(pathname, t);
     const wasMessagingRoute = useRef(isMessagingRoute);
     const baseWorkspaceLinks = user?.role === 'artist'
         ? links.map((item) => item.to === '/dashboard/artist/profile'
@@ -112,9 +91,9 @@ export function WorkspaceLayout({ title, links, outletContext }) {
 
             <DialogContent
                 placement="drawer"
-                className="flex min-h-0 flex-col"
+                className="flex min-h-0 flex-col p-0"
             >
-                <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-5">
+                <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-5">
                     <div className="min-w-0">
                         <DialogTitle className="text-sm font-extrabold text-ink">{t(title)}</DialogTitle>
                         <DialogDescription className="mt-1 max-w-48 truncate text-xs text-muted">{user?.name}</DialogDescription>
@@ -150,8 +129,15 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                 : 'w-full min-w-0 pb-[var(--rd-bottom-nav-clearance)]'}>
                 <main className={isMessagingRoute ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : 'rd-workspace-main min-w-0 w-full'}>
                     {isMessagingRoute
-                        ? <Outlet context={outletContext} />
-                        : <div className="rd-page-frame rd-page-frame--workspace"><PublicBreadcrumbContext.Provider value={breadcrumbItems}><Outlet context={outletContext} /></PublicBreadcrumbContext.Provider></div>}
+                        ? <PublicBreadcrumbContext.Provider value={breadcrumbItems}><Outlet context={outletContext} /></PublicBreadcrumbContext.Provider>
+                        : <div className="rd-page-frame rd-page-frame--workspace">
+                            <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
+                                <Container width="wide" className="py-3">
+                                    <Breadcrumbs items={breadcrumbItems} />
+                                </Container>
+                                <Outlet context={outletContext} />
+                            </PublicBreadcrumbContext.Provider>
+                        </div>}
                 </main>
             </div>
             <AuthenticatedBottomNavigation mobileLinks={mobileWorkspaceLinks} unreadConversationCount={unreadConversationCount} />
