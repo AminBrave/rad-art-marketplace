@@ -415,11 +415,12 @@ export default function ArtworkCatalogue() {
 
     return (
         <div className="w-full min-w-0 min-h-[65vh]">
-            <Container width="wide">
+            <div className="w-full">
                 <PageHeader
                     title={t('گالری آثار')}
                     description={t('در میان آثار تأییدشده هنرمندان جست‌وجو کنید؛ بر اساس دسته، تکنیک و وضعیت اثر مسیر کشف خود را دقیق‌تر کنید.')}
                 />
+                <Container width="wide">
 
                 <div className="mt-8 grid min-w-0 gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-9">
                     <div
@@ -598,6 +599,7 @@ export default function ArtworkCatalogue() {
                             </Button>
                         </div>
                     </Container>
+            </div>
                 </div>
             )}
 
