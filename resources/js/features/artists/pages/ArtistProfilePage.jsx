@@ -84,43 +84,47 @@ export default function ArtistProfilePage() {
     if (profileQuery.isPending) return <ArtistProfileSkeleton />;
 
     const status = profileQuery.error?.response?.status ?? 0;
-    const actionClass = 'inline-flex min-h-10 items-center justify-center rounded-control border border-border bg-transparent px-4 py-2 text-sm font-bold text-ink no-underline transition-colors hover:border-terracotta hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+    const actionClass = 'inline-flex min-h-10 items-center justify-center rounded-control border border-[color:var(--rd-hero-line)] bg-transparent px-4 py-2 text-sm font-bold text-[color:var(--rd-hero-foreground)] no-underline transition-colors hover:border-[color:var(--rd-hero-accent)] hover:text-[color:var(--rd-hero-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
     const primaryActionClass = 'inline-flex min-h-11 items-center justify-center rounded-control border border-transparent bg-terracotta px-5 py-2.5 text-sm font-bold text-inverse no-underline transition-colors hover:bg-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
     return (
         <div className="w-full min-h-[65vh] overflow-x-clip">
             {profile ? (
                 <>
-                    <Container width="wide" className="mt-4">
-                    <section aria-label={t("پروفایل هنرمند")} className="grid min-w-0 gap-6 border-y border-border bg-paper p-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8 sm:p-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:p-10">
-                        <PublicBreadcrumbs />
-                        <div className="flex items-start justify-center sm:justify-start">
-                            <div className="aspect-square w-28 overflow-hidden border border-[color:var(--rd-hero-line)] bg-[color:var(--rd-hero-background)] text-5xl font-black text-[color:var(--rd-hero-accent)] sm:w-36 lg:w-44">
-                                {profile.avatar_url ? <img src={profile.avatar_url} alt={t("تصویر نمایه هنرمند")} className="h-full w-full object-cover" /> : <div aria-hidden="true" className="grid h-full w-full place-items-center">{(localizedValue(profile, "display_name", locale) || (locale === "en" ? "A" : "ه")).trim().slice(0, 1)}</div>}
+                    <section aria-label={t("پروفایل هنرمند")} className="rd-hero-surface relative isolate overflow-hidden border-y border-[color:var(--rd-hero-line)] rd-bleed">
+                        <span aria-hidden="true" className="rd-hero-grid pointer-events-none absolute inset-0" />
+                        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[color:var(--rd-hero-accent)] opacity-60" />
+                        <Container width="wide" className="relative py-6 sm:py-9 lg:py-12">
+                            <PublicBreadcrumbs />
+                            <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-7 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-9">
+                                <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-[color:var(--rd-hero-line)] bg-[color:var(--rd-hero-background-alt)] p-1 shadow-[0_12px_36px_-20px_var(--rd-hero-accent)]">
+                                    <div className="h-full w-full overflow-hidden rounded-lg bg-[color:var(--rd-hero-background)] text-4xl font-black text-[color:var(--rd-hero-accent)] sm:text-6xl">
+                                        {profile.avatar_url ? <img src={profile.avatar_url} alt={t("تصویر نمایه هنرمند")} className="h-full w-full object-cover" /> : <div aria-hidden="true" className="grid h-full w-full place-items-center">{(localizedValue(profile, "display_name", locale) || (locale === "en" ? "A" : "ه")).trim().slice(0, 1)}</div>}
+                                    </div>
+                                </div>
+                                <div className="min-w-0">
+                                    <div className="flex min-w-0 flex-wrap items-center gap-3">
+                                        <h1 className="min-w-0 break-words text-[clamp(1.7rem,4vw,3.4rem)] font-black leading-[1.12] tracking-[-.055em] text-[color:var(--rd-hero-foreground)] [overflow-wrap:anywhere]">{localizedValue(profile, 'display_name', locale)}</h1>
+                                        {profile.is_own_profile && <span className="border border-[color:var(--rd-hero-line)] px-2.5 py-1 text-[10px] font-bold text-[color:var(--rd-hero-muted)]">{t("پروفایل شما")}</span>}
+                                    </div>
+                                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[color:var(--rd-hero-line)] py-3 text-sm text-[color:var(--rd-hero-muted)]">
+                                        <span><strong className="font-black tabular-nums text-[color:var(--rd-hero-foreground)]">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</strong><span className="ms-1.5">{t("اثر")}</span></span>
+                                        {followState.followers_count !== undefined && followState.followers_count !== null && <span><strong className="font-black tabular-nums text-[color:var(--rd-hero-foreground)]">{Number(followState.followers_count).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</strong><span className="ms-1.5">{t("دنبال‌کننده")}</span></span>}
+                                        {localizedValue(profile, 'city', locale) && <span>{localizedValue(profile, 'city', locale)}</span>}
+                                    </div>
+                                    {localizedValue(profile, 'bio', locale) && <p className="mt-4 max-w-3xl whitespace-pre-line break-words text-sm leading-8 text-[color:var(--rd-hero-muted)] sm:text-[.95rem] [overflow-wrap:anywhere]">{localizedValue(profile, 'bio', locale)}</p>}
+                                    <div className="mt-5 flex min-w-0 flex-wrap items-center gap-2">
+                                        {canFollow && <Button variant="outline" type="button" disabled={followMutation.isPending} onClick={() => followMutation.mutate()} aria-pressed={Boolean(followState.is_following)} className={primaryActionClass}>{followMutation.isPending ? t('در حال به‌روزرسانی…') : followState.is_following ? t('دنبال می‌کنید') : t('دنبال کردن')}</Button>}
+                                        {!user && <Link to="/login" state={{ from: { pathname: '/artists/' + slug } }} className={primaryActionClass}>{t("دنبال کردن")}</Link>}
+                                        {profile.website_url && <a href={profile.website_url} target="_blank" rel="noreferrer" className={actionClass}>{t("وب‌سایت")} ↗</a>}
+                                        {profile.instagram_handle && <a href={'https://instagram.com/' + profile.instagram_handle} target="_blank" rel="noreferrer" className={actionClass}>{t("اینستاگرام")} ↗</a>}
+                                        {user?.role === 'buyer' && <Link to={'/dashboard/buyer/messages?artist=' + encodeURIComponent(profile.slug)} className={primaryActionClass}>{t("ارسال پیام")}</Link>}
+                                        {!user && <Link to="/login" state={{ from: { pathname: '/artists/' + slug } }} className={actionClass}>{t("ورود برای ارتباط")}</Link>}
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div className="min-w-0">
-                            <div className="flex min-w-0 flex-wrap items-center gap-3">
-                                <h1 className="min-w-0 break-words text-2xl font-black tracking-tight text-ink sm:text-3xl [overflow-wrap:anywhere]">{localizedValue(profile, 'display_name', locale)}</h1>
-                                {profile.is_own_profile && <span className="border border-border bg-surface-muted px-2 py-1 text-[10px] font-bold text-muted">{t("پروفایل شما")}</span>}
-                            </div>
-                            <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3 border-y border-divider-group py-3 text-sm">
-                                <span><strong className="font-black tabular-nums">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</strong><span className="ms-1.5 text-muted">{t("اثر")}</span></span>
-                                {followState.followers_count !== undefined && followState.followers_count !== null && <span><strong className="font-black tabular-nums">{Number(followState.followers_count).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</strong><span className="ms-1.5 text-muted">{t("دنبال‌کننده")}</span></span>}
-                                {localizedValue(profile, 'city', locale) && <span className="text-muted">{localizedValue(profile, 'city', locale)}</span>}
-                            </div>
-                            {localizedValue(profile, 'bio', locale) && <p className="mt-4 whitespace-pre-line break-words text-sm leading-8 text-muted [overflow-wrap:anywhere]">{localizedValue(profile, 'bio', locale)}</p>}
-                            <div className="mt-5 flex min-w-0 flex-wrap items-center gap-2">
-                                {canFollow && <Button variant="outline" type="button" disabled={followMutation.isPending} onClick={() => followMutation.mutate()} aria-pressed={Boolean(followState.is_following)} className={primaryActionClass}>{followMutation.isPending ? t('در حال به‌روزرسانی…') : followState.is_following ? t('دنبال می‌کنید') : t('دنبال کردن')}</Button>}
-                                {!user && <Link to="/login" state={{ from: { pathname: '/artists/' + slug } }} className={primaryActionClass}>{t("دنبال کردن")}</Link>}
-                                {profile.website_url && <a href={profile.website_url} target="_blank" rel="noreferrer" className={actionClass}>{t("وب‌سایت")} ↗</a>}
-                                {profile.instagram_handle && <a href={'https://instagram.com/' + profile.instagram_handle} target="_blank" rel="noreferrer" className={actionClass}>{t("اینستاگرام")} ↗</a>}
-                                {user?.role === 'buyer' && <Link to={'/dashboard/buyer/messages?artist=' + encodeURIComponent(profile.slug)} className={primaryActionClass}>{t("ارسال پیام")}</Link>}
-                                {!user && <Link to="/login" state={{ from: { pathname: '/artists/' + slug } }} className={actionClass}>{t("ورود برای ارتباط")}</Link>}
-                            </div>
-                        </div>
+                        </Container>
                     </section>
-                    </Container>
                     {followMutation.isError && <Container width="wide" className="mt-3"><p role="alert" className="text-xs text-danger">{t("به‌روزرسانی دنبال‌کردن هنرمند انجام نشد. دوباره تلاش کنید.")}</p></Container>}
 
                     <Container width="wide" className="mt-12">

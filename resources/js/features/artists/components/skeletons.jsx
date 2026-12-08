@@ -16,30 +16,32 @@ export function ArtistCardSkeleton({ className = '' }) {
 
 export function ArtistProfileSkeleton() {
     return (
-        <Container as="div" width="wide" className="min-h-[65vh]" role="status" aria-busy="true" aria-label="در حال دریافت پروفایل هنرمند">
+        <div className="w-full min-h-[65vh]" role="status" aria-busy="true" aria-label="در حال دریافت پروفایل هنرمند">
             <span className="sr-only">در حال دریافت پروفایل هنرمند…</span>
-            <nav aria-hidden="true" className="flex items-center gap-2"><Skeleton className="h-3 w-10 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-16 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-24 " /></nav>
-            <section className="relative mt-6 overflow-hidden border-y border-divider-section bg-paper">
-                <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-terracotta" />
-                <div className="grid lg:grid-cols-[minmax(0,1fr)_18rem]">
-                    <div className="relative px-6 pb-8 pt-9 sm:px-10 sm:pb-10 sm:pt-12 lg:px-12">
-                        <Skeleton className="h-3 w-24 " />
-                        <Skeleton className="mt-4 h-11 w-2/3 max-w-lg  sm:h-14" />
-                        <Skeleton className="mt-4 h-4 w-24 " />
-                        <div className="mt-7 grid max-w-3xl gap-2 border-r-2 border-sand pr-5"><Skeleton className="h-3 w-full " /><Skeleton className="h-3 w-full " /><Skeleton className="h-3 w-11/12 " /><Skeleton className="h-3 w-4/5 " /></div>
-                        <div className="mt-7 flex gap-5"><Skeleton className="h-4 w-24 " /><Skeleton className="h-4 w-28 " /></div>
+            <section aria-hidden="true" className="rd-hero-surface relative isolate overflow-hidden border-y border-[color:var(--rd-hero-line)] rd-bleed">
+                <span className="rd-hero-grid pointer-events-none absolute inset-0" />
+                <Container width="wide" className="relative py-6 sm:py-9 lg:py-12">
+                    <div className="mb-6 flex items-center gap-2 border-b border-[color:var(--rd-hero-line)] pb-3">
+                        <Skeleton className="h-3 w-12" /><Skeleton className="h-3 w-2" /><Skeleton className="h-3 w-20" />
                     </div>
-                    <aside className="grid content-between gap-6 border-t border-border bg-surface-muted p-6 sm:p-8 lg:border-r lg:border-t-0">
-                        <div><Skeleton className="h-3 w-28 " /><Skeleton className="mt-3 h-9 w-20 " /><Skeleton className="mt-2 h-3 w-32 " /></div>
-                        <Skeleton className="h-12 w-full " />
-                    </aside>
-                </div>
+                    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-7 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-9">
+                        <Skeleton className="aspect-square w-full rounded-xl" />
+                        <div className="min-w-0">
+                            <Skeleton className="h-8 w-2/3 max-w-md sm:h-12" />
+                            <div className="mt-4 flex flex-wrap gap-5 border-y border-[color:var(--rd-hero-line)] py-3">
+                                <Skeleton className="h-4 w-16" /><Skeleton className="h-4 w-24" /><Skeleton className="h-4 w-20" />
+                            </div>
+                            <div className="mt-4 grid max-w-3xl gap-2"><Skeleton className="h-3 w-full" /><Skeleton className="h-3 w-11/12" /><Skeleton className="h-3 w-3/4" /></div>
+                            <div className="mt-5 flex flex-wrap gap-2"><Skeleton className="h-11 w-28" /><Skeleton className="h-10 w-24" /></div>
+                        </div>
+                    </div>
+                </Container>
             </section>
-            <section className="mt-12">
-                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5"><div className="grid gap-2"><Skeleton className="h-3 w-24 " /><Skeleton className="h-8 w-44 " /><Skeleton className="h-3 w-64 max-w-full " /></div><Skeleton className="h-3 w-24 " /></div>
-                <div className="mt-6 flex gap-2"><Skeleton className="h-10 w-24 " /><Skeleton className="h-10 w-20 " /><Skeleton className="h-10 w-28 " /></div>
+            <Container width="wide" className="mt-12">
+                <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5"><div className="grid gap-2"><Skeleton className="h-8 w-44" /><Skeleton className="h-3 w-64 max-w-full" /></div><Skeleton className="h-3 w-24" /></div>
+                <div className="mt-6 flex gap-2"><Skeleton className="h-10 w-24" /><Skeleton className="h-10 w-20" /><Skeleton className="h-10 w-28" /></div>
                 <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{[0, 1, 2, 3, 4, 5, 6, 7].map((item) => <ArtworkCardSkeleton key={item} />)}</div>
-            </section>
-        </Container>
+            </Container>
+        </div>
     );
 }
