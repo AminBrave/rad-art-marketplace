@@ -71,7 +71,7 @@ export default function ArtworkDetailPage() {
     if (loading) return <ArtworkDetailSkeleton />;
 
     return (
-        <Container as="div" width="wide" className="min-h-[65vh] py-10 lg:py-14">
+        <Container as="div" width="wide" className="min-h-[65vh] ">
             {!artwork ? (
                 <section className="mt-8 border-y border-ink bg-transparent px-5 py-8 sm:px-8">
                     <h1 className="text-2xl font-black">{t(status === 403 ? 'دسترسی به این اثر مجاز نیست' : 'اثر در دسترس نیست')}</h1>
