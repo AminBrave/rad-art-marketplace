@@ -2,7 +2,7 @@ import { Skeleton, Container, Section } from '../../../shared/ui';
 export function BuyerDashboardSkeleton() {
     return (
         <div role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی فضای خریدار" className="w-full grid gap-7">
-            <Section as="header" bleed className="overflow-hidden border-y border-divider-section bg-ink"><Container width="wide" className="grid gap-4 p-6 sm:p-8">
+            <Section as="header" bleed className="overflow-hidden border-y border-divider-section bg-ink"><Container width="wide" className="grid gap-4 py-6 sm:py-8">
                 <Skeleton className="h-3 w-36 " />
                 <Skeleton className="h-9 w-full max-w-2xl  sm:h-11" />
                 <div className="grid max-w-3xl gap-2"><Skeleton className="h-3 w-full " /><Skeleton className="h-3 w-4/5 " /></div>

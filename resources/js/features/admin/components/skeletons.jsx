@@ -13,7 +13,7 @@ export function AdminRecordListSkeleton({ count = 5, columns = 3, className = ''
 export function AdminDashboardSkeleton() {
     return (
         <div role="status" aria-live="polite" aria-busy="true" aria-label="در حال دریافت پنل مدیریت" className="w-full grid gap-8">
-            <Section as="header" bleed className="overflow-hidden border-y border-divider-section bg-ink"><Container width="wide" className="grid gap-4 p-6 sm:p-8">
+            <Section as="header" bleed className="overflow-hidden border-y border-divider-section bg-ink"><Container width="wide" className="grid gap-4 py-6 sm:py-8">
                 <Skeleton className="h-3 w-28 " />
                 <Skeleton className="h-9 w-2/3 max-w-xl  sm:h-11" />
                 <div className="grid max-w-3xl gap-2"><Skeleton className="h-3 w-full " /><Skeleton className="h-3 w-4/5 " /></div>

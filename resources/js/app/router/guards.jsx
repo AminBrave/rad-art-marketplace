@@ -27,19 +27,19 @@ function WorkspaceAuthLoading({ children }) {
             className={isMessagingRoute ? 'flex h-dvh flex-col overflow-hidden bg-canvas text-ink' : 'min-h-screen bg-canvas text-ink'}
             aria-busy="true"
         >
-            <header className="sticky top-0 z-40 shrink-0 border-b border-border bg-paper shadow-soft">
-                <div className="mx-auto flex min-h-[4.5rem] max-w-content items-center justify-between gap-3 px-page-gutter sm:min-h-20 sm:gap-4" aria-hidden="true">
+            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-canvas)_96%,transparent)] backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-canvas)_90%,transparent)]">
+                <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5" aria-hidden="true">
                     <div className="flex min-w-0 items-center gap-2">
                         <Skeleton className="h-10 w-10 shrink-0 sm:h-11 sm:w-11" />
                         <Skeleton className="h-5 w-24" />
                     </div>
                     <Skeleton className="h-11 w-11 shrink-0" />
-                </div>
+                </Container>
             </header>
 
             <div className={isMessagingRoute
-                ? 'mx-auto flex h-[calc(100dvh-4.5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] w-full min-w-0 max-w-content px-page-gutter py-3 sm:py-4 lg:py-6'
-                : 'mx-auto w-full max-w-content px-page-gutter py-5 pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)] sm:py-8 sm:pb-[calc(var(--workspace-bottom-nav-height)+2rem)]'}>
+                ? 'flex h-[calc(100dvh-4.5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] w-full min-w-0'
+                : 'w-full min-w-0 pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)] sm:pb-[calc(var(--workspace-bottom-nav-height)+2rem)]'}>
                 <main className={isMessagingRoute ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : 'min-w-0'}>
                     {children}
                 </main>
@@ -82,7 +82,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
     if (pathname === '/login' || pathname === '/register') {
         const registering = pathname === '/register';
         return (
-            <Container as="div" width="reading" className="py-12" role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی فرم حساب کاربری">
+            <Container as="div" width="reading" role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی فرم حساب کاربری">
                 <section className="border-y border-ink bg-paper p-6 sm:p-9">
                     <Skeleton className="h-4 w-32 rounded-sm" />
                     <Skeleton className="mt-5 h-8 w-2/3 rounded-sm" />
@@ -102,7 +102,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
 
     if (pathname === '/dashboard/artist/profile') {
         return (
-            <Container as="div" width="wide" className="min-h-[65vh] py-10 lg:py-14" role="status" aria-live="polite" aria-busy="true" aria-label={t(label)}>
+            <Container as="div" width="full" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={t(label)}>
                 <span className="sr-only">{t(label)}</span>
                 <div className="mb-8 grid gap-3 border-b border-ink pb-6"><Skeleton className="h-3 w-28 rounded-sm" /><Skeleton className="h-9 w-2/3 max-w-sm rounded-sm" /><Skeleton className="h-4 w-full max-w-xl rounded-sm" /></div>
                 <section className="grid gap-4 sm:grid-cols-2">
@@ -119,6 +119,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
 
     if (isMessaging) {
         return (
+            <Container width="wide" className="flex h-full min-h-0 flex-col">
             <section className="flex h-full min-h-0 min-w-0 w-full flex-col overflow-hidden font-sans" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
                 <div className="grid h-full min-h-0 w-full min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] overflow-hidden border-y border-border bg-surface lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1fr)]">
                     <aside className={hasRequestedConversation ? 'hidden h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e lg:flex' : 'flex h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e'}>
@@ -141,11 +142,12 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
                     </div>
                 </div>
             </section>
+            </Container>
         );
     }
 
     return (
-        <Container as="div" width="wide" className="min-h-[65vh] py-10 lg:py-14" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
+        <Container as="div" width="full" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
             <span className="sr-only">{label}</span>
             <div className="mb-8 flex items-center justify-between gap-5 border-b border-border pb-6">
                 <div className="grid min-w-0 flex-1 gap-3">
@@ -166,7 +168,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
                 </>
             ) : pathname === '/artists' ? (
                 <>
-                    <Section bleed className="rd-hero-surface mb-8 border-y border-[color:var(--rd-hero-line)] py-10"><Container width="wide" className="grid gap-4 px-6 sm:px-10">
+                    <Section bleed className="rd-hero-surface mb-8 border-y border-[color:var(--rd-hero-line)] py-10"><Container width="wide" className="grid gap-4">
                         <Skeleton className="h-3 w-28 rounded-sm" /><Skeleton className="h-10 w-2/3 max-w-lg rounded-sm" /><Skeleton className="h-4 w-full max-w-2xl rounded-sm" /><Skeleton className="h-11 w-full max-w-2xl rounded-md" />
                     </Container></Section>
                     <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -232,11 +234,11 @@ function AuthUnavailable() {
     const { t } = useLanguage();
     const { authError, refreshUser } = useAuth();
     return (
-        <div className="mx-auto max-w-xl px-6 py-20 text-center">
+        <Container width="reading" className="text-center">
             <h1 className="text-2xl font-black">{t('ارتباط با حساب کاربری برقرار نشد')}</h1>
             <p className="mt-3 text-sm leading-7 text-muted">{t(authError)}</p>
             <Button variant="ghost" type="button" onClick={refreshUser} className="mt-6 rounded-full bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('تلاش دوباره')}</Button>
-        </div>
+        </Container>
     );
 }
 
@@ -271,7 +273,7 @@ export function UnauthorizedPage() {
     const { t } = useLanguage();
     const { user } = useAuth();
     return (
-        <Container as="div" width="reading" className="py-24 text-center">
+        <Container as="div" width="reading" className="text-center">
             <p className="text-sm font-bold text-terracotta-strong">۴۰۳</p>
             <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('دسترسی به این بخش مجاز نیست')}</h1>
             <p className="mt-4 leading-8 text-muted">{t('نقش این حساب اجازه ورود به این فضای کاربری را ندارد. مجوزهای واقعی همچنان در سمت سرور بررسی می‌شوند.')}</p>
@@ -283,7 +285,7 @@ export function UnauthorizedPage() {
 export function NotFoundPage() {
     const { t } = useLanguage();
     return (
-        <Container as="div" width="reading" className="py-20 text-center">
+        <Container as="div" width="reading" className="text-center">
             <p className="text-sm font-bold text-terracotta-strong">۴۰۴</p>
             <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('این صفحه پیدا نشد')}</h1>
             <p className="mt-4 leading-8 text-muted">{t('نشانی واردشده معتبر نیست یا صفحه جابه‌جا شده است.')}</p>

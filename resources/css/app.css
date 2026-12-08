@@ -4,7 +4,11 @@
 @tailwind components;
 @tailwind utilities;
 
-
+/* JavaScript measures the fixed navigation; fallback is zero before measurement. */
+:root {
+    --rd-bottom-nav-height: 0px;
+    --rd-bottom-nav-clearance: var(--rd-bottom-nav-height);
+}
 
 /* Shared editorial hero surface adapts through the semantic theme tokens above. */
 @layer components {
@@ -18,10 +22,7 @@
 
 /* Explicit dark choice. Brand anchors remain unchanged; semantic roles adapt. */
 
-
-
 /* System preference applies only when the user has not selected light/dark. */
-
 
 .rd-bleed {
     /*
@@ -35,30 +36,9 @@
     margin-inline: calc(50% - 50vw);
 }
 
-.rd-workspace-main {
-    --rd-workspace-bleed-offset: 0px;
-}
-
 /* Each shared section owns its horizontal gutter; full-bleed sections opt out. */
 .rd-container:not(.rd-container--full) {
     padding-inline: var(--rd-page-gutter);
-}
-
-/* Workspace shell supplies the page gutter, so nested section containers do not add it again. */
-.rd-page-frame--workspace .rd-container {
-    padding: 0;
-}
-
-@media (min-width: 1024px) {
-    .rd-workspace-main .rd-bleed {
-        margin-inline: calc(50% - 50vw);
-    }
-
-    .rd-workspace-main .rd-bleed .rd-container:not(.rd-container--reading):not(.rd-container--full) {
-        width: min(100vw, var(--rd-content-width));
-        max-width: none;
-        margin-inline: auto;
-    }
 }
 
 /*
@@ -152,11 +132,20 @@ a {
     max-width: 100%;
 }
 
+.rd-hero-grid {
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--rd-hero-line) 58%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--rd-hero-line) 58%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: .3;
+    -webkit-mask-image: radial-gradient(ellipse at 74% 42%, #000 0%, transparent 76%);
+    mask-image: radial-gradient(ellipse at 74% 42%, #000 0%, transparent 76%);
+}
+
 .rd-hero-surface,
 .rd-hero-surface :where(*, *::before, *::after) {
     min-width: 0;
 }
-
 
 .rd-hero-surface :where(img, picture, video, canvas, svg) {
     display: block;
@@ -181,7 +170,6 @@ video {
     }
 }
 
-
 .rd-message-bubble::before {
     content: "";
     position: absolute;
@@ -203,17 +191,4 @@ video {
     inset-inline-start: -6px;
     border-inline-start: var(--rd-line-width) solid var(--rd-border-subtle);
     border-block-start: var(--rd-line-width) solid var(--rd-border-subtle);
-}
-
-
-
-
-
-/* In RTL the workspace content column is on the left, so full-bleed inner
-   content shifts right to remain centered on the viewport. */
-@media (min-width: 1024px) {
-    [dir='rtl'] .rd-workspace-main .rd-bleed .rd-container:not(.rd-container--reading):not(.rd-container--full),
-    [dir='rtl'] .rd-workspace-main .rd-bleed .rd-container--reading {
-        transform: translateX(var(--rd-workspace-bleed-offset));
-    }
 }

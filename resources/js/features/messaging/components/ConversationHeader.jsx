@@ -1,4 +1,4 @@
-import { Tooltip, DropdownMenu, Button } from '../../../shared/ui';
+import { DropdownMenu, Button } from '../../../shared/ui';
 import { useLanguage } from '../../../shared/i18n';
 import { Link } from 'react-router-dom';
 import { Ban, ChevronRight, Flag, MoreVertical, ShieldCheck } from 'lucide-react';
@@ -20,19 +20,17 @@ export default function ConversationHeader({
     return (
         <header className="relative z-20 shrink-0 border-b border-border bg-[color:color-mix(in_srgb,var(--color-paper)_96%,transparent)] shadow-soft backdrop-blur after:absolute after:inset-x-0 after:top-0 after:h-1 after:bg-terracotta">
             <div className="flex min-h-[3.5rem] min-w-0 items-center gap-2 px-3 py-2 pt-3 md:min-h-[3.75rem] md:gap-3 md:px-4">
-                <Tooltip content={t("بازگشت به گفتگوها")}>
-                    <Button variant="ghost"
+                <Button title={t("بازگشت به گفتگوها")} variant="ghost"
                         type="button"
                         aria-label={t("بازگشت به گفتگوها")}
                         className="min-h-0 p-0 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-canvas text-ink transition hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus lg:hidden"
                         onClick={onBack}
                     >
                         <ChevronRight size={19} aria-hidden="true" />
-                    </Button>
-                </Tooltip>
+                </Button>
                 {selected?.artist?.slug ? (
-                    <Tooltip content={t("مشاهده پروفایل هنرمند")}>
-                        <Link
+                    <Link
+                            title={t("مشاهده پروفایل هنرمند")}
                             to={'/artists/' + selected.artist.slug}
                             aria-label={t("مشاهده صفحه هنرمند ") + (selected?.participant?.name ?? '')}
                             className="min-h-0 p-0 group flex h-11 w-11 aspect-square shrink-0 items-center justify-center text-inherit no-underline transition-[transform,opacity] hover:-translate-y-px hover:opacity-[.88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
@@ -43,8 +41,7 @@ export default function ConversationHeader({
                             >
                                 {avatarInitial(selected?.participant?.name)}
                             </span>
-                        </Link>
-                    </Tooltip>
+                    </Link>
                 ) : (
                     <div
                         aria-hidden="true"
@@ -55,15 +52,14 @@ export default function ConversationHeader({
                 )}
                 <div className="min-w-0 flex-1">
                     {role === 'buyer' && selected?.artist?.slug ? (
-                        <Tooltip content={t("مشاهده صفحه هنرمند ") + (selected.participant.name ?? '')}>
-                            <Link
+                        <Link
+                                title={t("مشاهده صفحه هنرمند ") + (selected.participant.name ?? '')}
                                 to={'/artists/' + selected.artist.slug}
                                 dir="auto"
                                 className="block w-fit max-w-full truncate text-sm font-extrabold leading-6 text-ink transition hover:text-terracotta-strong focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus sm:text-base"
                             >
                                 {selected.participant.name ?? t("مشاهده هنرمند")}
-                            </Link>
-                        </Tooltip>
+                        </Link>
                     ) : (
                         <h2
                             dir="auto"
@@ -76,17 +72,19 @@ export default function ConversationHeader({
                     <p className="truncate text-[11px] leading-5 text-muted">{t("گفتگوی خصوصی مستقیم")}</p>
                 </div>
                 <DropdownMenu.Root open={openPopover === 'conversation'} onOpenChange={onPopoverOpenChange}>
-                    <Tooltip content={t("گزینه‌های بیشتر")}>
-                        <DropdownMenu.Trigger asChild>
-                            <Button variant="ghost"
+                    <DropdownMenu.Trigger
+                        render={
+                            <Button
+                                variant="ghost"
                                 type="button"
                                 aria-label={t("گزینه‌های بیشتر گفتگو")}
+                                title={t("گزینه‌های بیشتر")}
                                 className="min-h-0 p-0 flex h-10 w-10 items-center justify-center rounded-full border border-transparent bg-surface-muted text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
                             >
                                 <MoreVertical size={19} aria-hidden="true" />
                             </Button>
-                        </DropdownMenu.Trigger>
-                    </Tooltip>
+                        }
+                    />
                     <DropdownMenu.Portal>
                         <DropdownMenu.Content
                            

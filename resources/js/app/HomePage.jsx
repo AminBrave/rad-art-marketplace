@@ -15,12 +15,11 @@ const editorialSteps = [
     { number: '03', title: 'ارتباط', description: 'برای گفت‌وگو درباره یک اثر یا هنرمند، مسیر ارتباط را آغاز کنید.' },
 ];
 
-function SectionHeading({ id, eyebrow, title, description, to, linkLabel }) {
+function SectionHeading({ id, title, description, to, linkLabel }) {
     const { t } = useLanguage();
     return (
         <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p className="text-[11px] font-extrabold tracking-[.12em] text-terracotta-strong">{t(eyebrow)}</p>
                 <h2 id={id} className="mt-2 text-2xl font-black leading-tight tracking-tight sm:text-3xl">{t(title)}</h2>
                 {description && <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">{t(description)}</p>}
             </div>
@@ -188,7 +187,6 @@ export default function HomePage() {
             <Container as="section" width="wide" aria-labelledby="recent-works-title" className="py-16 sm:py-24">
                 <SectionHeading
                     id="recent-works-title"
-                    eyebrow="THE GALLERY / 01"
                     title={t('تازه در گالری')}
                     description="آثاری که به‌تازگی برای نمایش عمومی تأیید شده‌اند."
                     to="/artworks"
@@ -209,7 +207,6 @@ export default function HomePage() {
                 <Container className="py-16 sm:py-24">
                     <SectionHeading
                         id="categories-title"
-                        eyebrow="FIND YOUR PERSPECTIVE / 02"
                         title={t('از کجا شروع کنیم؟')}
                         description={t('دسته‌بندی‌های فعال گالری را مرور کنید و به جهان هر شاخه هنری وارد شوید.')}
                     />
@@ -230,7 +227,6 @@ export default function HomePage() {
             <Container as="section" width="wide" aria-labelledby="artists-title" className="py-16 sm:py-24">
                 <SectionHeading
                     id="artists-title"
-                    eyebrow="THE PEOPLE / 03"
                     title={t('هنرمندان، فراتر از آثار')}
                     description={t('با هنرمندانی آشنا شوید که پروفایل عمومی خود را در راد آرت منتشر کرده‌اند.')}
                     to="/artists"
@@ -276,7 +272,6 @@ export default function HomePage() {
                             <div>
                                 <SectionHeading
                                     id="collections-title"
-                                    eyebrow="CURATED STORIES / 04"
                                     title={t('روایت‌هایی از نگاه سردبیر')}
                                     description={t('مجموعه‌هایی برای دیدن آثار در کنار یکدیگر و کشف ارتباط‌های تازه.')}
                                     to="/collections"

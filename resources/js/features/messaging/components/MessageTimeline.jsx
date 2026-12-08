@@ -81,9 +81,11 @@ export default function MessageTimeline({
         <div className="mt-2 flex min-w-0 flex-wrap items-center justify-end gap-1.5"><div className="flex min-w-0 flex-wrap items-center gap-1">
         {message.reactions?.filter((reaction) => reaction.count > 0).map((reaction) => <Button variant="ghost" key={reaction.emoji} type="button" disabled={actionId === message.id} onClick={() => onToggleReaction(message, reaction.emoji)} aria-label={t("واکنش ") + reaction.emoji} aria-pressed={Boolean(reaction.reacted_by_me)} className={'inline-flex min-h-8 items-center gap-1  border border-border bg-surface px-2.5 text-[11px] leading-none text-muted transition-colors hover:border-border-strong hover:bg-surface-muted hover:text-ink aria-pressed:border-terracotta aria-pressed:bg-accent-surface aria-pressed:text-terracotta-strong motion-reduce:transition-none ' + (reaction.reacted_by_me ? 'border-terracotta bg-accent-surface text-terracotta-strong' : '')}>{reaction.emoji}<span className="tabular-nums">{Number(reaction.count).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span></Button>)}
         <DropdownMenu.Root open={openPopover === 'reactions:' + message.id} onOpenChange={(open) => onPopoverOpenChange('reactions:' + message.id, open)}>
-        <Tooltip content={t("افزودن واکنش")}><DropdownMenu.Trigger asChild>
-        <Button variant="ghost" type="button" aria-label={t("افزودن واکنش")} disabled={actionId === message.id} className="min-h-0 p-0 flex h-8 w-8 items-center justify-center  border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50 motion-reduce:transition-none"><SmilePlus size={15} aria-hidden="true" /></Button>
-        </DropdownMenu.Trigger></Tooltip>
+        <DropdownMenu.Trigger
+        render={
+        <Button variant="ghost" type="button" title={t("افزودن واکنش")} aria-label={t("افزودن واکنش")} disabled={actionId === message.id} className="min-h-0 p-0 flex h-8 w-8 items-center justify-center  border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50 motion-reduce:transition-none"><SmilePlus size={15} aria-hidden="true" /></Button>
+        }
+        />
         <DropdownMenu.Portal>
         <DropdownMenu.Content side="top" align="end" sideOffset={8} collisionPadding={8} className="z-[60] flex max-w-[calc(100vw-1rem)] flex-nowrap items-center gap-1 overflow-x-auto  border border-border bg-paper p-1.5 shadow-soft [scrollbar-width:none]">
         {reactionOptions.map((emoji) => {
@@ -95,9 +97,11 @@ export default function MessageTimeline({
         </DropdownMenu.Root>
         </div>
         <DropdownMenu.Root open={openPopover === 'message:' + message.id} onOpenChange={(open) => onPopoverOpenChange('message:' + message.id, open)}>
-        <Tooltip content={t("عملیات پیام")}><DropdownMenu.Trigger asChild>
-        <Button variant="ghost" type="button" aria-label={t("عملیات پیام")} className="min-h-0 p-0 flex h-8 w-8 items-center justify-center  text-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"><MoreVertical size={16} aria-hidden="true" /></Button>
-        </DropdownMenu.Trigger></Tooltip>
+        <DropdownMenu.Trigger
+        render={
+        <Button variant="ghost" type="button" title={t("عملیات پیام")} aria-label={t("عملیات پیام")} className="min-h-0 p-0 flex h-8 w-8 items-center justify-center  text-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"><MoreVertical size={16} aria-hidden="true" /></Button>
+        }
+        />
         <DropdownMenu.Portal>
         <DropdownMenu.Content side="top" align="end" sideOffset={8} collisionPadding={8} onCloseAutoFocus={(event) => {
         if (!focusComposerAfterMenuCloseRef.current) return;

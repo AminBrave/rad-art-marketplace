@@ -52,7 +52,7 @@ export function ArtworkCardSkeleton({ className = '' }) {
 
 export function ArtworkDetailSkeleton() {
     return (
-        <Container as="div" width="wide" className="min-h-[65vh] py-10 lg:py-14" role="status" aria-busy="true" aria-label="در حال دریافت اثر هنری">
+        <Container as="div" width="wide" className="min-h-[65vh]" role="status" aria-busy="true" aria-label="در حال دریافت اثر هنری">
             <span className="sr-only">در حال دریافت اثر هنری…</span>
             <nav aria-hidden="true" className="flex items-center gap-2"><Skeleton className="h-3 w-10 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-20 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-16 " /></nav>
             <article className="mt-7 grid items-start gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-10">

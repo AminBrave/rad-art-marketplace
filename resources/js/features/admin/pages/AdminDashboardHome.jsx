@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../../shared/auth';
-import { Badge, Button, ErrorState, Skeleton, SkeletonLines, WorkspaceHero, SectionHeader, DashboardMetricCard, DashboardMetricSkeleton, MediaImage, Container } from '../../../shared/ui';
+import { Badge, Button, ErrorState, Skeleton, SkeletonLines, PageHeader, SectionHeader, DashboardMetricCard, DashboardMetricSkeleton, MediaImage, Container } from '../../../shared/ui';
 import { localizedValue } from '../../../utils/localizedContent';
 import { api, statusLabels, dateLabel } from '../model/adminUtils';
 
@@ -39,17 +39,16 @@ export function AdminDashboardHome() {
 
 
     const shortcuts = [
-        { to: '/admin/artworks', eyebrow: t('محتوا'), title: t('بررسی آثار'), description: t('صف انتظار، تصمیم‌های انتشار و سوابق اصلاح یا رد آثار'), symbol: '▧' },
-        { to: '/admin/users', eyebrow: t('حساب‌ها'), title: t('مدیریت کاربران'), description: t('مرور حساب‌ها و مدیریت نقش‌های مجاز در سامانه'), symbol: '◎' },
-        { to: '/admin/editorial', eyebrow: t('انتخاب سردبیر'), title: t('مجموعه‌های منتخب'), description: t('تنظیم مجموعه‌ها و انتخاب هنرمندان برجسته'), symbol: '✳' },
-        { to: '/admin/message-reports', eyebrow: t('اعتماد و ایمنی'), title: t('گزارش‌های پیام'), description: t('رسیدگی به گزارش‌ها و بررسی محتوای علامت‌گذاری‌شده'), symbol: '⚑' },
-        { to: '/admin/artwork-comment-reports', eyebrow: t('گفت‌وگوی عمومی'), title: t('گزارش دیدگاه‌ها'), description: t('بررسی دیدگاه‌های گزارش‌شده در صفحه آثار'), symbol: '≋' },
+        { to: '/admin/artworks', title: t('بررسی آثار'), description: t('صف انتظار، تصمیم‌های انتشار و سوابق اصلاح یا رد آثار'), symbol: '▧' },
+        { to: '/admin/users', title: t('مدیریت کاربران'), description: t('مرور حساب‌ها و مدیریت نقش‌های مجاز در سامانه'), symbol: '◎' },
+        { to: '/admin/editorial', title: t('مجموعه‌های منتخب'), description: t('تنظیم مجموعه‌ها و انتخاب هنرمندان برجسته'), symbol: '✳' },
+        { to: '/admin/message-reports', title: t('گزارش‌های پیام'), description: t('رسیدگی به گزارش‌ها و بررسی محتوای علامت‌گذاری‌شده'), symbol: '⚑' },
+        { to: '/admin/artwork-comment-reports', title: t('گزارش دیدگاه‌ها'), description: t('بررسی دیدگاه‌های گزارش‌شده در صفحه آثار'), symbol: '≋' },
     ];
 
     return (
         <div className="w-full space-y-8">
-            <WorkspaceHero
-                eyebrow={t('مرکز کنترل راد آرت')}
+            <PageHeader
                 title={<>{t('خوش آمدید، ')}{user?.name ?? t('مدیر')}</>}
                 description={t("از اینجا صف انتشار، حساب‌های کاربری، مجموعه‌های سردبیری و گزارش‌های ایمنی را مدیریت کنید. شاخص‌ها از داده‌های واقعی سامانه دریافت می‌شوند.")}
                 actions={<Button variant="secondary" onClick={load} loading={loading}>{t("به‌روزرسانی آمار")}</Button>}
@@ -60,15 +59,15 @@ export function AdminDashboardHome() {
 
             <section aria-label={t("شاخص‌های عملیاتی")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {loading ? <DashboardMetricSkeleton count={3} /> : <>
-                    <DashboardMetricCard as={Link} label={t("آثار در انتظار بررسی")} value={summary.pending?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('تعداد کل آثار منتظر تصمیم انتشار')} to="/admin/artworks" eyebrow={t('انتشار')} />
-                    <DashboardMetricCard as={Link} label={t("حساب‌های کاربری")} value={summary.users?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('تعداد کل حساب‌های ثبت‌شده')} to="/admin/users" eyebrow={t('جامعه')} />
-                    <DashboardMetricCard as={Link} label={t("گزارش‌های پیام")} value={summary.reports?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('مجموع گزارش‌های ثبت‌شده برای رسیدگی')} to="/admin/message-reports" eyebrow={t('ایمنی')} />
+                    <DashboardMetricCard as={Link} label={t("آثار در انتظار بررسی")} value={summary.pending?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('تعداد کل آثار منتظر تصمیم انتشار')} to="/admin/artworks" />
+                    <DashboardMetricCard as={Link} label={t("حساب‌های کاربری")} value={summary.users?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('تعداد کل حساب‌های ثبت‌شده')} to="/admin/users" />
+                    <DashboardMetricCard as={Link} label={t("گزارش‌های پیام")} value={summary.reports?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('مجموع گزارش‌های ثبت‌شده برای رسیدگی')} to="/admin/message-reports" />
                 </>}
             </section>
 
             <section className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(18rem,.8fr)]">
                 <div className="border-y border-border bg-transparent py-6 sm:py-7">
-                    <SectionHeader eyebrow={t("اولویت امروز")} title={t("صف بررسی آثار")} actions={<Link to="/admin/artworks" className="text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("مشاهده صف")}</Link>} />
+                    <SectionHeader title={t("صف بررسی آثار")} actions={<Link to="/admin/artworks" className="text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("مشاهده صف")}</Link>} />
                     {loading ? <div aria-hidden="true" className="mt-5 grid gap-5 sm:grid-cols-[8rem_minmax(0,1fr)]"><Skeleton className="aspect-artwork w-full rounded-none sm:max-w-32" /><div className="grid gap-3"><SkeletonLines lines={3} /><SkeletonLines lines={1} /></div></div> : summary.latest ? (
                         <div className="mt-5 grid gap-5 sm:grid-cols-[8rem_minmax(0,1fr)]">
                             <div className="aspect-artwork overflow-hidden bg-surface-muted p-3">
@@ -87,18 +86,17 @@ export function AdminDashboardHome() {
                 </div>
 
                 <aside className="border-y border-border bg-surface-muted/60 py-6 sm:px-6 sm:py-7">
-                    <SectionHeader eyebrow={t("راهنمای عملیات")} title={t("رسیدگی منظم و قابل پیگیری")} className="border-0 pb-0" />
+                    <SectionHeader title={t("رسیدگی منظم و قابل پیگیری")} className="border-0 pb-0" />
                     <p className="mt-3 text-sm leading-7 text-muted">{t("تصمیم‌های انتشار را همراه با توضیح ثبت کنید، نقش‌ها را با دقت مدیریت کنید و گزارش‌های ایمنی را از مسیر اختصاصی بررسی کنید.")}</p>
                     <Link to="/admin/artworks" className="mt-5 inline-flex min-h-11 items-center bg-ink px-4 py-3 text-sm font-bold text-inverse transition-colors hover:bg-terracotta">{t('شروع بررسی آثار')} <span aria-hidden="true" className="ms-3 rtl:rotate-180">→</span></Link>
                 </aside>
             </section>
 
             <section aria-labelledby="admin-shortcuts-heading">
-                <SectionHeader id="admin-shortcuts-heading" eyebrow={t("دسترسی سریع")} title={t("بخش‌های مدیریتی")} />
+                <SectionHeader id="admin-shortcuts-heading" title={t("بخش‌های مدیریتی")} />
                 <div className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
                     {shortcuts.map((item, index) => <Link key={item.to} to={item.to} className="group flex min-h-40 flex-col border-t border-border py-5 transition-colors hover:border-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                         <div className="flex items-center justify-between gap-3"><span dir="ltr" className="font-latin text-[10px] font-bold tracking-widest text-terracotta-strong">AREA / 0{index + 1}</span><span aria-hidden="true" className="text-lg text-muted transition-colors group-hover:text-terracotta-strong">{item.symbol}</span></div>
-                        <p className="mt-3 text-[10px] font-bold text-muted">{item.eyebrow}</p>
                         <h3 className="mt-1 font-black text-ink">{item.title}</h3>
                         <p className="mt-2 text-xs leading-6 text-muted">{item.description}</p>
                         <span className="mt-auto pt-4 text-xs font-bold text-terracotta-strong">{t('ورود به بخش')} <span aria-hidden="true" className="rtl:rotate-180">→</span></span>

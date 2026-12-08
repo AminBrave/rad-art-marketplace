@@ -43,6 +43,8 @@ The public entry point currently exports:
 - **Controls:** Button, IconButton, Badge, TextInput, TextareaField, FileInput, SelectField and Checkbox.
 - **Forms:** FormField and SearchField.
 - **Compositions:** PageContainer, PageHeader, SectionHeader, Surface, StatusBadge, WorkspaceHero and DashboardMetricCard.
+
+`PageHeader` is the canonical public and workspace page hero, including breadcrumb placement. `WorkspaceHero` is retained only as a compatibility wrapper around `PageHeader`; new pages should use `PageHeader` directly.
 - **Navigation:** tabs, dropdown menus, breadcrumbs and pagination.
 - **Overlays:** Dialog, AlertDialog and Tooltip.
 - **Feedback:** Skeleton, EmptyState, ErrorState, SuccessState, PermissionState, UploadFeedback and Toast.

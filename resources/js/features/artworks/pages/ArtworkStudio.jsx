@@ -3,7 +3,7 @@ import { useLanguage } from '../../../shared/i18n';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link, useLocation } from 'react-router-dom';
-import { Badge, Button, EmptyState, ErrorState, FormField, TextInput, TextareaField, FileInput, UploadFeedback, MediaImage, PageHeader, SectionHeader, SelectField } from '../../../shared/ui';
+import { Badge, Button, EmptyState, ErrorState, FormField, TextInput, TextareaField, FileInput, UploadFeedback, MediaImage, PageHeader, SectionHeader, SelectField, Container } from '../../../shared/ui';
 import { ArtworkStudioListSkeleton } from '../components/skeletons';
 
 const emptyArtwork = { title: '', title_en: '', description: '', description_en: '', city: '', city_en: '', category_id: '', medium: '', dimensions: '', year: '', price: '', availability: 'available' };
@@ -164,12 +164,12 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     };
     const fieldError = (name) => errors[name]?.map((item) => <span key={item} className="mt-1 block text-xs font-normal text-danger">{t(item)}</span>);
 
-    return <section className="min-w-0 mx-auto w-full max-w-content space-y-7">
-        <PageHeader bleed={false}
-            eyebrow={t("گالری شخصی")}
+    return <div className="w-full space-y-7">
+        <PageHeader
             title={t("مدیریت آثار")}
             description={t("آثار جدید و ویرایش‌شده پس از ثبت دوباره برای بررسی مدیر ارسال می‌شوند. فقط آثار تأییدشده در گالری عمومی نمایش داده می‌شوند.")}
         />
+        <Container width="wide" className="space-y-7">
         <section id="artwork-editor" className="border-y border-border bg-transparent py-6 sm:py-8">
             <div className="mb-6 flex flex-wrap items-start justify-between gap-3"><SectionHeader title={editingId ? t('ویرایش اثر') : t("ثبت اثر جدید")} description={t("فیلدهای الزامی با علامت * مشخص شده‌اند.")} className="min-w-0 flex-1 border-0 pb-0" />{editingId && <Button variant="outline" size="sm" onClick={resetForm}>{t('انصراف از ویرایش')}</Button>}</div>
             <form onSubmit={saveArtwork} className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
@@ -217,5 +217,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 </nav>
             )}
         </section>
-    </section>;
+    </Container>
+    </div>;
 }

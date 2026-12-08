@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useLanguage } from '../../../shared/i18n';
 import { fetchArtistWorkspaceArtworks, artistKeys } from '../../artists';
 import { Link, useOutletContext } from 'react-router-dom';
-import { EmptyState, ErrorState, StatusBadge, Badge, PageHeader, SectionHeader, DashboardMetricCard, DashboardMetricSkeleton } from '../../../shared/ui';
+import { EmptyState, ErrorState, StatusBadge, Badge, PageHeader, SectionHeader, DashboardMetricCard, DashboardMetricSkeleton, Container } from '../../../shared/ui';
 import { ArtistRecentWorkSkeleton } from '../components/skeletons';
 import { localizedValue } from '../../../utils/localizedContent';
 
@@ -48,14 +48,13 @@ export default function ArtistWorkspaceOverview() {
 
     return (
         <div className="w-full">
-            <div className="min-w-0 w-full space-y-7">
+            <div className="w-full space-y-7">
                 <PageHeader
-                    bleed={false}
-                    eyebrow={t("استودیوی هنرمند")}
                     title={<>{t('خوش آمدید، ')}{user?.name}</>}
                     description={t("وضعیت آثار و ارتباط‌های خود را در یک نگاه دنبال کنید.")}
                     actions={<><Link to={profile?.slug ? '/artists/' + profile.slug : '/dashboard/artist/profile'} className="inline-flex min-h-11 items-center justify-center border border-terracotta bg-terracotta px-4 py-2 text-sm font-bold text-inverse no-underline transition-colors hover:bg-terracotta-strong">{profile?.slug ? t("پیش‌نمایش پروفایل") : t("تکمیل پروفایل")}</Link><Link to="/dashboard/artist/artworks" className="inline-flex min-h-11 items-center justify-center border border-border px-4 py-2 text-sm font-bold text-ink no-underline transition-colors hover:border-terracotta">{t("مدیریت آثار")}</Link></>}
                 />
+                <Container width="wide" className="space-y-7">
 
                 {profileError && <ErrorState title={t("پروفایل دریافت نشد")} description={profileError} />}
 
@@ -102,7 +101,7 @@ export default function ArtistWorkspaceOverview() {
 
                 <section className="grid gap-7 xl:grid-cols-[minmax(0,1.35fr)_minmax(15rem,.65fr)]">
                     <div className="min-w-0">
-                        <SectionHeader eyebrow={t("پورتفولیو")} title={t("آخرین آثار")} actions={<Link to="/dashboard/artist/artworks" className="text-xs font-bold text-terracotta-strong underline underline-offset-4">{t("همه آثار")}</Link>} />
+                        <SectionHeader title={t("آخرین آثار")} actions={<Link to="/dashboard/artist/artworks" className="text-xs font-bold text-terracotta-strong underline underline-offset-4">{t("همه آثار")}</Link>} />
                         {loading ? <div className="mt-4"><ArtistRecentWorkSkeleton /></div> : artworks.length === 0 ? (
                             <EmptyState className="mt-4" title={t("هنوز اثری ثبت نشده")} description={t("اولین اثر خود را ثبت کنید تا برای بررسی ارسال شود.")} action={<Link to="/dashboard/artist/artworks" className="text-sm font-bold text-terracotta-strong underline">{t("ثبت اولین اثر")}</Link>} />
                         ) : (
@@ -116,7 +115,7 @@ export default function ArtistWorkspaceOverview() {
                     </div>
 
                     <div className="min-w-0">
-                        <SectionHeader eyebrow={t("حساب کاربری")} title={t("دسترسی سریع")} />
+                        <SectionHeader title={t("دسترسی سریع")} />
                         <div className="mt-2 grid gap-2">
                             <Link to="/dashboard/artist/messages" className="flex min-h-14 items-center justify-between border-b border-divider-nested py-3 text-sm font-semibold text-ink no-underline transition-colors hover:text-terracotta-strong">
                                 <span><span className="block">{t("پیام‌های مستقیم")}</span><span className="mt-1 block text-xs font-normal text-muted">{t("گفت‌وگو با خریداران")}</span></span><span aria-hidden="true" className="rtl:rotate-180">→</span>
@@ -130,6 +129,7 @@ export default function ArtistWorkspaceOverview() {
                         </div>
                     </div>
                 </section>
+                </Container>
             </div>
         </div>
     );

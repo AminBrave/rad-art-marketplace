@@ -6,15 +6,18 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useLanguage } from '../LanguageContext';
 import {
-    Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle,
+    Button, Container, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle,
     DialogTrigger, BrandLogo,
 } from '../../shared/ui';
 import {
     AuthenticatedBottomNavigation, LanguageControl, NotificationBell, SidebarNavigation, ThemeControl,
+    useBottomNavigationHeight,
 } from './layoutNavigation';
 import { publicDiscoveryLinks, publicInfoLinks, workspaceNavigationLabels } from './navigationConfig';
+import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
 
 export function WorkspaceLayout({ title, links, outletContext }) {
+    useBottomNavigationHeight();
     const { user, logout } = useAuth();
     const { t, locale } = useLanguage();
     const { pathname } = useLocation();
@@ -34,6 +37,29 @@ export function WorkspaceLayout({ title, links, outletContext }) {
         refetchOnWindowFocus: true,
     });
     const unreadConversationCount = unreadInboxQuery.data ?? 0;
+    const breadcrumbItems = (() => {
+        const path = pathname.replace(/\/$/, '') || '/';
+        const routes = [
+            [/^\/dashboard\/artist$/, [{ label: t('داشبورد هنرمند') }]],
+            [/^\/dashboard\/artist\/profile$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('پروفایل') }]],
+            [/^\/dashboard\/artist\/settings$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('تنظیمات') }]],
+            [/^\/dashboard\/artist\/artworks$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('مدیریت آثار') }]],
+            [/^\/dashboard\/artist\/artworks\/new$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('ثبت اثر') }]],
+            [/^\/dashboard\/artist\/messages$/, [{ label: t('داشبورد هنرمند'), to: '/dashboard/artist' }, { label: t('پیام‌ها') }]],
+            [/^\/dashboard\/buyer$/, [{ label: t('داشبورد خریدار') }]],
+            [/^\/dashboard\/buyer\/messages$/, [{ label: t('داشبورد خریدار'), to: '/dashboard/buyer' }, { label: t('پیام‌ها') }]],
+            [/^\/dashboard\/buyer\/settings$/, [{ label: t('داشبورد خریدار'), to: '/dashboard/buyer' }, { label: t('تنظیمات') }]],
+            [/^\/admin$/, [{ label: t('داشبورد مدیریت') }]],
+            [/^\/admin\/users$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('کاربران') }]],
+            [/^\/admin\/artworks$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('بررسی آثار') }]],
+            [/^\/admin\/message-reports$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('گزارش‌های پیام') }]],
+            [/^\/admin\/artwork-comment-reports$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('گزارش دیدگاه‌ها') }]],
+            [/^\/admin\/editorial$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('سردبیری') }]],
+            [/^\/admin\/settings$/, [{ label: t('داشبورد مدیریت'), to: '/admin' }, { label: t('تنظیمات') }]],
+        ];
+        const match = routes.find(([pattern]) => pattern.test(path));
+        return match ? [{ label: t('خانه'), to: '/' }, ...match[1]] : [];
+    })();
     const wasMessagingRoute = useRef(isMessagingRoute);
     const baseWorkspaceLinks = user?.role === 'artist'
         ? links.map((item) => item.to === '/dashboard/artist/profile'
@@ -68,8 +94,8 @@ export function WorkspaceLayout({ title, links, outletContext }) {
     return (
         <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <div data-experience={user?.role ?? 'workspace'} className={isMessagingRoute ? "flex h-dvh flex-col overflow-hidden bg-canvas text-ink" : "min-h-screen bg-canvas text-ink"}>
-            <header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-paper)_96%,transparent)] backdrop-blur">
-                <div className="mx-auto flex min-h-[4.5rem] max-w-content items-center justify-between gap-3 px-page-gutter sm:min-h-20 sm:gap-4">
+            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-canvas)_96%,transparent)] backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-canvas)_90%,transparent)]">
+                <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5">
                     <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo /></Link>
 
                     <div className="flex shrink-0 items-center">
@@ -80,8 +106,8 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                             </Button>
                         </DialogTrigger>
                     </div>
-                </div>
-                {logoutError && <p role="alert" className="mx-auto max-w-content px-page-gutter pb-3 text-xs text-danger">{logoutError}</p>}
+                </Container>
+                {logoutError && <Container width="wide" className="pb-3"><p role="alert" className="text-xs text-danger">{logoutError}</p></Container>}
             </header>
 
             <DialogContent
@@ -120,12 +146,12 @@ export function WorkspaceLayout({ title, links, outletContext }) {
             </DialogContent>
 
             <div className={isMessagingRoute
-                ? 'mx-auto flex h-[calc(100dvh-4.5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] w-full min-w-0 max-w-content px-page-gutter py-3 sm:py-4 lg:py-6'
-                : 'mx-auto w-full max-w-content px-page-gutter py-5 pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)] sm:py-8 sm:pb-[calc(var(--workspace-bottom-nav-height)+2rem)]'}>
+                ? 'flex h-[calc(100dvh-4.5rem-var(--rd-bottom-nav-height))] sm:h-[calc(100dvh-5rem-var(--rd-bottom-nav-height))] w-full min-w-0'
+                : 'w-full min-w-0 pb-[var(--rd-bottom-nav-clearance)]'}>
                 <main className={isMessagingRoute ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : 'rd-workspace-main min-w-0 w-full'}>
                     {isMessagingRoute
                         ? <Outlet context={outletContext} />
-                        : <div className="rd-page-frame rd-page-frame--workspace"><Outlet context={outletContext} /></div>}
+                        : <div className="rd-page-frame rd-page-frame--workspace"><PublicBreadcrumbContext.Provider value={breadcrumbItems}><Outlet context={outletContext} /></PublicBreadcrumbContext.Provider></div>}
                 </main>
             </div>
             <AuthenticatedBottomNavigation mobileLinks={mobileWorkspaceLinks} unreadConversationCount={unreadConversationCount} />
