@@ -44,7 +44,7 @@ The public entry point currently exports:
 - **Forms:** FormField and SearchField.
 - **Compositions:** PageContainer, PageHeader, SectionHeader, Surface, StatusBadge, WorkspaceHero and DashboardMetricCard.
 
-`PageHeader` is the canonical public and workspace page hero, including breadcrumb placement. `WorkspaceHero` is retained only as a compatibility wrapper around `PageHeader`; new pages should use `PageHeader` directly.
+`PageHeader` is the canonical public and workspace page hero. Route layouts own the minimal breadcrumb row so it appears consistently before page content, including pages without a hero. `WorkspaceHero` is retained only as a compatibility wrapper around `PageHeader`; new pages should use `PageHeader` directly.
 - **Navigation:** tabs, dropdown menus, breadcrumbs and pagination.
 - **Overlays:** Dialog, AlertDialog and Tooltip.
 - **Feedback:** Skeleton, EmptyState, ErrorState, SuccessState, PermissionState, UploadFeedback and Toast.
@@ -65,7 +65,7 @@ The page frame remains full-width so section backgrounds can reach the viewport 
 - **Full bleed:** use `rd-bleed` for a deliberate viewport-wide background and keep the readable content in an inner Container. `width="full"` is an intentional gutter opt-out, not a general page default.
 - **Exceptions:** loading shells, messaging workspaces and compact utility flows may own their own layout when their interaction model requires it. Keep those exceptions local and documented rather than adding global selector heuristics.
 
-Use the same section token for ordinary page sections. Keep spacing differences inside a section for actual content hierarchy, not as unrelated page-shell overrides.
+Use the same section token for ordinary page sections. Keep spacing differences inside a section for actual content hierarchy, not as unrelated page-shell overrides.\n\n- **Breadcrumbs:** route layouts render one minimal breadcrumb row for every route, including the home page, loading states and not-found states. The route map lives in `resources/js/app/layouts/routeBreadcrumbs.js`; page heroes must not render a second copy. Full-screen messaging renders the same breadcrumb inside its constrained content frame.\n- **Navigation drawers:** public discovery and authenticated workspace drawers share the same zero-padding dialog shell, 1rem horizontal inset for header/controls/navigation, and shared `SidebarNavigation` vertical rhythm. Keep drawer padding in the shared navigation primitive rather than varying it by experience.
 
 ## Composition and interaction
 
