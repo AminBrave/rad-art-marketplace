@@ -10,22 +10,22 @@ export const PublicBreadcrumbContext = createContext([]);
 
 export function PublicBreadcrumbs() {
     const items = useContext(PublicBreadcrumbContext);
-    return items.length ? <Breadcrumbs items={items} className="col-span-full border-b border-[color:var(--rd-hero-line)] pb-3" /> : null;
+    return items.length ? <Breadcrumbs items={items} className="col-span-full mb-4 border-b border-[color:var(--rd-hero-line)] pb-3" /> : null;
 }
 
 export function PageHeader({ title, description, actions, level = 1 }) {
     const Heading = level === 2 ? 'h2' : 'h1';
     const breadcrumbs = useContext(PublicBreadcrumbContext);
     return (
-        <section className="rd-hero-surface relative isolate overflow-hidden border-y border-[color:var(--rd-hero-line)] rd-hero-bleed">
+        <section className="rd-hero-surface relative isolate overflow-hidden border-y border-[color:var(--rd-hero-line)] rd-bleed">
             <span aria-hidden="true" className="rd-hero-grid pointer-events-none absolute inset-0" />
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[color:var(--rd-hero-accent)] opacity-40" />
             <Container className="relative py-5 sm:py-7 lg:py-8">
-                {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} className="border-b border-[color:var(--rd-hero-line)] pb-3" />}
+                {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} className="mb-5 border-b border-[color:var(--rd-hero-line)] pb-3" />}
                 <header className="relative isolate flex min-w-0 items-end justify-between gap-6 max-sm:items-stretch max-sm:flex-col max-sm:gap-4">
                     <div className="relative z-10 min-w-0 max-w-[58rem]">
                         <Heading className="mt-0 max-w-4xl text-[clamp(1.8rem,3.8vw,3.15rem)] font-black leading-[1.16] tracking-[-.055em] text-[color:var(--rd-hero-foreground)]">{title}</Heading>
-                        {description && <p className="pt-3 max-w-2xl whitespace-pre-line text-sm leading-7 text-[color:var(--rd-hero-muted)] sm:text-[.95rem] sm:leading-8">{description}</p>}
+                        {description && <p className="mt-3 max-w-2xl whitespace-pre-line text-sm leading-7 text-[color:var(--rd-hero-muted)] sm:text-[.95rem] sm:leading-8">{description}</p>}
                     </div>
                     {actions && <div className="relative z-10 flex min-w-0 max-w-full flex-wrap items-center gap-2 pb-1 max-sm:w-full max-sm:pb-0">{actions}</div>}
                 </header>

@@ -20,28 +20,14 @@
 
 .rd-bleed {
     /*
-     * General full-bleed sections use their own layout spacing. This utility
-     * remains margin-based for non-hero section layouts.
+     * Let normal block sizing account for the viewport bleed. A fixed 100vw
+     * width includes the vertical scrollbar and can create horizontal
+     * overflow in workspace columns.
      */
     width: auto;
     max-width: 100vw;
     min-width: 0;
     margin-inline: calc(50% - 50vw);
-}
-
-/*
- * Page heroes are viewport-wide without negative margins. Their containing
- * block remains in the normal page flow, while the shared Container inside
- * keeps title, breadcrumbs and actions aligned with the page sections.
- */
-.rd-hero-bleed {
-    position: relative;
-    left: 50%;
-    width: 100vw;
-    max-width: 100vw;
-    min-width: 0;
-    margin-inline: 0;
-    transform: translateX(-50%);
 }
 
 /* Each shared section owns its horizontal gutter; full-bleed sections opt out. */
