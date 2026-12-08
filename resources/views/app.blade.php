@@ -21,6 +21,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#F7F5F0" id="rad-theme-color">
     <style>
+        .brand-logo-dark { display: none; }
         [data-theme="dark"] .brand-logo-light,
         [data-theme="light"] .brand-logo-dark { display: none; }
         [data-theme="dark"] .brand-logo-dark,
