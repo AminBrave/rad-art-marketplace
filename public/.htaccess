@@ -8,12 +8,12 @@
     # Browser-cache static media. Uploaded media uses a long freshness window;
     # use stable, unique upload URLs when replacing files so cached copies stay valid.
     RewriteCond %{REQUEST_FILENAME} -f
-    RewriteRule \\.(?:avif|gif|jpe?g|png|svg|webp|mp4|webm|woff2?)$ - [E=RAD_MEDIA_ASSET:1]
+    RewriteRule \.(?:avif|gif|jpe?g|png|svg|webp|mp4|webm|woff2?)$ - [E=RAD_MEDIA_ASSET:1]
 
     # Vite assets are content-hashed. Theme logos are fixed release assets: rename
     # their files when changing the artwork so immutable browser caches are safe.
     RewriteCond %{REQUEST_FILENAME} -f
-    RewriteRule ^(?:build/assets/|rademan-logo-(?:light|dark)\\.png$) - [E=RAD_IMMUTABLE_ASSET:1]
+    RewriteRule ^(?:build/assets/|rademan-logo-(?:light|dark)\.png$) - [E=RAD_IMMUTABLE_ASSET:1]
 
     # Enforce HTTPS at the web server. Do not trust client-supplied forwarded headers.
     RewriteCond %{HTTPS} !=on
