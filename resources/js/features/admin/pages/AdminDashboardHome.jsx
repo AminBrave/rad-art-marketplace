@@ -47,7 +47,7 @@ export function AdminDashboardHome() {
     ];
 
     return (
-        <div className="w-full space-y-8">
+        <div className="w-full">
             <PageHeader
                 title={<>{t('خوش آمدید، ')}{user?.name ?? t('مدیر')}</>}
                 description={t("از اینجا صف انتشار، حساب‌های کاربری، مجموعه‌های سردبیری و گزارش‌های ایمنی را مدیریت کنید. شاخص‌ها از داده‌های واقعی سامانه دریافت می‌شوند.")}
