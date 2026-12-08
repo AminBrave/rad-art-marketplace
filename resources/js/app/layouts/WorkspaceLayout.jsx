@@ -11,11 +11,13 @@ import {
 } from '../../shared/ui';
 import {
     AuthenticatedBottomNavigation, LanguageControl, NotificationBell, SidebarNavigation, ThemeControl,
+    useBottomNavigationHeight,
 } from './layoutNavigation';
 import { publicDiscoveryLinks, publicInfoLinks, workspaceNavigationLabels } from './navigationConfig';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
 
 export function WorkspaceLayout({ title, links, outletContext }) {
+    useBottomNavigationHeight();
     const { user, logout } = useAuth();
     const { t, locale } = useLanguage();
     const { pathname } = useLocation();
@@ -144,7 +146,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
             </DialogContent>
 
             <div className={isMessagingRoute
-                ? 'flex h-[calc(100dvh-4.5rem-var(--rd-bottom-nav-height)-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-5rem-var(--rd-bottom-nav-height)-env(safe-area-inset-bottom))] w-full min-w-0'
+                ? 'flex h-[calc(100dvh-4.5rem-var(--rd-bottom-nav-height))] sm:h-[calc(100dvh-5rem-var(--rd-bottom-nav-height))] w-full min-w-0'
                 : 'w-full min-w-0 pb-[var(--rd-bottom-nav-clearance)]'}>
                 <main className={isMessagingRoute ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : 'rd-workspace-main min-w-0 w-full'}>
                     {isMessagingRoute

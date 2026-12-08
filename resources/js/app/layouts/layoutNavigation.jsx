@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import {
@@ -14,6 +14,56 @@ import {
 } from '../../shared/ui';
 import { NotificationListSkeleton } from '../../features/messaging';
 import { workspaceNavigationIcons, workspaceNavigationLabels } from './navigationConfig';
+
+/**
+ * Keep page-end clearance synchronized with the rendered fixed bottom navigation.
+ * The measured outer height includes its border and safe-area padding.
+ */
+export function useBottomNavigationHeight() {
+    useLayoutEffect(() => {
+        const root = document.documentElement;
+        let observedNavigation = null;
+        let resizeObserver = null;
+
+        const updateHeight = () => {
+            const navigation = document.querySelector(
+                '[data-testid="public-bottom-navigation"], [data-testid="authenticated-bottom-navigation"]'
+            );
+            if (!navigation) {
+                root.style.setProperty('--rd-bottom-nav-height', '0px');
+                root.style.setProperty('--rd-bottom-nav-clearance', '0px');
+                return;
+            }
+
+            if (navigation !== observedNavigation) {
+                resizeObserver?.disconnect();
+                observedNavigation = navigation;
+                resizeObserver?.observe(navigation);
+            }
+
+            const height = navigation.getBoundingClientRect().height;
+            root.style.setProperty('--rd-bottom-nav-height', `${height}px`);
+            root.style.setProperty('--rd-bottom-nav-clearance', `${height}px`);
+        };
+
+        if (typeof ResizeObserver !== 'undefined') {
+            resizeObserver = new ResizeObserver(updateHeight);
+        }
+
+        updateHeight();
+        const mutationObserver = new MutationObserver(updateHeight);
+        mutationObserver.observe(document.body, { childList: true, subtree: true });
+        window.addEventListener('resize', updateHeight);
+
+        return () => {
+            resizeObserver?.disconnect();
+            mutationObserver.disconnect();
+            window.removeEventListener('resize', updateHeight);
+            root.style.removeProperty('--rd-bottom-nav-height');
+            root.style.removeProperty('--rd-bottom-nav-clearance');
+        };
+    }, []);
+}
 
 export function SidebarNavigation({ sections, description, onNavigate, onLogout, unreadConversationCount = 0, locale = 'fa' }) {
     return (

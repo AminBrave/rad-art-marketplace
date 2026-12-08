@@ -4,16 +4,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Shared clearance for fixed bottom navigation, including device safe areas. */
+/* JavaScript measures the fixed navigation; fallback is zero before measurement. */
 :root {
-    --rd-bottom-nav-height: var(--rd-workspace-nav-height);
-    --rd-bottom-nav-clearance: calc(var(--rd-bottom-nav-height) + env(safe-area-inset-bottom) + var(--rd-space-4));
-}
-
-@media (min-width: 1024px) {
-    :root {
-        --rd-bottom-nav-height: 4rem;
-    }
+    --rd-bottom-nav-height: 0px;
+    --rd-bottom-nav-clearance: var(--rd-bottom-nav-height);
 }
 
 /* Shared editorial hero surface adapts through the semantic theme tokens above. */

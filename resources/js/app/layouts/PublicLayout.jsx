@@ -10,11 +10,13 @@ import {
 } from '../../shared/ui';
 import {
     LanguageControl, NotificationBell, PublicBottomNavigation, SidebarNavigation, ThemeControl,
+    useBottomNavigationHeight,
 } from './layoutNavigation';
 import { getPublicWorkspaceLinks, publicDiscoveryLinks, publicInfoLinks } from './navigationConfig';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
 
 export function PublicLayout() {
+    useBottomNavigationHeight();
     const { user, logout } = useAuth();
     const { t, locale } = useLanguage();
     const artistProfileQuery = useQuery({
