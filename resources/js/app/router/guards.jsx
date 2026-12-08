@@ -168,7 +168,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
                 </>
             ) : pathname === '/artists' ? (
                 <>
-                    <Section bleed className="rd-hero-surface mb-8 border-y border-[color:var(--rd-hero-line)] py-10"><Container width="wide" className="grid gap-4 px-6 sm:px-10">
+                    <Section bleed className="rd-hero-surface mb-8 border-y border-[color:var(--rd-hero-line)] py-10"><Container width="wide" className="grid gap-4">
                         <Skeleton className="h-3 w-28 rounded-sm" /><Skeleton className="h-10 w-2/3 max-w-lg rounded-sm" /><Skeleton className="h-4 w-full max-w-2xl rounded-sm" /><Skeleton className="h-11 w-full max-w-2xl rounded-md" />
                     </Container></Section>
                     <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -234,11 +234,11 @@ function AuthUnavailable() {
     const { t } = useLanguage();
     const { authError, refreshUser } = useAuth();
     return (
-        <div className="mx-auto max-w-xl px-6 py-20 text-center">
+        <Container width="reading" className="text-center">
             <h1 className="text-2xl font-black">{t('ارتباط با حساب کاربری برقرار نشد')}</h1>
             <p className="mt-3 text-sm leading-7 text-muted">{t(authError)}</p>
             <Button variant="ghost" type="button" onClick={refreshUser} className="mt-6 rounded-full bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('تلاش دوباره')}</Button>
-        </div>
+        </Container>
     );
 }
 

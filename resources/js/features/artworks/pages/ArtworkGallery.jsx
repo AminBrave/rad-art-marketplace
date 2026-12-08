@@ -42,9 +42,9 @@ export default function ArtworkGallery({ user }) {
 
     if (detailSlug) {
         return (
-            <main className="min-h-screen w-full bg-canvas py-12 text-ink">
-                <Container width="wide">
-                <article className="mx-auto max-w-4xl rounded-card border border-border bg-paper p-6 shadow-sm sm:p-10">
+            <main className="min-h-screen w-full bg-canvas text-ink">
+                <Container width="reading">
+                <article className="rounded-card border border-border bg-paper p-6 shadow-sm sm:p-10">
                     <a href="/" className="font-black text-terracotta-strong">{t('بازگشت به راد آرت')}</a>
                     {loading ? <p className="mt-10 text-muted">{t('در حال دریافت اثر…')}</p> : error || !detail ? (
                         <div className="mt-10"><h1 className="text-2xl font-black">{t('اثر در دسترس نیست')}</h1><p className="mt-3 text-muted">{t('این اثر وجود ندارد یا هنوز برای نمایش عمومی تأیید نشده است.')}</p></div>
