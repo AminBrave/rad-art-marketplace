@@ -71,7 +71,7 @@ export default function ArtworkGallery({ user }) {
     }
 
     return (
-        <Container as="section" width="wide" id="artworks" className="py-20">
+        <Container as="section" width="wide" id="artworks">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
                 <div>
                     <p className="text-sm font-bold text-terracotta-strong">{t('کاتالوگ راد آرت')}</p>
