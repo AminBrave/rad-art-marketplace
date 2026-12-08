@@ -69,6 +69,7 @@ Use the same section token for ordinary page sections. Keep spacing differences 
 
 - **Breadcrumbs:** route layouts render one minimal breadcrumb row for every route, including the home page, loading states and not-found states. The route map lives in `resources/js/app/layouts/routeBreadcrumbs.js`; page heroes must not render a second copy. Full-screen messaging renders the same breadcrumb inside its constrained content frame.
 - **Navigation drawers:** public discovery and authenticated workspace drawers share the same zero-padding dialog shell, 1rem horizontal inset for header/controls/navigation, and shared `SidebarNavigation` vertical rhythm. Keep drawer padding in the shared navigation primitive rather than varying it by experience.
+
 ## Composition and interaction
 
 - Prefer semantic HTML for headings, paragraphs, lists, tables and landmarks.
