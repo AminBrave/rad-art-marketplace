@@ -72,14 +72,19 @@ export default function ConversationHeader({
                     <p className="truncate text-[11px] leading-5 text-muted">{t("گفتگوی خصوصی مستقیم")}</p>
                 </div>
                 <DropdownMenu.Root open={openPopover === 'conversation'} onOpenChange={onPopoverOpenChange}>
-                    <DropdownMenu.Trigger render={<Button variant="ghost"
+                    <DropdownMenu.Trigger
+                        render={
+                            <Button
+                                variant="ghost"
                                 type="button"
                                 aria-label={t("گزینه‌های بیشتر گفتگو")}
+                                title={t("گزینه‌های بیشتر")}
                                 className="min-h-0 p-0 flex h-10 w-10 items-center justify-center rounded-full border border-transparent bg-surface-muted text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
                             >
                                 <MoreVertical size={19} aria-hidden="true" />
+                            </Button>
+                        }
                     />
-                    </DropdownMenu.Trigger>
                     <DropdownMenu.Portal>
                         <DropdownMenu.Content
                            
