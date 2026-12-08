@@ -65,8 +65,10 @@ The page frame remains full-width so section backgrounds can reach the viewport 
 - **Full bleed:** use `rd-bleed` for a deliberate viewport-wide background and keep the readable content in an inner Container. `width="full"` is an intentional gutter opt-out, not a general page default.
 - **Exceptions:** loading shells, messaging workspaces and compact utility flows may own their own layout when their interaction model requires it. Keep those exceptions local and documented rather than adding global selector heuristics.
 
-Use the same section token for ordinary page sections. Keep spacing differences inside a section for actual content hierarchy, not as unrelated page-shell overrides.\n\n- **Breadcrumbs:** route layouts render one minimal breadcrumb row for every route, including the home page, loading states and not-found states. The route map lives in `resources/js/app/layouts/routeBreadcrumbs.js`; page heroes must not render a second copy. Full-screen messaging renders the same breadcrumb inside its constrained content frame.\n- **Navigation drawers:** public discovery and authenticated workspace drawers share the same zero-padding dialog shell, 1rem horizontal inset for header/controls/navigation, and shared `SidebarNavigation` vertical rhythm. Keep drawer padding in the shared navigation primitive rather than varying it by experience.
+Use the same section token for ordinary page sections. Keep spacing differences inside a section for actual content hierarchy, not as unrelated page-shell overrides.
 
+- **Breadcrumbs:** route layouts render one minimal breadcrumb row for every route, including the home page, loading states and not-found states. The route map lives in `resources/js/app/layouts/routeBreadcrumbs.js`; page heroes must not render a second copy. Full-screen messaging renders the same breadcrumb inside its constrained content frame.
+- **Navigation drawers:** public discovery and authenticated workspace drawers share the same zero-padding dialog shell, 1rem horizontal inset for header/controls/navigation, and shared `SidebarNavigation` vertical rhythm. Keep drawer padding in the shared navigation primitive rather than varying it by experience.
 ## Composition and interaction
 
 - Prefer semantic HTML for headings, paragraphs, lists, tables and landmarks.
