@@ -599,9 +599,9 @@ export default function ArtworkCatalogue() {
                             </Button>
                         </div>
                     </Container>
-            </div>
                 </div>
             )}
+            </div>
 
             <Dialog open={mobileFiltersOpen} onOpenChange={setMobileFiltersOpen}>
                 <DialogContent
