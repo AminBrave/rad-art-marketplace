@@ -48,7 +48,7 @@ export default function ArtistWorkspaceOverview() {
 
     return (
         <div className="w-full">
-            <div className="w-full space-y-7">
+            <div className="w-full">
                 <PageHeader
                     title={<>{t('خوش آمدید، ')}{user?.name}</>}
                     description={t("وضعیت آثار و ارتباط‌های خود را در یک نگاه دنبال کنید.")}
