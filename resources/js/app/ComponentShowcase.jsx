@@ -98,7 +98,6 @@ export default function ComponentShowcase() {
                     <h3 className="font-bold">الگوی معرفی فضای کاربری</h3>
                     <WorkspaceHero
                         bleed={false}
-                        eyebrow="استودیوی هنرمند"
                         title="همه چیز برای مدیریت حرفه‌ای"
                         description="الگوی مشترک معرفی فضاهای هنرمند، خریدار و مدیر؛ با سلسله‌مراتب و رنگ‌های یکسان."
                         actions={<Button variant="secondary" size="sm">اقدام نمونه</Button>}
@@ -106,7 +105,7 @@ export default function ComponentShowcase() {
                 </div>
                 <div className="grid content-start gap-3">
                     <h3 className="font-bold">کارت شاخص عملیاتی</h3>
-                    <DashboardMetricCard label="آثار منتشرشده" value="۱۲۴" detail="تعداد آثار تأییدشده و قابل مشاهده در گالری" eyebrow="پورتفولیو" />
+                    <DashboardMetricCard label="آثار منتشرشده" value="۱۲۴" detail="تعداد آثار تأییدشده و قابل مشاهده در گالری" />
                 </div>
             </div>
 
