@@ -1,7 +1,7 @@
 import { Menu as DropdownMenuPrimitive } from '@base-ui/react/menu';
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, Home } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { Button } from './controls';
 import { cn } from '../../lib/utils';
 
