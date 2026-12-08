@@ -56,9 +56,9 @@ function ColorAccessibilityPanel() {
 
 export default function DesignFoundation() {
     return (
-        <main className="min-h-screen w-full bg-canvas py-12 text-ink">
+        <main className="min-h-screen w-full bg-canvas text-ink">
             <Container width="wide">
-            <div className="mx-auto max-w-content">
+            <div className="w-full">
                 <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
                     <a href="/" className="text-xl font-extrabold text-ink no-underline">راد<span className="text-terracotta">آرت</span></a>
                     <span className="text-xs font-semibold tracking-[0.16em] text-muted" dir="ltr">DESIGN SYSTEM / 01</span>

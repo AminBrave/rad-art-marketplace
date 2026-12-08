@@ -26,7 +26,7 @@ export default function AuthPage({ initialMode = 'login' }) {
     useEffect(() => { setMode(initialMode); }, [initialMode]);
 
     if (status === 'loading') return <RouteLoading label={t('در حال بررسی حساب کاربری…')} />;
-    if (status === 'error') return <p className="mx-auto max-w-xl px-6 py-16 text-center text-sm text-danger">{t("وضعیت حساب دریافت نشد. صفحه را دوباره بارگذاری کنید.")}</p>;
+    if (status === 'error') return <Container width="reading" className="text-center"><p className="text-sm text-danger">{t("وضعیت حساب دریافت نشد. صفحه را دوباره بارگذاری کنید.")}</p></Container>;
     if (user) return <Navigate to={location.state?.from?.pathname ?? (user.role === 'admin' ? '/admin' : user.role === 'buyer' ? '/dashboard/buyer' : '/dashboard/artist')} replace />;
 
     const update = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
