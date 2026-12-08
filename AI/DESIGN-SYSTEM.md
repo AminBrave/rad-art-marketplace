@@ -33,6 +33,10 @@ Current brand anchors are Ivory `#F7F5F0`, Charcoal `#242320`, Terracotta `#A64F
 - Use `object-contain` when the full artwork composition must remain visible.
 - Use `object-cover` only when cropping is intentional, such as portrait avatars or ambient/editorial imagery.
 - Reserve the final frame geometry in loading and unavailable-image states.
+- Keep media URLs stable when the underlying file is unchanged. Let the browser HTTP cache reuse the response; do not add theme, route, or render-specific query parameters to an otherwise identical asset.
+- Use responsive sizing, native lazy loading for off-screen content, async decoding and explicit dimensions where known. Prioritize only above-the-fold/LCP media.
+- The two theme logos are both preloaded once and remain mounted at stable PNG URLs; CSS selects the visible variant. Their fixed filenames receive a one-year immutable cache policy, so rename the file when its contents change.
+- Static image/video/font responses receive a 30-day browser cache policy. Prefer unique upload filenames when replacing user media so cached URLs remain immutable in practice. Browser caching applies to repeat requests for the same URL; third-party hosts control their own cache headers.
 
 ## Shared UI ownership
 
