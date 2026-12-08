@@ -44,6 +44,17 @@
 - Use semantic border/divider tokens and keep the one-pixel hierarchy consistent.
 - Keep page loading skeletons structurally aligned with the owning page/feature; generic shared skeletons are not substitutes for a page-specific composition.
 
+## Layout contract
+
+- `Container` is responsible for content width and responsive inline gutters. `wide` is the default, `reading` is for long-form content and `full` intentionally opts out of the gutter.
+- A Container rendered as a semantic `section` receives the shared `rd-section` rhythm by default. Pass `spacing="none"` only when a parent already owns vertical spacing.
+- `Section` is the semantic section primitive and uses the same shared rhythm. Its `spacing="none"` option is for nested sections, not a way to tune page spacing independently.
+- Raw full-width page sections should use the `rd-section` class and put readable content in an inner Container.
+- `PageHeader` owns its hero padding. Do not apply `rd-section` to hero/header surfaces.
+- Use grid/flex `gap` or a local `space-y-*` stack for relationships inside a section. Do not use page-level `mt-*` values or independent `py-*` values to imitate section spacing.
+
+Canonical spacing tokens live in `resources/css/tokens.css`: `--rd-container-gutter` and `--rd-section-space-block`. Keep these rules centralized; do not add selector heuristics that infer section ownership from DOM position.
+
 ## Compatibility
 
 `resources/js/components/ui/` remains a temporary re-export facade so existing imports continue to resolve. New code should import from `shared/ui` and feature-owned components from the relevant feature entry point. Remove the facade only after a later migration confirms there are no remaining callers.
