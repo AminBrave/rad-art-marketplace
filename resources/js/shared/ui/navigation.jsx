@@ -75,48 +75,39 @@ export function Breadcrumbs({ items = [], className = '' }) {
     if (!items.length) return null;
 
     return (
-        <nav aria-label="مسیر صفحه" className={cn('relative flex min-w-0 items-center gap-3 py-1', className)}>
-            <span aria-hidden="true" className="hidden h-px w-8 shrink-0 bg-terracotta sm:block" />
-            <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2 text-xs">
+        <nav aria-label="مسیر صفحه" className={cn('flex min-w-0 items-center', className)}>
+            <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                 {items.map((item, index) => {
                     const current = index === items.length - 1;
-                    const home = index === 0;
                     return (
                         <li key={item.to ?? item.label} className="inline-flex min-w-0 items-center gap-2">
                             {index > 0 && (
                                 <ChevronLeft
                                     aria-hidden="true"
-                                    size={13}
+                                    size={12}
                                     strokeWidth={1.7}
-                                    className="shrink-0 text-terracotta-strong ltr:rotate-180"
+                                    className="shrink-0 text-subtle ltr:rotate-180"
                                 />
                             )}
                             {current ? (
-                                <span aria-current="page" className="inline-flex min-h-8 max-w-full items-center gap-2 border border-[color:var(--rd-hero-line)] bg-surface-muted px-3 py-1 font-bold text-ink">
-                                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta" />
-                                    <span className="truncate">{item.label}</span>
+                                <span aria-current="page" className="max-w-full truncate font-semibold text-ink">
+                                    {item.label}
                                 </span>
                             ) : (
                                 <Link
                                     to={item.to}
-                                    aria-label={home ? item.label : undefined}
-                                    className="inline-flex min-h-8 items-center gap-1.5 px-1 text-muted no-underline transition-colors hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                                    className="inline-flex min-h-7 items-center text-muted no-underline transition-colors hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                                 >
-                                    {home && <Home size={13} strokeWidth={1.8} aria-hidden="true" />}
-                                    <span className={home ? 'sr-only sm:not-sr-only' : 'underline decoration-transparent underline-offset-4 hover:decoration-current'}>
-                                        {item.label}
-                                    </span>
+                                    {item.label}
                                 </Link>
                             )}
                         </li>
                     );
                 })}
             </ol>
-            <span aria-hidden="true" className="ms-auto hidden h-px min-w-6 flex-1 bg-border sm:block" />
         </nav>
     );
 }
-
 export function Pagination({ currentPage = 1, lastPage = 1, onPageChange, disabled = false, className = '' }) {
     if (!lastPage || lastPage < 2) return null;
     const page = Math.min(Math.max(1, currentPage), lastPage);
