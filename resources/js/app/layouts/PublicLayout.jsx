@@ -112,7 +112,7 @@ export function PublicLayout() {
             <main id="main-content" className="rd-page-frame">
                 <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
                     <Container width="wide" className="py-3">
-                        <Breadcrumbs items={breadcrumbItems} />
+                        <Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} />
                     </Container>
                     <Outlet />
                 </PublicBreadcrumbContext.Provider>
