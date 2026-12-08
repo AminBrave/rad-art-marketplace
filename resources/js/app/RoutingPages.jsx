@@ -90,8 +90,9 @@ export function WorkspaceSettingsPage() {
     };
 
     return (
-        <section className="min-w-0 mx-auto w-full max-w-content space-y-8">
+        <div className="w-full space-y-8">
             <PageHeader title={t('تنظیمات')} description={t('ترجیحات نمایش و اعلان‌های فضای کاربری را از یک بخش مدیریت کنید.')} />
+            <Container width="wide" className="space-y-8">
 
             <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_16rem]" aria-labelledby="appearance-settings-title">
                 <div className="min-w-0 border border-divider-group bg-paper p-5 sm:p-6">
@@ -136,14 +137,15 @@ export function WorkspaceSettingsPage() {
                 </section>
             )}
             {error && <p role="alert" className="text-sm text-danger">{t(error)}</p>}
-        </section>
+            </Container>
+        </div>
     );
 }
 
 export function PublicInfoPage({ title, description }) {
     const { t } = useLanguage();
     return (
-        <Container as="div" width="reading" className="py-16">
+        <Container as="div" width="reading">
             <p className="text-sm font-bold text-terracotta-strong">راد آرت</p>
             <h1 className="mt-3 text-3xl font-black">{t(title)}</h1>
             <p className="mt-5 leading-8 text-muted">{t(description)}</p>
