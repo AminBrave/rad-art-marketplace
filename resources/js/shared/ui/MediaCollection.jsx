@@ -26,7 +26,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
         ? `columns-1 sm:columns-2 [column-fill:_balance] ${masonryClassName}`
         : layout === 'list' ? `flex flex-col ${listClassName}` : `grid auto-rows-fr ${gridClassName}`;
     const gridStyle = {
-        gridTemplateColumns: `repeat(${columns.mobile}, minmax(0, 1fr))`,
+        '--media-columns-mobile': columns.mobile,
         '--media-columns-tablet': columns.tablet,
         '--media-columns-desktop': columns.desktop,
     };
@@ -91,14 +91,6 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                     return <div key={child?.key ?? index} className={layout === 'masonry' ? 'mb-5 inline-block w-full break-inside-avoid align-top' : layout === 'list' ? 'w-full' : 'h-full min-w-0'}>{content}</div>;
                 })}
             </div>
-            <style>{`
-                @media (min-width: 768px) {
-                    [data-media-layout="grid"] { grid-template-columns: repeat(var(--media-columns-tablet), minmax(0, 1fr)); }
-                }
-                @media (min-width: 1024px) {
-                    [data-media-layout="grid"] { grid-template-columns: repeat(var(--media-columns-desktop), minmax(0, 1fr)); }
-                }
-            `}</style>
         </section>
     );
 }
