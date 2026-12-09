@@ -29,7 +29,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
             </div>
             <div data-media-layout={layout} className={layoutClass}>
                 {items.map((child, index) => {
-                    const content = child && typeof child === 'object' && child.type ? cloneElement(child, { mediaLayout: layout }) : child;
+                    const content = child && typeof child === 'object' && typeof child.type === 'function' ? cloneElement(child, { mediaLayout: layout }) : child;
                     return <div key={child?.key ?? index} className={layout === 'masonry' ? 'mb-5 inline-block w-full break-inside-avoid align-top' : layout === 'list' ? 'w-full' : 'min-w-0'}>{content}</div>;
                 })}
             </div>
