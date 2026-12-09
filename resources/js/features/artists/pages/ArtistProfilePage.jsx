@@ -6,7 +6,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../../../shared/auth';
 import { useLanguage } from '../../../shared/i18n';
 import { ArtworkCard } from '../../artworks';
-import { EmptyState, ErrorState, SectionHeader, Button, Container, PublicBreadcrumbs } from '../../../shared/ui';
+import { EmptyState, ErrorState, SectionHeader, Button, Container, PublicBreadcrumbs, MediaCollection } from '../../../shared/ui';
 import { ArtistProfileSkeleton } from '../components/skeletons';
 import { localizedValue } from '../../../utils/localizedContent';
 
@@ -146,9 +146,9 @@ export default function ArtistProfilePage() {
                         )}
 
                         {visibleArtworks.length ? (
-                            <div className="mt-7 grid min-w-0 max-w-full grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                            <MediaCollection className="mt-7" gridClassName="grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" masonryClassName="gap-5 md:columns-3 xl:columns-4" listClassName="gap-4" label={t('مجموعه آثار هنرمند')}>
                                 {visibleArtworks.map((item) => <ArtworkCard key={item.id} className="min-w-0 [overflow-wrap:anywhere]" artwork={{ ...item, artist: { display_name: profile.display_name, display_name_en: profile.display_name_en, slug: profile.slug } }} />)}
-                            </div>
+                            </MediaCollection>
                         ) : (
                             <EmptyState className="mt-7" title={t(categoryFilter ? 'در این دسته اثری بارگذاری نشده' : 'هنوز اثری برای نمایش وجود ندارد')} description={t('آثار تأییدشده این هنرمند در این بخش نمایش داده می‌شوند.')} />
                         )}

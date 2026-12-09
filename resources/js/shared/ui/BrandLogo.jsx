@@ -24,7 +24,7 @@ export function BrandLogo({ className = '', size = 'default' }) {
                 width="256"
                 height="256"
                 decoding="async"
-                fetchPriority="high"
+                fetchpriority="high"
                 className={`brand-logo-light ${imageClassName}`}
             />
             <img
@@ -34,7 +34,7 @@ export function BrandLogo({ className = '', size = 'default' }) {
                 width="256"
                 height="256"
                 decoding="async"
-                fetchPriority="high"
+                fetchpriority="high"
                 className={`brand-logo-dark ${imageClassName}`}
             />
         </span>

@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import { Link, useParams } from 'react-router-dom';
 import { ArtworkCard } from '../features/artworks';
-import { EmptyState, ErrorState, PageHeader, Container } from '../shared/ui';
+import { EmptyState, ErrorState, PageHeader, Container, MediaCollection } from '../shared/ui';
 import { CollectionCardSkeleton, CollectionDetailSkeleton } from '../features/collections';
 import { localizedValue } from '../utils/localizedContent';
 
@@ -46,7 +46,7 @@ export function CollectionDetailPage() {
     return <div className="w-full min-h-[65vh]">
         <PageHeader title={localizedValue(item, 'title', locale)} description={localizedValue(item, 'intro', locale)} />
         <Container as="section" width="wide">
-            {item.artworks?.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{item.artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}</div> : <EmptyState title={t("اثری در این مجموعه موجود نیست")} />}
+            {item.artworks?.length ? <MediaCollection gridClassName="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-5 lg:columns-3" listClassName="gap-4" label={t('آثار این مجموعه')}>{item.artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}</MediaCollection> : <EmptyState title={t("اثری در این مجموعه موجود نیست")} />}
         </Container>
     </div>;
 }

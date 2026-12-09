@@ -201,3 +201,45 @@ video {
     border-inline-start: var(--rd-line-width) solid var(--rd-border-subtle);
     border-block-start: var(--rd-line-width) solid var(--rd-border-subtle);
 }
+
+
+/* Media collection columns use explicit breakpoint rules so preference changes
+   always update the real collection, independent of utility-class generation. */
+.rd-media-layout--grid {
+    grid-template-columns: repeat(var(--media-columns-mobile, 2), minmax(0, 1fr));
+}
+.rd-media-layout--masonry {
+    column-count: var(--media-columns-mobile, 2);
+    column-fill: balance;
+}
+@media (min-width: 768px) {
+    .rd-media-layout--grid {
+        grid-template-columns: repeat(var(--media-columns-tablet, 3), minmax(0, 1fr));
+    }
+    .rd-media-layout--masonry {
+        column-count: var(--media-columns-tablet, 3);
+    }
+}
+@media (min-width: 1024px) {
+    .rd-media-layout--grid {
+        grid-template-columns: repeat(var(--media-columns-desktop, 4), minmax(0, 1fr));
+    }
+    .rd-media-layout--masonry {
+        column-count: var(--media-columns-desktop, 4);
+    }
+}
+
+
+/* Compact card gutters on phones; restore the standard rhythm on larger screens. */
+.rd-media-layout--grid,
+.rd-media-layout--masonry,
+.rd-media-layout--list {
+    --media-card-gutter: 0.5rem;
+}
+@media (min-width: 768px) {
+    .rd-media-layout--grid,
+    .rd-media-layout--masonry,
+    .rd-media-layout--list {
+        --media-card-gutter: 1rem;
+    }
+}
