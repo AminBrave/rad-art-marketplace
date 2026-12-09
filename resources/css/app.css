@@ -228,3 +228,18 @@ video {
         column-count: var(--media-columns-desktop, 4);
     }
 }
+
+
+/* Compact card gutters on phones; restore the standard rhythm on larger screens. */
+.rd-media-layout--grid,
+.rd-media-layout--masonry,
+.rd-media-layout--list {
+    --media-card-gutter: 0.5rem;
+}
+@media (min-width: 768px) {
+    .rd-media-layout--grid,
+    .rd-media-layout--masonry,
+    .rd-media-layout--list {
+        --media-card-gutter: 1rem;
+    }
+}
