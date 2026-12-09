@@ -606,8 +606,8 @@ export default function ArtworkCatalogue() {
 
             <Dialog open={mobileFiltersOpen} onOpenChange={setMobileFiltersOpen}>
                 <DialogContent
-                    placement="center"
-                    className="flex h-[min(88dvh,48rem)] min-h-0 flex-col gap-0 overflow-hidden p-0"
+                    placement="main-content"
+                    className="flex w-[min(42rem,calc(100vw-1.5rem))] min-h-0 flex-col gap-0 overflow-hidden p-0"
                     aria-label={t('فیلتر و مرتب‌سازی آثار')}
                 >
                     <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section p-5">
