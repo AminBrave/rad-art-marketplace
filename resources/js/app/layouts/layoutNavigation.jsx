@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import {
@@ -14,6 +14,7 @@ import {
 } from '../../shared/ui';
 import { NotificationListSkeleton } from '../../features/messaging';
 import { workspaceNavigationIcons, workspaceNavigationLabels } from './navigationConfig';
+import { useScrollOverflow } from '../../shared/hooks';
 
 /**
  * Keep page-end clearance synchronized with the rendered fixed bottom navigation.
@@ -66,13 +67,22 @@ export function useBottomNavigationHeight() {
 }
 
 export function SidebarNavigation({ sections, description, onNavigate, onLogout, unreadConversationCount = 0, locale = 'fa' }) {
+    const scrollRef = useRef(null);
+    const fades = useScrollOverflow(scrollRef, {
+        axis: 'vertical',
+        enabled: true,
+        contentKey: sections.map((section) => section.label + ':' + (section.items ?? []).map((item) => item.to ?? item.label).join(',')).join('|'),
+    });
+
     return (
+        <div className="relative min-h-0 w-full flex-1 overflow-hidden">
         <div
+            ref={scrollRef}
             data-navigation-scroll-area
             role="region"
             aria-label={description}
             tabIndex={0}
-            className="h-0 min-h-0 w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain px-4 py-5 [touch-action:pan-y] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
+            className="absolute inset-0 min-h-0 w-full overflow-x-hidden overflow-y-auto overscroll-y-contain px-4 py-5 [touch-action:pan-y] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
         >
             <Link to="/" onClick={onNavigate} className="mb-6 flex min-h-32 flex-col items-center justify-center gap-2 border-b border-border pb-5 no-underline" aria-label="Rademan home">
                 <BrandLogo size="sidebar" />
@@ -114,6 +124,9 @@ export function SidebarNavigation({ sections, description, onNavigate, onLogout,
                     </nav>
                 </div>
             ))}
+        </div>
+        <span data-testid="sidebar-navigation-fade-top" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-30 h-8 bg-gradient-to-b from-paper via-paper/95 to-transparent transition-opacity duration-200 ${fades.start ? 'opacity-100' : 'opacity-0'}`} />
+        <span data-testid="sidebar-navigation-fade-bottom" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-8 bg-gradient-to-t from-paper via-paper/75 to-transparent transition-opacity duration-200 ${fades.end ? 'opacity-100' : 'opacity-0'}`} />
         </div>
     );
 }
