@@ -24,8 +24,9 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
     const descriptionId = useId();
     const items = Children.toArray(children).filter(Boolean);
     const responsiveGridClassName = gridClassName.split(/\s+/).filter((className) => !/(^|:)!?grid-cols-/.test(className)).join(' ');
+    const responsiveMasonryClassName = masonryClassName.split(/\s+/).filter((className) => !/(^|:)!?columns-/.test(className)).join(' ');
     const layoutClass = layout === 'masonry'
-        ? `columns-1 sm:columns-2 [column-fill:_balance] ${masonryClassName}`
+        ? `[column-count:var(--media-columns-mobile)] md:[column-count:var(--media-columns-tablet)] lg:[column-count:var(--media-columns-desktop)] [column-fill:_balance] ${responsiveMasonryClassName}`
         : layout === 'list' ? `flex flex-col ${listClassName}` : `grid auto-rows-fr [grid-template-columns:repeat(var(--media-columns-mobile),minmax(0,1fr))] md:[grid-template-columns:repeat(var(--media-columns-tablet),minmax(0,1fr))] lg:[grid-template-columns:repeat(var(--media-columns-desktop),minmax(0,1fr))] ${responsiveGridClassName}`;
     const gridStyle = {
         '--media-columns-mobile': columns.mobile,
@@ -87,7 +88,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                     </DialogContent>
                 </Dialog>
             </div>
-            <div data-media-layout={layout} className={layoutClass} style={layout === 'grid' ? gridStyle : undefined}>
+            <div data-media-layout={layout} className={layoutClass} style={layout === 'list' ? undefined : gridStyle}>
                 {items.map((child, index) => {
                     const content = child && typeof child === 'object' && typeof child.type === 'function' ? cloneElement(child, { mediaLayout: layout }) : child;
                     return <div key={child?.key ?? index} className={layout === 'masonry' ? 'mb-5 inline-block w-full break-inside-avoid align-top' : layout === 'list' ? 'w-full' : 'h-full min-w-0'}>{content}</div>;
