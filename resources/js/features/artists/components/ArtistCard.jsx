@@ -11,7 +11,7 @@ export function ArtistCard({ artist, className = '', mediaLayout = 'grid' }) {
     const initial = name.trim().slice(0, 1) || (locale === 'en' ? 'A' : 'ه');
 
     return (
-        <article className={cn('group relative min-w-0 overflow-hidden border border-border bg-paper transition-colors duration-300 hover:border-terracotta', mediaLayout === 'list' && 'flex flex-row items-center gap-4 p-3 sm:gap-6', className)}>
+        <article className={cn('group relative h-full min-w-0 overflow-hidden border border-border bg-paper transition-colors duration-300 hover:border-terracotta', mediaLayout === 'list' && 'flex flex-row items-center gap-4 p-3 sm:gap-6', className)}>
             <Link to={artist.slug ? `/artists/${artist.slug}` : '/artists'} className={cn("flex h-full min-w-0 flex-col bg-paper p-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus sm:p-6", mediaLayout === "list" && "h-auto flex-1 flex-row items-center gap-4 p-0 sm:gap-6")}>
                 <div className="flex items-start justify-between gap-4">
                     <div className={cn("h-16 w-16 shrink-0 overflow-hidden border border-sand bg-surface-muted text-2xl font-black text-terracotta-strong transition-colors duration-300 group-hover:border-ink", mediaLayout === "list" && "h-20 w-20 sm:h-24 sm:w-24")} aria-hidden="true">
