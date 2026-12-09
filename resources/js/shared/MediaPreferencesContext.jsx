@@ -6,7 +6,7 @@ const DEFAULT_PREFERENCES = Object.freeze({
     layout: 'grid',
     columns: { mobile: 2, tablet: 3, desktop: 4 },
     details: {
-        artworkCategory: true, artworkTitle: true, artworkArtist: true, artworkPrice: true,
+        artworkInfo: true, artworkCategory: true, artworkTitle: true, artworkArtist: true, artworkPrice: true,
         artistEyebrow: true, artistName: true, artistCity: true, artistBio: true, artistAction: true,
     },
     cardDesigns: {
