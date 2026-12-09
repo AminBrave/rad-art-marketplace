@@ -5,6 +5,7 @@ import { Button, IconButton } from './controls';
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from './Dialog';
 import { useLanguage } from '../i18n';
 import { useMediaPreferences } from '../MediaPreferencesContext';
+import { cn } from '../../lib/utils';
 
 const layouts = [
     { value: 'grid', label: 'شبکه‌ای', labelEn: 'Grid', Icon: Grid2X2 },
