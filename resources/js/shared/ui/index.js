@@ -9,3 +9,5 @@ export { Skeleton, SkeletonLines, MediaImage, EmptyState, ErrorState, SuccessSta
 export { FormFieldSkeleton, DashboardMetricSkeleton } from './skeletons';
 export { Box, Flex, Grid, Container, Section, Inset, Heading, Text, Strong, Em, Code, Quote, Blockquote, Separator, AspectRatio, Avatar, Card, Callout, Progress, Spinner, Kbd, AccessibleIcon, VisuallyHidden, Table, DataList, DataListItem } from './layout';
 export { BrandLogo } from './BrandLogo';
+
+export { MediaCollection } from './MediaCollection';
