@@ -1,4 +1,5 @@
-import { Children, cloneElement, useId, useState } from 'react';
+import { Children, cloneElement, useId, useRef, useState } from 'react';
+import { useScrollOverflow } from '../hooks';
 import { Grid2X2, Columns3, List, Settings2, Check } from 'lucide-react';
 import { Button, IconButton } from './controls';
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from './Dialog';
@@ -42,6 +43,12 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
     const { t, locale } = useLanguage();
     const { layout, columns, details, setLayout, setColumn, setDetail, resetDetails } = useMediaPreferences();
     const [settingsOpen, setSettingsOpen] = useState(false);
+    const settingsScrollRef = useRef(null);
+    const settingsFades = useScrollOverflow(settingsScrollRef, {
+        axis: 'vertical',
+        enabled: settingsOpen,
+        contentKey: [layout, columns.mobile, columns.tablet, columns.desktop, ...Object.values(details)].join('|'),
+    });
     const descriptionId = useId();
     const items = Children.toArray(children).filter(Boolean);
     const responsiveGridClassName = gridClassName.split(/\s+/).filter((className) => !/(^|:)!?grid-cols-/.test(className)).join(' ');
@@ -69,7 +76,8 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                             <DialogClose render={<IconButton label={t('بستن')}><span aria-hidden="true">×</span></IconButton>} />
                         </div>
 
-                        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:px-7">
+                        <div className="relative min-h-0 flex-1 overflow-hidden">
+                        <div ref={settingsScrollRef} data-testid="media-settings-scroll" className="absolute inset-0 touch-pan-y overflow-x-hidden overflow-y-auto overscroll-y-contain p-5 sm:px-7">
                         <div className="mt-2">
                             <h3 className="mb-3 text-sm font-bold text-ink">{t('نوع چیدمان')}</h3>
                             <div className="grid grid-cols-3 gap-2" role="group" aria-label={t('نوع چیدمان')}>
@@ -131,6 +139,9 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                         </div>
 
                         </div>
+                        <span data-testid="media-settings-fade-top" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-30 h-8 bg-gradient-to-b from-paper via-paper/95 to-transparent transition-opacity duration-200 ${settingsFades.start ? 'opacity-100' : 'opacity-0'}`} />
+                        <span data-testid="media-settings-fade-bottom" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-8 bg-gradient-to-t from-paper via-paper/75 to-transparent transition-opacity duration-200 ${settingsFades.end ? 'opacity-100' : 'opacity-0'}`} />
+                    </div>
                         <div className="shrink-0 border-t border-divider-section bg-paper p-4 sm:px-7">
                             <div className="flex justify-end">
                             <Button onClick={() => setSettingsOpen(false)}>{t('اعمال تنظیمات')}</Button>
