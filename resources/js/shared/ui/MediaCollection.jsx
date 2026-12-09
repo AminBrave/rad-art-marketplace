@@ -98,7 +98,6 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
         '--media-columns-mobile': columns.mobile,
         '--media-columns-tablet': columns.tablet,
         '--media-columns-desktop': columns.desktop,
-        '--media-card-gutter': '1rem',
         ...(layout === 'masonry'
             ? { columnGap: 'var(--media-card-gutter)' }
             : layout === 'list'
