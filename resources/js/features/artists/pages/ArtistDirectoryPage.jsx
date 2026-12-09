@@ -6,6 +6,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../../shared/i18n';
 import { ArtistCard } from '../components/ArtistCard';
 import { MediaCollection } from '../../../shared/ui';
+import { MediaCollection } from '../../../shared/ui';
 import { EmptyState, ErrorState, SearchField, SectionHeader, Button, Container, PageHeader } from '../../../shared/ui';
 import { ArtistCardSkeleton } from '../components/skeletons';
 
