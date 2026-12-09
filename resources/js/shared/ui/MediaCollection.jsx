@@ -22,6 +22,7 @@ const columnOptions = [
 
 const detailGroups = [
     { key: 'artwork', label: 'جزئیات اثر هنری', labelEn: 'Artwork details', options: [
+        { key: 'artworkInfo', label: 'نمایش بخش اطلاعات زیر تصویر', labelEn: 'Show artwork information below image' },
         { key: 'artworkCategory', label: 'دسته‌بندی', labelEn: 'Category' },
         { key: 'artworkTitle', label: 'عنوان اثر', labelEn: 'Artwork title' },
         { key: 'artworkArtist', label: 'نام هنرمند', labelEn: 'Artist name' },
@@ -68,7 +69,7 @@ function CardDesignPreview({ type, layout, design, selected, onSelect, locale, t
 }
 
 const defaultDetails = {
-    artworkCategory: true, artworkTitle: true, artworkArtist: true, artworkPrice: true,
+    artworkInfo: true, artworkCategory: true, artworkTitle: true, artworkArtist: true, artworkPrice: true,
     artistEyebrow: true, artistName: true, artistCity: true, artistBio: true, artistAction: true,
 };
 
