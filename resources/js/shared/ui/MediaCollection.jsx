@@ -16,10 +16,32 @@ const columnOptions = [
     { key: 'desktop', label: 'دسکتاپ', labelEn: 'Desktop', values: [3, 4], defaultValue: 4 },
 ];
 
+
+const detailGroups = [
+    { key: 'artwork', label: 'جزئیات اثر هنری', labelEn: 'Artwork details', options: [
+        { key: 'artworkCategory', label: 'دسته‌بندی', labelEn: 'Category' },
+        { key: 'artworkTitle', label: 'عنوان اثر', labelEn: 'Artwork title' },
+        { key: 'artworkArtist', label: 'نام هنرمند', labelEn: 'Artist name' },
+        { key: 'artworkPrice', label: 'قیمت', labelEn: 'Price' },
+    ]},
+    { key: 'artist', label: 'جزئیات هنرمند', labelEn: 'Artist details', options: [
+        { key: 'artistEyebrow', label: 'برچسب هنرمند', labelEn: 'Artist label' },
+        { key: 'artistName', label: 'نام هنرمند', labelEn: 'Artist name' },
+        { key: 'artistCity', label: 'شهر', labelEn: 'City' },
+        { key: 'artistBio', label: 'معرفی کوتاه', labelEn: 'Short bio' },
+        { key: 'artistAction', label: 'لینک مشاهده پروفایل', labelEn: 'View profile link' },
+    ]},
+];
+const defaultDetails = {
+    artworkCategory: true, artworkTitle: true, artworkArtist: true, artworkPrice: true,
+    artistEyebrow: true, artistName: true, artistCity: true, artistBio: true, artistAction: true,
+};
+
 export function MediaCollection({ children, className = '', gridClassName = '', masonryClassName = '', listClassName = '', defaultLayout = 'grid', label }) {
     const { t, locale } = useLanguage();
     const [layout, setLayout] = useState(defaultLayout);
     const [columns, setColumns] = useState({ mobile: 2, tablet: 3, desktop: 4 });
+    const [details, setDetails] = useState(defaultDetails);
     const [settingsOpen, setSettingsOpen] = useState(false);
     const descriptionId = useId();
     const items = Children.toArray(children).filter(Boolean);
@@ -39,7 +61,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
             <div className="mb-4 flex items-center justify-end">
                 <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
                     <DialogTrigger render={<IconButton label={t('تنظیمات نمایش')} title={t('تنظیمات نمایش')}><Settings2 size={18} aria-hidden="true" /></IconButton>} />
-                    <DialogContent className="max-w-md" aria-describedby={descriptionId}>
+                    <DialogContent className="max-h-[85vh] max-w-md overflow-y-auto" aria-describedby={descriptionId}>
                         <div className="flex items-start justify-between gap-4">
                             <div>
                                 <DialogTitle>{t('تنظیمات نمایش')}</DialogTitle>
@@ -82,6 +104,32 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                             </div>
                         </div>
 
+
+                        <div className="mt-7 border-t border-border pt-6">
+                            <div className="mb-4">
+                                <h3 className="text-sm font-bold text-ink">{t('نمایش جزئیات کارت‌ها')}</h3>
+                                <p className="mt-1 text-xs leading-6 text-muted">{t('جزئیات دلخواه را در چیدمان شبکه‌ای و آجری روشن یا خاموش کنید. تصویر همیشه نمایش داده می‌شود.')}</p>
+                            </div>
+                            <div className="space-y-4">
+                                {detailGroups.map(({ key, label: faLabel, labelEn, options }) => (
+                                    <fieldset key={key} className="rounded-lg border border-border p-3">
+                                        <legend className="px-1 text-xs font-bold text-muted">{locale === 'en' ? labelEn : t(faLabel)}</legend>
+                                        <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                                            {options.map(({ key: optionKey, label: optionLabel, labelEn: optionLabelEn }) => (
+                                                <label key={optionKey} className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-2 text-sm text-ink transition-colors hover:bg-surface-muted">
+                                                    <span>{locale === 'en' ? optionLabelEn : t(optionLabel)}</span>
+                                                    <input type="checkbox" checked={details[optionKey]} onChange={(event) => setDetails((current) => ({ ...current, [optionKey]: event.target.checked }))} className="h-4 w-4 shrink-0 accent-[var(--color-terracotta)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" />
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </fieldset>
+                                ))}
+                            </div>
+                            <div className="mt-3 flex justify-end">
+                                <button type="button" onClick={() => setDetails(defaultDetails)} className="text-xs font-semibold text-terracotta-strong underline-offset-4 hover:underline">{t('نمایش همه جزئیات')}</button>
+                            </div>
+                        </div>
+
                         <div className="mt-8 flex justify-end">
                             <Button onClick={() => setSettingsOpen(false)}>{t('اعمال تنظیمات')}</Button>
                         </div>
@@ -90,7 +138,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
             </div>
             <div data-media-layout={layout} className={layoutClass} style={layout === 'list' ? undefined : gridStyle}>
                 {items.map((child, index) => {
-                    const content = child && typeof child === 'object' && typeof child.type === 'function' ? cloneElement(child, { mediaLayout: layout }) : child;
+                    const content = child && typeof child === 'object' && typeof child.type === 'function' ? cloneElement(child, { mediaLayout: layout, mediaDetails: layout === 'list' ? defaultDetails : details }) : child;
                     return <div key={child?.key ?? index} className={layout === 'masonry' ? 'mb-5 inline-block w-full break-inside-avoid align-top' : layout === 'list' ? 'w-full' : 'h-full min-w-0'}>{content}</div>;
                 })}
             </div>
