@@ -34,6 +34,38 @@ const detailGroups = [
         { key: 'artistAction', label: 'لینک مشاهده پروفایل', labelEn: 'View profile link' },
     ]},
 ];
+const cardDesignOptions = [
+    { value: 'classic', label: 'کلاسیک', labelEn: 'Classic', description: 'متعادل و آشنا', descriptionEn: 'Balanced and familiar' },
+    { value: 'editorial', label: 'ادیتوریال', labelEn: 'Editorial', description: 'مجله‌ای و شاخص', descriptionEn: 'Editorial and expressive' },
+    { value: 'minimal', label: 'مینیمال', labelEn: 'Minimal', description: 'خلوت و بی‌حاشیه', descriptionEn: 'Quiet and reduced' },
+];
+
+function CardDesignPreview({ type, layout, design, selected, onSelect, locale, t }) {
+    const isList = layout === 'list';
+    const isMasonry = layout === 'masonry';
+    const option = cardDesignOptions.find((item) => item.value === design);
+    return (
+        <button type="button" aria-pressed={selected} onClick={onSelect} className={cn('group flex min-w-0 flex-col rounded-lg border p-2 text-start transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus', selected ? 'border-terracotta bg-accent-surface' : 'border-border bg-paper hover:border-border-strong')}>
+            <div className={cn('flex w-full items-center gap-2 rounded-md p-2', isList ? 'min-h-[76px]' : 'min-h-[100px]', design === 'editorial' ? 'bg-surface-muted' : 'bg-canvas', design === 'minimal' && 'bg-paper')}>
+                <div className={cn('shrink-0 overflow-hidden bg-[linear-gradient(145deg,var(--color-sand),var(--color-surface-muted))]', type === 'artist' && 'rounded-full', isList ? 'h-12 w-12' : type === 'artist' ? 'mx-auto h-12 w-12' : 'h-14 w-full', isMasonry && design === 'editorial' && 'h-[68px]', design === 'minimal' && !isList && 'h-16')}>
+                    {type === 'artist' && <span className="grid h-full w-full place-items-center text-[10px] font-bold text-terracotta-strong">A</span>}
+                </div>
+                <div className={cn('min-w-0 flex-1 space-y-1.5', !isList && type === 'artist' && 'text-center')}>
+                    {design !== 'minimal' && <div className="h-1 w-1/3 rounded-full bg-terracotta/70" />}
+                    <div className={cn('h-1.5 rounded-full bg-ink/70', design === 'minimal' ? 'w-3/4' : 'w-full')} />
+                    <div className="h-1 w-2/3 rounded-full bg-ink/20" />
+                    {design === 'editorial' && <div className="h-1 w-1/2 rounded-full bg-ink/15" />}
+                </div>
+            </div>
+            <span className="mt-2 flex w-full items-center justify-between gap-1">
+                <span className="text-xs font-bold text-ink">{locale === 'en' ? option.labelEn : t(option.label)}</span>
+                {selected && <Check size={14} className="shrink-0 text-terracotta-strong" aria-hidden="true" />}
+            </span>
+            <span className="mt-0.5 text-[10px] leading-4 text-muted">{locale === 'en' ? option.descriptionEn : t(option.description)}</span>
+        </button>
+    );
+}
+
 const defaultDetails = {
     artworkCategory: true, artworkTitle: true, artworkArtist: true, artworkPrice: true,
     artistEyebrow: true, artistName: true, artistCity: true, artistBio: true, artistAction: true,
@@ -41,13 +73,13 @@ const defaultDetails = {
 
 export function MediaCollection({ children, className = '', gridClassName = '', masonryClassName = '', listClassName = '', defaultLayout = 'grid', label }) {
     const { t, locale } = useLanguage();
-    const { layout, columns, details, setLayout, setColumn, setDetail, resetDetails } = useMediaPreferences();
+    const { layout, columns, details, cardDesigns, setLayout, setColumn, setDetail, setCardDesign, resetDetails } = useMediaPreferences();
     const [settingsOpen, setSettingsOpen] = useState(false);
     const settingsScrollRef = useRef(null);
     const settingsFades = useScrollOverflow(settingsScrollRef, {
         axis: 'vertical',
         enabled: settingsOpen,
-        contentKey: [layout, columns.mobile, columns.tablet, columns.desktop, ...Object.values(details)].join('|'),
+        contentKey: [layout, columns.mobile, columns.tablet, columns.desktop, ...Object.values(details), cardDesigns.artwork[layout], cardDesigns.artist[layout]].join('|'),
     });
     const descriptionId = useId();
     const items = Children.toArray(children).filter(Boolean);
@@ -91,6 +123,25 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                             </div>
                         </div>
 
+
+                        <div className="mt-7 border-t border-border pt-6">
+                            <div className="mb-4">
+                                <h3 className="text-sm font-bold text-ink">{t('طراحی کارت‌ها')}</h3>
+                                <p className="mt-1 text-xs leading-6 text-muted">{t('برای چیدمان انتخاب‌شده، ظاهر کارت آثار و هنرمندان را جداگانه انتخاب کنید.')}</p>
+                            </div>
+                            <div className="space-y-5">
+                                {[{ key: 'artwork', label: 'کارت اثر هنری', labelEn: 'Artwork card' }, { key: 'artist', label: 'کارت هنرمند', labelEn: 'Artist card' }].map(({ key, label: faLabel, labelEn }) => (
+                                    <fieldset key={key} className="min-w-0">
+                                        <legend className="mb-2 text-xs font-bold text-ink">{locale === 'en' ? labelEn : t(faLabel)}</legend>
+                                        <div className="grid grid-cols-3 gap-2">
+                                            {cardDesignOptions.map((option) => (
+                                                <CardDesignPreview key={option.value} type={key} layout={layout} design={option.value} selected={cardDesigns[key][layout] === option.value} onSelect={() => setCardDesign(key, layout, option.value)} locale={locale} t={t} />
+                                            ))}
+                                        </div>
+                                    </fieldset>
+                                ))}
+                            </div>
+                        </div>
                         <div className="mt-7">
                             <div className="mb-3">
                                 <h3 className="text-sm font-bold text-ink">{t('تعداد ستون‌ها')}</h3>
@@ -152,7 +203,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
             </div>
             <div data-media-layout={layout} className={layoutClass} style={layout === 'list' ? undefined : gridStyle}>
                 {items.map((child, index) => {
-                    const content = child && typeof child === 'object' && typeof child.type === 'function' ? cloneElement(child, { mediaLayout: layout, mediaDetails: layout === 'list' ? defaultDetails : details }) : child;
+                    const content = child && typeof child === 'object' && typeof child.type === 'function' ? cloneElement(child, { mediaLayout: layout, mediaDetails: layout === 'list' ? defaultDetails : details, mediaDesign: cardDesigns[child.type.name === 'ArtworkCard' ? 'artwork' : child.type.name === 'ArtistCard' ? 'artist' : 'artwork'][layout] }) : child;
                     return <div key={child?.key ?? index} className={layout === 'masonry' ? 'mb-5 inline-block w-full break-inside-avoid align-top' : layout === 'list' ? 'w-full' : 'h-full min-w-0'}>{content}</div>;
                 })}
             </div>
