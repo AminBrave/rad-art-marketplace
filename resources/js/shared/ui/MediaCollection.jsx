@@ -65,7 +65,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                         <div className="flex items-start justify-between gap-4">
                             <div>
                                 <DialogTitle>{t('تنظیمات نمایش')}</DialogTitle>
-                                <DialogDescription id={descriptionId}>{t('چیدمان و تعداد ستون‌های مجموعه را تنظیم کنید.')}</DialogDescription>
+                                <DialogDescription id={descriptionId}>{t('چیدمان، تعداد ستون‌ها و جزئیات کارت‌ها را تنظیم کنید.')}</DialogDescription>
                             </div>
                             <DialogClose render={<IconButton label={t('بستن')}><span aria-hidden="true">×</span></IconButton>} />
                         </div>
