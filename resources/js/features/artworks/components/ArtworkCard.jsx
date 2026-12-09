@@ -31,7 +31,7 @@ export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid', med
                     {show('artworkTitle') && <h3 className="line-clamp-2 text-base font-extrabold leading-7 text-ink transition-colors group-hover:text-terracotta-strong">{title}</h3>}
                     {show('artworkArtist') && artistName && <p className="text-sm text-muted">{artistName}</p>}
                     {show('artworkPrice') && <p className="mt-auto pt-3 text-sm font-semibold text-ink">{price}</p>}
-                </div>}
+                </div>
             </Link>
         </article>
     );
