@@ -181,9 +181,17 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                                         <p className="text-[10px] text-muted">{key === 'mobile' ? '≤ 767px' : key === 'tablet' ? '768–1023px' : '≥ 1024px'}</p>
                                                     </div>
                                                 </div>
-                                                <div className="mb-3 flex h-10 items-end justify-center gap-1 rounded-md bg-surface-muted px-2 py-1.5" aria-hidden="true">
+                                                <div className="mb-3 flex h-12 items-stretch justify-center gap-1 rounded-md border border-border bg-canvas p-1.5" aria-hidden="true">
                                                     {Array.from({ length: selectedColumns }, (_, index) => (
-                                                        <span key={index} className="h-full min-w-0 flex-1 rounded-[2px] bg-terracotta/65" />
+                                                        <span
+                                                            key={index}
+                                                            className="min-w-0 flex-1 rounded-sm"
+                                                            style={{
+                                                                backgroundColor: 'var(--rd-action)',
+                                                                border: '1px solid var(--rd-action-hover)',
+                                                                boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--rd-surface) 18%, transparent)',
+                                                            }}
+                                                        />
                                                     ))}
                                                 </div>
                                                 <div className="grid grid-cols-2 gap-1 rounded-lg bg-surface-muted p-1" role="group" aria-label={locale === 'en' ? labelEn : t(faLabel)}>
