@@ -7,7 +7,7 @@ import { useAuth } from '../../../shared/auth';
 import { useLanguage } from '../../../shared/i18n';
 import ArtworkEngagement from '../components/ArtworkEngagement';
 import { ArtworkCard } from '../components/ArtworkCard';
-import { MediaImage, Container, Button } from '../../../shared/ui';
+import { MediaImage, Container, Button, MediaCollection } from '../../../shared/ui';
 import { ArtworkDetailSkeleton } from '../components/skeletons';
 import { formatArtworkPrice } from '../../../utils/formatArtworkPrice';
 import { localizedValue } from '../../../utils/localizedContent';
@@ -119,7 +119,7 @@ export default function ArtworkDetailPage() {
                                 <div><p className="text-xs font-bold text-terracotta-strong">{t("ادامه مسیر کشف")}</p><h2 className="mt-2 text-2xl font-black">{t("آثار مرتبط")}</h2><p className="mt-2 text-sm text-muted">{t("آثاری از همین دسته یا همین هنرمند")}</p></div>
                                 <Link to="/artworks" className="text-sm font-bold text-terracotta-strong underline">{t("مشاهده همه آثار")}</Link>
                             </div>
-                            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{artwork.related_artworks.map((item) => <ArtworkCard key={item.id} artwork={item} />)}</div>
+                            <MediaCollection className="mt-6" gridClassName="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" masonryClassName="gap-5 lg:columns-4" listClassName="gap-4" label={t('آثار مرتبط')}>{artwork.related_artworks.map((item) => <ArtworkCard key={item.id} artwork={item} />)}</MediaCollection>
                         </Container>
                     )}
                 </>
