@@ -14,7 +14,8 @@ export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid', med
     const show = (key) => mediaLayout === 'list' || mediaDetails[key] !== false;
 
     return (
-        <article data-card-design={mediaDesign}\n            className={cn('group h-full min-w-0', mediaLayout === 'list' && 'flex flex-row items-stretch gap-4 border-b border-border pb-4 sm:gap-6', mediaDesign === 'editorial' && mediaLayout !== 'list' && 'border border-border bg-paper p-2 sm:p-3', mediaDesign === 'minimal' && 'border-0', className)}>
+        <article data-card-design={mediaDesign}
+            className={cn('group h-full min-w-0', mediaLayout === 'list' && 'flex flex-row items-stretch gap-4 border-b border-border pb-4 sm:gap-6', mediaDesign === 'editorial' && mediaLayout !== 'list' && 'border border-border bg-paper p-2 sm:p-3', mediaDesign === 'minimal' && 'border-0', className)}>
             <Link to={`/artworks/${artwork.slug}`} className={cn("flex h-full min-w-0 flex-col outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus", mediaLayout === "list" && "h-auto w-full flex-row items-center gap-4 sm:gap-6")}>
                 <div className={cn("relative min-w-0 overflow-hidden bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))]", mediaLayout === "list" ? (mediaDesign === "editorial" ? "w-24 shrink-0 aspect-[4/5] sm:w-36" : "w-28 shrink-0 aspect-square sm:w-40") : "w-full")}>
                     <div className={cn("flex items-center justify-center bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))]", mediaLayout === "list" ? "h-full w-full" : mediaDesign === "minimal" ? "aspect-[4/5] w-full" : "aspect-artwork w-full")}>
