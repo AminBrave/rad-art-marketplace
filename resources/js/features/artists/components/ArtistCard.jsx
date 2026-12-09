@@ -12,7 +12,7 @@ export function ArtistCard({ artist, className = '', mediaLayout = 'grid' }) {
 
     return (
         <article className={cn('group relative min-w-0 overflow-hidden border border-border bg-paper transition-colors duration-300 hover:border-terracotta', mediaLayout === 'list' && 'flex flex-row items-center gap-4 p-3 sm:gap-6', className)}>
-            <Link to={artist.slug ? `/artists/${artist.slug}` : '/artists'} className={cn("flex h-full min-w-0 flex-col bg-paper p-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus sm:p-6", mediaLayout === "list" && "flex-1 flex-row items-center gap-4 p-0 sm:gap-6")}>
+            <Link to={artist.slug ? `/artists/${artist.slug}` : '/artists'} className={cn("flex h-full min-w-0 flex-col bg-paper p-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus sm:p-6", mediaLayout === "list" && "h-auto flex-1 flex-row items-center gap-4 p-0 sm:gap-6")}>
                 <div className="flex items-start justify-between gap-4">
                     <div className={cn("h-16 w-16 shrink-0 overflow-hidden border border-sand bg-surface-muted text-2xl font-black text-terracotta-strong transition-colors duration-300 group-hover:border-ink", mediaLayout === "list" && "h-20 w-20 sm:h-24 sm:w-24")} aria-hidden="true">
                         {artist.avatar_url ? <MediaImage src={artist.avatar_url} alt="" className="h-full w-full" imageClassName="object-cover" /> : <div className="grid h-full w-full place-items-center">{initial}</div>}
@@ -28,7 +28,7 @@ export function ArtistCard({ artist, className = '', mediaLayout = 'grid' }) {
                         <p className="mt-4 text-sm leading-7 text-subtle">{locale === 'en' ? 'Explore this artist’s creative journey and portfolio.' : 'برای آشنایی با مسیر هنری و آثار این هنرمند، پروفایل او را ببینید.'}</p>
                     )}
                 </div>
-                <span className={cn("mt-6 flex items-center justify-between border-t border-border pt-4 text-sm font-bold text-terracotta-strong", mediaLayout === "list" && "mt-0 border-0 pt-0")}>
+                <span className={cn("mt-auto flex items-center justify-between border-t border-border pt-4 text-sm font-bold text-terracotta-strong", mediaLayout === "list" && "mt-0 border-0 pt-0")}>
                     <span>{locale === 'en' ? 'View profile' : 'مشاهده پروفایل'}</span>
                     <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>
                 </span>
