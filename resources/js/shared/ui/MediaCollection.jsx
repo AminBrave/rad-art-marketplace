@@ -15,7 +15,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
     const items = Children.toArray(children).filter(Boolean);
     const layoutClass = layout === 'masonry'
         ? `columns-1 sm:columns-2 [column-fill:_balance] ${masonryClassName}`
-        : layout === 'list' ? `flex flex-col ${listClassName}` : `grid ${gridClassName}`;
+        : layout === 'list' ? `flex flex-col ${listClassName}` : `grid auto-rows-fr ${gridClassName}`;
 
     return (
         <section className={`min-w-0 ${className}`} aria-label={label || t('نمایش مجموعه رسانه‌ها')}>
@@ -30,7 +30,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
             <div data-media-layout={layout} className={layoutClass}>
                 {items.map((child, index) => {
                     const content = child && typeof child === 'object' && typeof child.type === 'function' ? cloneElement(child, { mediaLayout: layout }) : child;
-                    return <div key={child?.key ?? index} className={layout === 'masonry' ? 'mb-5 inline-block w-full break-inside-avoid align-top' : layout === 'list' ? 'w-full' : 'min-w-0'}>{content}</div>;
+                    return <div key={child?.key ?? index} className={layout === 'masonry' ? 'mb-5 inline-block w-full break-inside-avoid align-top' : layout === 'list' ? 'w-full' : 'h-full min-w-0'}>{content}</div>;
                 })}
             </div>
         </section>
