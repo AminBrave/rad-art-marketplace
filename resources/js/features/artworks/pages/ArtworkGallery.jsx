@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from '../../../shared/api/httpClient';
 import { formatArtworkPrice } from '../../../utils/formatArtworkPrice';
-import { MediaImage, SelectField, TextInput, Button, Container } from '../../../shared/ui';
+import { MediaImage, SelectField, TextInput, Button, Container, MediaCollection } from '../../../shared/ui';
 import { useLanguage } from '../../../shared/i18n';
 import { localizedValue } from '../../../utils/localizedContent';
 
@@ -92,10 +92,10 @@ export default function ArtworkGallery({ user }) {
             ) : artworks.length === 0 ? (
                 <p className="mt-8 rounded-card border border-border bg-paper p-8 text-sm text-muted">{t('هنوز اثری برای نمایش در این دسته‌بندی ثبت نشده است.')}</p>
             ) : (
-                <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <MediaCollection className="mt-8" gridClassName="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-5 lg:columns-3" listClassName="gap-4" label={t('گالری آثار')}>
                     {artworks.map((artwork) => (
                         <a key={artwork.id} href={'/artworks/' + artwork.slug} className="group overflow-hidden rounded-card border border-border bg-paper transition hover:-translate-y-1 hover:shadow-lg">
-                            <div className="aspect-artwork w-full bg-surface-muted p-3"><MediaImage src={artwork.image_url} alt={localizedValue(artwork, 'title', locale)} className="h-full w-full" imageClassName="object-contain transition-opacity duration-300" loading="lazy" decoding="async" /></div>
+                            <div className="aspect-artwork w-full bg-surface-muted p-3"><MediaImage src={artwork.image_url} alt={localizedValue(artwork, 'title', locale)} className="h-full w-full" imageClassName="object-cover transition-opacity duration-300" loading="lazy" decoding="async" /></div>
                             <div className="p-5">
                                 <p className="text-xs font-bold text-terracotta-strong">{localizedValue(artwork.category, 'name', locale)}</p>
                                 <h3 className="mt-2 text-lg font-extrabold">{localizedValue(artwork, 'title', locale)}</h3>
@@ -104,7 +104,7 @@ export default function ArtworkGallery({ user }) {
                             </div>
                         </a>
                     ))}
-                </div>
+                </MediaCollection>
             )}
         </Container>
     );
