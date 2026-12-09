@@ -23,7 +23,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
     const [settingsOpen, setSettingsOpen] = useState(false);
     const descriptionId = useId();
     const items = Children.toArray(children).filter(Boolean);
-    const responsiveGridClassName = gridClassName.replace(/(?:^|\\s)(?:[a-z-]+:)*!?grid-cols-\\S+/g, ' ');
+    const responsiveGridClassName = gridClassName.split(/\s+/).filter((className) => !/(^|:)!?grid-cols-/.test(className)).join(' ');
     const layoutClass = layout === 'masonry'
         ? `columns-1 sm:columns-2 [column-fill:_balance] ${masonryClassName}`
         : layout === 'list' ? `flex flex-col ${listClassName}` : `grid auto-rows-fr [grid-template-columns:repeat(var(--media-columns-mobile),minmax(0,1fr))] md:[grid-template-columns:repeat(var(--media-columns-tablet),minmax(0,1fr))] lg:[grid-template-columns:repeat(var(--media-columns-desktop),minmax(0,1fr))] ${responsiveGridClassName}`;
