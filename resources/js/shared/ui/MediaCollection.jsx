@@ -1,4 +1,4 @@
-import { Children, cloneElement, useState } from 'react';
+import { Children, cloneElement, useId, useState } from 'react';
 import { Grid2X2, Columns3, List, Settings2, Check } from 'lucide-react';
 import { Button, IconButton } from './controls';
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from './Dialog';
@@ -21,11 +21,12 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
     const [layout, setLayout] = useState(defaultLayout);
     const [columns, setColumns] = useState({ mobile: 2, tablet: 3, desktop: 4 });
     const [settingsOpen, setSettingsOpen] = useState(false);
+    const descriptionId = useId();
     const items = Children.toArray(children).filter(Boolean);
     const responsiveGridClassName = gridClassName.replace(/(?:^|\\s)(?:[a-z-]+:)*!?grid-cols-\\S+/g, ' ');
     const layoutClass = layout === 'masonry'
         ? `columns-1 sm:columns-2 [column-fill:_balance] ${masonryClassName}`
-        : layout === 'list' ? `flex flex-col ${listClassName}` : `grid auto-rows-fr ${gridClassName}`;
+        : layout === 'list' ? `flex flex-col ${listClassName}` : `grid auto-rows-fr [grid-template-columns:repeat(var(--media-columns-mobile),minmax(0,1fr))] md:[grid-template-columns:repeat(var(--media-columns-tablet),minmax(0,1fr))] lg:[grid-template-columns:repeat(var(--media-columns-desktop),minmax(0,1fr))] ${responsiveGridClassName}`;
     const gridStyle = {
         '--media-columns-mobile': columns.mobile,
         '--media-columns-tablet': columns.tablet,
@@ -37,11 +38,11 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
             <div className="mb-4 flex items-center justify-end">
                 <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
                     <DialogTrigger render={<IconButton label={t('تنظیمات نمایش')} title={t('تنظیمات نمایش')}><Settings2 size={18} aria-hidden="true" /></IconButton>} />
-                    <DialogContent className="max-w-md" aria-describedby="media-display-settings-description">
+                    <DialogContent className="max-w-md" aria-describedby={descriptionId}>
                         <div className="flex items-start justify-between gap-4">
                             <div>
                                 <DialogTitle>{t('تنظیمات نمایش')}</DialogTitle>
-                                <DialogDescription id="media-display-settings-description">{t('چیدمان و تعداد ستون‌های مجموعه را تنظیم کنید.')}</DialogDescription>
+                                <DialogDescription id={descriptionId}>{t('چیدمان و تعداد ستون‌های مجموعه را تنظیم کنید.')}</DialogDescription>
                             </div>
                             <DialogClose render={<IconButton label={t('بستن')}><span aria-hidden="true">×</span></IconButton>} />
                         </div>
