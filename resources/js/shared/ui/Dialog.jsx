@@ -29,10 +29,25 @@ export function DialogContent({ children, className = '', overlayClassName = '',
         const root = document.documentElement;
         let resizeObserver;
         let mutationObserver;
+        let observedHeader = null;
+        let observedNavigation = null;
+        let frameId = null;
 
         const measure = () => {
             const header = document.querySelector('[data-site-header]');
             const navigation = document.querySelector('[data-testid="public-bottom-navigation"], [data-testid="authenticated-bottom-navigation"]');
+
+            // Keep ResizeObserver subscriptions stable instead of disconnecting and
+            // rebuilding them on every scroll/resize measurement.
+            if (header !== observedHeader || navigation !== observedNavigation) {
+                if (observedHeader) resizeObserver?.unobserve(observedHeader);
+                if (observedNavigation) resizeObserver?.unobserve(observedNavigation);
+                observedHeader = header;
+                observedNavigation = navigation;
+                if (header) resizeObserver?.observe(header);
+                if (navigation) resizeObserver?.observe(navigation);
+            }
+
             const viewportHeight = window.visualViewport?.height || window.innerHeight;
             const headerRect = header?.getBoundingClientRect();
             const navRect = navigation?.getBoundingClientRect();
@@ -42,25 +57,31 @@ export function DialogContent({ children, className = '', overlayClassName = '',
                 ? Math.max(0, viewportHeight - Math.max(0, navRect.top)) : 0;
             root.style.setProperty('--rd-main-dialog-top-inset', (headerBottom + 12) + 'px');
             root.style.setProperty('--rd-main-dialog-bottom-inset', (navInset + 12) + 'px');
-            resizeObserver?.disconnect();
-            if (header) resizeObserver?.observe(header);
-            if (navigation) resizeObserver?.observe(navigation);
         };
 
-        if (typeof ResizeObserver === 'function') resizeObserver = new ResizeObserver(measure);
+        const scheduleMeasure = () => {
+            if (frameId !== null) cancelAnimationFrame(frameId);
+            frameId = requestAnimationFrame(() => {
+                frameId = null;
+                measure();
+            });
+        };
+
+        if (typeof ResizeObserver === 'function') resizeObserver = new ResizeObserver(scheduleMeasure);
         measure();
-        mutationObserver = new MutationObserver(measure);
+        mutationObserver = new MutationObserver(scheduleMeasure);
         mutationObserver.observe(document.body, { childList: true, subtree: true });
-        window.addEventListener('resize', measure);
-        window.addEventListener('scroll', measure, { passive: true });
-        window.visualViewport?.addEventListener('resize', measure);
+        window.addEventListener('resize', scheduleMeasure, { passive: true });
+        window.addEventListener('scroll', scheduleMeasure, { passive: true });
+        window.visualViewport?.addEventListener('resize', scheduleMeasure);
 
         return () => {
+            if (frameId !== null) cancelAnimationFrame(frameId);
             resizeObserver?.disconnect();
             mutationObserver?.disconnect();
-            window.removeEventListener('resize', measure);
-            window.removeEventListener('scroll', measure);
-            window.visualViewport?.removeEventListener('resize', measure);
+            window.removeEventListener('resize', scheduleMeasure);
+            window.removeEventListener('scroll', scheduleMeasure);
+            window.visualViewport?.removeEventListener('resize', scheduleMeasure);
             root.style.removeProperty('--rd-main-dialog-top-inset');
             root.style.removeProperty('--rd-main-dialog-bottom-inset');
         };
