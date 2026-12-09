@@ -24,20 +24,21 @@ export const Grid = forwardRef(function Grid({ as: Element = 'div', columns, gap
     return <Element ref={ref} className={cn('grid min-w-0', columnClasses[columns], className)} style={{ ...(gap !== undefined ? { gap: typeof gap === 'number' ? `${gap * 0.25}rem` : gap } : {}), ...style }} {...props} />;
 });
 
-export const Container = forwardRef(function Container({ as: Element = 'div', width = 'wide', className = '', ...props }, ref) {
-    // Each section owns its own content width and gutters. "full" is
-    // intentionally edge-to-edge for sections with viewport-wide backgrounds.
+export const Container = forwardRef(function Container({ as: Element = 'div', width = 'wide', spacing, className = '', ...props }, ref) {
+    // Containers own horizontal alignment and gutters. A semantic section also
+    // receives the shared block rhythm unless its parent already owns it.
     const widths = {
         reading: 'mx-auto w-full max-w-content-reading',
         wide: 'mx-auto w-full max-w-content',
         full: 'w-full max-w-none',
     };
     const resolvedWidth = Object.prototype.hasOwnProperty.call(widths, width) ? width : 'wide';
-    return <Element ref={ref} className={cn('rd-container min-w-0', resolvedWidth !== 'wide' && `rd-container--${resolvedWidth}`, widths[resolvedWidth], className)} {...props} />;
+    const sectionSpacing = Element === 'section' && spacing !== 'none' ? 'rd-section' : '';
+    return <Element ref={ref} className={cn('rd-container min-w-0', sectionSpacing, resolvedWidth !== 'wide' && `rd-container--${resolvedWidth}`, widths[resolvedWidth], className)} {...props} />;
 });
 
-export const Section = forwardRef(function Section({ as: Element = 'section', bleed = false, className = '', ...props }, ref) {
-    const sectionSpacing = Element === 'section' ? 'py-16 sm:py-24' : '';
+export const Section = forwardRef(function Section({ as: Element = 'section', bleed = false, spacing = 'default', className = '', ...props }, ref) {
+    const sectionSpacing = Element === 'section' && spacing !== 'none' ? 'rd-section' : '';
     return <Element ref={ref} className={cn('min-w-0', sectionSpacing, bleed && 'rd-bleed', className)} {...props} />;
 });
 

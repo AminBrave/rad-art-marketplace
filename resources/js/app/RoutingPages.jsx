@@ -11,12 +11,12 @@ export function ArtistDashboardHome() {
     const { t } = useLanguage();
     const { user, profile, profileLoading, profileError } = useOutletContext();
     return (
-        <div className="w-full space-y-6">
+        <div className="w-full">
             <PageHeader
                 title={<>{t('خوش آمدید، ')}{user.name}</>}
                 description={t('پروفایل و آثار ارسالی خود را مدیریت کنید و از بخش پیام‌های مستقیم با خریداران در ارتباط باشید.')}
             />
-            <Container width="wide" className="space-y-6">
+            <Container as="section" width="wide" className="space-y-6">
             {profileError && <p role="alert" className="mt-5 text-sm text-warning">{t(profileError)}</p>}
             {profileLoading ? <p className="mt-5 text-sm text-muted">{t('در حال دریافت پروفایل…')}</p> : (
                 <div className="mt-6 rounded-xl bg-canvas p-4">
@@ -90,9 +90,9 @@ export function WorkspaceSettingsPage() {
     };
 
     return (
-        <div className="w-full space-y-8">
+        <div className="w-full">
             <PageHeader title={t('تنظیمات')} description={t('ترجیحات نمایش و اعلان‌های فضای کاربری را از یک بخش مدیریت کنید.')} />
-            <Container width="wide" className="space-y-8">
+            <Container as="section" width="wide" className="space-y-8">
 
             <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_16rem]" aria-labelledby="appearance-settings-title">
                 <div className="min-w-0 border border-divider-group bg-paper p-5 sm:p-6">

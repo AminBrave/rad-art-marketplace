@@ -5,9 +5,15 @@
 
     RewriteEngine On
 
-    # Vite emits content-hashed production assets; cache these immutable URLs for one year.
+    # Browser-cache static media. Uploaded media uses a long freshness window;
+    # use stable, unique upload URLs when replacing files so cached copies stay valid.
     RewriteCond %{REQUEST_FILENAME} -f
-    RewriteRule ^build/assets/ - [E=RAD_IMMUTABLE_ASSET:1]
+    RewriteRule \.(?:avif|gif|jpe?g|png|svg|webp|mp4|webm|woff2?)$ - [E=RAD_MEDIA_ASSET:1]
+
+    # Vite assets are content-hashed. Theme logos are fixed release assets: rename
+    # their files when changing the artwork so immutable browser caches are safe.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^(?:build/assets/|rademan-logo-(?:light|dark)\.png$) - [E=RAD_IMMUTABLE_ASSET:1]
 
     # Enforce HTTPS at the web server. Do not trust client-supplied forwarded headers.
     RewriteCond %{HTTPS} !=on
@@ -30,6 +36,7 @@
 
 # HSTS is emitted only for secure requests; subdomains are intentionally excluded.
 <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=604800" env=RAD_MEDIA_ASSET
     Header set Cache-Control "public, max-age=31536000, immutable" env=RAD_IMMUTABLE_ASSET
     Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
 </IfModule>

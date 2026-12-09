@@ -79,12 +79,12 @@ export function ArtistProfileSettings() {
     if (profileLoading) return <WorkspaceIdentitySkeleton />;
 
     return (
-        <div className="w-full space-y-6">
+        <div className="w-full">
             <PageHeader
                 title={t("پروفایل هنرمند")}
                 description={t("اطلاعات معرفی و وضعیت نمایش عمومی پروفایل خود را مدیریت کنید.")}
             />
-            <Container width="wide" className="space-y-6">
+            <Container as="section" width="wide" className="space-y-6">
             {profileError && <p role="alert" className="mt-4 text-sm text-warning">{t(profileError)}</p>}
             <form onSubmit={save} encType="multipart/form-data" className="mt-6 grid gap-5 border-y border-border py-6 sm:grid-cols-2">
                 <div className="sm:col-span-2 flex flex-wrap items-center gap-5 border-b border-divider-group pb-5">

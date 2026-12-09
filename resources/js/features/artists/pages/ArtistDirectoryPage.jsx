@@ -48,13 +48,13 @@ export default function ArtistDirectoryPage() {
                 title={t("هنرمند را کشف کنید.")}
                 description={t("با هنرمندان مستقل آشنا شوید؛ از نگاه و مسیر هنری آن‌ها بخوانید و مجموعه آثار تأییدشده‌شان را ببینید.")}
             />
-            <Container as="div" width="wide" className="mt-6">
+            <Container as="section" width="wide">
                 <div className="max-w-2xl">
                     <SearchField value={input} onChange={(event) => setInput(event.target.value)} onSearch={submitSearch} label={t("جست‌وجوی هنرمند")} placeholder={t("نام هنرمند یا شهر…")} />
                 </div>
             </Container>
 
-            <Container as="section" width="wide" className="mt-10" aria-labelledby="artist-directory-heading">
+            <Container as="section" width="wide" aria-labelledby="artist-directory-heading">
                 <SectionHeader
                     id="artist-directory-heading"
                     title={query ? t('نتایج جست‌وجو') : t('چهره‌های خلاق')}
@@ -73,7 +73,7 @@ export default function ArtistDirectoryPage() {
             </Container>
 
             {!loading && !error && meta.last_page > 1 && (
-                <Container as="nav" width="wide" className="mt-10 flex items-center justify-center gap-4" aria-label={t("صفحه‌بندی هنرمندان")}>
+                <Container as="nav" width="wide" className="rd-section flex items-center justify-center gap-4" aria-label={t("صفحه‌بندی هنرمندان")}>
                     <Button variant="outline" type="button" disabled={page <= 1} onClick={() => updatePage(page - 1)} className="min-h-11 border border-border px-5 py-2 text-sm font-semibold transition-colors hover:border-terracotta disabled:cursor-not-allowed disabled:opacity-40">{t("قبلی")}</Button>
                     <span className="text-sm text-muted">{locale === 'fa' ? `صفحه ${meta.current_page.toLocaleString('fa-IR')} از ${meta.last_page.toLocaleString('fa-IR')}` : `Page ${meta.current_page.toLocaleString('en-US')} of ${meta.last_page.toLocaleString('en-US')}`}</span>
                     <Button variant="outline" type="button" disabled={page >= meta.last_page} onClick={() => updatePage(page + 1)} className="min-h-11 border border-border px-5 py-2 text-sm font-semibold transition-colors hover:border-terracotta disabled:cursor-not-allowed disabled:opacity-40">{t("بعدی")}</Button>

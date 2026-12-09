@@ -166,7 +166,7 @@ export default function HomePage() {
                 </Container>
             </section>
 
-            <section aria-label="چطور در راد آرت کشف کنیم" className="bg-surface-muted py-16 sm:py-24">
+            <section aria-label="چطور در راد آرت کشف کنیم" className="rd-section bg-surface-muted">
                 <Container width="wide" className="grid gap-4 sm:grid-cols-3">
                     {editorialSteps.map((step) => (
                         <Card
@@ -184,7 +184,7 @@ export default function HomePage() {
                 </Container>
             </section>
 
-            <Container as="section" width="wide" aria-labelledby="recent-works-title" className="py-16 sm:py-24">
+            <Container as="section" width="wide" aria-labelledby="recent-works-title">
                 <SectionHeading
                     id="recent-works-title"
                     title={t('تازه در گالری')}
@@ -203,8 +203,8 @@ export default function HomePage() {
                 )}
             </Container>
 
-            <section aria-labelledby="categories-title" className="border-y border-border bg-paper">
-                <Container className="py-16 sm:py-24">
+            <section aria-labelledby="categories-title" className="rd-section border-y border-border bg-paper">
+                <Container>
                     <SectionHeading
                         id="categories-title"
                         title={t('از کجا شروع کنیم؟')}
@@ -224,7 +224,7 @@ export default function HomePage() {
                 </Container>
             </section>
 
-            <Container as="section" width="wide" aria-labelledby="artists-title" className="py-16 sm:py-24">
+            <Container as="section" width="wide" aria-labelledby="artists-title">
                 <SectionHeading
                     id="artists-title"
                     title={t('هنرمندان، فراتر از آثار')}
@@ -266,8 +266,8 @@ export default function HomePage() {
             </Container>
 
             {(collections.length > 0 || featuredArtists.length > 0) && (
-                <section aria-label="مجموعه‌ها و هنرمندان منتخب" className="border-y border-border bg-surface-muted">
-                    <Container className="py-16 sm:py-24">
+                <section aria-label="مجموعه‌ها و هنرمندان منتخب" className="rd-section border-y border-border bg-surface-muted">
+                    <Container>
                         {collections.length > 0 && (
                             <div>
                                 <SectionHeading

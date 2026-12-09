@@ -6,7 +6,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { useLanguage } from '../LanguageContext';
 import {
-    Button, Container, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger, BrandLogo,
+    Button, Container, Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger, BrandLogo, Breadcrumbs,
 } from '../../shared/ui';
 import {
     LanguageControl, NotificationBell, PublicBottomNavigation, SidebarNavigation, ThemeControl,
@@ -14,6 +14,7 @@ import {
 } from './layoutNavigation';
 import { getPublicWorkspaceLinks, publicDiscoveryLinks, publicInfoLinks } from './navigationConfig';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
+import { getRouteBreadcrumbItems } from './routeBreadcrumbs';
 
 export function PublicLayout() {
     useBottomNavigationHeight();
@@ -46,22 +47,7 @@ export function PublicLayout() {
         refetchOnWindowFocus: true,
     });
     const unreadConversationCount = unreadInboxQuery.data ?? 0;
-    const breadcrumbItems = (() => {
-        const path = pathname.replace(/\/$/, '') || '/';
-        const routes = [
-            [/^\/artworks$/, [{ label: t('گالری آثار') }]],
-            [/^\/artworks\/[^/]+$/, [{ label: t('گالری آثار'), to: '/artworks' }, { label: t('جزئیات اثر') }]],
-            [/^\/artists$/, [{ label: t('هنرمندان') }]],
-            [/^\/artists\/[^/]+$/, [{ label: t('هنرمندان'), to: '/artists' }, { label: t('پروفایل هنرمند') }]],
-            [/^\/collections$/, [{ label: t('مجموعه‌های منتخب') }]],
-            [/^\/collections\/[^/]+$/, [{ label: t('مجموعه‌های منتخب'), to: '/collections' }, { label: t('جزئیات مجموعه') }]],
-            [/^\/about$/, [{ label: t('درباره ما') }]],
-            [/^\/help$/, [{ label: t('راهنما') }]],
-            [/^\/contact$/, [{ label: t('تماس با ما') }]],
-        ];
-        const match = routes.find(([pattern]) => pattern.test(path));
-        return match ? [{ label: t('خانه'), to: '/' }, ...match[1]] : [];
-    })();
+    const breadcrumbItems = getRouteBreadcrumbItems(pathname, t);
 
     const handleLogout = async () => {
         setMobileMenuOpen(false);
@@ -95,14 +81,14 @@ export function PublicLayout() {
                     </div>
                 </Container>
 
-                <DialogContent placement="drawer" className="flex min-h-0 flex-col px-4 py-5">
-                    <div className="mb-5 flex shrink-0 items-center justify-between border-b border-border pb-4">
+                <DialogContent placement="drawer" className="flex min-h-0 flex-col p-0">
+                    <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-5">
                         <div className="min-w-0">
                             <DialogTitle className="text-base font-extrabold text-ink">{t('منو')}</DialogTitle>
                         </div>
                         <DialogClose asChild><Button variant="ghost" type="button" aria-label={t('بستن منو')} className="grid h-10 w-10 place-items-center p-0 text-muted hover:bg-surface-muted"><X size={19} aria-hidden="true" /></Button></DialogClose>
                     </div>
-                    <div className="mb-4 flex shrink-0 items-center gap-2 border-b border-border pb-4">
+                    <div className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-3">
                         <LanguageControl /><ThemeControl />
                         {user && user.role !== 'admin' && <NotificationBell user={user} onNavigate={() => setMobileMenuOpen(false)} />}
                         {user && <span className="ms-auto min-w-0 truncate text-sm font-semibold text-ink">{user.name}</span>}
@@ -125,6 +111,9 @@ export function PublicLayout() {
 
             <main id="main-content" className="rd-page-frame">
                 <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
+                    <Container width="wide" className="py-3">
+                        <Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} />
+                    </Container>
                     <Outlet />
                 </PublicBreadcrumbContext.Provider>
             </main>

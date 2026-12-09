@@ -124,6 +124,8 @@
     --rd-shadow-raised: 0 16px 40px rgb(36 35 32 / 12%);
     --rd-content-width: 84rem;
     --rd-page-gutter: clamp(1rem, 3vw, 2.5rem);
+    --rd-container-gutter: var(--rd-page-gutter);
+    --rd-section-space-block: clamp(2.5rem, 5vw, 4rem);
     --rd-header-height: 4.5rem;
     --rd-workspace-nav-height: 4.5rem;
     --rd-control-height-sm: 2.25rem;

@@ -118,9 +118,9 @@ export function AdminEditorialPage() {
             setMessage(t(data.message)); await refreshEditorialQueries();
         } catch (e) { setActionError(t(e.response?.data?.message || 'ذخیره انتخاب هنرمندان انجام نشد.')); }
     };
-    return <div className="w-full space-y-8">
+    return <div className="w-full">
         <PageHeader title={t("مجموعه‌ها و هنرمندان منتخب")} description={t("فقط آثار تأییدشده و پروفایل‌های عمومی در خروجی عمومی نمایش داده می‌شوند. تغییرات انتشار ثبت رویداد می‌شوند.")} />
-        <Container width="wide" className="space-y-8">
+        <Container as="section" width="wide" className="space-y-8">
         {message && <SuccessState title={message} />}{error && <ErrorState title={t("عملیات انجام نشد")} description={t(error)} onRetry={load} />}
         {loading ? <AdminEditorialSkeleton /> : <>
             <section className="space-y-5 border-y border-border bg-transparent py-6 sm:py-8">

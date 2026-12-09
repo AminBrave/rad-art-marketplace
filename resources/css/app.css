@@ -36,9 +36,18 @@
     margin-inline: calc(50% - 50vw);
 }
 
-/* Each shared section owns its horizontal gutter; full-bleed sections opt out. */
+/* Shared containers own responsive inline gutters; full-width containers opt out. */
+.rd-container {
+    box-sizing: border-box;
+}
+
 .rd-container:not(.rd-container--full) {
-    padding-inline: var(--rd-page-gutter);
+    padding-inline: var(--rd-container-gutter);
+}
+
+/* Explicit page-level sections share one vertical rhythm; heroes own their own padding. */
+.rd-section {
+    padding-block: var(--rd-section-space-block);
 }
 
 /*

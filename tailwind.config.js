@@ -106,6 +106,8 @@ export default {
             },
             spacing: {
                 'page-gutter': 'var(--rd-page-gutter)',
+                'container-gutter': 'var(--rd-container-gutter)',
+                'section-space': 'var(--rd-section-space-block)',
                 'editorial-1': 'var(--rd-space-1)', 'editorial-2': 'var(--rd-space-2)',
                 'editorial-3': 'var(--rd-space-3)', 'editorial-4': 'var(--rd-space-4)',
                 'editorial-5': 'var(--rd-space-5)', 'editorial-6': 'var(--rd-space-6)',

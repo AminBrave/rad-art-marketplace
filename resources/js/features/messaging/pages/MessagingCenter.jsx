@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../../shared/i18n';
-import { Container } from '../../../shared/ui';
+import { Container, PublicBreadcrumbs } from '../../../shared/ui';
 import MessagingInboxPanel from '../components/MessagingInboxPanel';
 import ConversationHeader from '../components/ConversationHeader';
 import MessageTimeline from '../components/MessageTimeline';
@@ -592,7 +592,10 @@ export default function MessagingCenter({ role }) {
 
     return (
         <Container width="wide" className="flex h-full min-h-0 flex-col">
-        <section aria-label="مرکز پیام‌ها" className="flex h-full min-h-0 min-w-0 w-full flex-col overflow-hidden font-sans">
+            <div className="shrink-0 py-2">
+                <PublicBreadcrumbs />
+            </div>
+        <section aria-label="مرکز پیام‌ها" className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans">
             <MessagingStatusBanners
                 notice={notice}
                 error={error}

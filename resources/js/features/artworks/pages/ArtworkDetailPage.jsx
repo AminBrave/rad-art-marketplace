@@ -7,7 +7,7 @@ import { useAuth } from '../../../shared/auth';
 import { useLanguage } from '../../../shared/i18n';
 import ArtworkEngagement from '../components/ArtworkEngagement';
 import { ArtworkCard } from '../components/ArtworkCard';
-import { MediaImage, Container, Button, PublicBreadcrumbs } from '../../../shared/ui';
+import { MediaImage, Container, Button } from '../../../shared/ui';
 import { ArtworkDetailSkeleton } from '../components/skeletons';
 import { formatArtworkPrice } from '../../../utils/formatArtworkPrice';
 import { localizedValue } from '../../../utils/localizedContent';
@@ -73,7 +73,7 @@ export default function ArtworkDetailPage() {
     return (
         <div className="w-full min-h-[65vh]">
             {!artwork ? (
-                <Container width="wide" className="mt-8">
+                <Container as="section" width="wide">
                 <section className="border-y border-ink bg-transparent px-5 py-8 sm:px-8">
                     <h1 className="text-2xl font-black">{t(status === 403 ? 'دسترسی به این اثر مجاز نیست' : 'اثر در دسترس نیست')}</h1>
                     <p className="mt-3 text-sm leading-7 text-muted">{t(status === 403 ? 'سرور اجازه مشاهده این اثر را صادر نکرد.' : 'این اثر وجود ندارد یا هنوز برای نمایش عمومی تأیید نشده است.')}</p>
@@ -83,9 +83,8 @@ export default function ArtworkDetailPage() {
                 </Container>
             ) : (
                 <>
-                    <Container width="wide" className="mt-4">
+                    <Container as="section" width="wide">
                     <article className="grid items-start gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
-                        <PublicBreadcrumbs />
                         <div className="min-w-0">
                             <ArtworkImage artwork={artwork} />
                             <p className="mt-3 text-xs leading-6 text-muted">{t("تصویر اثر با حفظ نسبت و جزئیات اصلی نمایش داده شده است.")}</p>
@@ -112,10 +111,10 @@ export default function ArtworkDetailPage() {
                     </article>
                     </Container>
                     {typeof artwork.likes_count === 'number' && typeof artwork.comments_count === 'number' && (
-                        <Container width="wide"><ArtworkEngagement artwork={artwork} slug={slug} /></Container>
+                        <Container as="section" width="wide"><ArtworkEngagement artwork={artwork} slug={slug} /></Container>
                     )}
                     {artwork.related_artworks?.length > 0 && (
-                        <Container as="section" width="wide" className="mt-16 border-t border-border pt-10 lg:mt-20 lg:pt-14">
+                        <Container as="section" width="wide" className="border-t border-border">
                             <div className="flex flex-wrap items-end justify-between gap-3">
                                 <div><p className="text-xs font-bold text-terracotta-strong">{t("ادامه مسیر کشف")}</p><h2 className="mt-2 text-2xl font-black">{t("آثار مرتبط")}</h2><p className="mt-2 text-sm text-muted">{t("آثاری از همین دسته یا همین هنرمند")}</p></div>
                                 <Link to="/artworks" className="text-sm font-bold text-terracotta-strong underline">{t("مشاهده همه آثار")}</Link>

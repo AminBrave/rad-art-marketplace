@@ -69,13 +69,13 @@ export function AdminArtworkCommentReportsPage() {
         }
     };
 
-    return <div className="w-full space-y-6">
+    return <div className="w-full">
         <PageHeader
             title={t("گزارش دیدگاه‌های آثار")}
             description={t("گزارش‌ها را با توجه به متن دیدگاه و زمینه اثر بررسی کنید. حذف دیدگاه پس از تأیید نهایی انجام می‌شود و سابقه رسیدگی ثبت خواهد شد.")}
             actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("به‌روزرسانی")}</Button>}
         />
-        <Container width="wide" className="space-y-6">
+        <Container as="section" width="wide" className="space-y-6">
         <div className="grid gap-3 sm:grid-cols-2">
             <div className="border border-border bg-paper p-4">
                 <p className="text-xs text-muted">{t("گزارش‌های این صفحه")}</p>

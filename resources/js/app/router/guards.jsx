@@ -2,7 +2,7 @@ import { useLanguage } from '../LanguageContext';
 import { useAuth } from '../AuthContext';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import {
-    Button, Container, FormFieldSkeleton, Section, Skeleton,
+    Breadcrumbs, Button, Container, FormFieldSkeleton, PublicBreadcrumbs, Section, Skeleton,
 } from '../../shared/ui';
 import { ArtworkCardSkeleton, ArtworkDetailSkeleton } from '../../features/artworks';
 import { ArtistCardSkeleton, ArtistProfileSkeleton } from '../../features/artists';
@@ -15,9 +15,13 @@ import { BuyerDashboardSkeleton } from '../../features/buyer';
 import { ConversationInboxSkeleton, MessageHistorySkeleton } from '../../features/messaging';
 import { CollectionCardSkeleton, CollectionDetailSkeleton } from '../../features/collections';
 import { HomePageSkeleton } from '../../features/home';
+import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
+import { getRouteBreadcrumbItems } from '../layouts/routeBreadcrumbs';
 
 function WorkspaceAuthLoading({ children }) {
     const { pathname } = useLocation();
+    const { t } = useLanguage();
+    const breadcrumbItems = getRouteBreadcrumbItems(pathname, t);
     const isMessagingRoute = pathname.endsWith('/messages');
     const navigationCount = pathname.startsWith('/dashboard/buyer') ? 3 : 5;
     const navigationItems = Array.from({ length: navigationCount }, (_, index) => index);
@@ -41,7 +45,10 @@ function WorkspaceAuthLoading({ children }) {
                 ? 'flex h-[calc(100dvh-4.5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] sm:h-[calc(100dvh-5rem-var(--workspace-bottom-nav-height)-env(safe-area-inset-bottom))] w-full min-w-0'
                 : 'w-full min-w-0 pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)] sm:pb-[calc(var(--workspace-bottom-nav-height)+2rem)]'}>
                 <main className={isMessagingRoute ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : 'min-w-0'}>
-                    {children}
+                    <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
+                        {!isMessagingRoute && <Container width="wide" className="py-3"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} /></Container>}
+                        {children}
+                    </PublicBreadcrumbContext.Provider>
                 </main>
             </div>
 
@@ -120,7 +127,10 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
     if (isMessaging) {
         return (
             <Container width="wide" className="flex h-full min-h-0 flex-col">
-            <section className="flex h-full min-h-0 min-w-0 w-full flex-col overflow-hidden font-sans" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
+                <div className="shrink-0 py-2">
+                    <PublicBreadcrumbs />
+                </div>
+            <section className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
                 <div className="grid h-full min-h-0 w-full min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] overflow-hidden border-y border-border bg-surface lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1fr)]">
                     <aside className={hasRequestedConversation ? 'hidden h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e lg:flex' : 'flex h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e'}>
                         <div className="shrink-0 border-b border-border bg-paper px-4 py-4 sm:px-5">
@@ -232,9 +242,12 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
 }
 function AuthUnavailable() {
     const { t } = useLanguage();
+    const { pathname } = useLocation();
     const { authError, refreshUser } = useAuth();
+    const breadcrumbItems = getRouteBreadcrumbItems(pathname, t);
     return (
         <Container width="reading" className="text-center">
+            <div className="mb-4 text-start"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} /></div>
             <h1 className="text-2xl font-black">{t('ارتباط با حساب کاربری برقرار نشد')}</h1>
             <p className="mt-3 text-sm leading-7 text-muted">{t(authError)}</p>
             <Button variant="ghost" type="button" onClick={refreshUser} className="mt-6 rounded-full bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('تلاش دوباره')}</Button>

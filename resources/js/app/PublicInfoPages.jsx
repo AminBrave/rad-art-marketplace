@@ -12,7 +12,7 @@ export default function PublicInfoPage({ page }) {
                 title={t(content.title)}
                 description={t(content.intro)}
             />
-            <Container as="div" width="reading" >
+            <Container as="section" width="reading">
                 <div className="divide-y divide-border border-y-2 border-ink">
                     {content.sections.map(([title, body], index) => (
                         <section key={title} className="grid gap-3 py-7 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-8 sm:py-9">
@@ -24,7 +24,7 @@ export default function PublicInfoPage({ page }) {
                         </section>
                     ))}
                 </div>
-                <div className="mt-10 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-wrap gap-3">
                     <Link to="/artworks" className="inline-flex min-h-11 items-center border border-ink bg-ink px-6 py-3 text-sm font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('مشاهده گالری')}</Link>
                     <Link to="/artists" className="inline-flex min-h-11 items-center border border-border px-5 py-3 text-sm font-bold text-ink transition-colors hover:border-terracotta hover:text-terracotta-strong">{t('هنرمندان')}</Link>
                 </div>
