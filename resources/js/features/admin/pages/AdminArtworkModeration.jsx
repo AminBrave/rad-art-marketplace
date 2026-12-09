@@ -8,6 +8,7 @@ import { Badge, Button, EmptyState, ErrorState, FormField, Pagination, SuccessSt
 import { ArtworkModerationSkeleton } from '../components/skeletons';
 import { localizedValue } from '../../../utils/localizedContent';
 import { api, statuses, statusLabels, dateLabel } from '../model/adminUtils';
+import { MediaCollection } from '../../../shared/ui';
 
 export function AdminArtworkModeration() {
     const { t, locale } = useLanguage();
@@ -61,10 +62,10 @@ export function AdminArtworkModeration() {
         <nav className="flex flex-wrap gap-x-5 gap-y-2 border-b border-border" aria-label={t("فیلتر وضعیت آثار")}>{statuses.map((item) => <Button variant="ghost" key={item.value} type="button" aria-pressed={status === item.value} onClick={() => chooseStatus(item.value)} className={"min-h-11 border-b-2 px-1 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none " + (status === item.value ? 'border-terracotta text-terracotta-strong' : 'border-transparent text-muted hover:border-border-strong hover:text-ink')}>{t(item.label)}</Button>)}</nav>
         {message && <SuccessState title={message} />}{error && <ErrorState title={t("عملیات انجام نشد")} description={error} onRetry={load} />}
         {loading ? <ArtworkModerationSkeleton count={4} /> : !result?.data?.length ? <EmptyState title={t("اثری در این وضعیت وجود ندارد")} description={t("با انتخاب وضعیت دیگر می‌توانید سوابق تصمیم‌ها را مرور کنید.")} /> : <>
-            <div className="grid gap-x-6 gap-y-8 xl:grid-cols-2">{result.data.map((artwork) => {
+            <MediaCollection gridClassName="grid-cols-1 gap-x-6 gap-y-8 xl:grid-cols-2" masonryClassName="gap-6 xl:columns-2" listClassName="gap-5" label={t('آثار در صف بررسی')}>{result.data.map((artwork) => {
                 const actionable = artwork.status === 'pending_review';
                 return <article key={artwork.id} className="min-w-0 border-y border-ink bg-transparent py-4">
-                    <div className="grid sm:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]"><div className="aspect-artwork overflow-hidden bg-surface-muted p-3"><MediaImage src={artwork.image_url} alt={t('تصویر اثر ') + localizedValue(artwork, 'title', locale)} className="h-56 w-full sm:h-full sm:min-h-64" imageClassName="object-contain" loading="lazy" decoding="async" /></div>
+                    <div className="grid sm:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]"><div className="aspect-artwork overflow-hidden bg-surface-muted p-3"><MediaImage src={artwork.image_url} alt={t('تصویر اثر ') + localizedValue(artwork, 'title', locale)} className="h-56 w-full sm:h-full sm:min-h-64" imageClassName="object-cover" loading="lazy" decoding="async" /></div>
                         <div className="min-w-0 py-4 sm:px-1"><div className="flex flex-wrap items-start justify-between gap-2"><h2 className="font-bold">{localizedValue(artwork, 'title', locale)}</h2><Badge variant={artwork.status === 'approved' ? 'success' : artwork.status === 'rejected' ? 'danger' : artwork.status === 'pending_review' ? 'warning' : 'info'} >{t(statusLabels[artwork.status] ?? artwork.status)}</Badge></div>
                             <p className="mt-2 text-xs text-muted">{localizedValue(artwork.artist, 'display_name', locale) || '—'} · {localizedValue(artwork.category, 'name', locale) || '—'}</p>
                             <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">{artwork.medium && <div><dt className="text-muted">{t("تکنیک")}</dt><dd className="mt-1 font-semibold">{t(artwork.medium)}</dd></div>}{artwork.dimensions && <div><dt className="text-muted">{t("ابعاد")}</dt><dd className="mt-1 font-semibold">{artwork.dimensions}</dd></div>}{artwork.year && <div><dt className="text-muted">{t("سال")}</dt><dd className="mt-1 font-semibold">{artwork.year}</dd></div>}<div><dt className="text-muted">{t("تاریخ ثبت")}</dt><dd className="mt-1 font-semibold">{dateLabel(artwork.created_at, locale)}</dd></div></dl>
@@ -73,7 +74,7 @@ export function AdminArtworkModeration() {
                     </div>
                     {actionable && <div className="mt-4 border-t border-border py-5 sm:px-1"><FormField label={t("توضیح برای هنرمند")} hint={t("برای رد اثر یا درخواست اصلاح الزامی است؛ حداکثر ۲۰۰۰ نویسه.")}><TextareaField value={notes[artwork.id] ?? ''} onChange={(event) => setNotes((current) => ({ ...current, [artwork.id]: event.target.value }))} maxLength={2000} rows={3} /></FormField><div className="mt-4 flex flex-wrap gap-2"><Button size="sm" onClick={() => moderate(artwork, 'approve')} loading={busyId === artwork.id} disabled={busyId !== null}>{t('تأیید و انتشار')}</Button><Button size="sm" variant="outline" onClick={() => moderate(artwork, 'request_changes')} disabled={busyId !== null}>{t('درخواست اصلاح')}</Button><Button size="sm" variant="danger" onClick={() => moderate(artwork, 'reject')} disabled={busyId !== null}>{t('رد اثر')}</Button></div></div>}
                 </article>;
-            })}</div>
+            })}</MediaCollection>
             <Pagination currentPage={result.current_page ?? page} lastPage={result.last_page ?? 1} onPageChange={changePage} disabled={loading || busyId !== null} /><p className="text-center text-xs text-muted">{result.total ?? result.data.length} {t('اثر در این فهرست')}</p>
         </>}
         </Container>
