@@ -179,7 +179,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                         <div className="mt-7 border-t border-border pt-6">
                             <div className="mb-4">
                                 <h3 className="text-sm font-bold text-ink">{t('نمایش جزئیات کارت‌ها')}</h3>
-                                <p className="mt-1 text-xs leading-6 text-muted">{t('جزئیات دلخواه را در چیدمان شبکه‌ای و آجری روشن یا خاموش کنید. تصویر همیشه نمایش داده می‌شود.')}</p>
+                                <p className="mt-1 text-xs leading-6 text-muted">{t('جزئیات دلخواه را در همه چیدمان‌ها روشن یا خاموش کنید. اگر همه گزینه‌ها خاموش باشند، فقط تصویر نمایش داده می‌شود.')}</p>
                             </div>
                             <div className="space-y-4">
                                 {detailGroups.map(({ key, label: faLabel, labelEn, options }) => (
@@ -218,7 +218,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                     const componentName = child?.type?.displayName ?? child?.type?.name;
                     const cardType = componentName === 'ArtworkCard' ? 'artwork' : componentName === 'ArtistCard' ? 'artist' : null;
                     const content = child && typeof child === 'object' && typeof child.type === 'function'
-                        ? cloneElement(child, { mediaLayout: layout, mediaDetails: layout === 'list' ? { ...defaultDetails, artworkInfo: details.artworkInfo } : details, ...(cardType ? { mediaDesign: cardDesigns[cardType][layout] } : {}) })
+                        ? cloneElement(child, { mediaLayout: layout, mediaDetails: details, ...(cardType ? { mediaDesign: cardDesigns[cardType][layout] } : {}) })
                         : child;
                     return <div key={child?.key ?? index} className={layout === 'masonry' ? 'block w-full break-inside-avoid' : layout === 'list' ? 'w-full min-w-0' : 'h-full min-w-0'} style={layout === 'masonry' ? { marginBottom: 'var(--media-card-gutter)' } : undefined}>{content}</div>;
                 })}
