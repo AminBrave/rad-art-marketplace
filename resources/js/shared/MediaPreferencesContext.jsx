@@ -10,8 +10,8 @@ const DEFAULT_PREFERENCES = Object.freeze({
         artistEyebrow: true, artistName: true, artistCity: true, artistBio: true, artistAction: true,
     },
     cardDesigns: {
-        artwork: { grid: 'classic', masonry: 'editorial', list: 'classic' },
-        artist: { grid: 'classic', masonry: 'editorial', list: 'classic' },
+        artwork: { grid: 'classic', masonry: 'classic', list: 'classic' },
+        artist: { grid: 'classic', masonry: 'classic', list: 'classic' },
     },
 });
 
