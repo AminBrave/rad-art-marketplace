@@ -1,12 +1,17 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 const STORAGE_KEY = 'rademan.media-preferences.v1';
+const CARD_DESIGNS = ['classic', 'editorial', 'minimal'];
 const DEFAULT_PREFERENCES = Object.freeze({
     layout: 'grid',
     columns: { mobile: 2, tablet: 3, desktop: 4 },
     details: {
         artworkCategory: true, artworkTitle: true, artworkArtist: true, artworkPrice: true,
         artistEyebrow: true, artistName: true, artistCity: true, artistBio: true, artistAction: true,
+    },
+    cardDesigns: {
+        artwork: { grid: 'classic', masonry: 'editorial', list: 'classic' },
+        artist: { grid: 'classic', masonry: 'editorial', list: 'classic' },
     },
 });
 
@@ -26,6 +31,12 @@ function readStoredPreferences() {
             },
             details: Object.fromEntries(Object.keys(DEFAULT_PREFERENCES.details).map((key) => [
                 key, typeof stored.details?.[key] === 'boolean' ? stored.details[key] : true,
+            ])),
+            cardDesigns: Object.fromEntries(['artwork', 'artist'].map((type) => [type,
+                Object.fromEntries(['grid', 'masonry', 'list'].map((layout) => [
+                    layout, CARD_DESIGNS.includes(stored.cardDesigns?.[type]?.[layout])
+                        ? stored.cardDesigns[type][layout] : DEFAULT_PREFERENCES.cardDesigns[type][layout],
+                ])),
             ])),
         };
     } catch {
@@ -52,6 +63,13 @@ export function MediaPreferencesProvider({ children }) {
         })),
         setDetail: (key, value) => setPreferences((current) => ({
             ...current, details: { ...current.details, [key]: value },
+        })),
+        setCardDesign: (type, layout, design) => setPreferences((current) => ({
+            ...current,
+            cardDesigns: {
+                ...current.cardDesigns,
+                [type]: { ...current.cardDesigns[type], [layout]: design },
+            },
         })),
         resetDetails: () => setPreferences((current) => ({
             ...current, details: { ...DEFAULT_PREFERENCES.details },
