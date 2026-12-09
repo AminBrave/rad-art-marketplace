@@ -14,21 +14,21 @@ export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid' }) {
 
     return (
         <article className={cn('group min-w-0', mediaLayout === 'list' && 'flex flex-row items-stretch gap-4 border-b border-border pb-4 sm:gap-6', className)}>
-            <Link to={`/artworks/${artwork.slug}`} className={cn("block min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus", mediaLayout === "list" && "flex w-full flex-row items-center gap-4 sm:gap-6")}>
+            <Link to={`/artworks/${artwork.slug}`} className={cn("flex h-full min-w-0 flex-col outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus", mediaLayout === "list" && "h-auto w-full flex-row items-center gap-4 sm:gap-6")}>
                 <div className={cn("relative min-w-0 overflow-hidden bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))]", mediaLayout === "list" ? "w-28 shrink-0 aspect-square sm:w-40" : "w-full")}>
                     <div className={cn("flex items-center justify-center bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))]", mediaLayout === "list" ? "h-full w-full" : "aspect-artwork w-full")}>
                         <MediaImage src={artwork.image_url} alt={title} variant="card" className="h-full w-full" imageClassName="object-cover transition-opacity duration-300" />
                     </div>
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 border border-[color:color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-colors group-hover:border-[color:color-mix(in_srgb,var(--color-terracotta)_50%,transparent)]" />
                 </div>
-                <div className={cn("grid min-w-0 gap-1.5 transition-colors group-hover:border-terracotta/60", mediaLayout === "list" ? "flex-1 py-2" : "border-b border-border px-0.5 pb-4 pt-4")}>
+                <div className={cn("grid min-w-0 gap-1.5 transition-colors group-hover:border-terracotta/60", mediaLayout === "list" ? "flex-1 py-2" : "flex min-h-0 flex-1 flex-col border-b border-border px-0.5 pb-4 pt-4")}>
                     <div className="flex min-h-5 items-center justify-between gap-3">
                         {localizedValue(artwork.category, 'name', locale) ? <span className="text-[11px] font-semibold text-terracotta-strong">{localizedValue(artwork.category, 'name', locale)}</span> : <span />}
                         <span className="text-[11px] text-subtle transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>
                     </div>
                     <h3 className="line-clamp-2 text-base font-extrabold leading-7 text-ink transition-colors group-hover:text-terracotta-strong">{title}</h3>
                     {artistName && <p className="text-sm text-muted">{artistName}</p>}
-                    <p className="mt-1 text-sm font-semibold text-ink">{price}</p>
+                    <p className="mt-auto pt-3 text-sm font-semibold text-ink">{price}</p>
                 </div>
             </Link>
         </article>
