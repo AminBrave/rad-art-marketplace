@@ -22,7 +22,6 @@ import {
     SearchField,
     SelectField,
     MediaCollection,
-    MediaCollection,
 } from '../../../shared/ui';
 import { ArtworkCardSkeleton } from '../components/skeletons';
 
