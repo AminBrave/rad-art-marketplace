@@ -1,6 +1,6 @@
 import { Children, cloneElement, useId, useRef, useState } from 'react';
 import { useScrollOverflow } from '../hooks';
-import { Grid2X2, Columns3, List, Settings2, Check } from 'lucide-react';
+import { Grid2X2, Columns3, List, Settings2, Check, Smartphone, Tablet, Monitor } from 'lucide-react';
 import { Button, IconButton } from './controls';
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from './Dialog';
 import { useLanguage } from '../i18n';
@@ -154,25 +154,50 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                 ))}
                             </div>
                         </div>
-                        <div className="mt-7">
-                            <div className="mb-3">
+                        <div className="mt-7 border-t border-border pt-6">
+                            <div className="mb-4">
                                 <h3 className="text-sm font-bold text-ink">{t('تعداد ستون‌ها')}</h3>
                                 <p className="mt-1 text-xs leading-6 text-muted">{t('تعداد ستون‌ها را برای هر اندازه صفحه جداگانه انتخاب کنید.')}</p>
                             </div>
-                            <div className="space-y-4">
-                                {columnOptions.map(({ key, label: faLabel, labelEn, values }) => (
-                                    <fieldset key={key} className="flex items-center justify-between gap-4">
-                                        <legend className="text-sm font-medium text-ink">{locale === 'en' ? labelEn : t(faLabel)}</legend>
-                                        <div className="inline-flex border border-border" role="group" aria-label={locale === 'en' ? labelEn : t(faLabel)}>
-                                            {values.map((value) => (
-                                                <button key={value} type="button" aria-pressed={columns[key] === value} onClick={() => setColumn(key, value)} className={`min-h-10 min-w-11 border-e border-border px-3 text-sm font-semibold last:border-e-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus ${columns[key] === value ? 'bg-ink text-inverse' : 'bg-paper text-muted hover:bg-surface-muted hover:text-ink'}`}>
-                                                    {value}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </fieldset>
-                                ))}
-                            </div>
+                            {layout === 'list' ? (
+                                <div className="flex items-start gap-2 rounded-lg border border-border bg-surface-muted p-3 text-xs leading-5 text-muted">
+                                    <List size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                                    <span>{t('تنظیم تعداد ستون‌ها فقط در چیدمان شبکه‌ای و آجری کاربرد دارد.')}</span>
+                                </div>
+                            ) : (
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                    {columnOptions.map(({ key, label: faLabel, labelEn, values }) => {
+                                        const DeviceIcon = key === 'mobile' ? Smartphone : key === 'tablet' ? Tablet : Monitor;
+                                        const selectedColumns = columns[key];
+                                        return (
+                                            <fieldset key={key} className="min-w-0 rounded-xl border border-border bg-paper p-3 transition-colors">
+                                                <legend className="sr-only">{locale === 'en' ? labelEn : t(faLabel)}</legend>
+                                                <div className="mb-3 flex items-center gap-2">
+                                                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-surface-muted text-muted">
+                                                        <DeviceIcon size={17} aria-hidden="true" />
+                                                    </span>
+                                                    <div className="min-w-0">
+                                                        <p className="text-sm font-semibold text-ink">{locale === 'en' ? labelEn : t(faLabel)}</p>
+                                                        <p className="text-[10px] text-muted">{key === 'mobile' ? '≤ 767px' : key === 'tablet' ? '768–1023px' : '≥ 1024px'}</p>
+                                                    </div>
+                                                </div>
+                                                <div className="mb-3 flex h-10 items-end justify-center gap-1 rounded-md bg-surface-muted px-2 py-1.5" aria-hidden="true">
+                                                    {Array.from({ length: selectedColumns }, (_, index) => (
+                                                        <span key={index} className="h-full min-w-0 flex-1 rounded-[2px] bg-terracotta/65" />
+                                                    ))}
+                                                </div>
+                                                <div className="grid grid-cols-2 gap-1 rounded-lg bg-surface-muted p-1" role="group" aria-label={locale === 'en' ? labelEn : t(faLabel)}>
+                                                    {values.map((value) => (
+                                                        <button key={value} type="button" aria-pressed={selectedColumns === value} onClick={() => setColumn(key, value)} className={cn('min-h-9 rounded-md px-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus', selectedColumns === value ? 'bg-paper text-terracotta-strong shadow-sm ring-1 ring-border' : 'text-muted hover:bg-paper/70 hover:text-ink')}>
+                                                            {value} <span className="text-[10px] font-normal">{t('ستون')}</span>
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </fieldset>
+                                        );
+                                    })}
+                                </div>
+                            )}
                         </div>
 
 
