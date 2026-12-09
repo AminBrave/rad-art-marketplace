@@ -5,12 +5,13 @@ import { localizedValue } from '../../../utils/localizedContent';
 import { MediaImage } from '../../../shared/ui';
 import { cn } from '../../../lib/utils';
 
-export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid' }) {
+export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid', mediaDetails = {} }) {
     const { locale } = useLanguage();
     if (!artwork) return null;
     const title = localizedValue(artwork, 'title', locale) || (locale === 'en' ? 'Artwork' : 'اثر هنری');
     const artistName = localizedValue(artwork.artist, 'display_name', locale) || artwork.artist?.name || '';
     const price = formatArtworkPrice(artwork.price, locale);
+    const show = (key) => mediaLayout === 'list' || mediaDetails[key] !== false;
 
     return (
         <article className={cn('group h-full min-w-0', mediaLayout === 'list' && 'flex flex-row items-stretch gap-4 border-b border-border pb-4 sm:gap-6', className)}>
@@ -23,12 +24,12 @@ export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid' }) {
                 </div>
                 <div className={cn("grid min-w-0 gap-1.5 transition-colors group-hover:border-terracotta/60", mediaLayout === "list" ? "flex-1 py-2" : "flex min-h-0 flex-1 flex-col border-b border-border px-0.5 pb-4 pt-4")}>
                     <div className="flex min-h-5 items-center justify-between gap-3">
-                        {localizedValue(artwork.category, 'name', locale) ? <span className="text-[11px] font-semibold text-terracotta-strong">{localizedValue(artwork.category, 'name', locale)}</span> : <span />}
+                        {show('artworkCategory') && localizedValue(artwork.category, 'name', locale) ? <span className="text-[11px] font-semibold text-terracotta-strong">{localizedValue(artwork.category, 'name', locale)}</span> : <span />}
                         <span className="text-[11px] text-subtle transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>
                     </div>
-                    <h3 className="line-clamp-2 text-base font-extrabold leading-7 text-ink transition-colors group-hover:text-terracotta-strong">{title}</h3>
-                    {artistName && <p className="text-sm text-muted">{artistName}</p>}
-                    <p className="mt-auto pt-3 text-sm font-semibold text-ink">{price}</p>
+                    {show('artworkTitle') && <h3 className="line-clamp-2 text-base font-extrabold leading-7 text-ink transition-colors group-hover:text-terracotta-strong">{title}</h3>}
+                    {show('artworkArtist') && artistName && <p className="text-sm text-muted">{artistName}</p>}
+                    {show('artworkPrice') && <p className="mt-auto pt-3 text-sm font-semibold text-ink">{price}</p>}
                 </div>
             </Link>
         </article>
