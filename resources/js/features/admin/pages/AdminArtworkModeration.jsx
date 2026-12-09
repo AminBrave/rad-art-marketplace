@@ -9,6 +9,7 @@ import { ArtworkModerationSkeleton } from '../components/skeletons';
 import { localizedValue } from '../../../utils/localizedContent';
 import { api, statuses, statusLabels, dateLabel } from '../model/adminUtils';
 import { MediaCollection } from '../../../shared/ui';
+import { MediaCollection } from '../../../shared/ui';
 
 export function AdminArtworkModeration() {
     const { t, locale } = useLanguage();
