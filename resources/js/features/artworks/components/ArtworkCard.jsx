@@ -5,7 +5,7 @@ import { localizedValue } from '../../../utils/localizedContent';
 import { MediaImage } from '../../../shared/ui';
 import { cn } from '../../../lib/utils';
 
-export function ArtworkCard({ artwork, className = '' }) {
+export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid' }) {
     const { locale } = useLanguage();
     if (!artwork) return null;
     const title = localizedValue(artwork, 'title', locale) || (locale === 'en' ? 'Artwork' : 'اثر هنری');
@@ -13,15 +13,15 @@ export function ArtworkCard({ artwork, className = '' }) {
     const price = formatArtworkPrice(artwork.price, locale);
 
     return (
-        <article className={cn('group min-w-0', className)}>
-            <Link to={`/artworks/${artwork.slug}`} className="block outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus">
-                <div className="relative overflow-hidden bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))]">
-                    <div className="flex aspect-artwork items-center justify-center bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-3 sm:p-4">
-                        <MediaImage src={artwork.image_url} alt={title} variant="card" className="h-full w-full" imageClassName="object-contain transition-opacity duration-300" />
+        <article className={cn('group min-w-0', mediaLayout === 'list' && 'flex flex-row items-stretch gap-4 border-b border-border pb-4 sm:gap-6', className)}>
+            <Link to={`/artworks/${artwork.slug}`} className={cn("block min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus", mediaLayout === "list" && "flex w-full flex-row items-center gap-4 sm:gap-6")}>
+                <div className={cn("relative min-w-0 overflow-hidden bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))]", mediaLayout === "list" ? "w-28 shrink-0 aspect-square sm:w-40" : "w-full")}>
+                    <div className={cn("flex items-center justify-center bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))]", mediaLayout === "list" ? "h-full w-full" : "aspect-artwork w-full")}>
+                        <MediaImage src={artwork.image_url} alt={title} variant="card" className="h-full w-full" imageClassName="object-cover transition-opacity duration-300" />
                     </div>
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 border border-[color:color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-colors group-hover:border-[color:color-mix(in_srgb,var(--color-terracotta)_50%,transparent)]" />
                 </div>
-                <div className="grid gap-1.5 border-b border-border px-0.5 pb-4 pt-4 transition-colors group-hover:border-terracotta/60">
+                <div className={cn("grid min-w-0 gap-1.5 transition-colors group-hover:border-terracotta/60", mediaLayout === "list" ? "flex-1 py-2" : "border-b border-border px-0.5 pb-4 pt-4")}>
                     <div className="flex min-h-5 items-center justify-between gap-3">
                         {localizedValue(artwork.category, 'name', locale) ? <span className="text-[11px] font-semibold text-terracotta-strong">{localizedValue(artwork.category, 'name', locale)}</span> : <span />}
                         <span className="text-[11px] text-subtle transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>
