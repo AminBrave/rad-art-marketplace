@@ -21,6 +21,7 @@ import {
     PageHeader,
     SearchField,
     SelectField,
+    MediaCollection,
 } from '../../../shared/ui';
 import { ArtworkCardSkeleton } from '../components/skeletons';
 
@@ -515,9 +516,9 @@ export default function ArtworkCatalogue() {
                         ) : error ? (
                             <ErrorState className="mt-8" title={t('دریافت گالری با خطا روبه‌رو شد')} description={t('اتصال را بررسی کنید و دوباره تلاش کنید.')} onRetry={() => artworksQuery.refetch()} />
                         ) : artworks.length ? (
-                            <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 xl:grid-cols-4">
+                            <MediaCollection className="mt-6" gridClassName="grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 xl:grid-cols-4" masonryClassName="gap-5 md:columns-3 xl:columns-4" listClassName="gap-4">
                                 {artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}
-                            </div>
+                            </MediaCollection>
                         ) : (
                             <div className="mt-8">
                                 <EmptyState title={t('اثری با این مشخصات پیدا نشد')} description={t('عبارت جست‌وجو یا گزینه‌های فیلتر را تغییر دهید.')} />
