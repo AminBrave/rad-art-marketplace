@@ -47,7 +47,7 @@ function CardDesignPreview({ type, layout, design, selected, onSelect, locale, t
     const option = cardDesignOptions.find((item) => item.value === design);
     return (
         <button type="button" aria-pressed={selected} onClick={onSelect} className={cn('group flex min-w-0 flex-col rounded-lg border p-2 text-start transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus', selected ? 'border-terracotta bg-accent-surface' : 'border-border bg-paper hover:border-border-strong')}>
-            <div className={cn('flex w-full items-center gap-2 rounded-md p-2', isList ? 'min-h-[76px]' : 'min-h-[100px]', design === 'editorial' ? 'bg-surface-muted' : 'bg-canvas', design === 'minimal' && 'bg-paper')}>
+            <div className={cn('flex w-full gap-2 rounded-md p-2', isList ? 'min-h-[76px] flex-row items-center' : 'min-h-[100px] flex-col items-stretch', design === 'editorial' ? 'bg-surface-muted' : 'bg-canvas', design === 'minimal' && 'bg-paper')}>
                 <div className={cn('shrink-0 overflow-hidden bg-[linear-gradient(145deg,var(--color-sand),var(--color-surface-muted))]', type === 'artist' && 'rounded-full', isList ? 'h-12 w-12' : type === 'artist' ? 'mx-auto h-12 w-12' : 'h-14 w-full', isMasonry && design === 'editorial' && 'h-[68px]', design === 'minimal' && !isList && 'h-16')}>
                     {type === 'artist' && <span className="grid h-full w-full place-items-center text-[10px] font-bold text-terracotta-strong">A</span>}
                 </div>
@@ -204,7 +204,11 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
             </div>
             <div data-media-layout={layout} className={layoutClass} style={layout === 'list' ? undefined : gridStyle}>
                 {items.map((child, index) => {
-                    const content = child && typeof child === 'object' && typeof child.type === 'function' ? cloneElement(child, { mediaLayout: layout, mediaDetails: layout === 'list' ? defaultDetails : details, mediaDesign: cardDesigns[child.type.name === 'ArtworkCard' ? 'artwork' : child.type.name === 'ArtistCard' ? 'artist' : 'artwork'][layout] }) : child;
+                    const componentName = child?.type?.displayName ?? child?.type?.name;
+                    const cardType = componentName === 'ArtworkCard' ? 'artwork' : componentName === 'ArtistCard' ? 'artist' : null;
+                    const content = child && typeof child === 'object' && typeof child.type === 'function'
+                        ? cloneElement(child, { mediaLayout: layout, mediaDetails: layout === 'list' ? defaultDetails : details, ...(cardType ? { mediaDesign: cardDesigns[cardType][layout] } : {}) })
+                        : child;
                     return <div key={child?.key ?? index} className={layout === 'masonry' ? 'mb-5 inline-block w-full break-inside-avoid align-top' : layout === 'list' ? 'w-full' : 'h-full min-w-0'}>{content}</div>;
                 })}
             </div>
