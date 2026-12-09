@@ -22,7 +22,7 @@ const columnOptions = [
 
 const detailGroups = [
     { key: 'artwork', label: 'جزئیات اثر هنری', labelEn: 'Artwork details', options: [
-        { key: 'artworkInfo', label: 'نمایش بخش اطلاعات زیر تصویر', labelEn: 'Show artwork information below image' },
+        { key: 'artworkInfo', label: 'نمایش آیکون ورود به صفحه اثر', labelEn: 'Show artwork entry icon' },
         { key: 'artworkCategory', label: 'دسته‌بندی', labelEn: 'Category' },
         { key: 'artworkTitle', label: 'عنوان اثر', labelEn: 'Artwork title' },
         { key: 'artworkArtist', label: 'نام هنرمند', labelEn: 'Artist name' },
@@ -218,7 +218,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                     const componentName = child?.type?.displayName ?? child?.type?.name;
                     const cardType = componentName === 'ArtworkCard' ? 'artwork' : componentName === 'ArtistCard' ? 'artist' : null;
                     const content = child && typeof child === 'object' && typeof child.type === 'function'
-                        ? cloneElement(child, { mediaLayout: layout, mediaDetails: layout === 'list' ? defaultDetails : details, ...(cardType ? { mediaDesign: cardDesigns[cardType][layout] } : {}) })
+                        ? cloneElement(child, { mediaLayout: layout, mediaDetails: layout === 'list' ? { ...defaultDetails, artworkInfo: details.artworkInfo } : details, ...(cardType ? { mediaDesign: cardDesigns[cardType][layout] } : {}) })
                         : child;
                     return <div key={child?.key ?? index} className={layout === 'masonry' ? 'block w-full break-inside-avoid' : layout === 'list' ? 'w-full min-w-0' : 'h-full min-w-0'} style={layout === 'masonry' ? { marginBottom: 'var(--media-card-gutter)' } : undefined}>{content}</div>;
                 })}
