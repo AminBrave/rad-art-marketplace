@@ -228,7 +228,7 @@ export function MediaImage({
                         height={height}
                         onLoad={() => setLoadedSrc(imageSrc)}
                         onError={() => setFailedSrc(imageSrc)}
-                        className={`absolute inset-0 block h-full w-full transition-opacity duration-200 ${loaded ? 'opacity-100' : 'opacity-0'} ${imageClassName}`}
+                        className={`absolute inset-0 block h-full w-full object-cover transition-opacity duration-200 ${loaded ? 'opacity-100' : 'opacity-0'} ${imageClassName}`}
                     />
                 </>
             )}
