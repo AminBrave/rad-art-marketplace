@@ -69,7 +69,8 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                             <DialogClose render={<IconButton label={t('بستن')}><span aria-hidden="true">×</span></IconButton>} />
                         </div>
 
-                        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:px-7">\n                        <div className="mt-2">
+                        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:px-7">
+                        <div className="mt-2">
                             <h3 className="mb-3 text-sm font-bold text-ink">{t('نوع چیدمان')}</h3>
                             <div className="grid grid-cols-3 gap-2" role="group" aria-label={t('نوع چیدمان')}>
                                 {layouts.map(({ value, label: faLabel, labelEn, Icon }) => (
@@ -129,8 +130,11 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                             </div>
                         </div>
 
-                        </div>\n                        <div className="shrink-0 border-t border-divider-section bg-paper p-4 sm:px-7">\n                            <div className="flex justify-end">
+                        </div>
+                        <div className="shrink-0 border-t border-divider-section bg-paper p-4 sm:px-7">
+                            <div className="flex justify-end">
                             <Button onClick={() => setSettingsOpen(false)}>{t('اعمال تنظیمات')}</Button>
+                            </div>
                         </div>
                     </DialogContent>
                 </Dialog>
