@@ -5,6 +5,7 @@ import { artistKeys } from '../model/queryKeys';
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../../shared/i18n';
 import { ArtistCard } from '../components/ArtistCard';
+import { MediaCollection } from '../../../shared/ui';
 import { EmptyState, ErrorState, SearchField, SectionHeader, Button, Container, PageHeader } from '../../../shared/ui';
 import { ArtistCardSkeleton } from '../components/skeletons';
 
@@ -66,7 +67,7 @@ export default function ArtistDirectoryPage() {
                 ) : error ? (
                     <ErrorState className="mt-8" title={t("دریافت فهرست هنرمندان ممکن نشد")} description={t("لطفاً دوباره تلاش کنید.")} onRetry={() => artistsQuery.refetch()} />
                 ) : artists.length ? (
-                    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</div>
+                    <MediaCollection className="mt-6" gridClassName="grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-4 lg:columns-3" listClassName="gap-3" label={t('فهرست هنرمندان')}>{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</MediaCollection>
                 ) : (
                     <EmptyState className="mt-8" title={t("هنرمندی پیدا نشد")} description={t("نام یا شهر دیگری را جست‌وجو کنید.")} />
                 )}
