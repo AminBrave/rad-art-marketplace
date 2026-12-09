@@ -90,10 +90,10 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
     // A single inline gutter token guarantees equal spacing even when callers
     // pass layout utility classes of their own.
     const layoutClass = layout === 'masonry'
-        ? `[column-count:var(--media-columns-mobile)] md:[column-count:var(--media-columns-tablet)] lg:[column-count:var(--media-columns-desktop)] [column-fill:_balance] ${responsiveMasonryClassName}`
+        ? `rd-media-layout--masonry ${responsiveMasonryClassName}`
         : layout === 'list'
-            ? `flex flex-col ${listClassName}`
-            : `grid auto-rows-fr [grid-template-columns:repeat(var(--media-columns-mobile),minmax(0,1fr))] md:[grid-template-columns:repeat(var(--media-columns-tablet),minmax(0,1fr))] lg:[grid-template-columns:repeat(var(--media-columns-desktop),minmax(0,1fr))] ${responsiveGridClassName}`;
+            ? `rd-media-layout--list flex flex-col ${listClassName}`
+            : `rd-media-layout--grid grid auto-rows-fr ${responsiveGridClassName}`;
     const gridStyle = {
         '--media-columns-mobile': columns.mobile,
         '--media-columns-tablet': columns.tablet,
