@@ -3,7 +3,7 @@ import axios from 'axios';
 import { ArrowLeft, ArrowUpLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from './LanguageContext';
-import { EmptyState, ErrorState, MediaImage, Skeleton, Container, Card } from '../shared/ui';
+import { EmptyState, ErrorState, MediaImage, Skeleton, Container, Card, MediaCollection } from '../shared/ui';
 import { ArtworkCard } from '../features/artworks';
 import { ArtistCard, ArtistCardSkeleton } from '../features/artists';
 import { ArtworkCardSkeleton } from '../features/artworks';
@@ -197,7 +197,7 @@ export default function HomePage() {
                 ) : loading ? (
                     <div className="mt-8 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2, 3, 4, 5].map((item) => <ArtworkCardSkeleton key={item} />)}</div>
                 ) : recentWorks.length ? (
-                    <div className="mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{recentWorks.map((item) => <ArtworkCard key={item.id} artwork={item} />)}</div>
+                    <MediaCollection className="mt-8" gridClassName="grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-5 lg:columns-3" listClassName="gap-4" label={t('تازه در گالری')}>{recentWorks.map((item) => <ArtworkCard key={item.id} artwork={item} />)}</MediaCollection>
                 ) : (
                     <EmptyState className="mt-8" title={t('هنوز اثر دیگری برای نمایش نیست')} description={t('آثار تازه پس از تأیید در این بخش قرار می‌گیرند.')} />
                 )}
@@ -235,7 +235,7 @@ export default function HomePage() {
                 {loading ? (
                     <div className="mt-8 grid gap-4 sm:grid-cols-3">{[0, 1, 2].map((item) => <ArtistCardSkeleton key={item} />)}</div>
                 ) : artists.length ? (
-                    <div className="mt-8 grid gap-4 sm:grid-cols-3">{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</div>
+                    <MediaCollection className="mt-8" gridClassName="grid-cols-1 gap-4 sm:grid-cols-3" masonryClassName="gap-4 sm:columns-3" listClassName="gap-3" label={t('هنرمندان منتخب')}>{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</MediaCollection>
                 ) : (
                     <p className="mt-6 text-sm text-muted">{t('هنرمندان دارای پروفایل عمومی در این بخش معرفی می‌شوند.')}</p>
                 )}
