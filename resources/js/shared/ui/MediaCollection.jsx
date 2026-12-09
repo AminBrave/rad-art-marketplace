@@ -86,18 +86,23 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
     const items = Children.toArray(children).filter(Boolean);
     const responsiveGridClassName = gridClassName.split(/\s+/).filter((className) => !/(^|:)!?grid-cols-/.test(className)).join(' ');
     const responsiveMasonryClassName = masonryClassName.split(/\s+/).filter((className) => !/(^|:)!?columns-/.test(className)).join(' ');
-    // Keep one shared 1rem gutter in both axes for every collection layout.
-    // CSS columns need a vertical margin on each item because column-gap only
-    // controls the horizontal gutter; grid and list can use native gap.
+    // A single inline gutter token guarantees equal spacing even when callers
+    // pass layout utility classes of their own.
     const layoutClass = layout === 'masonry'
-        ? `[column-count:var(--media-columns-mobile)] md:[column-count:var(--media-columns-tablet)] lg:[column-count:var(--media-columns-desktop)] [column-fill:_balance] [column-gap:1rem] ${responsiveMasonryClassName}`
+        ? `[column-count:var(--media-columns-mobile)] md:[column-count:var(--media-columns-tablet)] lg:[column-count:var(--media-columns-desktop)] [column-fill:_balance] ${responsiveMasonryClassName}`
         : layout === 'list'
-            ? `flex flex-col gap-4 ${listClassName}`
-            : `grid auto-rows-fr gap-4 [grid-template-columns:repeat(var(--media-columns-mobile),minmax(0,1fr))] md:[grid-template-columns:repeat(var(--media-columns-tablet),minmax(0,1fr))] lg:[grid-template-columns:repeat(var(--media-columns-desktop),minmax(0,1fr))] ${responsiveGridClassName}`;
+            ? `flex flex-col ${listClassName}`
+            : `grid auto-rows-fr [grid-template-columns:repeat(var(--media-columns-mobile),minmax(0,1fr))] md:[grid-template-columns:repeat(var(--media-columns-tablet),minmax(0,1fr))] lg:[grid-template-columns:repeat(var(--media-columns-desktop),minmax(0,1fr))] ${responsiveGridClassName}`;
     const gridStyle = {
         '--media-columns-mobile': columns.mobile,
         '--media-columns-tablet': columns.tablet,
         '--media-columns-desktop': columns.desktop,
+        '--media-card-gutter': '1rem',
+        ...(layout === 'masonry'
+            ? { columnGap: 'var(--media-card-gutter)' }
+            : layout === 'list'
+                ? { rowGap: 'var(--media-card-gutter)' }
+                : { gap: 'var(--media-card-gutter)' }),
     };
 
     return (
@@ -207,14 +212,14 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                     </DialogContent>
                 </Dialog>
             </div>
-            <div data-media-layout={layout} className={layoutClass} style={layout === 'list' ? undefined : gridStyle}>
+            <div data-media-layout={layout} className={layoutClass} style={gridStyle}>
                 {items.map((child, index) => {
                     const componentName = child?.type?.displayName ?? child?.type?.name;
                     const cardType = componentName === 'ArtworkCard' ? 'artwork' : componentName === 'ArtistCard' ? 'artist' : null;
                     const content = child && typeof child === 'object' && typeof child.type === 'function'
                         ? cloneElement(child, { mediaLayout: layout, mediaDetails: layout === 'list' ? defaultDetails : details, ...(cardType ? { mediaDesign: cardDesigns[cardType][layout] } : {}) })
                         : child;
-                    return <div key={child?.key ?? index} className={layout === 'masonry' ? 'mb-4 inline-block w-full break-inside-avoid align-top' : layout === 'list' ? 'w-full min-w-0' : 'h-full min-w-0'}>{content}</div>;
+                    return <div key={child?.key ?? index} className={layout === 'masonry' ? 'block w-full break-inside-avoid' : layout === 'list' ? 'w-full min-w-0' : 'h-full min-w-0'} style={layout === 'masonry' ? { marginBottom: 'var(--media-card-gutter)' } : undefined}>{content}</div>;
                 })}
             </div>
         </section>
