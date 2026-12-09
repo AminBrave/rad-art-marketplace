@@ -22,6 +22,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
     const [columns, setColumns] = useState({ mobile: 2, tablet: 3, desktop: 4 });
     const [settingsOpen, setSettingsOpen] = useState(false);
     const items = Children.toArray(children).filter(Boolean);
+    const responsiveGridClassName = gridClassName.replace(/(?:^|\\s)(?:[a-z-]+:)*!?grid-cols-\\S+/g, ' ');
     const layoutClass = layout === 'masonry'
         ? `columns-1 sm:columns-2 [column-fill:_balance] ${masonryClassName}`
         : layout === 'list' ? `flex flex-col ${listClassName}` : `grid auto-rows-fr ${gridClassName}`;
