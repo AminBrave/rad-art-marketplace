@@ -23,10 +23,10 @@ export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid', med
                     </div>
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 border border-[color:color-mix(in_srgb,var(--color-ink)_5%,transparent)] transition-colors group-hover:border-[color:color-mix(in_srgb,var(--color-terracotta)_50%,transparent)]" />
                 </div>
-                {mediaDetails.artworkInfo !== false && <div className={cn("grid min-w-0 gap-1.5 transition-colors group-hover:border-terracotta/60", mediaLayout === "list" ? "flex-1 py-2" : mediaDesign === "editorial" ? "flex min-h-0 flex-1 flex-col px-2 pb-3 pt-4" : mediaDesign === "minimal" ? "flex min-h-0 flex-1 flex-col px-0.5 pb-3 pt-3" : "flex min-h-0 flex-1 flex-col border-b border-border px-0.5 pb-4 pt-4")}>
+                <div className={cn("grid min-w-0 gap-1.5 transition-colors group-hover:border-terracotta/60", mediaLayout === "list" ? "flex-1 py-2" : mediaDesign === "editorial" ? "flex min-h-0 flex-1 flex-col px-2 pb-3 pt-4" : mediaDesign === "minimal" ? "flex min-h-0 flex-1 flex-col px-0.5 pb-3 pt-3" : "flex min-h-0 flex-1 flex-col border-b border-border px-0.5 pb-4 pt-4")}>
                     <div className="flex min-h-5 items-center justify-between gap-3">
                         {show('artworkCategory') && localizedValue(artwork.category, 'name', locale) ? <span className="text-[11px] font-semibold text-terracotta-strong">{localizedValue(artwork.category, 'name', locale)}</span> : <span />}
-                        <span className="text-[11px] text-subtle transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>
+                        {mediaDetails.artworkInfo !== false && <span className="text-[11px] text-subtle transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>}
                     </div>
                     {show('artworkTitle') && <h3 className="line-clamp-2 text-base font-extrabold leading-7 text-ink transition-colors group-hover:text-terracotta-strong">{title}</h3>}
                     {show('artworkArtist') && artistName && <p className="text-sm text-muted">{artistName}</p>}
