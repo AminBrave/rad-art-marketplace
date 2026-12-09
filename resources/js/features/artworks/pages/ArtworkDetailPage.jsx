@@ -22,7 +22,7 @@ function ArtworkImage({ artwork }) {
                 alt={localizedValue(artwork, 'title', locale)}
                 variant="detail"
                 className="h-full max-h-[78vh] w-full"
-                imageClassName="object-contain"
+                imageClassName="object-cover"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
