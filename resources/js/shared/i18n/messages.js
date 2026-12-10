@@ -1394,3 +1394,58 @@ Object.assign(messages.en.common ??= {}, {
     "no-image-url-was-provided": "No image URL was provided.",
     "breadcrumb": "Breadcrumb"
 });
+
+Object.assign(messages.fa.admin ??= {}, {
+    account: 'حساب کاربری',
+    administration: 'مدیریت',
+    administrator: 'مدیر',
+    artist: 'هنرمند',
+    author: 'نویسنده',
+    cancel: 'لغو',
+    dimensions: 'ابعاد',
+    medium: 'تکنیک و مواد',
+    position: 'موقعیت',
+    refresh: 'تازه‌سازی',
+    reviewed: 'بررسی‌شده',
+    unpublish: 'لغو انتشار',
+    user: 'کاربر',
+    users: 'کاربران',
+    welcome: 'خوش آمدید',
+    year: 'سال',
+});
+Object.assign(messages.en.admin ??= {}, {
+    account: 'Account',
+    administration: 'Administration',
+    administrator: 'Administrator',
+    artist: 'Artist',
+    author: 'Author',
+    cancel: 'Cancel',
+    dimensions: 'Dimensions',
+    medium: 'Medium',
+    position: 'Position',
+    refresh: 'Refresh',
+    reviewed: 'Reviewed',
+    unpublish: 'Unpublish',
+    user: 'User',
+    users: 'Users',
+    welcome: 'Welcome',
+    year: 'Year',
+});
+Object.assign(messages.fa.common.brand, { homeLink: 'ردّمن، صفحه اصلی' });
+Object.assign(messages.en.common.brand, { homeLink: 'Rademan home' });
+Object.assign(messages.fa.mediaCollection ??= {}, {
+    ariaLabel: 'نمایش مجموعه رسانه‌ها', settings: 'تنظیمات نمایش', description: 'چیدمان، تعداد ستون‌ها و جزئیات کارت‌ها را تنظیم کنید.',
+    layoutType: 'نوع چیدمان', cardDesign: 'طراحی کارت‌ها', cardDesignDescription: 'برای چیدمان انتخاب‌شده، ظاهر کارت آثار و هنرمندان را جداگانه انتخاب کنید.',
+    columnCount: 'تعداد ستون‌ها', columnCountDescription: 'تعداد ستون‌ها را برای هر اندازه صفحه جداگانه انتخاب کنید.',
+    columnCountHint: 'تنظیم تعداد ستون‌ها فقط در چیدمان شبکه‌ای و آجری کاربرد دارد.',
+    column: 'ستون', cardDetails: 'نمایش جزئیات کارت‌ها', cardDetailsDescription: 'جزئیات دلخواه را در همه چیدمان‌ها روشن یا خاموش کنید. اگر همه گزینه‌ها خاموش باشند، فقط تصویر نمایش داده می‌شود.',
+    showAllDetails: 'نمایش همه جزئیات', apply: 'اعمال تنظیمات',
+});
+Object.assign(messages.en.mediaCollection ??= {}, {
+    ariaLabel: 'Media collection', settings: 'Display settings', description: 'Configure the layout, column count, and card details.',
+    layoutType: 'Layout type', cardDesign: 'Card design', cardDesignDescription: 'Choose the artwork and artist card appearance separately for the selected layout.',
+    columnCount: 'Column count', columnCountDescription: 'Choose the column count separately for each screen size.',
+    columnCountHint: 'Column count settings apply only to grid and masonry layouts.',
+    column: 'columns', cardDetails: 'Card details', cardDetailsDescription: 'Toggle the details you want across all layouts. If every option is off, only the image is shown.',
+    showAllDetails: 'Show all details', apply: 'Apply settings',
+});
