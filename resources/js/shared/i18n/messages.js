@@ -2116,3 +2116,36 @@ Object.assign(messages.en.artworks ??= {}, {
         default: 'The artwork status is determined by the server.',
     },
 });
+
+Object.assign(messages.fa.common ??= {}, {
+    saving: 'در حال ذخیره…',
+});
+Object.assign(messages.en.common ??= {}, {
+    saving: 'Saving…',
+});
+Object.assign(messages.fa.auth ??= {}, {
+    checkYourLoginDetails: 'لطفاً اطلاعات ورود را بررسی کنید.',
+});
+Object.assign(messages.en.auth ??= {}, {
+    checkYourLoginDetails: 'Please check your sign-in details.',
+});
+Object.assign(messages.fa.artworks ??= {}, {
+    artworkSaved: 'اثر ذخیره شد.',
+    couldNotLoadArtworksTryAgain: 'دریافت آثار انجام نشد. دوباره تلاش کنید.',
+});
+Object.assign(messages.en.artworks ??= {}, {
+    artworkSaved: 'Artwork saved.',
+    couldNotLoadArtworksTryAgain: 'Could not load artworks. Please try again.',
+});
+Object.assign(messages.fa.admin ??= {}, {
+    moderationDecisionSaved: 'تصمیم ثبت شد.',
+    moderationDecisionFailed: 'ثبت تصمیم انجام نشد.',
+    userRoleUpdated: 'نقش کاربر به‌روزرسانی شد.',
+    userRoleUpdateFailed: 'تغییر نقش کاربر انجام نشد.',
+});
+Object.assign(messages.en.admin ??= {}, {
+    moderationDecisionSaved: 'Decision saved.',
+    moderationDecisionFailed: 'Could not save the decision.',
+    userRoleUpdated: 'User role updated.',
+    userRoleUpdateFailed: 'Could not update the user role.',
+});
