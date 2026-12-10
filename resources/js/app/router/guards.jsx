@@ -46,7 +46,7 @@ function WorkspaceAuthLoading({ children }) {
                 : 'w-full min-w-0 pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)] sm:pb-[calc(var(--workspace-bottom-nav-height)+2rem)]'}>
                 <main className={isMessagingRoute ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : 'min-w-0'}>
                     <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
-                        {!isMessagingRoute && <Container width="wide" className="py-3"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} /></Container>}
+                        {!isMessagingRoute && <Container width="wide" className="py-3"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('navigation.breadcrumb')} /></Container>}
                         {children}
                     </PublicBreadcrumbContext.Provider>
                 </main>
@@ -247,10 +247,10 @@ function AuthUnavailable() {
     const breadcrumbItems = getRouteBreadcrumbItems(pathname, t);
     return (
         <Container width="reading" className="text-center">
-            <div className="mb-4 text-start"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} /></div>
-            <h1 className="text-2xl font-black">{t('ارتباط با حساب کاربری برقرار نشد')}</h1>
+            <div className="mb-4 text-start"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('navigation.breadcrumb')} /></div>
+            <h1 className="text-2xl font-black">{t('navigation.could-not-connect-to-your-account')}</h1>
             <p className="mt-3 text-sm leading-7 text-muted">{t(authError)}</p>
-            <Button variant="ghost" type="button" onClick={refreshUser} className="mt-6 rounded-full bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('تلاش دوباره')}</Button>
+            <Button variant="ghost" type="button" onClick={refreshUser} className="mt-6 rounded-full bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('navigation.try-again')}</Button>
         </Container>
     );
 }
@@ -288,9 +288,9 @@ export function UnauthorizedPage() {
     return (
         <Container as="div" width="reading" className="text-center">
             <p className="text-sm font-bold text-terracotta-strong">۴۰۳</p>
-            <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('دسترسی به این بخش مجاز نیست')}</h1>
-            <p className="mt-4 leading-8 text-muted">{t('نقش این حساب اجازه ورود به این فضای کاربری را ندارد. مجوزهای واقعی همچنان در سمت سرور بررسی می‌شوند.')}</p>
-            <Link to={user ? (user.role === 'admin' ? '/admin' : user.role === 'buyer' ? '/dashboard/buyer' : '/dashboard/artist') : '/'} className="mt-8 inline-flex min-h-12 items-center border border-ink bg-ink px-6 py-3 font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('بازگشت')}</Link>
+            <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('navigation.access-to-this-section-is-not-permitted')}</h1>
+            <p className="mt-4 leading-8 text-muted">{t('navigation.this-account-role-cannot-access-this-workspace-permissi')}</p>
+            <Link to={user ? (user.role === 'admin' ? '/admin' : user.role === 'buyer' ? '/dashboard/buyer' : '/dashboard/artist') : '/'} className="mt-8 inline-flex min-h-12 items-center border border-ink bg-ink px-6 py-3 font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('navigation.go-back')}</Link>
         </Container>
     );
 }
@@ -300,9 +300,9 @@ export function NotFoundPage() {
     return (
         <Container as="div" width="reading" className="text-center">
             <p className="text-sm font-bold text-terracotta-strong">۴۰۴</p>
-            <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('این صفحه پیدا نشد')}</h1>
-            <p className="mt-4 leading-8 text-muted">{t('نشانی واردشده معتبر نیست یا صفحه جابه‌جا شده است.')}</p>
-            <Link to="/" className="mt-8 inline-flex min-h-12 items-center border border-ink bg-ink px-6 py-3 font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('بازگشت به صفحه اصلی')}</Link>
+            <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('navigation.page-not-found')}</h1>
+            <p className="mt-4 leading-8 text-muted">{t('navigation.the-address-is-invalid-or-the-page-may-have-moved')}</p>
+            <Link to="/" className="mt-8 inline-flex min-h-12 items-center border border-ink bg-ink px-6 py-3 font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('navigation.back-to-homepage')}</Link>
         </Container>
     );
 }
