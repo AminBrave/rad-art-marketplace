@@ -38,4 +38,6 @@ formatCurrency(1250, 'EUR');
 
 ## Migration and verification
 
-Legacy sentence-key calls remain supported temporarily so this refactor does not break existing screens. Migrate them to semantic keys by feature area, then remove the compatibility dictionary once no legacy call sites remain. Check both locales, placeholder parity, plural behavior, mixed-direction strings, long copy, dates, numbers and currency. Static checks do not replace browser review.
+Legacy sentence-key calls remain supported temporarily so this refactor does not break existing screens. Migrate them to semantic keys by feature area, then remove the compatibility dictionary once no legacy call sites remain.
+
+Run `npm run i18n:check` to validate referenced semantic keys, locale coverage and placeholder parity. Run `npm run i18n:audit` for a broader heuristic scan across frontend source, Blade views, backend application code and Laravel language resources. Use `npm run i18n:audit -- --all` to print every candidate or `npm run i18n:audit -- --json` for machine-readable output. The audit reports legacy translation calls, hardcoded Persian and English UI candidates, and backend response/validation message candidates. It is intentionally a candidate finder: review findings to separate real interface copy from examples, user-generated content, metadata, and technical values. Static checks do not replace browser review.
