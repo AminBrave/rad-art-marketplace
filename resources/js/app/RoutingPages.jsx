@@ -146,7 +146,7 @@ export function PublicInfoPage({ title, description }) {
     const { t } = useLanguage();
     return (
         <Container as="div" width="reading">
-            <p className="text-sm font-bold text-terracotta-strong">{t('ردّمن')}</p>
+            <p className="text-sm font-bold text-terracotta-strong">{t('common.brand.name')}</p>
             <h1 className="mt-3 text-3xl font-black">{t(title)}</h1>
             <p className="mt-5 leading-8 text-muted">{t(description)}</p>
             <p className="mt-6 border-y border-border bg-surface-muted px-5 py-5 text-sm text-muted">{t('public.this-page-is-listed-in-the-mvp-2-roadmap-its-full-publi')}</p>
