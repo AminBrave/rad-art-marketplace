@@ -8,12 +8,17 @@ import { ArtworkStudioListSkeleton } from '../components/skeletons';
 import { MediaCollection } from '../../../shared/ui';
 
 const emptyArtwork = { title: '', title_en: '', description: '', description_en: '', city: '', city_en: '', category_id: '', medium: '', dimensions: '', year: '', price: '', availability: 'available' };
-const statusLabels = { pending_review: 'در انتظار بررسی', approved: 'تأیید و منتشرشده', rejected: 'ردشده', changes_requested: 'نیازمند اصلاح' };
+const statusLabels = {
+    pending_review: 'admin.status.pendingReview',
+    approved: 'admin.status.approved',
+    rejected: 'admin.status.rejected',
+    changes_requested: 'admin.status.changesRequested',
+};
 const statusGuidance = {
-    pending_review: 'اثر ثبت شده و منتظر بررسی مدیر است. تا زمان تأیید، در گالری عمومی نمایش داده نمی‌شود.',
-    approved: 'اثر تأیید شده است. اگر پروفایل شما عمومی باشد، این اثر در پورتفولیوی عمومی نمایش داده می‌شود.',
-    rejected: 'این اثر رد شده است. بازخورد مدیر را بخوانید و در صورت امکان با ویرایش اثر دوباره ارسال کنید.',
-    changes_requested: 'مدیر برای این اثر اصلاحاتی درخواست کرده است. بازخورد را بررسی کنید، اثر را ویرایش و دوباره برای بررسی ارسال کنید.',
+    pending_review: 'artworks.statusGuidance.pendingReview',
+    approved: 'artworks.statusGuidance.approved',
+    rejected: 'artworks.statusGuidance.rejected',
+    changes_requested: 'artworks.statusGuidance.changesRequested',
 };
 
 export default function ArtworkStudio({ user, hasProfile, profileLoading = false, initialCreate = false }) {
@@ -203,10 +208,10 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             {loading ? <ArtworkStudioListSkeleton count={3} /> : artworks.length === 0 ? <EmptyState title={t("artworks.youHaveNotSubmittedAnyArtworksYet")} description={t("artworks.useTheFormAboveToSubmitYourFirstArtworkForRev")} /> :
                 <MediaCollection gridClassName="grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3" masonryClassName="gap-6 xl:columns-3" listClassName="gap-4" label={t('public.yourSubmittedArtworks')}>{artworks.map((item) => <article key={item.id} className="min-w-0 border-b border-border pb-6">
                     <div className="relative flex aspect-artwork items-center justify-center overflow-hidden border border-border bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-0"><MediaImage src={item.image_url} alt={locale === 'en' ? (item.title_en || item.title) : item.title} className="h-full w-full" imageClassName="object-cover" loading="lazy" decoding="async" /></div>
-                    <div className="space-y-3 pt-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{locale === 'en' ? (item.title_en || item.title) : item.title}</h3><Badge variant={item.status === 'approved' ? 'success' : item.status === 'rejected' ? 'danger' : item.status === 'changes_requested' ? 'warning' : 'neutral'}>{t(statusLabels[item.status] ?? item.status)}</Badge></div>
+                    <div className="space-y-3 pt-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{locale === 'en' ? (item.title_en || item.title) : item.title}</h3><Badge variant={item.status === 'approved' ? 'success' : item.status === 'rejected' ? 'danger' : item.status === 'changes_requested' ? 'warning' : 'neutral'}>{statusLabels[item.status] ? t(statusLabels[item.status]) : item.status}</Badge></div>
                         <p className="text-xs text-muted">{locale === 'en' ? (item.category?.name_en || item.category?.name) : item.category?.name}</p>
                         {(item.city || item.city_en) && <p className="text-xs text-muted">{locale === 'en' ? (item.city_en || item.city) : item.city}</p>}
-                        <p className="text-xs leading-6 text-muted">{t(statusGuidance[item.status] ?? "وضعیت این اثر از سوی سرور تعیین شده است.")}</p>
+                        <p className="text-xs leading-6 text-muted">{statusGuidance[item.status] ? t(statusGuidance[item.status]) : t('artworks.statusGuidance.default')}</p>
                         {item.rejection_note && <div className="border-s-2 border-danger bg-surface-muted p-3 text-xs leading-6 text-danger"><p className="mb-1 font-bold">{t("artworks.administratorFeedback")}</p>{item.rejection_note}</div>}
                         <Button variant="outline" size="sm" onClick={() => editArtwork(item)}>{t("public.editArtwork")}</Button></div>
                 </article>)}</MediaCollection>}
