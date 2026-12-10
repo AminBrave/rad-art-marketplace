@@ -31,7 +31,7 @@ function WorkspaceAuthLoading({ children }) {
             className={isMessagingRoute ? 'flex h-dvh flex-col overflow-hidden bg-canvas text-ink' : 'min-h-screen bg-canvas text-ink'}
             aria-busy="true"
         >
-            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-canvas)_96%,transparent)] backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-canvas)_90%,transparent)]">
+            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-canvas">
                 <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5" aria-hidden="true">
                     <div className="flex min-w-0 items-center gap-2">
                         <Skeleton className="h-10 w-10 shrink-0 sm:h-11 sm:w-11" />
