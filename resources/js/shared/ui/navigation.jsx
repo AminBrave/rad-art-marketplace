@@ -191,7 +191,7 @@ export function DropdownMenuItem({ className = '', children, onClick, onSelect, 
                 onSelect?.();
             }}
             className={cn(
-                'flex min-h-10 w-full cursor-pointer items-center px-3 py-2 font-[inherit] text-start text-sm outline-none focus:bg-surface-muted data-[focused]:bg-surface-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+                'flex min-h-10 w-full cursor-pointer items-center px-3 py-2 font-[inherit] text-start text-sm outline-none data-[focus-visible]:bg-surface-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
                 className,
             )}
             {...props}
