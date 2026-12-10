@@ -119,7 +119,7 @@ export default function ArtworkDetailPage() {
                                 <div><p className="text-xs font-bold text-terracotta-strong">{t("artworks.continue-exploring")}</p><h2 className="mt-2 text-2xl font-black">{t("artworks.related-artworks")}</h2><p className="mt-2 text-sm text-muted">{t("artworks.more-from-this-category-or-artist")}</p></div>
                                 <Link to="/artworks" className="text-sm font-bold text-terracotta-strong underline">{t("artworks.view-all-artworks")}</Link>
                             </div>
-                            <MediaCollection className="mt-6" gridClassName="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" masonryClassName="gap-5 lg:columns-4" listClassName="gap-4" label={t('آثار مرتبط')}>{artwork.related_artworks.map((item) => <ArtworkCard key={item.id} artwork={item} />)}</MediaCollection>
+                            <MediaCollection className="mt-6" gridClassName="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" masonryClassName="gap-5 lg:columns-4" listClassName="gap-4" label={t('artworks.related-artworks')}>{artwork.related_artworks.map((item) => <ArtworkCard key={item.id} artwork={item} />)}</MediaCollection>
                         </Container>
                     )}
                 </>
