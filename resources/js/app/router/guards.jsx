@@ -5,7 +5,7 @@ import {
     Breadcrumbs, Button, Container, FormFieldSkeleton, PublicBreadcrumbs, Section, Skeleton,
 } from '../../shared/ui';
 import { ArtworkCardSkeleton, ArtworkDetailSkeleton } from '../../features/artworks';
-import { ArtistCardSkeleton, ArtistProfileSkeleton } from '../../features/artists';
+import { ArtistCardSkeleton, ArtistProfileSkeleton } from '../../features/artists/components/skeletons';
 import {
     AdminDashboardSkeleton, ArtworkModerationSkeleton, AdminUserCardsSkeleton,
     MessageReportsSkeleton, AdminEditorialSkeleton,
