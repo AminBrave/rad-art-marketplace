@@ -86,6 +86,7 @@ For frontend changes, the current focused commands are:
 
 ```sh
 npm run architecture:frontend
+npm run ui:primitives:check
 npm run lint
 npm run production
 npm run quality:frontend

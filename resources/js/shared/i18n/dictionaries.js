@@ -907,7 +907,6 @@ english["راد آرت"] = "Rademan";
 english["ردّمن، صفحه اصلی"] = "Rademan home";
 
 Object.assign(english, {
-    "base_ui_empty_option": "Select an option",
     "فیلترها": "Filters",
     "اعمال فیلترها": "Apply filters",
     "بازنشانی": "Reset",
@@ -918,7 +917,6 @@ Object.assign(english, {
     "آثار را با معیارهای دلخواه محدود کنید و سپس نتایج را ببینید.": "Narrow the gallery with your preferred criteria, then view the results.",
 });
 Object.assign(fa, {
-    "base_ui_empty_option": "یک گزینه را انتخاب کنید",
     "فیلترها": "فیلترها",
     "اعمال فیلترها": "اعمال فیلترها",
     "بازنشانی": "بازنشانی",

@@ -92,7 +92,7 @@ export default function ConversationHeader({
                             align="end"
                             sideOffset={8}
                             collisionPadding={8}
-                            className="z-[60] max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] min-w-52 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg border border-border bg-paper p-1 shadow-soft"
+                            className="z-[60] max-h-[min(20rem,var(--rd-menu-content-available-height))] min-w-52 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg border border-border bg-paper p-1 shadow-soft"
                         >
                             <DropdownMenu.Item
                                 onSelect={onReportConversation}

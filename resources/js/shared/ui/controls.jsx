@@ -1,6 +1,4 @@
 import { Children, cloneElement, forwardRef, isValidElement } from 'react';
-import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
-import { Select as SelectPrimitive } from '@base-ui/react/select';
 import { Check, ChevronDown } from 'lucide-react';
 import { Tooltip } from './Tooltip';
 import { cn } from '../../lib/utils';
@@ -94,8 +92,6 @@ export const FileInput = forwardRef(function FileInput({ className = '', ...prop
     return <input ref={ref} type="file" className={cn(controlClass, 'cursor-pointer file:ms-3 file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:font-semibold', className)} {...props} />;
 });
 
-const EMPTY_SELECT_VALUE = '__rademan_internal_empty_select_value__';
-
 function translateSelectLabel(content, translate) {
     return Children.map(content, (child) => {
         if (typeof child === 'string') return translate(child);
@@ -107,153 +103,49 @@ function translateSelectLabel(content, translate) {
     });
 }
 
-export function SelectField({
-    className = '',
-    children,
-    value,
-    defaultValue,
-    onChange,
-    name,
-    required = false,
-    disabled = false,
-    placeholder,
-    ...triggerProps
-}) {
+export const SelectField = forwardRef(function SelectField({
+    className = '', children, value, defaultValue, onChange, name,
+    required = false, disabled = false, placeholder, ...props
+}, ref) {
     const { t } = useLanguage();
     const options = Children.toArray(children).filter((child) => isValidElement(child) && child.type === 'option');
     const emptyOption = options.find((option) => String(option.props.value ?? '') === '');
-    const selectableOptions = options.filter((option) => String(option.props.value ?? '') !== '');
-    const getOptionLabel = (option) => translateSelectLabel(option.props.children, t);
-    const selectItems = options.map((option) => ({
-        value: String(option.props.value ?? '') === ''
-            ? EMPTY_SELECT_VALUE
-            : String(option.props.value),
-        label: getOptionLabel(option),
-    }));
-
-    const emptySelectionValue = emptyOption ? EMPTY_SELECT_VALUE : null;
-    const controlledValue = value === undefined
-        ? undefined
-        : value === '' || value === null
-            ? emptySelectionValue
-            : String(value);
-    const initialValue = defaultValue === undefined
-        ? undefined
-        : defaultValue === '' || defaultValue === null
-            ? emptySelectionValue
-            : String(defaultValue);
-
-    const handleValueChange = (nextValue) => {
-        const next = nextValue === EMPTY_SELECT_VALUE || nextValue == null ? '' : String(nextValue);
-        onChange?.({ target: { name, value: next } });
-    };
+    const translatedChildren = Children.map(children, (child) => (
+        isValidElement(child) && child.type === 'option'
+            ? cloneElement(child, undefined, translateSelectLabel(child.props.children, t))
+            : child
+    ));
 
     return (
-        <SelectPrimitive.Root
-            value={controlledValue}
-            defaultValue={initialValue}
-            onValueChange={handleValueChange}
-            name={name}
-            required={required}
-            disabled={disabled}
-            items={selectItems}
-        >
-            <SelectPrimitive.Trigger
-                className={cn(controlClass, 'flex items-center justify-between gap-3 text-start', className)}
-                {...triggerProps}
-            >
-                <SelectPrimitive.Value
-                    placeholder={
-                        placeholder !== undefined
-                            ? (typeof placeholder === 'string' ? t(placeholder) : placeholder)
-                            : emptyOption
-                                ? getOptionLabel(emptyOption)
-                                : t('base_ui_empty_option')
-                    }
-                />
-                <SelectPrimitive.Icon>
-                    <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-muted" />
-                </SelectPrimitive.Icon>
-            </SelectPrimitive.Trigger>
-            <SelectPrimitive.Portal>
-                <SelectPrimitive.Positioner sideOffset={4} alignItemWithTrigger={false} className="z-[90]">
-                    <SelectPrimitive.Popup className="max-h-[var(--available-height)] min-w-[var(--anchor-width)] overflow-hidden border border-border bg-paper text-ink shadow-raised">
-                        <SelectPrimitive.List className="max-h-[var(--available-height)] overflow-y-auto p-1.5">
-                            {emptyOption && (
-                                <SelectPrimitive.Item
-                                    value={EMPTY_SELECT_VALUE}
-                                    disabled={emptyOption.props.disabled}
-                                    className="relative flex min-h-10 cursor-pointer select-none items-center py-2 ps-3 pe-9 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
-                                >
-                                    <SelectPrimitive.ItemText>{getOptionLabel(emptyOption)}</SelectPrimitive.ItemText>
-                                    <SelectPrimitive.ItemIndicator className="absolute end-2 inline-flex items-center text-terracotta-strong">
-                                        <Check size={15} aria-hidden="true" />
-                                    </SelectPrimitive.ItemIndicator>
-                                </SelectPrimitive.Item>
-                            )}
-                            {selectableOptions.map((option) => (
-                                <SelectPrimitive.Item
-                                    key={option.key ?? String(option.props.value)}
-                                    value={String(option.props.value)}
-                                    disabled={option.props.disabled}
-                                    className="relative flex min-h-10 cursor-pointer select-none items-center py-2 ps-3 pe-9 text-sm outline-none data-[highlighted]:bg-surface-muted data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
-                                >
-                                    <SelectPrimitive.ItemText>{getOptionLabel(option)}</SelectPrimitive.ItemText>
-                                    <SelectPrimitive.ItemIndicator className="absolute end-2 inline-flex items-center text-terracotta-strong">
-                                        <Check size={15} aria-hidden="true" />
-                                    </SelectPrimitive.ItemIndicator>
-                                </SelectPrimitive.Item>
-                            ))}
-                        </SelectPrimitive.List>
-                    </SelectPrimitive.Popup>
-                </SelectPrimitive.Positioner>
-            </SelectPrimitive.Portal>
-        </SelectPrimitive.Root>
+        <div className="relative w-full">
+            <select ref={ref} value={value === null ? '' : value} defaultValue={defaultValue === null ? '' : defaultValue}
+                onChange={onChange} name={name} required={required} disabled={disabled}
+                className={cn(controlClass, 'appearance-none pe-10 text-start', className)} {...props}>
+                {placeholder && !emptyOption && <option value="" disabled hidden>{typeof placeholder === 'string' ? t(placeholder) : placeholder}</option>}
+                {translatedChildren}
+            </select>
+            <ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted" />
+        </div>
     );
-}
+});
 
-export function Checkbox({
-    children,
-    checked,
-    defaultChecked,
-    onChange,
-    name,
-    value = 'on',
-    required = false,
-    disabled = false,
-    className = '',
-    ...props
-}) {
+export const Checkbox = forwardRef(function Checkbox({ children, className = '', onChange, ...props }, ref) {
     const hasLabel = children !== undefined && children !== null;
-
     return (
-        <CheckboxPrimitive.Root
-            checked={checked}
-            defaultChecked={defaultChecked}
-            onCheckedChange={(nextChecked) => onChange?.({
-                target: { name, value, type: 'checkbox', checked: nextChecked === true },
-            })}
-            name={name}
-            value={value}
-            required={required}
-            disabled={disabled}
-            className={cn(
-                hasLabel
-                    ? 'group inline-flex w-fit min-w-0 max-w-full min-h-11 items-center gap-3 text-start outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50'
-                    : 'group inline-flex h-5 w-5 shrink-0 items-center justify-center outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
-                className,
-            )}
-            {...props}
-        >
-            <span
-                aria-hidden="true"
-                className="inline-flex h-5 w-5 shrink-0 items-center justify-center border border-border-strong bg-paper text-inverse transition-colors group-focus-visible:ring-2 group-focus-visible:ring-focus group-data-[checked]:border-terracotta group-data-[checked]:bg-terracotta group-data-[indeterminate]:border-terracotta group-data-[indeterminate]:bg-terracotta"
-            >
-                <CheckboxPrimitive.Indicator className="flex items-center justify-center">
-                    <Check size={14} strokeWidth={3} aria-hidden="true" />
-                </CheckboxPrimitive.Indicator>
+        <label className={cn(
+            hasLabel ? 'inline-flex min-h-11 w-fit min-w-0 max-w-full items-center gap-3 text-start' : 'inline-flex min-h-5 w-5 shrink-0 items-center justify-center',
+            'group cursor-pointer has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus',
+            className,
+        )}>
+            <span className="relative inline-flex h-5 w-5 shrink-0 items-center justify-center">
+                <input ref={ref} type="checkbox" onChange={onChange}
+                    className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed" {...props} />
+                <span aria-hidden="true"
+                    className="inline-flex h-5 w-5 items-center justify-center border border-border-strong bg-paper text-inverse transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-checked:border-terracotta peer-checked:bg-terracotta peer-checked:[&>svg]:opacity-100">
+                    <Check size={14} strokeWidth={3} className="opacity-0" />
+                </span>
             </span>
             {children}
-        </CheckboxPrimitive.Root>
+        </label>
     );
-}
+});

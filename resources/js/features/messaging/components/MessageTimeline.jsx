@@ -108,7 +108,7 @@ export default function MessageTimeline({
         event.preventDefault();
         focusComposerAfterMenuCloseRef.current = false;
         draftRef.current?.focus();
-        }} className="z-[60] max-h-[min(20rem,var(--radix-dropdown-menu-content-available-height))] min-w-40 max-w-[calc(100vw-1rem)] overflow-y-auto  border border-border bg-paper p-1 shadow-soft">
+        }} className="z-[60] max-h-[min(20rem,var(--rd-menu-content-available-height))] min-w-40 max-w-[calc(100vw-1rem)] overflow-y-auto  border border-border bg-paper p-1 shadow-soft">
         <DropdownMenu.Item onSelect={() => {
         focusComposerAfterMenuCloseRef.current = true;
         onReplyTo(message);

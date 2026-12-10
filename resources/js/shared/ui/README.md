@@ -10,9 +10,17 @@
 - **Layout — `layout.jsx`:** semantic layout, typography, media framing, data display and structural primitives.
 - **Navigation — `navigation.jsx`:** tabs, menus, breadcrumbs and pagination.
 - **Feedback — `feedback.jsx` and `skeletons.jsx`:** generic loading, empty, error, success, permission, upload and toast feedback.
-- **Overlays — `Dialog.jsx`, `AlertDialog.jsx`, `Tooltip.jsx`:** accessible overlay/trigger contracts built on Radix.
+- **Overlays — `Dialog.jsx`, `AlertDialog.jsx`, `Tooltip.jsx`:** accessible overlay and trigger contracts built on native HTML dialog, form controls and React state.
 - **Brand — `BrandLogo.jsx`:** shared identity presentation.
 - **Features:** artwork/artist cards and route/workflow-specific skeletons belong to their owning feature, not shared UI. Cross-feature reuse must use a feature's public `index.js` entry point.
+
+## Primitive and utility strategy
+
+- Use semantic native HTML controls for buttons, checkboxes and selects; preserve native form events and browser validation.
+- Use the native modal `dialog` element for modal focus containment, Escape dismissal and focus restoration.
+- Tabs and dropdown menus own their ARIA roles, selected/open state and keyboard interaction in this layer.
+- Use the existing `cn()` helper from `resources/js/lib/utils.js` for conditional classes and Tailwind conflict resolution. Do not introduce a second class merger.
+- Keep third-party headless primitive packages out of application source and dependency manifests. `npm run ui:primitives:check` enforces this boundary.
 
 ## Component API rules
 
@@ -22,7 +30,7 @@
 4. Forward refs for controls that consumers may need to focus or measure.
 5. Expose disabled, busy, invalid and selected states through native attributes or ARIA as appropriate; do not rely on color alone.
 6. Provide accessible names and programmatic label/help/error associations. Icon-only actions require a label.
-7. Preserve keyboard behavior and visible focus. Radix-backed dialogs and menus should retain expected arrow-key, Escape and focus-return behavior.
+7. Preserve keyboard behavior and visible focus. Dialogs use the native modal dialog element for browser-managed focus containment, Escape handling and focus restoration. Menus and tabs implement their keyboard interaction contracts in the shared components.
 8. Use logical CSS properties and shared locale/theme contracts. Components must not set document direction; the locale provider owns the root `lang` and `dir`.
 9. Keep motion restrained and respect reduced-motion preferences.
 10. Avoid adding domain knowledge, API calls or feature imports to shared UI.

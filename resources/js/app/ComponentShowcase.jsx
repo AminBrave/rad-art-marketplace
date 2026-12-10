@@ -205,7 +205,7 @@ export default function ComponentShowcase() {
                 <section aria-labelledby="rad-semantic-catalogue" className="grid min-w-0 gap-5 border-b border-border pb-8">
                     <div>
                         <h3 id="rad-semantic-catalogue" className="font-bold">بنیان‌های ساختاری و معنایی RAD</h3>
-                        <p className="mt-1 text-sm leading-7 text-muted">اجزای معنایی و چیدمان، با توکن‌های RAD و بدون بارگذاری پوسته یا سبک پیش‌فرض Radix Themes.</p>
+                        <p className="mt-1 text-sm leading-7 text-muted">اجزای معنایی و چیدمان، با توکن‌های RAD و بدون بارگذاری پوسته یا سبک پیش‌فرض کتابخانه‌های ثالث.</p>
                     </div>
                     <Flex align="center" wrap gap={3} className="min-w-0">
                         <Avatar alt="هنرمند نمونه" fallback="ه" size="lg" />
@@ -236,7 +236,7 @@ export default function ComponentShowcase() {
                             </Inset>
                         </Card>
                         <Callout title="راهنمای دسترس‌پذیری" variant="info">
-                            ساختار HTML معنایی در کنار اجزای تعاملی Radix استفاده می‌شود.
+                            ساختار HTML معنایی در کنار اجزای تعاملی بومی استفاده می‌شود.
                         </Callout>
                     </div>
                     <Blockquote>کمتر تزئین، بیشتر توجه به اثر.</Blockquote>
