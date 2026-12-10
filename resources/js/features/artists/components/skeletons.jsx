@@ -16,8 +16,7 @@ export function ArtistCardSkeleton({ className = '' }) {
 }
 
 export function ArtistProfileSkeleton() {
-    const { t } = useLanguage();
-    return (
+    const { t } = useLanguage();return (
         <div className="w-full min-h-[65vh]" role="status" aria-busy="true" aria-label={t('artists.loadingProfile')}>
             <span className="sr-only">{t('artists.loadingProfile')}</span>
             <section aria-hidden="true" className="rd-hero-surface relative isolate overflow-hidden border-y border-[color:var(--rd-hero-line)] rd-bleed">
