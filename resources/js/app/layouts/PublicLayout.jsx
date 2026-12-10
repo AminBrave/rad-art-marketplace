@@ -97,7 +97,7 @@ export function PublicLayout() {
                         description={t('public.discover-art-artists-and-your-workspace')}
                         sections={[
                             { label: t('public.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
-                            { label: t(user ? (user.role === 'artist' ? 'فضای هنرمند' : user.role === 'admin' ? 'مدیریت' : 'فضای خریدار') : 'حساب کاربری'), items: getPublicWorkspaceLinks(user, profileHref, t) },
+                            { label: t(user ? (user.role === 'artist' ? 'navigation.artistWorkspace' : user.role === 'admin' ? 'navigation.adminWorkspace' : 'navigation.buyerWorkspace') : 'navigation.account'), items: getPublicWorkspaceLinks(user, profileHref, t) },
                             { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
                         ]}
                         onNavigate={() => setMobileMenuOpen(false)}
