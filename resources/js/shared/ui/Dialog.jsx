@@ -6,6 +6,7 @@ import {
     ModalOverlay,
     Text as AriaText,
 } from 'react-aria-components';
+import { Button as AriaButton } from 'react-aria-components';
 import { cn } from '../../lib/utils';
 
 const DialogContext = createContext(null);
@@ -37,7 +38,7 @@ function DialogAction({ asChild = false, render, children, onClick, ...props }) 
         ...actionProps, ...target.props,
         onClick: (event) => { target.props.onClick?.(event); actionProps.onClick(event); },
     });
-    return <button {...actionProps}>{children}</button>;
+    return <AriaButton {...actionProps}>{children}</AriaButton>;
 }
 export const DialogTrigger = DialogAction;
 export function DialogClose({ asChild = false, render, children, onClick, ...props }) {
@@ -49,7 +50,7 @@ export function DialogClose({ asChild = false, render, children, onClick, ...pro
         ...props, ...target.props,
         onClick: (event) => { target.props.onClick?.(event); handleClick(event); },
     });
-    return <button type="button" onClick={handleClick} {...props}>{children}</button>;
+    return <AriaButton type="button" onClick={handleClick} {...props}>{children}</AriaButton>;
 }
 
 export function DialogContent({ children, className = '', placement = 'center', ...props }) {
