@@ -9,6 +9,28 @@ const errors = [];
 const usedKeys = new Set();
 const nonCanonicalKeys = new Set();
 const dynamicCalls = new Set();
+const reviewedDynamicFiles = new Map([
+    ['resources/js/app/AuthPage.jsx', 'Backend authentication and validation messages; runtime values are translated through the legacy Persian message dictionary or semantic fallback keys.'],
+    ['resources/js/app/PublicInfoPages.jsx', 'Page metadata is selected from a fixed, semantic-key configuration.'],
+    ['resources/js/app/RoutingPages.jsx', 'API/profile errors are runtime messages; generic information-page title and description props are semantic keys.'],
+    ['resources/js/app/router/guards.jsx', 'Loading labels are semantic-key props; authentication errors originate from runtime auth state.'],
+    ['resources/js/features/admin/pages/AdminArtworkCommentReportsPage.jsx', 'Moderation API errors are runtime server messages with a localized fallback.'],
+    ['resources/js/features/admin/pages/AdminArtworkModeration.jsx', 'Moderation API success and validation messages are runtime server messages with semantic fallbacks.'],
+    ['resources/js/features/admin/pages/AdminEditorialPage.jsx', 'Editorial API success, validation, and query errors are runtime server messages with localized fallbacks.'],
+    ['resources/js/features/admin/pages/AdminMessageReportsPage.jsx', 'Report moderation API errors are runtime server messages with a localized fallback.'],
+    ['resources/js/features/admin/pages/AdminUsersPage.jsx', 'User-management API success and validation messages are runtime server messages with semantic fallbacks.'],
+    ['resources/js/features/artist/pages/ArtistProfileSettings.jsx', 'Profile API success and error messages are runtime server messages.'],
+    ['resources/js/features/artworks/pages/ArtworkStudio.jsx', 'Artwork API success, validation, and loading errors are runtime server messages; field values are not translated.'],
+    ['resources/js/features/messaging/components/MessageTimeline.jsx', 'Message-loading errors are runtime values supplied by the messaging data layer.'],
+    ['resources/js/features/messaging/components/MessagingStatusBanners.jsx', 'Messaging errors are runtime values supplied by the messaging data layer.'],
+    ['resources/js/shared/i18n/LanguageProvider.jsx', 'The translation provider implements the public t(key) API and must resolve runtime keys.'],
+    ['resources/js/shared/ui/MediaCollection.jsx', 'Reusable media-layout controls accept semantic translation keys from configuration and props.'],
+    ['resources/js/shared/ui/controls.jsx', 'Reusable controls accept either semantic placeholder keys or caller-authored display text.'],
+    ['resources/js/shared/ui/feedback.jsx', 'Reusable feedback components accept semantic keys or already-localized caller-authored copy.'],
+    ['resources/js/shared/ui/forms.jsx', 'Reusable form components accept semantic keys or caller-authored labels, hints, and errors.'],
+    ['resources/js/shared/ui/layout.jsx', 'Reusable loading indicators accept a semantic label key or caller-provided label.'],
+    ['resources/js/shared/ui/navigation.jsx', 'Reusable navigation components accept a semantic aria-label key or caller-provided label.'],
+]);
 let literalReferences = 0;
 
 const namespacedKey = /^[a-z][a-zA-Z0-9_-]*(?:\.[a-zA-Z][a-zA-Z0-9_-]*)+$/;
@@ -129,6 +151,16 @@ if (process.argv.includes('--strict-naming') && nonCanonicalKeys.size) {
     errors.push('Non-canonical translation keys remain (' + nonCanonicalKeys.size + '). Use camelCase segments.');
 }
 
+const dynamicReview = [...dynamicCalls].sort().map((call) => {
+    const match = call.match(/^(.*):\\d+: (.*)$/);
+    const reason = match ? reviewedDynamicFiles.get(match[1]) : undefined;
+    return { call, reason };
+});
+const unreviewedDynamic = dynamicReview.filter((item) => !item.reason);
+if (process.argv.includes('--strict-dynamic') && unreviewedDynamic.length) {
+    errors.push('Unreviewed dynamic translation calls remain (' + unreviewedDynamic.length + '). Review each call site or add a documented rationale.');
+}
+
 if (errors.length) {
     console.error(errors.join('\n'));
     process.exitCode = 1;
@@ -140,12 +172,20 @@ if (nonCanonicalKeys.size) {
     console.warn('Key naming cleanup: ' + nonCanonicalKeys.size + ' unique keys still use kebab-case or snake_case. Run with --strict-naming to enforce camelCase after migration.');
 }
 if (dynamicCalls.size) {
-    console.warn('Dynamic translation calls need manual review (' + dynamicCalls.size + '): key coverage cannot be statically guaranteed for these calls.');
+    const reviewed = dynamicReview.filter((item) => item.reason);
+    if (reviewed.length) {
+        console.log('Reviewed dynamic translation boundaries: ' + reviewed.length + ' (runtime/API values and documented reusable component contracts).');
+    }
+    if (unreviewedDynamic.length) {
+        console.warn('Unreviewed dynamic translation calls need manual review (' + unreviewedDynamic.length + ').');
+    }
     const showAllDynamic = process.argv.includes('--all-dynamic');
-    const dynamicCallList = [...dynamicCalls].sort();
-    const visibleCalls = showAllDynamic ? dynamicCallList : dynamicCallList.slice(0, 20);
-    for (const call of visibleCalls) console.warn('  ' + call);
-    if (!showAllDynamic && dynamicCalls.size > visibleCalls.length) {
-        console.warn('  …and ' + (dynamicCalls.size - visibleCalls.length) + ' more (use --all-dynamic to show every call)');
+    const visibleCalls = showAllDynamic ? dynamicReview : dynamicReview.slice(0, 20);
+    for (const item of visibleCalls) {
+        const annotation = item.reason ? ' [reviewed: ' + item.reason + ']' : ' [UNREVIEWED]';
+        console.warn('  ' + item.call + annotation);
+    }
+    if (!showAllDynamic && dynamicReview.length > visibleCalls.length) {
+        console.warn('  …and ' + (dynamicReview.length - visibleCalls.length) + ' more (use --all-dynamic to show every call)');
     }
 }
