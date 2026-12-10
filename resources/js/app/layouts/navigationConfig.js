@@ -25,7 +25,7 @@ export function getPublicWorkspaceLinks(user, profileHref, t) {
 
     const roleLinks = user.role === 'artist' ? [
         { to: '/dashboard/artist', label: t('navigation.dashboard'), Icon: House, end: true },
-        { to: profileHref, label: t(profileHref.startsWith('/artists/') ? 'پیش‌نمایش پروفایل' : 'تکمیل پروفایل'), Icon: UserRound, end: true },
+        { to: profileHref, label: t(profileHref.startsWith('/artists/') ? 'navigation.profilePreview' : 'navigation.completeProfile'), Icon: UserRound, end: true },
         { to: '/dashboard/artist/artworks', label: t('navigation.content'), Icon: Images, end: true },
         { to: '/dashboard/artist/artworks/new', label: t('navigation.create'), Icon: PlusCircle, end: true },
         { to: '/dashboard/artist/messages', label: t('navigation.messages'), Icon: MessageCircle, end: true },
