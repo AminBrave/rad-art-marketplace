@@ -20,13 +20,14 @@ export function AlertDialog({ open, defaultOpen = false, onOpenChange, children 
 }
 
 function createAction(nextOpen) {
-    return function AlertDialogActionComponent({ asChild = false, children, onClick, ...props }) {
+    return function AlertDialogActionComponent({ asChild = false, render, children, onClick, ...props }) {
         const context = useContext(AlertDialogContext);
         if (!context) throw new Error('Alert dialog actions must be used inside AlertDialog.');
         const handleClick = (event) => { onClick?.(event); if (!event.defaultPrevented) context.setOpen(nextOpen); };
-        if (asChild && isValidElement(children)) return cloneElement(children, {
-            ...props, ...children.props,
-            onClick: (event) => { children.props.onClick?.(event); handleClick(event); },
+        const target = render ?? (asChild ? children : null);
+        if (isValidElement(target)) return cloneElement(target, {
+            ...props, ...target.props,
+            onClick: (event) => { target.props.onClick?.(event); handleClick(event); },
         });
         return <button type="button" onClick={handleClick} {...props}>{children}</button>;
     };
