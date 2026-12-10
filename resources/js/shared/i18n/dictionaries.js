@@ -946,3 +946,21 @@ for (const key of Object.keys(fa)) fa[key] = fa[key].replaceAll("راد آرت",
 for (const key of Object.keys(english)) {
     english[key] = english[key].replaceAll("Rad Art", "Rademan").replaceAll("RAD ART", "RADEMAN");
 }
+
+
+Object.assign(english, {
+    "فضای خریدار": "Buyer workspace",
+    "پیوندهای کشف": "Discovery links",
+    "پیوندهای ردّمن": "Rademan links",
+    "انتخابی از آثار تأییدشده راد آرت": "A selection of approved Rademan artworks."
+});
+Object.assign(fa, {
+    "فضای خریدار": "فضای خریدار",
+    "پیوندهای کشف": "پیوندهای کشف",
+    "پیوندهای ردّمن": "پیوندهای ردّمن",
+    "انتخابی از آثار تأییدشده راد آرت": "انتخابی از آثار تأییدشده ردّمن"
+});
+for (const key of Object.keys(fa)) fa[key] = fa[key].replaceAll("راد آرت", "ردّمن");
+for (const key of Object.keys(english)) {
+    english[key] = english[key].replaceAll("Rad Art", "Rademan").replaceAll("RAD ART", "RADEMAN");
+}
