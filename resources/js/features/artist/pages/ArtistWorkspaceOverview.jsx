@@ -68,7 +68,7 @@ export default function ArtistWorkspaceOverview() {
                         </div>
                         <p className="mt-1 max-w-2xl text-xs leading-6 text-muted">
                             {profileReady
-                                ? (profile.is_public ? t('public.your-profile-is-visible-to-visitors') : t('برای نمایش عمومی، وضعیت و اطلاعات پروفایل را بررسی کنید.'))
+                                ? (profile.is_public ? t('public.your-profile-is-visible-to-visitors') : t('artist.profilePublicChecklist'))
                                 : t('public.complete-your-professional-details-so-visitors-can-lear')}
                         </p>
                     </div>
