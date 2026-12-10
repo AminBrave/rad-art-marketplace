@@ -46,7 +46,7 @@ export function CollectionDetailPage() {
     return <div className="w-full min-h-[65vh]">
         <PageHeader title={localizedValue(item, 'title', locale)} description={localizedValue(item, 'intro', locale)} />
         <Container as="section" width="wide">
-            {item.artworks?.length ? <MediaCollection gridClassName="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-5 lg:columns-3" listClassName="gap-4" label={t('آثار این مجموعه')}>{item.artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}</MediaCollection> : <EmptyState title={t("public.no-artworks-in-this-collection")} />}
+            {item.artworks?.length ? <MediaCollection gridClassName="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-5 lg:columns-3" listClassName="gap-4" label={t('collections.artworksInCollection')}>{item.artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}</MediaCollection> : <EmptyState title={t("public.no-artworks-in-this-collection")} />}
         </Container>
     </div>;
 }
