@@ -2026,3 +2026,12 @@ Object.assign(messages.en.navigation ??= {}, {
     unauthorized: 'Unauthorized',
     pageNotFound: 'Page not found',
 });
+
+Object.assign(messages.fa.navigation ??= {}, {
+    profilePreviewShort: 'پیش‌نمایش',
+    completeProfileShort: 'تکمیل',
+});
+Object.assign(messages.en.navigation ??= {}, {
+    profilePreviewShort: 'Preview',
+    completeProfileShort: 'Complete',
+});
