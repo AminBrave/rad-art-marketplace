@@ -8,38 +8,38 @@ import { useMediaPreferences } from '../MediaPreferencesContext';
 import { cn } from '../../lib/utils';
 
 const layouts = [
-    { value: 'grid', label: 'شبکه‌ای', labelEn: 'Grid', Icon: Grid2X2 },
-    { value: 'masonry', label: 'آجری', labelEn: 'Masonry', Icon: Columns3 },
-    { value: 'list', label: 'فهرستی', labelEn: 'List', Icon: List },
+    { value: 'grid', label: 'mediaCollection.layouts.grid', Icon: Grid2X2 },
+    { value: 'masonry', label: 'mediaCollection.layouts.masonry', Icon: Columns3 },
+    { value: 'list', label: 'mediaCollection.layouts.list', Icon: List },
 ];
 
 const columnOptions = [
-    { key: 'mobile', label: 'موبایل', labelEn: 'Mobile', values: [1, 2], defaultValue: 2 },
-    { key: 'tablet', label: 'تبلت', labelEn: 'Tablet', values: [3, 4], defaultValue: 3 },
-    { key: 'desktop', label: 'دسکتاپ', labelEn: 'Desktop', values: [3, 4], defaultValue: 4 },
+    { key: 'mobile', label: 'mediaCollection.devices.mobile', values: [1, 2], defaultValue: 2 },
+    { key: 'tablet', label: 'mediaCollection.devices.tablet', values: [3, 4], defaultValue: 3 },
+    { key: 'desktop', label: 'mediaCollection.devices.desktop', values: [3, 4], defaultValue: 4 },
 ];
 
 
 const detailGroups = [
-    { key: 'artwork', label: 'جزئیات اثر هنری', labelEn: 'Artwork details', options: [
-        { key: 'artworkInfo', label: 'نمایش آیکون ورود به صفحه اثر', labelEn: 'Show artwork entry icon' },
-        { key: 'artworkCategory', label: 'دسته‌بندی', labelEn: 'Category' },
-        { key: 'artworkTitle', label: 'عنوان اثر', labelEn: 'Artwork title' },
-        { key: 'artworkArtist', label: 'نام هنرمند', labelEn: 'Artist name' },
-        { key: 'artworkPrice', label: 'قیمت', labelEn: 'Price' },
+    { key: 'artwork', label: 'mediaCollection.groups.artwork', options: [
+        { key: 'artworkInfo', label: 'mediaCollection.details.artworkInfo' },
+        { key: 'artworkCategory', label: 'mediaCollection.details.artworkCategory' },
+        { key: 'artworkTitle', label: 'mediaCollection.details.artworkTitle' },
+        { key: 'artworkArtist', label: 'mediaCollection.details.artworkArtist' },
+        { key: 'artworkPrice', label: 'mediaCollection.details.artworkPrice' },
     ]},
-    { key: 'artist', label: 'جزئیات هنرمند', labelEn: 'Artist details', options: [
-        { key: 'artistEyebrow', label: 'برچسب هنرمند', labelEn: 'Artist label' },
-        { key: 'artistName', label: 'نام هنرمند', labelEn: 'Artist name' },
-        { key: 'artistCity', label: 'شهر', labelEn: 'City' },
-        { key: 'artistBio', label: 'معرفی کوتاه', labelEn: 'Short bio' },
-        { key: 'artistAction', label: 'لینک مشاهده پروفایل', labelEn: 'View profile link' },
+    { key: 'artist', label: 'mediaCollection.groups.artist', options: [
+        { key: 'artistEyebrow', label: 'mediaCollection.details.artistEyebrow' },
+        { key: 'artistName', label: 'mediaCollection.details.artworkArtist' },
+        { key: 'artistCity', label: 'mediaCollection.details.artistCity' },
+        { key: 'artistBio', label: 'mediaCollection.details.artistBio' },
+        { key: 'artistAction', label: 'mediaCollection.details.artistAction' },
     ]},
 ];
 const cardDesignOptions = [
-    { value: 'classic', label: 'کلاسیک', labelEn: 'Classic', description: 'متعادل و آشنا', descriptionEn: 'Balanced and familiar' },
-    { value: 'editorial', label: 'ادیتوریال', labelEn: 'Editorial', description: 'مجله‌ای و شاخص', descriptionEn: 'Editorial and expressive' },
-    { value: 'minimal', label: 'مینیمال', labelEn: 'Minimal', description: 'خلوت و بی‌حاشیه', descriptionEn: 'Quiet and reduced' },
+    { value: 'classic', label: 'mediaCollection.designs.classic', description: 'mediaCollection.designDescriptions.classic' },
+    { value: 'editorial', label: 'mediaCollection.designs.editorial', description: 'mediaCollection.designDescriptions.editorial' },
+    { value: 'minimal', label: 'mediaCollection.designs.minimal', description: 'mediaCollection.designDescriptions.minimal' },
 ];
 
 function CardDesignPreview({ type, layout, design, selected, onSelect, locale, t }) {
@@ -60,10 +60,10 @@ function CardDesignPreview({ type, layout, design, selected, onSelect, locale, t
                 </div>
             </div>
             <span className="mt-2 flex w-full items-center justify-between gap-1">
-                <span className="text-xs font-bold text-ink">{locale === 'en' ? option.labelEn : t(option.label)}</span>
+                <span className="text-xs font-bold text-ink">{t(option.label)}</span>
                 {selected && <Check size={14} className="shrink-0 text-terracotta-strong" aria-hidden="true" />}
             </span>
-            <span className="mt-0.5 text-[10px] leading-4 text-muted">{locale === 'en' ? option.descriptionEn : t(option.description)}</span>
+            <span className="mt-0.5 text-[10px] leading-4 text-muted">{t(option.description)}</span>
         </button>
     );
 }
@@ -119,10 +119,10 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                         <div className="mt-2">
                             <h3 className="mb-3 text-sm font-bold text-ink">{t('mediaCollection.layoutType')}</h3>
                             <div className="grid grid-cols-3 gap-2" role="group" aria-label={t('mediaCollection.layoutType')}>
-                                {layouts.map(({ value, label: faLabel, labelEn, Icon }) => (
+                                {layouts.map(({ value, label, Icon }) => (
                                     <button key={value} type="button" aria-pressed={layout === value} onClick={() => setLayout(value)} className={`flex min-h-20 flex-col items-center justify-center gap-2 border px-2 py-3 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus ${layout === value ? 'border-terracotta bg-accent-surface text-terracotta-strong' : 'border-border bg-paper text-muted hover:border-border-strong hover:text-ink'}`}>
                                         <Icon size={19} aria-hidden="true" />
-                                        {locale === 'en' ? labelEn : t(faLabel)}
+                                        {t(label)}
                                         {layout === value && <Check size={14} aria-hidden="true" />}
                                     </button>
                                 ))}
@@ -136,9 +136,9 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                 <p className="mt-1 text-xs leading-6 text-muted">{t('mediaCollection.cardDesignDescription')}</p>
                             </div>
                             <div className="space-y-5">
-                                {[{ key: 'artwork', label: 'کارت اثر هنری', labelEn: 'Artwork card' }, { key: 'artist', label: 'کارت هنرمند', labelEn: 'Artist card' }].map(({ key, label: faLabel, labelEn }) => (
+                                {[{ key: 'artwork', label: 'mediaCollection.cards.artwork' }, { key: 'artist', label: 'mediaCollection.cards.artist' }].map(({ key, label }) => (
                                     <fieldset key={key} className="min-w-0">
-                                        <legend className="mb-2 text-xs font-bold text-ink">{locale === 'en' ? labelEn : t(faLabel)}</legend>
+                                        <legend className="mb-2 text-xs font-bold text-ink">{t(label)}</legend>
                                         <div className="grid grid-cols-3 gap-2">
                                             {cardDesignOptions.map((option) => (
                                                 <CardDesignPreview key={option.value} type={key} layout={layout} design={option.value} selected={cardDesigns[key][layout] === option.value} onSelect={() => setCardDesign(key, layout, option.value)} locale={locale} t={t} />
@@ -160,18 +160,18 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                                    {columnOptions.map(({ key, label: faLabel, labelEn, values }) => {
+                                    {columnOptions.map(({ key, label, values }) => {
                                         const DeviceIcon = key === 'mobile' ? Smartphone : key === 'tablet' ? Tablet : Monitor;
                                         const selectedColumns = columns[key];
                                         return (
                                             <fieldset key={key} className="min-w-0 rounded-xl border border-border bg-paper p-3 transition-colors">
-                                                <legend className="sr-only">{locale === 'en' ? labelEn : t(faLabel)}</legend>
+                                                <legend className="sr-only">{t(label)}</legend>
                                                 <div className="mb-3 flex items-center gap-2">
                                                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-surface-muted text-muted">
                                                         <DeviceIcon size={17} aria-hidden="true" />
                                                     </span>
                                                     <div className="min-w-0">
-                                                        <p className="text-sm font-semibold text-ink">{locale === 'en' ? labelEn : t(faLabel)}</p>
+                                                        <p className="text-sm font-semibold text-ink">{t(label)}</p>
                                                         <p className="text-[10px] text-muted">{key === 'mobile' ? '≤ 767px' : key === 'tablet' ? '768–1023px' : '≥ 1024px'}</p>
                                                     </div>
                                                 </div>
@@ -188,7 +188,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                                         />
                                                     ))}
                                                 </div>
-                                                <div className="grid grid-cols-2 gap-1 rounded-lg bg-surface-muted p-1" role="group" aria-label={locale === 'en' ? labelEn : t(faLabel)}>
+                                                <div className="grid grid-cols-2 gap-1 rounded-lg bg-surface-muted p-1" role="group" aria-label={t(label)}>
                                                     {values.map((value) => (
                                                         <button key={value} type="button" aria-pressed={selectedColumns === value} onClick={() => setColumn(key, value)} className={cn('min-h-9 rounded-md px-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus', selectedColumns === value ? 'bg-paper text-terracotta-strong shadow-sm ring-1 ring-border' : 'text-muted hover:bg-paper/70 hover:text-ink')}>
                                                             {value} <span className="text-[10px] font-normal">{t('mediaCollection.column')}</span>
@@ -211,7 +211,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                             <div className="space-y-4">
                                 {detailGroups.map(({ key, label: faLabel, labelEn, options }) => (
                                     <fieldset key={key} className="rounded-lg border border-border p-3">
-                                        <legend className="px-1 text-xs font-bold text-muted">{locale === 'en' ? labelEn : t(faLabel)}</legend>
+                                        <legend className="px-1 text-xs font-bold text-muted">{t(label)}</legend>
                                         <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                                             {options.map(({ key: optionKey, label: optionLabel, labelEn: optionLabelEn }) => (
                                                 <label key={optionKey} className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-2 text-sm text-ink transition-colors hover:bg-surface-muted">
