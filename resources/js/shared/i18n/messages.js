@@ -1998,3 +1998,8 @@ Object.assign(messages.fa.buyer ??= {}, {
 Object.assign(messages.en.buyer ??= {}, {
     steps: { discover: '01 / Discover', connect: '02 / Connect', continue: '03 / Continue' },
 });
+
+
+// Compatibility alias used by shared controls.
+Object.assign(messages.fa.common ??= {}, { cancel: 'لغو' });
+Object.assign(messages.en.common ??= {}, { cancel: 'Cancel' });
