@@ -73,7 +73,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
     return (
         <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <div data-experience={user?.role ?? 'workspace'} className={isMessagingRoute ? "flex h-dvh flex-col overflow-hidden bg-canvas text-ink" : "min-h-screen bg-canvas text-ink"}>
-            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-canvas)_96%,transparent)] backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-canvas)_90%,transparent)]">
+            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-canvas">
                 <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5">
                     <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo /></Link>
 
