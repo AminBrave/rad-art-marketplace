@@ -1633,3 +1633,40 @@ Object.assign(messages.en.home ??= {}, {
     selectedVoicesEyebrow: 'SELECTED VOICES',
     becomePartOfStory: 'BECOME PART OF THE STORY',
 });
+
+
+// Workspace, authentication loading, artist profile, and moderation vocabulary.
+Object.assign(messages.fa.navigation ??= {}, {
+    adminWorkspace: 'مدیریت', artistWorkspace: 'فضای هنرمند', buyerWorkspace: 'فضای خریدار',
+});
+Object.assign(messages.en.navigation ??= {}, {
+    adminWorkspace: 'Administration', artistWorkspace: 'Artist workspace', buyerWorkspace: 'Buyer workspace',
+});
+Object.assign(messages.fa.auth ??= {}, {
+    preparingForm: 'در حال آماده‌سازی فرم حساب کاربری',
+    checkingSession: 'در حال بررسی نشست کاربری…',
+    checkingPermissions: 'در حال بررسی سطح دسترسی…',
+});
+Object.assign(messages.en.auth ??= {}, {
+    preparingForm: 'Preparing your account form',
+    checkingSession: 'Checking your session…',
+    checkingPermissions: 'Checking your access permissions…',
+});
+Object.assign(messages.fa.common ??= {}, { loadingPage: 'در حال آماده‌سازی صفحه…' });
+Object.assign(messages.en.common ??= {}, { loadingPage: 'Preparing page…' });
+Object.assign(messages.fa.artist ??= {}, {
+    profileAccessDenied: 'حساب فعلی اجازه مدیریت این پروفایل را ندارد.',
+    profileLoadFailed: 'دریافت پروفایل هنرمند انجام نشد. می‌توانید دوباره تلاش کنید.',
+});
+Object.assign(messages.en.artist ??= {}, {
+    profileAccessDenied: 'This account cannot manage this profile.',
+    profileLoadFailed: 'Could not load the artist profile. Please try again.',
+});
+Object.assign(messages.fa.admin ??= {}, {
+    status: { pendingReview: 'در انتظار بررسی', approved: 'تأییدشده', changesRequested: 'نیازمند اصلاح', rejected: 'ردشده' },
+    roles: { buyer: 'خریدار', artist: 'هنرمند', admin: 'مدیر' },
+});
+Object.assign(messages.en.admin ??= {}, {
+    status: { pendingReview: 'Pending review', approved: 'Approved', changesRequested: 'Changes requested', rejected: 'Rejected' },
+    roles: { buyer: 'Buyer', artist: 'Artist', admin: 'Administrator' },
+});
