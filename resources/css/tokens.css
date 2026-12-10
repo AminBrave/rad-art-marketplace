@@ -63,7 +63,8 @@
     --rd-hero-accent: #9A452B;
     --rd-hero-line: color-mix(in srgb, var(--rd-hero-foreground) 18%, transparent);
     --rd-hero-glow: color-mix(in srgb, var(--rd-brand-terracotta) 18%, transparent);
-    --rd-overlay: rgb(36 35 32 / 64%);
+    --rd-overlay: rgb(0 0 0 / 40%);
+    --rd-overlay-backdrop-blur: 2px;
     --rd-skeleton-base: #EEEAE3;
     --rd-skeleton-highlight: #F8F6F2;
     --rd-message-own: color-mix(in srgb, var(--rd-brand-terracotta) 12%, var(--rd-surface));
@@ -168,7 +169,7 @@
     --color-skeleton-base: var(--rd-skeleton-base);
     --color-skeleton-highlight: var(--rd-skeleton-highlight);
     --color-overlay: var(--rd-overlay);
-    --overlay-backdrop-blur: 8px;
+    --overlay-backdrop-blur: var(--rd-overlay-backdrop-blur);
     --color-focus-soft: var(--rd-focus-soft);
     --color-message-own: var(--rd-message-own);
     --color-message-peer: var(--rd-message-peer);
@@ -262,7 +263,7 @@
     --rd-hero-accent: #E7A184;
     --rd-hero-line: color-mix(in srgb, var(--rd-hero-foreground) 22%, transparent);
     --rd-hero-glow: color-mix(in srgb, var(--rd-action) 20%, transparent);
-    --rd-overlay: rgb(0 0 0 / 72%);
+    --rd-overlay: rgb(0 0 0 / 40%);
     --rd-skeleton-base: #30312B;
     --rd-skeleton-highlight: #3A3B34;
     --rd-message-own: color-mix(in srgb, var(--rd-brand-terracotta) 28%, var(--rd-surface));
@@ -319,7 +320,7 @@
         --rd-hero-accent: #E7A184;
         --rd-hero-line: color-mix(in srgb, var(--rd-hero-foreground) 22%, transparent);
         --rd-hero-glow: color-mix(in srgb, var(--rd-action) 20%, transparent);
-        --rd-overlay: rgb(0 0 0 / 72%);
+        --rd-overlay: rgb(0 0 0 / 40%);
         --rd-skeleton-base: #30312B;
         --rd-skeleton-highlight: #3A3B34;
         --rd-message-own: color-mix(in srgb, var(--rd-brand-terracotta) 28%, var(--rd-surface));
