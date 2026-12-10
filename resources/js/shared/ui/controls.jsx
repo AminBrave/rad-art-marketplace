@@ -127,7 +127,7 @@ function translateSelectChildren(children, translate) {
         if (child.type === 'option') {
             return cloneElement(child, undefined, translateSelectLabel(child.props.children, translate));
         }
-        if (child.type === 'optgroup') {
+        if (child.props.children !== undefined) {
             return cloneElement(child, undefined, translateSelectChildren(child.props.children, translate));
         }
         return child;
@@ -140,7 +140,7 @@ function hasEmptySelectOption(children) {
         if (child.type === 'option') {
             return String(child.props.value ?? getOptionText(child.props.children)) === '';
         }
-        return child.type === 'optgroup' ? hasEmptySelectOption(child.props.children) : false;
+        return child.props.children !== undefined ? hasEmptySelectOption(child.props.children) : false;
     });
 }
 
