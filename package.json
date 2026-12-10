@@ -29,7 +29,8 @@
     "a11y:build": "node scripts/project.mjs a11y:build",
     "quality:frontend": "npm run architecture:frontend && npm run ui:primitives:check && npm run lint && npm run production",
     "skills:check": "node scripts/check-skills.mjs",
-    "ui:primitives:check": "node scripts/check-ui-primitives.mjs"
+    "ui:primitives:check": "node scripts/check-ui-primitives.mjs",
+    "analyze:bundle": "node scripts/project.mjs analyze:bundle"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.107.1",
