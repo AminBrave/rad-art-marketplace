@@ -85,7 +85,7 @@ function ArtworkFilterControls({
                     className="min-h-11 w-full"
                 >
                     <option value="">{t('artworks.allMedia')}</option>
-                    {(filters.mediums ?? []).map((item) => <option key={item} value={item}>{t(item)}</option>)}
+                    {(filters.mediums ?? []).map((item) => <option key={item} value={item}>{item}</option>)}
                 </SelectField>
             </div>
 
