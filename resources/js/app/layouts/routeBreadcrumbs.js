@@ -40,9 +40,9 @@ export function getRouteBreadcrumbItems(pathname, t) {
                 : path.startsWith('/admin/') ? ['داشبورد مدیریت', 'این صفحه پیدا نشد']
                     : ['این صفحه پیدا نشد'];
 
-    if (path === '/') return [{ label: t('خانه') }];
+    if (path === '/') return [{ label: t('navigation.home') }];
 
-    const items = [{ label: t('خانه'), to: '/' }];
+    const items = [{ label: t('navigation.home'), to: '/' }];
     if (labels[0] === 'داشبورد هنرمند') {
         items.push({ label: t(labels[0]), to: '/dashboard/artist' });
         if (labels.length > 1) items.push({ label: t(labels[1]) });
