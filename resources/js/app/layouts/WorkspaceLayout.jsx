@@ -75,7 +75,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
         <div data-experience={user?.role ?? 'workspace'} className={isMessagingRoute ? "flex h-dvh flex-col overflow-hidden bg-canvas text-ink" : "min-h-screen bg-canvas text-ink"}>
             <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-canvas">
                 <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5">
-                    <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo /></Link>
+                    <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('common.brand.homeLink')}><BrandLogo /></Link>
 
                     <div className="flex shrink-0 items-center">
                         <DialogTrigger asChild>
@@ -115,7 +115,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                     sections={[
                         { label: t('common.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
                         { label: t(user?.role === 'artist' ? 'فضای هنرمند' : user?.role === 'admin' ? 'مدیریت' : 'فضای خریدار'), items: workspaceLinks.map((item) => ({ ...item, label: item.shortLabel ?? (workspaceNavigationLabels[item.to] ? t(workspaceNavigationLabels[item.to]) : item.label) })) .concat([{ action: 'logout', label: t('common.sign-out'), Icon: LogOut }]) },
-                        { label: t('ردّمن'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
+                        { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
                     ]}
                     onNavigate={() => setMobileMenuOpen(false)}
                         onLogout={handleLogout}
