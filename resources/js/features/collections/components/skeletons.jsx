@@ -1,8 +1,8 @@
 import { useLanguage } from '../../../shared/i18n';
 import { Skeleton, Container } from '../../../shared/ui';
 import { ArtworkCardSkeleton } from '../../artworks';
-export function CollectionCardSkeleton({
-    const { t } = useLanguage(); count = 3, announce = true }) {
+export function CollectionCardSkeleton({ count = 3, announce = true }) {
+    const { t } = useLanguage();
     return (
         <div
             role={announce ? 'status' : undefined}
@@ -24,8 +24,7 @@ export function CollectionCardSkeleton({
 }
 
 export function CollectionDetailSkeleton() {
-    const { t } = useLanguage();
-    return (
+    const { t } = useLanguage();return (
         <Container as="div" width="wide" className="min-h-[65vh]" role="status" aria-busy="true" aria-label={t('collections.loadingFeaturedCollection')}>
             <span className="sr-only">{t('collections.loadingFeaturedCollection')}</span>
             <nav aria-hidden="true" className="flex items-center gap-2"><Skeleton className="h-3 w-10 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-20 " /></nav>
