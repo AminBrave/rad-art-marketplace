@@ -60,7 +60,7 @@ function ArtworkFilterControls({
             </div>
 
             <div className="grid gap-2 border-t border-divider-section pt-4">
-                <label className="text-sm font-bold text-ink" htmlFor={idPrefix + "-artwork-filter-category"}>{t('artworks.label')}</label>
+                <label className="text-sm font-bold text-ink" htmlFor={idPrefix + "-artwork-filter-category"}>{t('artworks.category')}</label>
                 <SelectField
                     id={idPrefix + "-artwork-filter-category"}
                     value={values.category}
@@ -76,7 +76,7 @@ function ArtworkFilterControls({
             </div>
 
             <div className="grid gap-2 border-t border-divider-section pt-4">
-                <label className="text-sm font-bold text-ink" htmlFor={idPrefix + "-artwork-filter-medium"}>{t('artworks.label')}</label>
+                <label className="text-sm font-bold text-ink" htmlFor={idPrefix + "-artwork-filter-medium"}>{t('artworks.medium')}</label>
                 <SelectField
                     id={idPrefix + "-artwork-filter-medium"}
                     value={values.medium}
@@ -90,7 +90,7 @@ function ArtworkFilterControls({
             </div>
 
             <div className="grid gap-2 border-t border-divider-section pt-4">
-                <label className="text-sm font-bold text-ink" htmlFor={idPrefix + "-artwork-filter-availability"}>{t('artworks.label')}</label>
+                <label className="text-sm font-bold text-ink" htmlFor={idPrefix + "-artwork-filter-availability"}>{t('artworks.availability')}</label>
                 <SelectField
                     id={idPrefix + "-artwork-filter-availability"}
                     value={values.availability}
@@ -499,7 +499,7 @@ export default function ArtworkCatalogue() {
                                 className="min-h-9 shrink-0 border-border bg-surface-muted px-3 text-ink hover:border-action hover:bg-surface hover:text-ink lg:hidden"
                             >
                                 <SlidersHorizontal size={15} aria-hidden="true" />
-                                {t('artworks.label')}
+                                {t('artworks.filters')}
                                 {activeFilterCount > 0 && (
                                     <span className="ms-1 inline-flex min-w-5 items-center justify-center bg-surface-muted px-1.5 py-0.5 text-xs tabular-nums">
                                         {activeFilterCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}
@@ -612,10 +612,10 @@ export default function ArtworkCatalogue() {
                 >
                     <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section p-5">
                         <div>
-                            <DialogTitle className="text-lg">{t('artworks.label')}</DialogTitle>
+                            <DialogTitle className="text-lg">{t('artworks.filterAndSortArtworks')}</DialogTitle>
                         </div>
                         <DialogClose asChild>
-                            <Button variant="ghost" size="sm" aria-label={t('artworks.label')} className="min-h-10 min-w-10 px-2">
+                            <Button variant="ghost" size="sm" aria-label={t('common.actions.close')} className="min-h-10 min-w-10 px-2">
                                 <X size={18} aria-hidden="true" />
                             </Button>
                         </DialogClose>
@@ -646,10 +646,10 @@ export default function ArtworkCatalogue() {
                             onClick={() => setDraftFilters(defaultFilterValues)}
                             className="flex-1"
                         >
-                            {t('artworks.label')}
+                            {t('artworks.clearFilters')}
                         </Button>
                         <Button type="button" onClick={applyMobileFilters} className="flex-[1.4]">
-                            {t('artworks.label')}
+                            {t('artworks.applyFilters')}
                         </Button>
                     </div>
                 </DialogContent>
