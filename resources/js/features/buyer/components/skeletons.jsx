@@ -1,7 +1,9 @@
+import { useLanguage } from '../../../shared/i18n';
 import { Skeleton, Container, Section } from '../../../shared/ui';
 export function BuyerDashboardSkeleton() {
+    const { t } = useLanguage();
     return (
-        <div role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی فضای خریدار" className="w-full grid gap-7">
+        <div role="status" aria-live="polite" aria-busy="true" aria-label={t('buyer.preparingWorkspace')} className="w-full grid gap-7">
             <Section as="header" bleed className="overflow-hidden border-y border-divider-section bg-ink"><Container width="wide" className="grid gap-4 py-6 sm:py-8">
                 <Skeleton className="h-3 w-36 " />
                 <Skeleton className="h-9 w-full max-w-2xl  sm:h-11" />
