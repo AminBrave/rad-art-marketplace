@@ -2097,3 +2097,22 @@ Object.assign(messages.fa.common ??= {}, {
 Object.assign(messages.en.common ??= {}, {
     signOutFailed: 'Could not sign out. Check your connection.',
 });
+
+Object.assign(messages.fa.artworks ??= {}, {
+    statusGuidance: {
+        pendingReview: 'اثر ثبت شده و در انتظار بررسی مدیر است. تا زمان تأیید، در گالری عمومی نمایش داده نمی‌شود.',
+        approved: 'اثر تأیید شده است. اگر پروفایل شما عمومی باشد، در پورتفولیوی عمومی نمایش داده می‌شود.',
+        rejected: 'این اثر رد شده است. بازخورد مدیر را بخوانید و در صورت امکان، پس از ویرایش دوباره ارسال کنید.',
+        changesRequested: 'مدیر برای این اثر اصلاحاتی درخواست کرده است. بازخورد را بررسی کنید، اثر را ویرایش کنید و دوباره برای بررسی بفرستید.',
+        default: 'وضعیت این اثر از سوی سرور تعیین شده است.',
+    },
+});
+Object.assign(messages.en.artworks ??= {}, {
+    statusGuidance: {
+        pendingReview: 'Your artwork has been submitted and is waiting for administrator review. It will not appear in the public gallery until approved.',
+        approved: 'Your artwork has been approved. If your profile is public, it will appear in your public portfolio.',
+        rejected: 'This artwork was rejected. Review the administrator feedback and, if possible, edit and resubmit it.',
+        changesRequested: 'The administrator requested changes to this artwork. Review the feedback, edit your artwork, and resubmit it for review.',
+        default: 'The artwork status is determined by the server.',
+    },
+});
