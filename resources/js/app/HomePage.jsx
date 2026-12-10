@@ -98,7 +98,7 @@ export default function HomePage() {
                 <Container className="pb-16 pt-10 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
                     <div className="mb-8 flex items-center justify-between border-y border-[color:var(--rd-hero-line)] py-3.5 text-[10px] font-extrabold tracking-[.18em] text-[color:var(--rd-hero-muted)] sm:text-xs">
                         <span>{t('گالری هنر مستقل معاصر')}</span>
-                        <span className="font-latin" lang="en">RAD ART / DISCOVER &amp; CONNECT</span>
+                        <span className="font-latin" lang="en">RADEMAN / DISCOVER &amp; CONNECT</span>
                     </div>
                     <div className="relative isolate flex w-full min-w-0 flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
                         <span aria-hidden="true" className="pointer-events-none absolute end-6 top-0 z-0 hidden h-20 w-20 border border-[color:var(--rd-hero-line)] sm:block lg:end-10 lg:h-28 lg:w-28" />
@@ -167,7 +167,7 @@ export default function HomePage() {
                 </Container>
             </section>
 
-            <section aria-label="چطور در راد آرت کشف کنیم" className="rd-section bg-surface-muted">
+            <section aria-label={t('چطور در راد آرت کشف کنیم')} className="rd-section bg-surface-muted">
                 <Container width="wide" className="grid gap-4 sm:grid-cols-3">
                     {editorialSteps.map((step) => (
                         <Card
@@ -256,7 +256,7 @@ export default function HomePage() {
                             </Link>
                         </div>
                         <div className="relative grid min-h-48 place-items-center border-t border-[color:var(--rd-hero-line)] bg-[color:var(--rd-hero-background-alt)] p-8 text-[color:var(--rd-hero-foreground)] sm:border-t-0 sm:border-s">
-                            <span aria-hidden="true" className="absolute start-5 top-4 font-latin text-[10px] font-bold tracking-[.2em] text-[color:var(--rd-hero-muted)]">RAD / PEOPLE</span>
+                            <span aria-hidden="true" className="absolute start-5 top-4 font-latin text-[10px] font-bold tracking-[.2em] text-[color:var(--rd-hero-muted)]">RADEMAN / PEOPLE</span>
                             <span aria-hidden="true" className="grid h-28 w-28 place-items-center border border-[color:var(--rd-hero-line)] bg-[color:var(--rd-hero-background)] text-5xl font-black text-[color:var(--rd-hero-accent)] sm:h-36 sm:w-36">
                                 {(localizedValue(spotlight, 'display_name', locale) || (locale === 'en' ? 'A' : 'ه')).trim().slice(0, 1)}
                             </span>
@@ -267,7 +267,7 @@ export default function HomePage() {
             </Container>
 
             {(collections.length > 0 || featuredArtists.length > 0) && (
-                <section aria-label="مجموعه‌ها و هنرمندان منتخب" className="rd-section border-y border-border bg-surface-muted">
+                <section aria-label={t('مجموعه‌ها و هنرمندان منتخب')} className="rd-section border-y border-border bg-surface-muted">
                     <Container>
                         {collections.length > 0 && (
                             <div>
@@ -285,7 +285,7 @@ export default function HomePage() {
                                             <div className="mt-auto pt-10">
                                                 <p className="text-xs text-muted">{item.artwork_count} {t('اثر منتخب')}</p>
                                                 <h3 className="mt-2 text-xl font-black text-ink">{localizedValue(item, 'title', locale)}</h3>
-                                                <p className="mt-2 line-clamp-3 text-sm leading-7 text-muted">{localizedValue(item, 'intro', locale) || (locale === 'en' ? 'A selection of approved Rad Art works.' : 'انتخابی از آثار تأییدشده راد آرت')}</p>
+                                                <p className="mt-2 line-clamp-3 text-sm leading-7 text-muted">{localizedValue(item, 'intro', locale) || t('انتخابی از آثار تأییدشده راد آرت')}</p>
                                                 <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-terracotta-strong">{t('مشاهده مجموعه')} <ArrowLeft size={14} aria-hidden="true" /></span>
                                             </div>
                                         </Link>
