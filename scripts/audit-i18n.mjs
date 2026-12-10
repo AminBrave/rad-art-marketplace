@@ -33,6 +33,7 @@ function isComment(line) {
 }
 
 const semanticKey = /^[a-z][\w-]*(?:\.[\w-]+)+$/;
+const canonicalKey = /^[a-z][A-Za-z0-9]*(?:\.[a-z][A-Za-z0-9]*)+$/;
 const translationCall = /\b(?:t|tp)\(\s*(['"])([^'"]+)\1/g;
 const jsxText = />\s*([^<>{}\n]*[\p{L}][^<>{}\n]*)\s*</gu;
 const userFacingAttribute = /\b(?:aria-label|aria-description|placeholder|title|alt|label|description|helperText|emptyText|retryLabel|buttonLabel|confirmLabel|cancelLabel)\s*=\s*(['"])(.*?)\1/gu;
