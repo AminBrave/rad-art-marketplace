@@ -1,12 +1,14 @@
+import { useLanguage } from '../../../shared/i18n';
 import { Skeleton } from '../../../shared/ui';
 import { Container } from '../../../shared/ui';
-export function ArtworkStudioListSkeleton({ count = 3, className = '', announce = true }) {
+export function ArtworkStudioListSkeleton({
+    const { t } = useLanguage(); count = 3, className = '', announce = true }) {
     return (
         <section
             role={announce ? 'status' : undefined}
             aria-live={announce ? 'polite' : undefined}
             aria-busy={announce ? 'true' : undefined}
-            aria-label={announce ? 'در حال دریافت آثار هنرمند' : undefined}
+            aria-label={announce ? t('artworks.loadingArtistWorks') : undefined}
             aria-hidden={announce ? undefined : 'true'}
             className={`grid gap-4 sm:grid-cols-2 xl:grid-cols-3 ${className}`}
         >
@@ -51,9 +53,10 @@ export function ArtworkCardSkeleton({ className = '' }) {
 }
 
 export function ArtworkDetailSkeleton() {
+    const { t } = useLanguage();
     return (
-        <Container as="div" width="wide" className="min-h-[65vh]" role="status" aria-busy="true" aria-label="در حال دریافت اثر هنری">
-            <span className="sr-only">در حال دریافت اثر هنری…</span>
+        <Container as="div" width="wide" className="min-h-[65vh]" role="status" aria-busy="true" aria-label={t('artworks.loadingArtwork')}>
+            <span className="sr-only">{t('artworks.loadingArtwork')}</span>
             <nav aria-hidden="true" className="flex items-center gap-2"><Skeleton className="h-3 w-10 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-20 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-16 " /></nav>
             <article className="mt-7 grid items-start gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-10">
                 <div className="flex aspect-artwork items-center justify-center overflow-hidden border border-border bg-surface-muted p-3 sm:p-6 lg:aspect-artwork lg:p-8"><Skeleton className="h-full w-full " /></div>
