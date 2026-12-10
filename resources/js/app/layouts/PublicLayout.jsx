@@ -30,7 +30,7 @@ export function PublicLayout() {
         staleTime: 60_000,
     });
     const profileHref = artistProfileQuery.data?.slug ? '/artists/' + artistProfileQuery.data.slug : '/dashboard/artist/profile';
-    const [logoutError, setLogoutError] = useState('');
+    const [logoutFailed, setLogoutFailed] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { pathname } = useLocation();
     const unreadInboxEndpoint = user?.role === 'artist' ? '/api/v1/artist/conversations'
@@ -51,11 +51,11 @@ export function PublicLayout() {
 
     const handleLogout = async () => {
         setMobileMenuOpen(false);
-        setLogoutError('');
+        setLogoutFailed(false);
         try {
             await logout();
         } catch {
-            setLogoutError(t('public.signOutFailedCheckYourConnection'));
+            setLogoutFailed(true);
         }
     };
 
@@ -106,7 +106,7 @@ export function PublicLayout() {
                         locale={locale}
                     />
                 </DialogContent>
-                {logoutError && <Container width="wide" className="pb-3"><p role="alert" className="text-xs text-danger">{t(logoutError)}</p></Container>}
+                {logoutFailed && <Container width="wide" className="pb-3"><p role="alert" className="text-xs text-danger">{t('public.signOutFailedCheckYourConnection')}</p></Container>}
             </header>
 
             <main id="main-content" className="rd-page-frame">

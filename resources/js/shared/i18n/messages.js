@@ -2092,3 +2092,10 @@ Object.assign(messages.en.artworks ??= {}, {
     availabilitySold: 'Sold',
     availabilityNotForSale: 'Not for sale',
 });
+
+Object.assign(messages.fa.common ??= {}, {
+    signOutFailed: 'خروج انجام نشد. اتصال را بررسی کنید.',
+});
+Object.assign(messages.en.common ??= {}, {
+    signOutFailed: 'Could not sign out. Check your connection.',
+});

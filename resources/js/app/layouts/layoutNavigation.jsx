@@ -232,7 +232,9 @@ export function NotificationBell({ user, onNavigate }) {
     const lastPage = notificationsQuery.data?.lastPage ?? 1;
     const loading = notificationsQuery.isPending;
     const busy = markOneRead.isPending || markAllRead.isPending;
-    const error = actionError || (notificationsQuery.isError ? t('navigation.couldNotLoadNotifications') : '');
+    const errorMessage = actionError === 'updateStatusFailed' ? t('navigation.updateStatusFailed')
+        : actionError === 'couldNotUpdateNotifications' ? t('navigation.couldNotUpdateNotifications')
+            : notificationsQuery.isError ? t('navigation.couldNotLoadNotifications') : '';
 
     const openNotification = async (item) => {
         if (busy) return;
@@ -244,7 +246,7 @@ export function NotificationBell({ user, onNavigate }) {
             try {
                 await markOneRead.mutateAsync(item);
             } catch {
-                setActionError(t('navigation.updateStatusFailed'));
+                setActionError('updateStatusFailed');
             }
         }
 
@@ -260,7 +262,7 @@ export function NotificationBell({ user, onNavigate }) {
         try {
             await markAllRead.mutateAsync();
         } catch {
-            setActionError(t('navigation.couldNotUpdateNotifications'));
+            setActionError('couldNotUpdateNotifications');
         }
     };
 
@@ -318,7 +320,7 @@ export function NotificationBell({ user, onNavigate }) {
                     </div>
                 </div>
 
-                {error && <p role="alert" className="mx-4 mt-3 rounded-md border border-[color:color-mix(in_srgb,var(--color-danger)_20%,transparent)] bg-danger-surface px-3 py-2 text-xs leading-6 text-danger sm:mx-5">{t(error)}</p>}
+                {errorMessage && <p role="alert" className="mx-4 mt-3 rounded-md border border-[color:color-mix(in_srgb,var(--color-danger)_20%,transparent)] bg-danger-surface px-3 py-2 text-xs leading-6 text-danger sm:mx-5">{errorMessage}</p>}
 
                 <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4">
                     {loading ? (

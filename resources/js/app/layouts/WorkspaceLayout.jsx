@@ -51,15 +51,15 @@ export function WorkspaceLayout({ title, links, outletContext }) {
         : links;
     const workspaceLinks = baseWorkspaceLinks;
     const mobileWorkspaceLinks = workspaceLinks.filter((item) => item.mobilePrimary !== false);
-    const [logoutError, setLogoutError] = useState('');
+    const [logoutFailed, setLogoutFailed] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const handleLogout = async () => {
         setMobileMenuOpen(false);
-        setLogoutError('');
+        setLogoutFailed(false);
         try {
             await logout();
         } catch {
-            setLogoutError('خروج انجام نشد. اتصال را بررسی کنید.');
+            setLogoutFailed(true);
         }
     };
 
@@ -88,7 +88,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                         </DialogTrigger>
                     </div>
                 </Container>
-                {logoutError && <Container width="wide" className="pb-3"><p role="alert" className="text-xs text-danger">{logoutError}</p></Container>}
+                {logoutFailed && <Container width="wide" className="pb-3"><p role="alert" className="text-xs text-danger">{t('common.signOutFailed')}</p></Container>}
             </header>
 
             <DialogContent
