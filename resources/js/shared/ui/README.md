@@ -19,7 +19,8 @@
 - Use React Aria Components for buttons, tabs, selects, modal dialogs, alert dialogs, tooltips and dropdown menus. React Aria owns their interaction semantics, keyboard behavior, focus management and overlay positioning; this layer owns the Rademan API and styling.
 - Keep native HTML for simple text, file and checkbox fields when it provides the clearest browser behavior. SelectField uses React Aria Select, Button, Popover and ListBox while preserving its existing value/defaultValue, name, required, disabled and event-style onChange contract.
 - Dropdown menus now wrap React Aria MenuTrigger, Popover, Menu, MenuItem, MenuSection and Separator. Keep the existing compound exports stable; do not reintroduce custom document listeners, focus restoration or manual menu positioning.
-- Use the existing `cn()` helper from `resources/js/lib/utils.js` for conditional classes and Tailwind conflict resolution. Do not introduce a second class merger.
+- This repository follows shadcn/ui's source-owned component model: component implementations live in the codebase and are adapted to the product. `components.json` configures the shadcn registry workflow; shadcn is not a runtime component dependency, and these Rademan wrappers should not be misrepresented as unmodified registry output.
+- Use the existing `cn()` helper from `resources/js/lib/utils.js` for conditional classes and Tailwind conflict resolution. It combines `clsx` with `tailwind-merge`; do not introduce a second class merger.
 - React Aria Components is the sole headless interaction dependency. Base UI and Radix UI must remain absent from source and dependency manifests; `npm run ui:primitives:check` enforces that boundary.
 
 ## Component API rules
