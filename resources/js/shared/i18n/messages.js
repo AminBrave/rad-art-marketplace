@@ -1050,3 +1050,18 @@ Object.assign(messages.en.admin ??= {}, {
     "message-reports": "Message reports",
     "action-failed": "Action failed"
 });
+
+Object.assign(messages.fa.artworks ??= {}, {});
+Object.assign(messages.en.artworks ??= {}, {});
+
+Object.assign(messages.fa.messaging ??= {}, {
+    "the-message-was-saved-but-the-attachment-failed-to-uplo": "پیام ذخیره شد، اما بارگذاری پیوست انجام نشد. فایل همچنان انتخاب‌شده است؛ برای تلاش دوباره ارسال را بزنید.",
+    "label": "این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد."
+});
+Object.assign(messages.en.messaging ??= {}, {
+    "the-message-was-saved-but-the-attachment-failed-to-uplo": "The message was saved, but the attachment failed to upload. The file is still selected; press send to try again.",
+    "label": "این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد."
+});
+
+Object.assign(messages.fa.artists ??= {}, {});
+Object.assign(messages.en.artists ??= {}, {});
