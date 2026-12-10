@@ -13,20 +13,20 @@ export function ArtistDashboardHome() {
     return (
         <div className="w-full">
             <PageHeader
-                title={<>{t('خوش آمدید، ')}{user.name}</>}
-                description={t('پروفایل و آثار ارسالی خود را مدیریت کنید و از بخش پیام‌های مستقیم با خریداران در ارتباط باشید.')}
+                title={<>{t('public.welcome')}{user.name}</>}
+                description={t('public.manage-your-profile-and-submitted-artworks-and-connect-')}
             />
             <Container as="section" width="wide" className="space-y-6">
             {profileError && <p role="alert" className="mt-5 text-sm text-warning">{t(profileError)}</p>}
-            {profileLoading ? <p className="mt-5 text-sm text-muted">{t('در حال دریافت پروفایل…')}</p> : (
+            {profileLoading ? <p className="mt-5 text-sm text-muted">{t('public.loading-profile')}</p> : (
                 <div className="mt-6 rounded-xl bg-canvas p-4">
                     <p className="font-semibold">{t(profile?.slug ? 'پروفایل هنرمند شما آماده است.' : 'برای شروع، پروفایل هنرمند خود را تکمیل کنید.')}</p>
-                    <Link to="/dashboard/artist/profile" className="mt-3 inline-block text-sm font-bold text-terracotta-strong underline">{t('مدیریت پروفایل')}</Link>
+                    <Link to="/dashboard/artist/profile" className="mt-3 inline-block text-sm font-bold text-terracotta-strong underline">{t('public.manage-profile')}</Link>
                 </div>
             )}
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <Link to="/dashboard/artist/artworks" className="rounded-xl border border-border p-5 font-bold hover:border-terracotta">{t('مدیریت آثار')}</Link>
-                <Link to="/dashboard/artist/messages" className="rounded-xl border border-border p-5 font-bold hover:border-terracotta">{t('پیام‌های مستقیم')}</Link>
+                <Link to="/dashboard/artist/artworks" className="rounded-xl border border-border p-5 font-bold hover:border-terracotta">{t('public.artwork-management')}</Link>
+                <Link to="/dashboard/artist/messages" className="rounded-xl border border-border p-5 font-bold hover:border-terracotta">{t('public.direct-messages')}</Link>
             </div>
             </Container>
         </div>
@@ -73,11 +73,11 @@ export function WorkspaceSettingsPage() {
         in_app_artwork_comments: true, in_app_comment_replies: true,
     };
     const preferenceOptions = [
-        ['in_app_messages', t('پیام‌های جدید'), t('هنگامی که پیام تازه‌ای در فضای کاربری دریافت می‌کنید')],
-        ['in_app_follows', t('دنبال‌کننده‌های تازه'), t('هنگامی که کاربری شما را دنبال می‌کند')],
-        ['in_app_artwork_likes', t('پسندیدن آثار'), t('هنگامی که کسی یکی از آثار شما را می‌پسندد')],
-        ['in_app_artwork_comments', t('دیدگاه‌های آثار'), t('هنگامی که کسی درباره یکی از آثار شما دیدگاه می‌نویسد')],
-        ['in_app_comment_replies', t('پاسخ به دیدگاه‌ها'), t('هنگامی که کسی به دیدگاه شما پاسخ می‌دهد')],
+        ['in_app_messages', t('public.new-messages'), t('public.when-you-receive-a-new-workspace-message')],
+        ['in_app_follows', t('public.new-followers'), t('public.when-someone-follows-you')],
+        ['in_app_artwork_likes', t('public.artwork-likes'), t('public.when-someone-likes-one-of-your-artworks')],
+        ['in_app_artwork_comments', t('public.artwork-comments'), t('public.when-someone-comments-on-one-of-your-artworks')],
+        ['in_app_comment_replies', t('public.comment-replies'), t('public.when-someone-replies-to-your-comment')],
     ];
     const [error, setError] = useState('');
     const changePreference = async (key, enabled) => {
@@ -85,25 +85,25 @@ export function WorkspaceSettingsPage() {
         try {
             await updatePreference.mutateAsync({ key, enabled });
         } catch {
-            setError(t('ذخیره تنظیمات انجام نشد. دوباره تلاش کنید.'));
+            setError(t('public.could-not-save-settings-please-try-again'));
         }
     };
 
     return (
         <div className="w-full">
-            <PageHeader title={t('تنظیمات')} description={t('ترجیحات نمایش و اعلان‌های فضای کاربری را از یک بخش مدیریت کنید.')} />
+            <PageHeader title={t('public.settings')} description={t('public.manage-workspace-appearance-and-notification-preference')} />
             <Container as="section" width="wide" className="space-y-8">
 
             <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_16rem]" aria-labelledby="appearance-settings-title">
                 <div className="min-w-0 border border-divider-group bg-paper p-5 sm:p-6">
-                    <SectionHeader id="appearance-settings-title" title={t('پوسته محیط کاربری')} description={t('settings.appearanceDescription')} />
+                    <SectionHeader id="appearance-settings-title" title={t('public.workspace-theme')} description={t('settings.appearanceDescription')} />
                 </div>
                 <div className="flex flex-col justify-center gap-3 border border-divider-group bg-surface-muted p-5">
                     <div>
-                        <p className="text-[11px] font-semibold text-muted">{t('حالت فعلی')}</p>
+                        <p className="text-[11px] font-semibold text-muted">{t('public.current-mode')}</p>
                         <p className="mt-1 text-sm font-bold text-ink">{t(theme === 'dark' ? 'تیره' : theme === 'light' ? 'روشن' : 'هماهنگ با دستگاه')}</p>
                     </div>
-                    <Button type="button" variant="outline" onClick={cycleTheme}>{t('تغییر پوسته')}</Button>
+                    <Button type="button" variant="outline" onClick={cycleTheme}>{t('public.change-theme')}</Button>
                 </div>
             </section>
 
@@ -111,11 +111,11 @@ export function WorkspaceSettingsPage() {
                 <section className="space-y-4" aria-labelledby="notification-settings-title">
                     <SectionHeader
                         id="notification-settings-title"
-                        title={t('اعلان‌های درون‌برنامه‌ای')}
-                        description={t('رویدادهایی را که می‌خواهید در صندوق اعلان‌ها ببینید انتخاب کنید.')}
-                        actions={<span className="text-[11px] font-semibold text-muted">{updatePreference.isPending ? 'در حال ذخیره…' : t('ذخیره خودکار')}</span>}
+                        title={t('public.in-app-notifications')}
+                        description={t('public.choose-which-events-appear-in-your-notification-inbox')}
+                        actions={<span className="text-[11px] font-semibold text-muted">{updatePreference.isPending ? 'در حال ذخیره…' : t('public.saved-automatically')}</span>}
                     />
-                    {preferencesQuery.isError ? <p role="alert" className="text-sm text-danger">{t('دریافت تنظیمات اعلان‌ها انجام نشد. صفحه را دوباره بارگذاری کنید.')}</p> : preferencesQuery.isPending ? <p className="text-sm text-muted">{t('در حال دریافت تنظیمات…')}</p> : (
+                    {preferencesQuery.isError ? <p role="alert" className="text-sm text-danger">{t('public.could-not-load-notification-settings-reload-the-page')}</p> : preferencesQuery.isPending ? <p className="text-sm text-muted">{t('public.loading-settings')}</p> : (
                         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                             {preferenceOptions.map(([key, label, description]) => (
                                 <Checkbox
@@ -133,7 +133,7 @@ export function WorkspaceSettingsPage() {
                             ))}
                         </div>
                     )}
-                    <p className="text-xs leading-6 text-muted">{t('اعلان ایمیلی و پیامکی در این نسخه غیرفعال است.')}</p>
+                    <p className="text-xs leading-6 text-muted">{t('public.email-and-sms-notifications-are-disabled-in-this-versio')}</p>
                 </section>
             )}
             {error && <p role="alert" className="text-sm text-danger">{t(error)}</p>}
@@ -149,7 +149,7 @@ export function PublicInfoPage({ title, description }) {
             <p className="text-sm font-bold text-terracotta-strong">{t('ردّمن')}</p>
             <h1 className="mt-3 text-3xl font-black">{t(title)}</h1>
             <p className="mt-5 leading-8 text-muted">{t(description)}</p>
-            <p className="mt-6 border-y border-border bg-surface-muted px-5 py-5 text-sm text-muted">{t('این صفحه در نقشه مسیرهای MVP 2 ثبت شده و محتوای کامل آن در مرحله محتوای عمومی تکمیل می‌شود.')}</p>
+            <p className="mt-6 border-y border-border bg-surface-muted px-5 py-5 text-sm text-muted">{t('public.this-page-is-listed-in-the-mvp-2-roadmap-its-full-publi')}</p>
         </Container>
     );
 }
