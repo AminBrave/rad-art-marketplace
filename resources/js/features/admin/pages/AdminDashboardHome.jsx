@@ -81,7 +81,7 @@ export function AdminDashboardHome() {
                             </div>
                         </div>
                     ) : (
-                        <p className="mt-5 text-sm leading-7 text-muted">{t(summary.pending === 0 ? 'در حال حاضر اثری در صف بررسی نیست.' : 'نمونه‌ای از صف بررسی در دسترس نیست.')}</p>
+                        <p className="mt-5 text-sm leading-7 text-muted">{t(summary.pending === 0 ? 'admin.emptyReviewQueue' : 'admin.reviewQueueSampleUnavailable')}</p>
                     )}
                 </div>
 

@@ -20,7 +20,7 @@ export function ArtistDashboardHome() {
             {profileError && <p role="alert" className="mt-5 text-sm text-warning">{t(profileError)}</p>}
             {profileLoading ? <p className="mt-5 text-sm text-muted">{t('public.loadingProfile')}</p> : (
                 <div className="mt-6 rounded-xl bg-canvas p-4">
-                    <p className="font-semibold">{t(profile?.slug ? 'پروفایل هنرمند شما آماده است.' : 'برای شروع، پروفایل هنرمند خود را تکمیل کنید.')}</p>
+                    <p className="font-semibold">{t(profile?.slug ? 'artist.profileReady' : 'artist.completeProfilePrompt')}</p>
                     <Link to="/dashboard/artist/profile" className="mt-3 inline-block text-sm font-bold text-terracotta-strong underline">{t('public.manageProfile')}</Link>
                 </div>
             )}
@@ -101,7 +101,7 @@ export function WorkspaceSettingsPage() {
                 <div className="flex flex-col justify-center gap-3 border border-divider-group bg-surface-muted p-5">
                     <div>
                         <p className="text-[11px] font-semibold text-muted">{t('public.currentMode')}</p>
-                        <p className="mt-1 text-sm font-bold text-ink">{t(theme === 'dark' ? 'تیره' : theme === 'light' ? 'روشن' : 'هماهنگ با دستگاه')}</p>
+                        <p className="mt-1 text-sm font-bold text-ink">{t(theme === 'dark' ? 'navigation.themeDark' : theme === 'light' ? 'navigation.themeLight' : 'navigation.themeSystem')}</p>
                     </div>
                     <Button type="button" variant="outline" onClick={cycleTheme}>{t('public.changeTheme')}</Button>
                 </div>
