@@ -67,7 +67,7 @@ export default function ArtistDirectoryPage() {
                 ) : error ? (
                     <ErrorState className="mt-8" title={t("artists.could-not-load-artists")} description={t("artists.please-try-again")} onRetry={() => artistsQuery.refetch()} />
                 ) : artists.length ? (
-                    <MediaCollection className="mt-6" gridClassName="grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-4 lg:columns-3" listClassName="gap-3" label={t('فهرست هنرمندان')}>{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</MediaCollection>
+                    <MediaCollection className="mt-6" gridClassName="grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-4 lg:columns-3" listClassName="gap-3" label={t('artists.directoryTitle')}>{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</MediaCollection>
                 ) : (
                     <EmptyState className="mt-8" title={t("artists.no-artists-found")} description={t("artists.try-another-name-or-city")} />
                 )}
