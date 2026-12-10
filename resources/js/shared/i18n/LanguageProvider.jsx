@@ -96,6 +96,10 @@ export function LanguageProvider({ children }) {
         if (locale === 'en' && legacyEnglish?.[key]) {
             return interpolate(legacyEnglish[key], values);
         }
+        if (locale === 'en' && !key.includes('.')) {
+            if (import.meta.env?.DEV) console.warn(`[i18n] Missing legacy English translation: ${key}`);
+            return values.defaultValue ?? key;
+        }
         if (typeof key === 'string' && key.includes('.')) {
             if (import.meta.env?.DEV) console.warn(`[i18n] Missing translation: ${locale}.${key}`);
             return values.defaultValue ?? key;
