@@ -1,8 +1,8 @@
 import { useLanguage } from '../../../shared/i18n';
 import { Skeleton } from '../../../shared/ui';
 import { Container } from '../../../shared/ui';
-export function ArtworkStudioListSkeleton({
-    const { t } = useLanguage(); count = 3, className = '', announce = true }) {
+export function ArtworkStudioListSkeleton({ count = 3, className = '', announce = true }) {
+    const { t } = useLanguage();
     return (
         <section
             role={announce ? 'status' : undefined}
@@ -53,8 +53,7 @@ export function ArtworkCardSkeleton({ className = '' }) {
 }
 
 export function ArtworkDetailSkeleton() {
-    const { t } = useLanguage();
-    return (
+    const { t } = useLanguage();return (
         <Container as="div" width="wide" className="min-h-[65vh]" role="status" aria-busy="true" aria-label={t('artworks.loadingArtwork')}>
             <span className="sr-only">{t('artworks.loadingArtwork')}</span>
             <nav aria-hidden="true" className="flex items-center gap-2"><Skeleton className="h-3 w-10 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-20 " /><Skeleton className="h-3 w-2 " /><Skeleton className="h-3 w-16 " /></nav>
