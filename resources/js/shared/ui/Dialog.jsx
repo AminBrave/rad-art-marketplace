@@ -83,18 +83,20 @@ export function DialogContent({ children, className = '', placement = 'center', 
             root.style.setProperty('--rd-main-dialog-bottom-inset', String(navInset + 12) + 'px');
         };
         const scheduleMeasure = () => {
-            if (frameId !== null) cancelAnimationFrame(frameId);
-            frameId = requestAnimationFrame(() => { frameId = null; measure(); });
+            if (frameId !== null) window.cancelAnimationFrame(frameId);
+            frameId = window.requestAnimationFrame(() => { frameId = null; measure(); });
         };
-        if (typeof ResizeObserver === 'function') resizeObserver = new ResizeObserver(scheduleMeasure);
+        if (typeof window.ResizeObserver === 'function') resizeObserver = new window.ResizeObserver(scheduleMeasure);
         measure();
-        mutationObserver = new MutationObserver(scheduleMeasure);
-        mutationObserver.observe(document.body, { childList: true, subtree: true });
+        if (typeof window.MutationObserver === 'function') {
+            mutationObserver = new window.MutationObserver(scheduleMeasure);
+            mutationObserver.observe(document.body, { childList: true, subtree: true });
+        }
         window.addEventListener('resize', scheduleMeasure, { passive: true });
         window.addEventListener('scroll', scheduleMeasure, { passive: true });
         window.visualViewport?.addEventListener('resize', scheduleMeasure);
         return () => {
-            if (frameId !== null) cancelAnimationFrame(frameId);
+            if (frameId !== null) window.cancelAnimationFrame(frameId);
             resizeObserver?.disconnect();
             mutationObserver?.disconnect();
             window.removeEventListener('resize', scheduleMeasure);
@@ -127,7 +129,7 @@ export function DialogContent({ children, className = '', placement = 'center', 
     const dialog = <dialog ref={dialogRef} data-testid="dialog-backdrop"
             aria-labelledby={hasChildType(children, DialogTitle) ? 'dialog-' + context.id + '-title' : undefined}
             aria-describedby={hasChildType(children, DialogDescription) ? 'dialog-' + context.id + '-description' : undefined}
-            className={cn(layoutClass, '[&::backdrop]:bg-ink/50')}
+            className={cn(layoutClass, '[&::backdrop]:bg-[var(--rd-overlay)] [&::backdrop]:backdrop-blur-[var(--rd-overlay-backdrop-blur)]')}
             style={isMainContent ? { paddingTop: 'var(--rd-main-dialog-top-inset, 12px)', paddingBottom: 'var(--rd-main-dialog-bottom-inset, 12px)' } : undefined}
             onCancel={(event) => { event.preventDefault(); context.setOpen(false); }}
             onClose={() => { if (openRef.current) context.setOpen(false); }}
