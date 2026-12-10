@@ -1,73 +1,60 @@
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, useCallback, cloneElement, isValidElement } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, useCallback, cloneElement, isValidElement } from 'react';
+import { Tabs as AriaTabs, TabList as AriaTabList, Tab as AriaTab, TabPanel as AriaTabPanel } from 'react-aria-components';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { Button } from './controls';
 import { cn } from '../../lib/utils';
 
-const TabsContext = createContext(null);
 const DropdownMenuContext = createContext(null);
-const stableId = (id) => id.replace(/:/g, '');
 
 export function Tabs({ value, defaultValue, onValueChange, orientation = 'horizontal', children, ...props }) {
-    const id = stableId(useId());
-    const [internalValue, setInternalValue] = useState(defaultValue);
-    const selectedValue = value === undefined ? internalValue : value;
-    const setSelectedValue = useCallback((next) => {
-        if (value === undefined) setInternalValue(next);
-        onValueChange?.(next);
-    }, [value, onValueChange]);
-    return <TabsContext.Provider value={{ id, value: selectedValue, setValue: setSelectedValue, orientation }}>
-        <div data-orientation={orientation} {...props}>{children}</div>
-    </TabsContext.Provider>;
+    return (
+        <AriaTabs
+            {...props}
+            orientation={orientation}
+            selectedKey={value}
+            defaultSelectedKey={defaultValue}
+            onSelectionChange={onValueChange}
+        >
+            {children}
+        </AriaTabs>
+    );
 }
 
 export function TabsList({ className = '', children, ...props }) {
-    const context = useContext(TabsContext);
-    const onKeyDown = (event) => {
-        const tabs = Array.from(event.currentTarget.querySelectorAll('[role="tab"]:not([disabled])'));
-        if (!tabs.length) return;
-        if (event.key === 'Home' || event.key === 'End') {
-            event.preventDefault();
-            (event.key === 'Home' ? tabs[0] : tabs[tabs.length - 1])?.focus();
-            return;
-        }
-        const vertical = context?.orientation === 'vertical';
-        const keys = vertical ? ['ArrowDown', 'ArrowUp'] : ['ArrowRight', 'ArrowLeft'];
-        if (!keys.includes(event.key)) return;
-        const rtl = !vertical && window.getComputedStyle(event.currentTarget).direction === 'rtl';
-        event.preventDefault();
-        const current = tabs.indexOf(document.activeElement);
-        const forward = event.key === keys[0];
-        const delta = forward === !rtl ? 1 : -1;
-        tabs[(current + delta + tabs.length) % tabs.length]?.focus();
-    };
-    return <div role="tablist" aria-orientation={context?.orientation ?? 'horizontal'} onKeyDown={onKeyDown}
-        className={cn('inline-flex max-w-full flex-wrap gap-1 border-b border-border', className)} {...props}>{children}</div>;
+    return (
+        <AriaTabList
+            className={cn('inline-flex max-w-full flex-wrap gap-1 border-b border-border', className)}
+            {...props}
+        >
+            {children}
+        </AriaTabList>
+    );
 }
 
-export function TabsTrigger({ value, className = '', disabled = false, onClick, ...props }) {
-    const context = useContext(TabsContext);
-    if (!context) throw new Error('TabsTrigger must be used inside Tabs.');
-    const selected = context.value === value;
-    const id = 'tabs-' + context.id + '-' + encodeURIComponent(String(value));
-    return <button type="button" role="tab" id={id + '-trigger'} aria-controls={id + '-panel'}
-        aria-selected={selected} tabIndex={selected ? 0 : -1} disabled={disabled}
-        data-state={selected ? 'active' : 'inactive'}
-        onFocus={() => context.setValue(value)}
-        onClick={(event) => { onClick?.(event); if (!event.defaultPrevented) context.setValue(value); }}
-        className={cn('min-h-11 border-b-2 border-transparent px-4 py-2 text-sm font-semibold text-muted outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-terracotta-strong aria-selected:border-terracotta aria-selected:text-ink disabled:cursor-not-allowed disabled:opacity-50', className)}
-        {...props} />;
+export function TabsTrigger({ value, className = '', disabled = false, ...props }) {
+    return (
+        <AriaTab
+            id={value}
+            isDisabled={disabled}
+            className={cn(
+                'min-h-11 border-b-2 border-transparent px-4 py-2 text-sm font-semibold text-muted outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-terracotta-strong aria-selected:border-terracotta aria-selected:text-ink disabled:cursor-not-allowed disabled:opacity-50',
+                className,
+            )}
+            {...props}
+        />
+    );
 }
 
-export function TabsContent({ value, className = '', style, ...props }) {
-    const context = useContext(TabsContext);
-    if (!context) throw new Error('TabsContent must be used inside Tabs.');
-    const id = 'tabs-' + context.id + '-' + encodeURIComponent(String(value));
-    return <div role="tabpanel" id={id + '-panel'} aria-labelledby={id + '-trigger'} tabIndex={0}
-        hidden={context.value !== value}
-        style={context.value === value ? style : { ...style, display: 'none' }}
-        className={cn('pt-5 outline-none focus-visible:ring-2 focus-visible:ring-terracotta-strong', className)} {...props} />;
+export function TabsContent({ value, className = '', ...props }) {
+    return (
+        <AriaTabPanel
+            id={value}
+            className={cn('pt-5 outline-none focus-visible:ring-2 focus-visible:ring-terracotta-strong', className)}
+            {...props}
+        />
+    );
 }
 
 export function DropdownMenu({ open, defaultOpen = false, onOpenChange, children, ...props }) {
