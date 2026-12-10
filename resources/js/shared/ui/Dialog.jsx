@@ -130,6 +130,9 @@ export function DialogContent({ children, className = '', placement = 'center', 
             isOpen={context.open}
             onOpenChange={context.setOpen}
             isDismissable
+            onPointerDown={(event) => {
+                if (event.target === event.currentTarget) context.setOpen(false);
+            }}
             data-testid="dialog-backdrop"
             className={cn(overlayClass, layoutClass, isMainContent && 'fixed inset-0')}
             style={isMainContent ? {
