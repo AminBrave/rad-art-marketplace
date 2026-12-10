@@ -66,7 +66,7 @@ export default function ConversationHeader({
                             title={selected?.participant?.name ?? t('گفتگوی خصوصی')}
                             className="truncate text-sm font-extrabold leading-6 text-ink sm:text-base"
                         >
-                            {selected?.participant?.name ?? 'گفتگوی خصوصی'}
+                            {selected?.participant?.name ?? t('گفتگوی خصوصی')}
                         </h2>
                     )}
                     <p className="truncate text-[11px] leading-5 text-muted">{t("گفتگوی خصوصی مستقیم")}</p>
