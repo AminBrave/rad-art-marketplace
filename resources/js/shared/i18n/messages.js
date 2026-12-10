@@ -1544,3 +1544,42 @@ Object.assign(messages.en.publicInfo ??= {}, {
         },
     },
 });
+
+
+// Semantic labels for navigation and responsive media collection controls.
+Object.assign(messages.fa.navigation ??= {}, {
+    discover: 'کشف', about: 'درباره ما', help: 'راهنما', contact: 'تماس',
+    profile: 'پروفایل', artistWorkspace: 'فضای هنرمند', adminWorkspace: 'مدیریت', buyerWorkspace: 'فضای خریدار',
+    profilePreview: 'پیش‌نمایش پروفایل', completeProfile: 'تکمیل پروفایل',
+});
+Object.assign(messages.en.navigation ??= {}, {
+    discover: 'Discover', about: 'About', help: 'Help', contact: 'Contact',
+    profile: 'Profile', artistWorkspace: 'Artist workspace', adminWorkspace: 'Administration', buyerWorkspace: 'Buyer workspace',
+    profilePreview: 'Preview profile', completeProfile: 'Complete profile',
+});
+Object.assign(messages.fa.mediaCollection ??= {}, {
+    layouts: { grid: 'شبکه‌ای', masonry: 'آجری', list: 'فهرستی' },
+    devices: { mobile: 'موبایل', tablet: 'تبلت', desktop: 'دسکتاپ' },
+    groups: { artwork: 'جزئیات اثر هنری', artist: 'جزئیات هنرمند' },
+    details: {
+        artworkInfo: 'نمایش آیکون ورود به صفحه اثر', artworkCategory: 'دسته‌بندی', artworkTitle: 'عنوان اثر',
+        artworkArtist: 'نام هنرمند', artworkPrice: 'قیمت', artistEyebrow: 'برچسب هنرمند',
+        artistCity: 'شهر', artistBio: 'معرفی کوتاه', artistAction: 'لینک مشاهده پروفایل',
+    },
+    designs: { classic: 'کلاسیک', editorial: 'ادیتوریال', minimal: 'مینیمال' },
+    designDescriptions: { classic: 'متعادل و آشنا', editorial: 'مجله‌ای و شاخص', minimal: 'خلوت و بی‌حاشیه' },
+    cards: { artwork: 'کارت اثر هنری', artist: 'کارت هنرمند' },
+});
+Object.assign(messages.en.mediaCollection ??= {}, {
+    layouts: { grid: 'Grid', masonry: 'Masonry', list: 'List' },
+    devices: { mobile: 'Mobile', tablet: 'Tablet', desktop: 'Desktop' },
+    groups: { artwork: 'Artwork details', artist: 'Artist details' },
+    details: {
+        artworkInfo: 'Show artwork entry icon', artworkCategory: 'Category', artworkTitle: 'Artwork title',
+        artworkArtist: 'Artist name', artworkPrice: 'Price', artistEyebrow: 'Artist label',
+        artistCity: 'City', artistBio: 'Short bio', artistAction: 'View profile link',
+    },
+    designs: { classic: 'Classic', editorial: 'Editorial', minimal: 'Minimal' },
+    designDescriptions: { classic: 'Balanced and familiar', editorial: 'Editorial and expressive', minimal: 'Quiet and reduced' },
+    cards: { artwork: 'Artwork card', artist: 'Artist card' },
+});
