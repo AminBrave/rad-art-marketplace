@@ -123,7 +123,8 @@ const summary = [
     'Rademan localization audit',
     'Generated: ' + new Date().toISOString(),
     'Files scanned: ' + counts.filesScanned,
-    'Legacy translation calls: ' + counts.legacyTranslationCalls,\n    'Non-canonical translation-key references: ' + counts.nonCanonicalTranslationKeys,
+    'Legacy translation calls: ' + counts.legacyTranslationCalls,
+    'Non-canonical translation-key references: ' + counts.nonCanonicalTranslationKeys,
     'Hardcoded Persian UI candidates: ' + counts.rawPersianUiStrings,
     'Hardcoded English UI candidates: ' + counts.rawEnglishUiStrings,
     'Backend message candidates: ' + counts.backendMessages,
@@ -136,12 +137,12 @@ const summary = [
         finding.file + ':' + finding.line + ' [' + finding.category + '] ' + finding.detail,
         '  ' + finding.source,
     ]),
-].join('\\n');
+].join('\n');
 
 const jsonReport = JSON.stringify({ generatedAt: new Date().toISOString(), counts, grouped, findings }, null, 2);
 await mkdir(reportDirectory, { recursive: true });
 await Promise.all([
-    writeFile(textReportPath, summary + '\\n', 'utf8'),
+    writeFile(textReportPath, summary + '\n', 'utf8'),
     writeFile(jsonReportPath, jsonReport + '\\n', 'utf8'),
 ]);
 
@@ -155,5 +156,5 @@ console.log('  Backend message candidates: ' + counts.backendMessages);
 console.log('Reports saved:');
 console.log('  ' + path.relative(root, textReportPath));
 console.log('  ' + path.relative(root, jsonReportPath));
-if (process.argv.includes('--all')) console.log('\\n' + summary);
-if (process.argv.includes('--json')) console.log('\\n' + jsonReport);
+if (process.argv.includes('--all')) console.log('\n' + summary);
+if (process.argv.includes('--json')) console.log('\n' + jsonReport);
