@@ -150,7 +150,7 @@ export const SelectField = forwardRef(function SelectField({
     'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy,
     'aria-invalid': ariaInvalid, ...props
 }, ref) {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const options = Children.toArray(children).filter((child) => isValidElement(child) && child.type === 'option');
     const hasUnsupportedOptionGroups = Children.toArray(children).some((child) => isValidElement(child) && child.type !== 'option');
     const selectedKey = value === undefined ? undefined : value === null ? '' : String(value);
