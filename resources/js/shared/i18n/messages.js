@@ -277,13 +277,13 @@ Object.assign(messages.fa.artworks ??= {}, {
     "related-artworks": "آثار مرتبط",
     "more-from-this-category-or-artist": "آثاری از همین دسته یا همین هنرمند",
     "view-all-artworks": "مشاهده همه آثار",
-    "back-to-rademan": "بازگشت به راد آرت",
+    "back-to-rademan": "بازگشت به ردّمن",
     "loading-artwork": "در حال دریافت اثر…",
     "artwork-unavailable": "اثر در دسترس نیست",
     "this-artwork-does-not-exist-or-has-not-been-approved-fo": "این اثر وجود ندارد یا هنوز برای نمایش عمومی تأیید نشده است.",
     "view-artist-profile": "مشاهده پروفایل هنرمند:",
     "sign-in-or-register-to-contact-the-artist": "برای تماس با هنرمند وارد شوید یا ثبت‌نام کنید",
-    "rademan-catalogue": "کاتالوگ راد آرت",
+    "rademan-catalogue": "کاتالوگ ردّمن",
     "selected-artworks-by-artists": "آثار منتخب هنرمندان",
     "artworks-reviewed-and-approved-for-public-display": "آثاری که بررسی و برای نمایش عمومی تأیید شده‌اند.",
     "search-artworks": "جست‌وجو در آثار",
@@ -1173,7 +1173,7 @@ Object.assign(messages.fa.auth ??= {}, {
     "could-not-retrieve-account-status-reload-the-page": "وضعیت حساب دریافت نشد. صفحه را دوباره بارگذاری کنید.",
     "too-many-attempts-please-try-again-later": "تعداد تلاش‌ها زیاد است. کمی بعد دوباره امتحان کنید.",
     "sign-in-or-registration-failed-check-your-connection-an": "ورود یا ثبت‌نام انجام نشد. اتصال را بررسی و دوباره تلاش کنید.",
-    "back-to-rademan": "بازگشت به راد آرت",
+    "back-to-rademan": "بازگشت به ردّمن",
     "create-an-account": "ساخت حساب کاربری",
     "sign-in-to-your-account": "ورود به حساب",
     "sign-in": "ورود",
@@ -1457,3 +1457,34 @@ Object.assign(messages.fa.messaging ??= {}, { archiveConversation: 'بایگان
 Object.assign(messages.en.messaging ??= {}, { archiveConversation: 'Archive conversation' });
 Object.assign(messages.fa.collections ??= {}, { artworksInCollection: 'آثار این مجموعه' });
 Object.assign(messages.en.collections ??= {}, { artworksInCollection: 'Artworks in this collection' });
+
+// Collision-free semantic labels added during the localization integrity pass.
+Object.assign(messages.fa.artworks ??= {}, {
+    category: 'دسته‌بندی', medium: 'تکنیک و مواد', availability: 'وضعیت دسترسی',
+    filters: 'فیلترها', filterAndSortArtworks: 'فیلتر و مرتب‌سازی آثار',
+    clearFilters: 'پاک‌کردن فیلترها', applyFilters: 'اعمال فیلترها',
+});
+Object.assign(messages.en.artworks ??= {}, {
+    category: 'Category', medium: 'Medium', availability: 'Availability',
+    filters: 'Filters', filterAndSortArtworks: 'Filter and sort artworks',
+    clearFilters: 'Clear filters', applyFilters: 'Apply filters',
+});
+Object.assign(messages.fa.messaging ??= {}, {
+    label: 'پیام‌ها',
+    newMessages: { one: '{{count}} پیام جدید', other: '{{count}} پیام جدید' },
+    restoreConversation: 'بازیابی گفتگو از بایگانی', participant: 'کاربر',
+    blockedByYou: 'شما این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو، ابتدا مسدودسازی را بردارید.',
+    blockedYou: 'این کاربر شما را مسدود کرده است؛ امکان ارسال پیام در این گفتگو وجود ندارد.',
+    conversationRestricted: 'این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد.',
+});
+Object.assign(messages.en.messaging ??= {}, {
+    label: 'Messages',
+    newMessages: { one: '{{count}} new message', other: '{{count}} new messages' },
+    restoreConversation: 'Restore conversation from archive', participant: 'Participant',
+    blockedByYou: 'You have blocked this user. Unblock them to continue this conversation.',
+    blockedYou: 'This user has blocked you. You cannot send messages in this conversation.',
+    conversationRestricted: 'Messaging is unavailable in this conversation due to its safety settings.',
+});
+Object.assign(messages.en.common ??= {}, { label: 'Close' });
+Object.assign(messages.en.artworks ??= {}, { label: 'Category' });
+Object.assign(messages.en.public ??= {}, { label: 'Rademan links' });
