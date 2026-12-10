@@ -19,27 +19,29 @@ export function Dialog({ open, defaultOpen = false, onOpenChange, children }) {
     return <DialogContext.Provider value={{ open: isOpen, setOpen, id }}>{children}</DialogContext.Provider>;
 }
 
-function DialogAction({ asChild = false, children, onClick, ...props }) {
+function DialogAction({ asChild = false, render, children, onClick, ...props }) {
     const context = useContext(DialogContext);
     if (!context) throw new Error('Dialog actions must be used inside Dialog.');
     const actionProps = { type: 'button', ...props, onClick: (event) => {
         onClick?.(event);
         if (!event.defaultPrevented) context.setOpen(true);
     }};
-    if (asChild && isValidElement(children)) return cloneElement(children, {
-        ...actionProps, ...children.props,
-        onClick: (event) => { children.props.onClick?.(event); actionProps.onClick(event); },
+    const target = render ?? (asChild ? children : null);
+    if (isValidElement(target)) return cloneElement(target, {
+        ...actionProps, ...target.props,
+        onClick: (event) => { target.props.onClick?.(event); actionProps.onClick(event); },
     });
     return <button {...actionProps}>{children}</button>;
 }
 export const DialogTrigger = DialogAction;
-export function DialogClose({ asChild = false, children, onClick, ...props }) {
+export function DialogClose({ asChild = false, render, children, onClick, ...props }) {
     const context = useContext(DialogContext);
     if (!context) throw new Error('DialogClose must be used inside Dialog.');
     const handleClick = (event) => { onClick?.(event); if (!event.defaultPrevented) context.setOpen(false); };
-    if (asChild && isValidElement(children)) return cloneElement(children, {
-        ...props, ...children.props,
-        onClick: (event) => { children.props.onClick?.(event); handleClick(event); },
+    const target = render ?? (asChild ? children : null);
+    if (isValidElement(target)) return cloneElement(target, {
+        ...props, ...target.props,
+        onClick: (event) => { target.props.onClick?.(event); handleClick(event); },
     });
     return <button type="button" onClick={handleClick} {...props}>{children}</button>;
 }
