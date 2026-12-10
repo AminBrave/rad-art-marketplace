@@ -53,14 +53,14 @@ export function AdminArtworkModeration() {
         setActionError(''); setMessage('');
         try {
             const { data } = await moderationMutation.mutateAsync({ artwork, action, note });
-            setMessage(t(data.message ?? "تصمیم ثبت شد.")); setNotes((current) => ({ ...current, [artwork.id]: '' })); await Promise.all([
+            setMessage(data.message ? t(data.message) : t('admin.moderationDecisionSaved')); setNotes((current) => ({ ...current, [artwork.id]: '' })); await Promise.all([
                 queryClient.invalidateQueries({ queryKey: ['admin', 'artworks', user?.id] }),
                 queryClient.invalidateQueries({ queryKey: ['admin', 'dashboard', user?.id] }),
                 queryClient.invalidateQueries({ queryKey: ['artist-workspace', 'artworks'] }),
                 queryClient.invalidateQueries({ queryKey: ['home', 'artworks'] }),
                 queryClient.invalidateQueries({ queryKey: ['artworks'] }),
             ]);
-        } catch (e) { setActionError(e.response?.status === 403 ? t("admin.theServerDidNotAuthorizeThisAction") : t(e.response?.data?.errors?.note?.[0] ?? e.response?.data?.message ?? "ثبت تصمیم انجام نشد.")); }
+        } catch (e) { setActionError(e.response?.status === 403 ? t("admin.theServerDidNotAuthorizeThisAction") : t(e.response?.data?.errors?.note?.[0] ?? e.response?.data?.message ?? 'admin.moderationDecisionFailed')); }
     };
     return <div className="w-full">
         <PageHeader title={t("admin.reviewAndPublishingQueue")} description={t("admin.onlyArtworksAwaitingReviewCanBeActionedRejection")} actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("admin.refresh")}</Button>} />
