@@ -3,7 +3,6 @@ import {
     Dialog as AriaDialog,
     Heading as AriaHeading,
     Modal,
-    ModalOverlay,
     Text as AriaText,
 } from 'react-aria-components';
 import { Button as AriaButton } from 'react-aria-components';
@@ -127,21 +126,17 @@ export function DialogContent({ children, className = '', placement = 'center', 
     const overlayClass = 'fixed inset-0 z-50 flex items-center justify-center bg-[var(--rd-overlay)] backdrop-blur-[var(--rd-overlay-backdrop-blur)]';
 
     return (
-        <ModalOverlay
+        <Modal
             isOpen={context.open}
             onOpenChange={context.setOpen}
             isDismissable
             data-testid="dialog-backdrop"
-            className={overlayClass}
+            className={cn(overlayClass, layoutClass, isMainContent && 'fixed inset-0')}
+            style={isMainContent ? {
+                paddingTop: 'var(--rd-main-dialog-top-inset, 12px)',
+                paddingBottom: 'var(--rd-main-dialog-bottom-inset, 12px)',
+            } : undefined}
         >
-            <Modal
-                isDismissable
-                className={cn(layoutClass, isMainContent && 'fixed inset-0')}
-                style={isMainContent ? {
-                    paddingTop: 'var(--rd-main-dialog-top-inset, 12px)',
-                    paddingBottom: 'var(--rd-main-dialog-bottom-inset, 12px)',
-                } : undefined}
-            >
                 <AriaDialog
                     aria-labelledby={hasChildType(children, DialogTitle) ? 'dialog-' + context.id + '-title' : undefined}
                     aria-describedby={hasChildType(children, DialogDescription) ? 'dialog-' + context.id + '-description' : undefined}
@@ -154,8 +149,7 @@ export function DialogContent({ children, className = '', placement = 'center', 
                 >
                     {children}
                 </AriaDialog>
-            </Modal>
-        </ModalOverlay>
+        </Modal>
     );
 }
 
