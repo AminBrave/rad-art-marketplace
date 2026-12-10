@@ -39,14 +39,14 @@ async function walk(directory) {
 
 for (const file of await walk(sourceRoot)) {
     const source = await readFile(file, 'utf8');
-    const semanticPattern = /\b(?:t|tp)\(\s*(['"])([a-z][\w]*(?:\.[\w]+)+)\1/g;
+    const semanticPattern = /\b(?:t|tp)\(\s*(['"])([a-z][\w-]*(?:\.[\w-]+)+)\1/g;
     for (const match of source.matchAll(semanticPattern)) {
         usedKeys.add(match[2]);
         if (match[2].split('.').some((segment) => segment.includes('-') || segment.includes('_'))) nonCanonicalKeys.add(match[2]);
     }
     const legacyPattern = /\b(?:t|tp)\(\s*(['"])([^'"]+)\1/g;
     for (const match of source.matchAll(legacyPattern)) {
-        if (/^[a-z][\w]*(?:\.[\w]+)+$/.test(match[2])) continue;
+        if (/^[a-z][\w-]*(?:\.[\w-]+)+$/.test(match[2])) continue;
         const line = source.slice(0, match.index).split('\n').length;
         warnings.push(path.relative(root, file) + ':' + line + ': legacy literal translation key — ' + match[2]);
     }
