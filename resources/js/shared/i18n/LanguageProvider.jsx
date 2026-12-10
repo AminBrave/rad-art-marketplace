@@ -60,32 +60,6 @@ export function LanguageProvider({ children }) {
         setLocaleState(nextLocale);
     }, [legacyEnglish]);
 
-    const t = useCallback((key, values = {}) => {
-        const localized = resolvePath(messages[locale], key);
-        if (typeof localized === 'string') return interpolate(localized, values);
-        if (localized && typeof localized === 'object' && Number.isFinite(values.count)) {
-            const category = new Intl.PluralRules(locale).select(values.count);
-            const pluralMessage = localized[category] ?? localized.other;
-            if (typeof pluralMessage === 'string') {
-                return interpolate(pluralMessage, { ...values, count: formatNumber(values.count, locale) });
-            }
-        }
-
-        // Compatibility path for existing Persian sentence keys while screens are migrated.
-        if (locale === 'en' && legacyEnglish?.[key]) {
-            return interpolate(legacyEnglish[key], values);
-        }
-        if (typeof key === 'string' && key.includes('.')) {
-            if (import.meta.env?.DEV) console.warn(`[i18n] Missing translation: ${locale}.${key}`);
-            return values.defaultValue ?? key;
-        }
-        return interpolate(key, values);
-    }, [locale, legacyEnglish]);
-
-    const tp = useCallback((key, count, values = {}) => (
-        t(key, { ...values, count })
-    ), [t]);
-
     const formatNumber = useCallback((value, options = {}) => (
         new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : 'en', options).format(value)
     ), [locale]);
@@ -105,6 +79,32 @@ export function LanguageProvider({ children }) {
             ...options,
         }).format(value)
     ), [locale]);
+
+    const t = useCallback((key, values = {}) => {
+        if (typeof key !== 'string') return key;\n        const localized = resolvePath(messages[locale], key);
+        if (typeof localized === 'string') return interpolate(localized, values);
+        if (localized && typeof localized === 'object' && Number.isFinite(values.count)) {
+            const category = new Intl.PluralRules(locale).select(values.count);
+            const pluralMessage = localized[category] ?? localized.other;
+            if (typeof pluralMessage === 'string') {
+                return interpolate(pluralMessage, { ...values, count: formatNumber(values.count, locale) });
+            }
+        }
+
+        // Compatibility path for existing Persian sentence keys while screens are migrated.
+        if (locale === 'en' && legacyEnglish?.[key]) {
+            return interpolate(legacyEnglish[key], values);
+        }
+        if (typeof key === 'string' && key.includes('.')) {
+            if (import.meta.env?.DEV) console.warn(`[i18n] Missing translation: ${locale}.${key}`);
+            return values.defaultValue ?? key;
+        }
+        return interpolate(key, values);
+    }, [locale, legacyEnglish, formatNumber]);
+
+    const tp = useCallback((key, count, values = {}) => (
+        t(key, { ...values, count })
+    ), [t]);
 
     useEffect(() => {
         if (locale === 'en' && !legacyEnglish) {
