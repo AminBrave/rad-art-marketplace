@@ -96,7 +96,7 @@ export function WorkspaceSettingsPage() {
 
             <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_16rem]" aria-labelledby="appearance-settings-title">
                 <div className="min-w-0 border border-divider-group bg-paper p-5 sm:p-6">
-                    <SectionHeader id="appearance-settings-title" title={t('پوسته محیط کاربری')} description={t('ظاهر راد آرت را با نور محیط یا ترجیح خود هماهنگ کنید.')} />
+                    <SectionHeader id="appearance-settings-title" title={t('پوسته محیط کاربری')} description={t('settings.appearanceDescription')} />
                 </div>
                 <div className="flex flex-col justify-center gap-3 border border-divider-group bg-surface-muted p-5">
                     <div>
