@@ -1,5 +1,11 @@
-import { Children, createContext, useContext, useId, useLayoutEffect, useRef, useState, useCallback, cloneElement, isValidElement } from 'react';
-import { createPortal } from 'react-dom';
+import { Children, createContext, useContext, useId, useLayoutEffect, useState, useCallback, cloneElement, isValidElement } from 'react';
+import {
+    Dialog as AriaDialog,
+    Heading as AriaHeading,
+    Modal,
+    ModalOverlay,
+    Text as AriaText,
+} from 'react-aria-components';
 import { cn } from '../../lib/utils';
 
 const DialogContext = createContext(null);
@@ -49,14 +55,11 @@ export function DialogClose({ asChild = false, render, children, onClick, ...pro
 export function DialogContent({ children, className = '', placement = 'center', ...props }) {
     const context = useContext(DialogContext);
     if (!context) throw new Error('DialogContent must be used inside Dialog.');
-    const dialogRef = useRef(null);
-    const openRef = useRef(context.open);
-    openRef.current = context.open;
     const isMainContent = placement === 'main-content';
     const isDrawer = placement === 'drawer';
 
     useLayoutEffect(() => {
-        if (!isMainContent) return undefined;
+        if (!isMainContent || !context.open) return undefined;
         const root = document.documentElement;
         let resizeObserver;
         let mutationObserver;
@@ -107,14 +110,7 @@ export function DialogContent({ children, className = '', placement = 'center', 
             root.style.removeProperty('--rd-main-dialog-top-inset');
             root.style.removeProperty('--rd-main-dialog-bottom-inset');
         };
-    }, [isMainContent]);
-
-    useLayoutEffect(() => {
-        const element = dialogRef.current;
-        if (!element || !context.open) return undefined;
-        if (!element.open) element.showModal();
-        return () => { if (element.open) element.close(); };
-    }, [context.open]);
+    }, [isMainContent, context.open]);
 
     if (!context.open) return null;
     const panelClass = isMainContent
@@ -123,35 +119,51 @@ export function DialogContent({ children, className = '', placement = 'center', 
             ? 'ms-auto h-dvh max-h-dvh min-h-0 w-[min(22rem,calc(100vw-2.75rem))] overflow-y-auto overscroll-y-contain border-y-0 border-e border-border bg-paper p-0 text-ink shadow-raised outline-none'
             : 'max-h-[min(88dvh,48rem)] w-full max-w-xl overflow-y-auto border border-border bg-paper p-5 text-ink shadow-raised outline-none sm:p-7';
     const layoutClass = isMainContent
-        ? 'fixed inset-0 m-0 flex h-full w-full max-w-none items-center justify-center overflow-visible bg-transparent p-3'
+        ? 'm-0 flex h-full w-full max-w-none items-center justify-center overflow-visible bg-transparent p-3'
         : isDrawer
-            ? 'fixed inset-0 m-0 flex h-dvh w-full max-w-none items-stretch justify-end overflow-visible bg-transparent p-0'
-            : 'fixed inset-0 m-auto flex h-full w-full max-h-none max-w-full items-center justify-center overflow-visible bg-transparent p-4';
+            ? 'm-0 flex h-dvh w-full max-w-none items-stretch justify-end overflow-visible bg-transparent p-0'
+            : 'm-auto flex h-full w-full max-h-none max-w-full items-center justify-center overflow-visible bg-transparent p-4';
+    const overlayClass = 'fixed inset-0 z-50 flex items-center justify-center bg-[var(--rd-overlay)] backdrop-blur-[var(--rd-overlay-backdrop-blur)]';
 
-    const dialog = <dialog ref={dialogRef} data-testid="dialog-backdrop"
-            aria-labelledby={hasChildType(children, DialogTitle) ? 'dialog-' + context.id + '-title' : undefined}
-            aria-describedby={hasChildType(children, DialogDescription) ? 'dialog-' + context.id + '-description' : undefined}
-            className={cn(layoutClass, '[&::backdrop]:bg-[var(--rd-overlay)] [&::backdrop]:backdrop-blur-[var(--rd-overlay-backdrop-blur)]')}
-            style={isMainContent ? { paddingTop: 'var(--rd-main-dialog-top-inset, 12px)', paddingBottom: 'var(--rd-main-dialog-bottom-inset, 12px)' } : undefined}
-            onCancel={(event) => { event.preventDefault(); context.setOpen(false); }}
-            onClose={() => { if (openRef.current) context.setOpen(false); }}
-            onClick={(event) => { if (event.target === event.currentTarget) context.setOpen(false); }}
-            {...props}>
-            <div className={cn(panelClass, 'focus-visible:ring-2 focus-visible:ring-focus', className)}
-                style={isMainContent ? { height: 'min(calc(100dvh - var(--rd-main-dialog-top-inset, 12px) - var(--rd-main-dialog-bottom-inset, 12px)), 48rem)', maxHeight: 'calc(100dvh - var(--rd-main-dialog-top-inset, 12px) - var(--rd-main-dialog-bottom-inset, 12px))' } : undefined}>
-                {children}
-            </div>
-        </dialog>;
-    return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body);
+    return (
+        <ModalOverlay
+            isOpen={context.open}
+            onOpenChange={context.setOpen}
+            isDismissable
+            data-testid="dialog-backdrop"
+            className={overlayClass}
+        >
+            <Modal
+                className={cn(layoutClass, isMainContent && 'fixed inset-0')}
+                style={isMainContent ? {
+                    paddingTop: 'var(--rd-main-dialog-top-inset, 12px)',
+                    paddingBottom: 'var(--rd-main-dialog-bottom-inset, 12px)',
+                } : undefined}
+            >
+                <AriaDialog
+                    aria-labelledby={hasChildType(children, DialogTitle) ? 'dialog-' + context.id + '-title' : undefined}
+                    aria-describedby={hasChildType(children, DialogDescription) ? 'dialog-' + context.id + '-description' : undefined}
+                    className={cn(panelClass, 'focus-visible:ring-2 focus-visible:ring-focus', className)}
+                    style={isMainContent ? {
+                        height: 'min(calc(100dvh - var(--rd-main-dialog-top-inset, 12px) - var(--rd-main-dialog-bottom-inset, 12px)), 48rem)',
+                        maxHeight: 'calc(100dvh - var(--rd-main-dialog-top-inset, 12px) - var(--rd-main-dialog-bottom-inset, 12px))',
+                    } : undefined}
+                    {...props}
+                >
+                    {children}
+                </AriaDialog>
+            </Modal>
+        </ModalOverlay>
+    );
 }
 
 export function DialogTitle({ className = '', ...props }) {
     const context = useContext(DialogContext);
-    return <h2 id={context ? 'dialog-' + context.id + '-title' : undefined}
+    return <AriaHeading slot="title" id={context ? 'dialog-' + context.id + '-title' : undefined}
         className={cn('text-xl font-extrabold leading-heading tracking-[-.02em] text-ink', className)} {...props} />;
 }
 export function DialogDescription({ className = '', ...props }) {
     const context = useContext(DialogContext);
-    return <p id={context ? 'dialog-' + context.id + '-description' : undefined}
+    return <AriaText slot="description" id={context ? 'dialog-' + context.id + '-description' : undefined}
         className={cn('mt-2 text-sm leading-7 text-muted', className)} {...props} />;
 }
