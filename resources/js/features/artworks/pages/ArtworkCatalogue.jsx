@@ -556,7 +556,7 @@ export default function ArtworkCatalogue() {
                     ref={stickyToolbarRef}
                     aria-hidden={!stickyToolbarVisible}
                     style={{ top: stickyToolbarTop }}
-                    className={`fixed inset-x-0 z-40 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-canvas)_96%,transparent)] text-ink shadow-soft backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-canvas)_90%,transparent)] transition-[transform,opacity,visibility] duration-200 motion-reduce:transition-none ${stickyToolbarVisible ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-full opacity-0 pointer-events-none'}`}
+                    className={`fixed inset-x-0 z-40 border-b border-divider-section bg-canvas text-ink shadow-soft transition-[transform,opacity,visibility] duration-200 motion-reduce:transition-none ${stickyToolbarVisible ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-full opacity-0 pointer-events-none'}`}
                 >
                     <Container width="wide">
                         <div className="flex min-w-0 items-center gap-3 py-3">
