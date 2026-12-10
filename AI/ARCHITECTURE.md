@@ -85,7 +85,7 @@ npm run production
 npm run quality:frontend
 ```
 
-`quality:frontend` runs architecture boundaries, ESLint and the production build in sequence. The workflow `.github/workflows/frontend-quality.yml` runs it for the configured frontend changes. The architecture checker is static; it is not a full module resolver or proof of runtime, browser or accessibility correctness.
+`quality:frontend` runs architecture boundaries, the Base UI/Radix primitive-boundary audit, ESLint and the production build in sequence. The workflow `.github/workflows/frontend-quality.yml` runs it for the configured frontend changes. The architecture checker is static; it is not a full module resolver or proof of runtime, browser or accessibility correctness.
 
 ## Keeping this map current
 
