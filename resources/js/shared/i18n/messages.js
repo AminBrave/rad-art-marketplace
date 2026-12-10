@@ -1339,3 +1339,26 @@ Object.assign(messages.en.navigation ??= {}, {
     "editorial": "Editorial",
     "sign-out": "Sign out"
 });
+
+Object.assign(messages.fa.navigation ??= {}, {
+    "breadcrumb": "مسیر صفحه",
+    "could-not-connect-to-your-account": "ارتباط با حساب کاربری برقرار نشد",
+    "try-again": "تلاش دوباره",
+    "access-to-this-section-is-not-permitted": "دسترسی به این بخش مجاز نیست",
+    "this-account-role-cannot-access-this-workspace-permissi": "نقش این حساب اجازه ورود به این فضای کاربری را ندارد. مجوزهای واقعی همچنان در سمت سرور بررسی می‌شوند.",
+    "go-back": "بازگشت",
+    "page-not-found": "این صفحه پیدا نشد",
+    "the-address-is-invalid-or-the-page-may-have-moved": "نشانی واردشده معتبر نیست یا صفحه جابه‌جا شده است.",
+    "back-to-homepage": "بازگشت به صفحه اصلی"
+});
+Object.assign(messages.en.navigation ??= {}, {
+    "breadcrumb": "Breadcrumb",
+    "could-not-connect-to-your-account": "Could not connect to your account",
+    "try-again": "Try again",
+    "access-to-this-section-is-not-permitted": "Access to this section is not permitted",
+    "this-account-role-cannot-access-this-workspace-permissi": "This account role cannot access this workspace. Permissions are still enforced by the server.",
+    "go-back": "Go back",
+    "page-not-found": "Page not found",
+    "the-address-is-invalid-or-the-page-may-have-moved": "The address is invalid or the page may have moved.",
+    "back-to-homepage": "Back to homepage"
+});
