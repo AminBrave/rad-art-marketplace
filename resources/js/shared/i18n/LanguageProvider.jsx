@@ -43,6 +43,14 @@ function interpolate(message, values = {}) {
     });
 }
 
+function isTranslationKey(value) {
+    return /^[a-z][A-Za-z0-9_-]*(?:\\.[A-Za-z][A-Za-z0-9_-]*)+$/.test(value);
+}
+
+function containsPersian(value) {
+    return /[\\u0600-\\u06FF]/.test(value);
+}
+
 function getDirection(locale) {
     return locale === 'fa' ? 'rtl' : 'ltr';
 }
@@ -92,18 +100,24 @@ export function LanguageProvider({ children }) {
             }
         }
 
-        // Compatibility path for existing Persian sentence keys while screens are migrated.
+        // Compatibility path for legacy Persian source strings while screens migrate to semantic keys.
         if (locale === 'en' && legacyEnglish?.[key]) {
             return interpolate(legacyEnglish[key], values);
         }
-        if (locale === 'en' && !key.includes('.')) {
-            if (import.meta.env?.DEV) console.warn(`[i18n] Missing legacy English translation: ${key}`);
-            return values.defaultValue ?? key;
-        }
-        if (typeof key === 'string' && key.includes('.')) {
+
+        // A missing semantic key is actionable; already-authored display text is not a key.
+        // This prevents sentences and labels passed through shared presentation components
+        // from generating misleading "missing translation" warnings.
+        if (isTranslationKey(key)) {
             if (import.meta.env?.DEV) console.warn(`[i18n] Missing translation: ${locale}.${key}`);
             return values.defaultValue ?? key;
         }
+
+        if (locale === 'en' && containsPersian(key)) {
+            if (import.meta.env?.DEV) console.warn(`[i18n] Missing legacy English translation: ${key}`);
+            return values.defaultValue ?? key;
+        }
+
         return interpolate(key, values);
     }, [locale, legacyEnglish, formatNumber]);
 
