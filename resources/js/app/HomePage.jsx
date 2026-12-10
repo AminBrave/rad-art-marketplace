@@ -10,12 +10,6 @@ import { ArtistCardSkeleton } from '../features/artists/components/skeletons';
 import { ArtworkCardSkeleton } from '../features/artworks';
 import { localizedValue } from '../utils/localizedContent';
 
-const editorialSteps = [
-    { number: '01', title: 'home.steps.discovery.title', description: 'home.steps.discovery.description' },
-    { number: '02', title: 'home.steps.getToKnow.title', description: 'home.steps.getToKnow.description' },
-    { number: '03', title: 'home.steps.connection.title', description: 'home.steps.connection.description' },
-];
-
 function SectionHeading({ id, title, description, to, linkLabel }) {
     return (
         <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
@@ -35,6 +29,11 @@ function SectionHeading({ id, title, description, to, linkLabel }) {
 
 export default function HomePage() {
     const { t, locale } = useLanguage();
+    const editorialSteps = [
+        { number: '01', title: t('home.steps.discovery.title'), description: t('home.steps.discovery.description') },
+        { number: '02', title: t('home.steps.getToKnow.title'), description: t('home.steps.getToKnow.description') },
+        { number: '03', title: t('home.steps.connection.title'), description: t('home.steps.connection.description') },
+    ];
     const artworksQuery = useQuery({
         queryKey: ['home', 'artworks'],
         queryFn: async ({ signal }) => {
@@ -176,8 +175,8 @@ export default function HomePage() {
                         >
                             <span lang="en" className="pt-1 font-latin text-xs font-bold tracking-widest text-terracotta-strong">{step.number}</span>
                             <div className="min-w-0">
-                                <h2 className="text-lg font-extrabold text-ink">{t(step.title)}</h2>
-                                <p className="mt-2 text-sm leading-7 text-muted">{t(step.description)}</p>
+                                <h2 className="text-lg font-extrabold text-ink">{step.title}</h2>
+                                <p className="mt-2 text-sm leading-7 text-muted">{step.description}</p>
                             </div>
                         </Card>
                     ))}

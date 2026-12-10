@@ -2003,3 +2003,26 @@ Object.assign(messages.en.buyer ??= {}, {
 // Compatibility alias used by shared controls.
 Object.assign(messages.fa.common ??= {}, { cancel: 'لغو' });
 Object.assign(messages.en.common ??= {}, { cancel: 'Cancel' });
+
+
+// Explicit theme and breadcrumb labels used by route metadata.
+Object.assign(messages.fa.navigation ??= {}, {
+    themeDark: 'تیره',
+    themeLight: 'روشن',
+    themeSystem: 'هماهنگ با دستگاه',
+    artworkDetails: 'جزئیات اثر',
+    artistProfile: 'پروفایل هنرمند',
+    collectionDetails: 'جزئیات مجموعه',
+    unauthorized: 'دسترسی غیرمجاز',
+    pageNotFound: 'این صفحه پیدا نشد',
+});
+Object.assign(messages.en.navigation ??= {}, {
+    themeDark: 'Dark',
+    themeLight: 'Light',
+    themeSystem: 'System default',
+    artworkDetails: 'Artwork details',
+    artistProfile: 'Artist profile',
+    collectionDetails: 'Collection details',
+    unauthorized: 'Unauthorized',
+    pageNotFound: 'Page not found',
+});
