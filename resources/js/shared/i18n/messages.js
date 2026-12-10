@@ -1583,3 +1583,18 @@ Object.assign(messages.en.mediaCollection ??= {}, {
     designDescriptions: { classic: 'Balanced and familiar', editorial: 'Editorial and expressive', minimal: 'Quiet and reduced' },
     cards: { artwork: 'Artwork card', artist: 'Artist card' },
 });
+
+
+// Shared form, feedback, and upload vocabulary.
+Object.assign(messages.fa.common ??= {}, {
+    search: 'جست‌وجو', searchPlaceholder: 'جست‌وجو…', errorTitle: 'مشکلی پیش آمد',
+    permissionDenied: 'دسترسی مجاز نیست', retry: 'تلاش دوباره',
+    uploading: 'در حال بارگذاری', uploadComplete: 'بارگذاری انجام شد', uploadFailed: 'بارگذاری ناموفق بود',
+});
+Object.assign(messages.en.common ??= {}, {
+    search: 'Search', searchPlaceholder: 'Search…', errorTitle: 'Something went wrong',
+    permissionDenied: 'Access denied', retry: 'Try again',
+    uploading: 'Uploading', uploadComplete: 'Upload complete', uploadFailed: 'Upload failed',
+});
+Object.assign(messages.fa.mediaCollection.details, { artistName: 'نام هنرمند' });
+Object.assign(messages.en.mediaCollection.details, { artistName: 'Artist name' });
