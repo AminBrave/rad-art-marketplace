@@ -151,7 +151,7 @@ export function DropdownMenuContent({
     collisionPadding = 8, children, ...props
 }) {
     const placement = align === 'center' ? side : `${side} ${align}`;
-    const { locale } = useLanguage();
+    const { locale, t } = useLanguage();
     const direction = locale === 'fa' ? 'rtl' : 'ltr';
 
     return (
@@ -167,7 +167,7 @@ export function DropdownMenuContent({
         >
             <AriaMenu
                 dir={direction}
-                aria-label="Actions"
+                aria-label={t('common.actionsMenu')}
                 className={cn(
                     'max-h-[min(20rem,calc(100dvh-1rem))] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 font-[inherit] text-start text-ink shadow-raised outline-none',
                     className,
@@ -254,6 +254,7 @@ export function Breadcrumbs({ items = [], ariaLabel = 'Breadcrumb', className = 
     );
 }
 export function Pagination({ currentPage = 1, lastPage = 1, onPageChange, disabled = false, className = '' }) {
+    const { t, formatNumber } = useLanguage();
     if (!lastPage || lastPage < 2) return null;
     const page = Math.min(Math.max(1, currentPage), lastPage);
     const pages = Array.from({ length: lastPage }, (_, index) => index + 1);
@@ -262,8 +263,8 @@ export function Pagination({ currentPage = 1, lastPage = 1, onPageChange, disabl
         : [...new Set([1, page - 1, page, page + 1, lastPage].filter((number) => number >= 1 && number <= lastPage))];
 
     return (
-        <nav aria-label="صفحه‌بندی" className={cn('flex flex-wrap items-center justify-between gap-3', className)}>
-            <Button variant="outline" size="sm" disabled={disabled || page <= 1} onClick={() => onPageChange(page - 1)}>قبلی</Button>
+        <nav aria-label={t('common.pagination.label')} className={cn('flex flex-wrap items-center justify-between gap-3', className)}>
+            <Button variant="outline" size="sm" disabled={disabled || page <= 1} onClick={() => onPageChange(page - 1)}>{t('common.previous')}</Button>
             <div className="flex flex-wrap items-center gap-1">
                 {visiblePages.map((number, index) => (
                     <span key={number} className="inline-flex items-center gap-1">
@@ -272,7 +273,7 @@ export function Pagination({ currentPage = 1, lastPage = 1, onPageChange, disabl
                             variant="ghost"
                             size="sm"
                             type="button"
-                            aria-label={`صفحه ${number}`}
+                            aria-label={t("common.pagination.pageNumber", { number: formatNumber(number) })}
                             aria-current={number === page ? 'page' : undefined}
                             disabled={disabled}
                             onClick={() => onPageChange(number)}
@@ -283,7 +284,7 @@ export function Pagination({ currentPage = 1, lastPage = 1, onPageChange, disabl
                     </span>
                 ))}
             </div>
-            <Button variant="outline" size="sm" disabled={disabled || page >= lastPage} onClick={() => onPageChange(page + 1)}>بعدی</Button>
+            <Button variant="outline" size="sm" disabled={disabled || page >= lastPage} onClick={() => onPageChange(page + 1)}>{t('common.next')}</Button>
         </nav>
     );
 }
