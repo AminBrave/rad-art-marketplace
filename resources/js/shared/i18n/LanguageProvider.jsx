@@ -44,11 +44,11 @@ function interpolate(message, values = {}) {
 }
 
 function isTranslationKey(value) {
-    return /^[a-z][A-Za-z0-9_-]*(?:\\.[A-Za-z][A-Za-z0-9_-]*)+$/.test(value);
+    return /^[a-z][A-Za-z0-9_-]*(?:\.[A-Za-z][A-Za-z0-9_-]*)+$/.test(value);
 }
 
 function containsPersian(value) {
-    return /[\\u0600-\\u06FF]/.test(value);
+    return /[\u0600-\u06FF]/.test(value);
 }
 
 function getDirection(locale) {
