@@ -1,5 +1,6 @@
 import { Children, cloneElement, forwardRef, isValidElement } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
+import { Button as AriaButton } from 'react-aria-components';
 import { Tooltip } from './Tooltip';
 import { cn } from '../../lib/utils';
 import { useLanguage } from '../i18n';
@@ -29,34 +30,35 @@ export const Button = forwardRef(function Button({
     ...props
 }, ref) {
     return (
-        <button
+        <AriaButton
             ref={ref}
             type={type}
-            disabled={disabled || loading}
+            isDisabled={disabled || loading}
             aria-busy={loading || undefined}
             className={cn('inline-flex min-h-11 items-center justify-center gap-2 border border-transparent px-4 py-2 text-sm font-bold leading-[1.4] tracking-[-.01em] text-ink no-underline transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus', buttonVariants[variant] ?? buttonVariants.primary, buttonSizes[size] ?? buttonSizes.md, className, 'rounded-none whitespace-nowrap')}
             {...props}
         >
             {loading && <span aria-hidden="true" className="h-4 w-4 animate-spin border-2 border-current border-e-transparent" />}
             {children}
-        </button>
+        </AriaButton>
     );
 });
 
-export const IconButton = forwardRef(function IconButton({ children, label, title, size = 'md', className = '', ...props }, ref) {
+export const IconButton = forwardRef(function IconButton({ children, label, title, size = 'md', className = '', disabled = false, ...props }, ref) {
     const tooltipLabel = label ?? title;
     const dimensions = { sm: 'h-9 w-9', md: 'h-11 w-11', lg: 'h-12 w-12' };
     return (
         <Tooltip content={tooltipLabel}>
-            <button
+            <AriaButton
                 ref={ref}
                 type="button"
+                isDisabled={disabled}
                 aria-label={tooltipLabel}
                 className={cn('inline-flex items-center justify-center border border-border-strong bg-paper p-0 text-ink transition-colors enabled:hover:border-terracotta enabled:hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus shrink-0', dimensions[size] ?? dimensions.md, className, 'rounded-none shrink-0')}
                 {...props}
             >
                 {children}
-            </button>
+            </AriaButton>
         </Tooltip>
     );
 });
