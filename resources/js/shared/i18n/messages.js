@@ -1670,3 +1670,6 @@ Object.assign(messages.en.admin ??= {}, {
     status: { pendingReview: 'Pending review', approved: 'Approved', changesRequested: 'Changes requested', rejected: 'Rejected' },
     roles: { buyer: 'Buyer', artist: 'Artist', admin: 'Administrator' },
 });
+
+Object.assign(messages.fa.common.brand, { discoverIndependentArt: 'ردّمن · کشف هنر مستقل' });
+Object.assign(messages.en.common.brand, { discoverIndependentArt: 'Rademan · Discover independent art' });
