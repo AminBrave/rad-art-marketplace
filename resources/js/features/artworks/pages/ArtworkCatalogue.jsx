@@ -591,7 +591,7 @@ export default function ArtworkCatalogue() {
                                 className="min-h-9 shrink-0 border-border bg-surface-muted px-3 text-ink hover:border-action hover:bg-surface hover:text-ink lg:hidden"
                             >
                                 <SlidersHorizontal size={15} aria-hidden="true" />
-                                {t('artworks.label')}
+                                {t('artworks.filters')}
                                 {activeFilterCount > 0 && (
                                     <span className="ms-1 inline-flex min-w-5 items-center justify-center bg-surface px-1.5 py-0.5 text-xs tabular-nums text-ink">
                                         {activeFilterCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}
