@@ -1673,3 +1673,12 @@ Object.assign(messages.en.admin ??= {}, {
 
 Object.assign(messages.fa.common.brand, { discoverIndependentArt: 'ردّمن · کشف هنر مستقل' });
 Object.assign(messages.en.common.brand, { discoverIndependentArt: 'Rademan · Discover independent art' });
+
+Object.assign(messages.fa.common ??= {}, {
+    actionsMenu: 'اقدامات', previous: 'قبلی', next: 'بعدی',
+    pagination: { ...(messages.fa.common.pagination ?? {}), label: 'صفحه‌بندی', pageNumber: 'صفحه {{number}}' },
+});
+Object.assign(messages.en.common ??= {}, {
+    actionsMenu: 'Actions', previous: 'Previous', next: 'Next',
+    pagination: { ...(messages.en.common.pagination ?? {}), label: 'Pagination', pageNumber: 'Page {{number}}' },
+});
