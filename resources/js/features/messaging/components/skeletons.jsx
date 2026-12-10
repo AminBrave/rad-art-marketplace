@@ -1,11 +1,13 @@
+import { useLanguage } from '../../../shared/i18n';
 import { Skeleton } from '../../../shared/ui';
-export function ConversationInboxSkeleton({ count = 6, className = '', announce = true }) {
+export function ConversationInboxSkeleton({
+    const { t } = useLanguage(); count = 6, className = '', announce = true }) {
     return (
         <div
             role={announce ? 'status' : undefined}
             aria-live={announce ? 'polite' : undefined}
             aria-busy={announce ? 'true' : undefined}
-            aria-label={announce ? 'در حال دریافت گفتگوها' : undefined}
+            aria-label={announce ? t('messaging.loadingConversations') : undefined}
             aria-hidden={announce ? undefined : 'true'}
             className={`min-h-0 flex-1 ${className}`}
         >
@@ -35,13 +37,14 @@ export function ConversationInboxSkeleton({ count = 6, className = '', announce 
     );
 }
 
-export function MessageHistorySkeleton({ count = 5, className = '', announce = true }) {
+export function MessageHistorySkeleton({
+    const { t } = useLanguage(); count = 5, className = '', announce = true }) {
     return (
         <div
             role={announce ? 'status' : undefined}
             aria-live={announce ? 'polite' : undefined}
             aria-busy={announce ? 'true' : undefined}
-            aria-label={announce ? 'در حال دریافت پیام‌ها' : undefined}
+            aria-label={announce ? t('messaging.loadingMessages') : undefined}
             aria-hidden={announce ? undefined : 'true'}
            
             className={`grid content-end gap-5 p-4 sm:p-6 ${className}`}
@@ -62,9 +65,10 @@ export function MessageHistorySkeleton({ count = 5, className = '', announce = t
     );
 }
 
-export function NotificationListSkeleton({ count = 3 }) {
+export function NotificationListSkeleton({
+    const { t } = useLanguage(); count = 3 }) {
     return (
-        <div role="status" aria-live="polite" aria-busy="true" aria-label="در حال دریافت اعلان‌ها" className="divide-y divide-border">
+        <div role="status" aria-live="polite" aria-busy="true" aria-label={t('messaging.loadingNotifications')} className="divide-y divide-border">
             {Array.from({ length: count }, (_, index) => <div key={index} className="flex items-start gap-2 py-3"><Skeleton className="mt-1 h-2 w-2 shrink-0 " /><div className="grid min-w-0 flex-1 gap-2"><Skeleton className="h-4 w-4/5 " /><Skeleton className="h-3 w-1/3 " /></div></div>)}
         </div>
     );
