@@ -143,7 +143,7 @@ const jsonReport = JSON.stringify({ generatedAt: new Date().toISOString(), count
 await mkdir(reportDirectory, { recursive: true });
 await Promise.all([
     writeFile(textReportPath, summary + '\n', 'utf8'),
-    writeFile(jsonReportPath, jsonReport + '\\n', 'utf8'),
+    writeFile(jsonReportPath, jsonReport + '\n', 'utf8'),
 ]);
 
 console.log('Rademan localization audit completed.');
