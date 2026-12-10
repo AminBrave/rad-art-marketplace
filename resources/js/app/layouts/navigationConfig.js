@@ -84,3 +84,35 @@ export const workspaceNavigationLabels = {
     '/admin/editorial': 'navigation.editorial',
     '/admin/settings': 'navigation.settings',
 };
+
+const navigationKeyResolvers = {
+    'navigation.home': (t) => t('navigation.home'),
+    'navigation.discover': (t) => t('navigation.discover'),
+    'navigation.artists': (t) => t('navigation.artists'),
+    'navigation.collections': (t) => t('navigation.collections'),
+    'navigation.about': (t) => t('navigation.about'),
+    'navigation.help': (t) => t('navigation.help'),
+    'navigation.contact': (t) => t('navigation.contact'),
+    'navigation.dashboard': (t) => t('navigation.dashboard'),
+    'navigation.profile': (t) => t('navigation.profile'),
+    'navigation.content': (t) => t('navigation.content'),
+    'navigation.create': (t) => t('navigation.create'),
+    'navigation.messages': (t) => t('navigation.messages'),
+    'navigation.settings': (t) => t('navigation.settings'),
+    'navigation.artworks': (t) => t('navigation.artworks'),
+    'navigation.editorial': (t) => t('navigation.editorial'),
+    'navigation.users': (t) => t('navigation.users'),
+    'navigation.safety': (t) => t('navigation.safety'),
+    'navigation.comments': (t) => t('navigation.comments'),
+    'navigation.signIn': (t) => t('navigation.signIn'),
+    'navigation.account': (t) => t('navigation.account'),
+    'navigation.reports': (t) => t('navigation.reports'),
+    'navigation.profilePreview': (t) => t('navigation.profilePreview'),
+    'navigation.completeProfile': (t) => t('navigation.completeProfile'),
+    'navigation.profilePreviewShort': (t) => t('navigation.profilePreviewShort'),
+    'navigation.completeProfileShort': (t) => t('navigation.completeProfileShort'),
+};
+
+export function translateNavigationKey(key, t) {
+    return navigationKeyResolvers[key]?.(t) ?? key;
+}

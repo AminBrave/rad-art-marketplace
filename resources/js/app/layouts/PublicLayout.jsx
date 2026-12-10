@@ -12,7 +12,7 @@ import {
     LanguageControl, NotificationBell, PublicBottomNavigation, SidebarNavigation, ThemeControl,
     useBottomNavigationHeight,
 } from './layoutNavigation';
-import { getPublicWorkspaceLinks, publicDiscoveryLinks, publicInfoLinks } from './navigationConfig';
+import { getPublicWorkspaceLinks, publicDiscoveryLinks, publicInfoLinks, translateNavigationKey } from './navigationConfig';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
 import { getRouteBreadcrumbItems } from './routeBreadcrumbs';
 
@@ -96,9 +96,9 @@ export function PublicLayout() {
                     <SidebarNavigation
                         description={t('public.discoverArtArtistsAndYourWorkspace')}
                         sections={[
-                            { label: t('public.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
-                            { label: t(user ? (user.role === 'artist' ? 'navigation.artistWorkspace' : user.role === 'admin' ? 'navigation.adminWorkspace' : 'navigation.buyerWorkspace') : 'navigation.account'), items: getPublicWorkspaceLinks(user, profileHref, t) },
-                            { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
+                            { label: t('public.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
+                            { label: user ? (user.role === 'artist' ? t('navigation.artistWorkspace') : user.role === 'admin' ? t('navigation.adminWorkspace') : t('navigation.buyerWorkspace')) : t('navigation.account'), items: getPublicWorkspaceLinks(user, profileHref, t) },
+                            { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
                         ]}
                         onNavigate={() => setMobileMenuOpen(false)}
                         onLogout={handleLogout}

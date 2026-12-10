@@ -13,7 +13,7 @@ import {
     AuthenticatedBottomNavigation, LanguageControl, NotificationBell, SidebarNavigation, ThemeControl,
     useBottomNavigationHeight,
 } from './layoutNavigation';
-import { publicDiscoveryLinks, publicInfoLinks, workspaceNavigationLabels } from './navigationConfig';
+import { publicDiscoveryLinks, publicInfoLinks, workspaceNavigationLabels, translateNavigationKey } from './navigationConfig';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
 import { getRouteBreadcrumbItems } from './routeBreadcrumbs';
 
@@ -43,11 +43,11 @@ export function WorkspaceLayout({ title, links, outletContext }) {
     const baseWorkspaceLinks = user?.role === 'artist'
         ? links.map((item) => item.to === '/dashboard/artist/profile'
             ? (outletContext?.profile?.slug
-                ? { ...item, to: '/artists/' + outletContext.profile.slug, label: 'پیش‌نمایش پروفایل', shortLabel: 'پیش‌نمایش' }
-                : { ...item, label: 'تکمیل پروفایل', shortLabel: 'تکمیل' })
+                ? { ...item, to: '/artists/' + outletContext.profile.slug, label: 'navigation.profilePreview', shortLabel: 'navigation.profilePreviewShort' }
+                : { ...item, label: 'navigation.completeProfile', shortLabel: 'navigation.completeProfileShort' })
             : item)
         : links;
-    const workspaceLinks = baseWorkspaceLinks.map((item) => ({ ...item, label: t(item.label), shortLabel: item.shortLabel ? t(item.shortLabel) : undefined }));
+    const workspaceLinks = baseWorkspaceLinks;
     const mobileWorkspaceLinks = workspaceLinks.filter((item) => item.mobilePrimary !== false);
     const [logoutError, setLogoutError] = useState('');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -113,9 +113,9 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                 <SidebarNavigation
                     description={t('common.discoverArtArtistsAndYourWorkspace')}
                     sections={[
-                        { label: t('common.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
-                        { label: t(user?.role === 'artist' ? 'navigation.artistWorkspace' : user?.role === 'admin' ? 'navigation.adminWorkspace' : 'navigation.buyerWorkspace'), items: workspaceLinks.map((item) => ({ ...item, label: t(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label) })) .concat([{ action: 'logout', label: t('common.signOut'), Icon: LogOut }]) },
-                        { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
+                        { label: t('common.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
+                        { label: t(user?.role === 'artist' ? 'navigation.artistWorkspace' : user?.role === 'admin' ? 'navigation.adminWorkspace' : 'navigation.buyerWorkspace'), items: workspaceLinks.map((item) => ({ ...item, label: translateNavigationKey(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label, t) })) .concat([{ action: 'logout', label: t('common.signOut'), Icon: LogOut }]) },
+                        { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
                     ]}
                     onNavigate={() => setMobileMenuOpen(false)}
                         onLogout={handleLogout}

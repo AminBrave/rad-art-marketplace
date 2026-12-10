@@ -13,7 +13,7 @@ import {
     DialogTitle, DialogTrigger, BrandLogo,
 } from '../../shared/ui';
 import { NotificationListSkeleton } from '../../features/messaging/components/skeletons';
-import { workspaceNavigationIcons, workspaceNavigationLabels } from './navigationConfig';
+import { workspaceNavigationIcons, workspaceNavigationLabels, translateNavigationKey } from './navigationConfig';
 import { useScrollOverflow } from '../../shared/hooks';
 
 /**
@@ -436,13 +436,13 @@ export function AuthenticatedBottomNavigation({ mobileLinks, unreadConversationC
             <Container width="wide" className="py-0"><nav aria-label={t("navigation.yourWorkspace")} data-nav-priority="primary" className="mx-auto grid h-[var(--workspace-bottom-nav-primary-height)] w-full grid-flow-col auto-cols-fr gap-0 px-1 lg:h-16 lg:w-fit lg:grid-flow-col lg:auto-cols-[7rem]">
                 {mobileLinks.map((item) => {
                     const Icon = item.to.startsWith('/artists/') ? UserRound : workspaceNavigationIcons[item.to] ?? LayoutDashboard;
-                    const accessibleLabel = t(item.label);
+                    const accessibleLabel = translateNavigationKey(item.label, t);
                     const isMessagesLink = item.to.endsWith('/messages');
                     const localizedUnreadCount = unreadConversationCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US');
                     const navigationLabel = isMessagesLink && unreadConversationCount > 0
                         ? `${accessibleLabel}، ${localizedUnreadCount} ${t('navigation.unreadConversations')}`
                         : accessibleLabel;
-                    const visibleLabel = t(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label);
+                    const visibleLabel = translateNavigationKey(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label, t);
                     return (
                         <NavLink
                             key={item.to}
