@@ -115,7 +115,7 @@ export default function ArtistProfilePage() {
                                     {localizedValue(profile, 'bio', locale) && <p className="mt-4 max-w-3xl whitespace-pre-line break-words text-sm leading-8 text-[color:var(--rd-hero-muted)] sm:text-[.95rem] [overflow-wrap:anywhere]">{localizedValue(profile, 'bio', locale)}</p>}
                                     <div className="mt-5 flex min-w-0 flex-wrap items-center gap-2">
                                         {canFollow && <Button variant="outline" type="button" disabled={followMutation.isPending} onClick={() => followMutation.mutate()} aria-pressed={Boolean(followState.is_following)} className={primaryActionClass}>{followMutation.isPending ? t('artists.updating') : followState.is_following ? t('artists.following') : t('artists.follow')}</Button>}
-                                        {!user && <Link to="/login" state={{ from: { pathname: '/artists/' + slug } }} className={primaryActionClass}>{t("دنبال کردن")}</Link>}
+                                        {!user && <Link to="/login" state={{ from: { pathname: '/artists/' + slug } }} className={primaryActionClass}>{t("artists.follow")}</Link>}
                                         {profile.website_url && <a href={profile.website_url} target="_blank" rel="noreferrer" className={actionClass}>{t("artists.website")} ↗</a>}
                                         {profile.instagram_handle && <a href={'https://instagram.com/' + profile.instagram_handle} target="_blank" rel="noreferrer" className={actionClass}>{t("artists.instagram")} ↗</a>}
                                         {user?.role === 'buyer' && <Link to={'/dashboard/buyer/messages?artist=' + encodeURIComponent(profile.slug)} className={primaryActionClass}>{t("artists.send-message")}</Link>}
@@ -133,7 +133,7 @@ export default function ArtistProfilePage() {
                             id="artist-portfolio-heading"
                             title={t("artists.approved-artworks")}
                             description={t("artists.explore-this-artist-s-public-works-and-latest-creative-")}
-                            actions={<span className="text-xs font-semibold tabular-nums text-muted">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('اثر')}</span>}
+                            actions={<span className="text-xs font-semibold tabular-nums text-muted">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('artists.artwork')}</span>}
                         />
 
                         {portfolioCategories.length > 1 && (
