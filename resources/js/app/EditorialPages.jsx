@@ -50,5 +50,4 @@ export function CollectionDetailPage() {
         </Container>
     </div>;
 }
-
-export { AdminEditorialPage } from '../features/admin';
+\n
