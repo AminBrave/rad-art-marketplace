@@ -168,7 +168,7 @@ export function AdminEditorialPage() {
                             <Button size="sm" variant="primary" disabled={busy} onClick={() => publish(collection, true)}>{t("admin.publish-collection")}</Button>
                         )}
                     </div>
-                </article>)}</div> : <EmptyState title="مجموعه‌ای ثبت نشده است" />}</section>
+                </article>)}</div> : <EmptyState title="admin.noCollectionsYet" />}</section>
             <section className="space-y-5 border-y border-border bg-transparent py-6 sm:py-8">
                 <SectionHeader title={t("admin.featured-artists")} description={t('admin.selections-appear-on-the-homepage-in-the-order-you-choo')} className="border-0 pb-0" />
                 <div className="grid gap-3 sm:grid-cols-2">
