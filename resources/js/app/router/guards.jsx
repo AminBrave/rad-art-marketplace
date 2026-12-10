@@ -66,7 +66,7 @@ function WorkspaceAuthLoading({ children }) {
     );
 }
 
-export function RouteLoading({ label = 'در حال آماده‌سازی صفحه…' }) {
+export function RouteLoading({ label = 'common.loadingPage' }) {
     const { t } = useLanguage();
     const { pathname, search } = useLocation();
     const isWorkspace = pathname === '/dashboard' || pathname.startsWith('/dashboard/') || pathname.startsWith('/admin');
@@ -89,7 +89,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
     if (pathname === '/login' || pathname === '/register') {
         const registering = pathname === '/register';
         return (
-            <Container as="div" width="reading" role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی فرم حساب کاربری">
+            <Container as="div" width="reading" role="status" aria-live="polite" aria-busy="true" aria-label={t("auth.preparingForm")}>
                 <section className="border-y border-ink bg-paper p-6 sm:p-9">
                     <Skeleton className="h-4 w-32 rounded-sm" />
                     <Skeleton className="mt-5 h-8 w-2/3 rounded-sm" />
@@ -130,7 +130,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
                 <div className="shrink-0 py-2">
                     <PublicBreadcrumbs />
                 </div>
-            <section className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
+            <section className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans" role="status" aria-live="polite" aria-busy="true" aria-label={t(label)}>
                 <div className="grid h-full min-h-0 w-full min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] overflow-hidden border-y border-border bg-surface lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1fr)]">
                     <aside className={hasRequestedConversation ? 'hidden h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e lg:flex' : 'flex h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e'}>
                         <div className="shrink-0 border-b border-border bg-paper px-4 py-4 sm:px-5">
@@ -158,7 +158,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
 
     return (
         <Container as="div" width="full" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
-            <span className="sr-only">{label}</span>
+            <span className="sr-only">{t(label)}</span>
             <div className="mb-8 flex items-center justify-between gap-5 border-b border-border pb-6">
                 <div className="grid min-w-0 flex-1 gap-3">
                     <Skeleton className="h-3 w-24 rounded-sm" />
@@ -259,7 +259,7 @@ export function RequireAuth({ children }) {
     const { user, status } = useAuth();
     const location = useLocation();
 
-    if (status === 'loading') return <WorkspaceAuthLoading><RouteLoading label="در حال بررسی نشست کاربری…" /></WorkspaceAuthLoading>;
+    if (status === 'loading') return <WorkspaceAuthLoading><RouteLoading label="auth.checkingSession" /></WorkspaceAuthLoading>;
     if (status === 'error') return <AuthUnavailable />;
     if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
     return children ?? <Outlet />;
@@ -269,7 +269,7 @@ export function RequireRole({ roles, children }) {
     const { user, status } = useAuth();
     const location = useLocation();
 
-    if (status === 'loading') return <WorkspaceAuthLoading><RouteLoading label="در حال بررسی سطح دسترسی…" /></WorkspaceAuthLoading>;
+    if (status === 'loading') return <WorkspaceAuthLoading><RouteLoading label="auth.checkingPermissions" /></WorkspaceAuthLoading>;
     if (status === 'error') return <AuthUnavailable />;
     if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
     if (!roles.includes(user.role)) return <Navigate to="/unauthorized" replace />;
