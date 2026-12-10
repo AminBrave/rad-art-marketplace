@@ -595,7 +595,7 @@ export default function MessagingCenter({ role }) {
             <div className="shrink-0 py-2">
                 <PublicBreadcrumbs />
             </div>
-        <section aria-label="مرکز پیام‌ها" className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans">
+        <section aria-label={t('مرکز پیام‌ها')} className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans">
             <MessagingStatusBanners
                 notice={notice}
                 error={error}
@@ -714,7 +714,7 @@ export default function MessagingCenter({ role }) {
                                 openPopover={openPopover}
                                 userId={user?.id}
                             />
-                            {safetyLoading ? <p role="status" className="rounded-editorial border-t border-border bg-surface-muted p-4 text-sm text-muted">{t("در حال بررسی وضعیت ایمنی گفتگو…")}</p> : safety.blocked_by_me || safety.blocked_by_other ? <p role="status" className="border-t border-border bg-surface-muted p-4 text-sm text-muted">{safety.blocked_by_me ? 'این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.' : 'این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد.'}</p> : <MessageComposer
+                            {safetyLoading ? <p role="status" className="rounded-editorial border-t border-border bg-surface-muted p-4 text-sm text-muted">{t("در حال بررسی وضعیت ایمنی گفتگو…")}</p> : safety.blocked_by_me || safety.blocked_by_other ? <p role="status" className="border-t border-border bg-surface-muted p-4 text-sm text-muted">{safety.blocked_by_me ? t('این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.') : t('این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد.')}</p> : <MessageComposer
                                 draft={draft}
                                 draftRef={draftRef}
                                 fileInputRef={fileInputRef}
