@@ -70,6 +70,7 @@ export function useBottomNavigationHeight() {
 }
 
 export function SidebarNavigation({ sections, description, onNavigate, onLogout, unreadConversationCount = 0, locale = 'fa' }) {
+    const { t } = useLanguage();
     const scrollRef = useRef(null);
     const fades = useScrollOverflow(scrollRef, {
         axis: 'vertical',
