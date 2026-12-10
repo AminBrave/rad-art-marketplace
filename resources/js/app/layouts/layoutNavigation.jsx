@@ -20,6 +20,7 @@ import { useScrollOverflow } from '../../shared/hooks';
  * Keep page-end clearance synchronized with the rendered fixed bottom navigation.
  * The measured outer height includes its border and safe-area padding.
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export function useBottomNavigationHeight() {
     useLayoutEffect(() => {
         const root = document.documentElement;
@@ -47,18 +48,20 @@ export function useBottomNavigationHeight() {
             root.style.setProperty('--rd-bottom-nav-clearance', `${height}px`);
         };
 
-        if (typeof ResizeObserver !== 'undefined') {
-            resizeObserver = new ResizeObserver(updateHeight);
+        if (typeof window.ResizeObserver === 'function') {
+            resizeObserver = new window.ResizeObserver(updateHeight);
         }
 
         updateHeight();
-        const mutationObserver = new MutationObserver(updateHeight);
-        mutationObserver.observe(document.body, { childList: true, subtree: true });
+        const mutationObserver = typeof window.MutationObserver === 'function'
+            ? new window.MutationObserver(updateHeight)
+            : null;
+        mutationObserver?.observe(document.body, { childList: true, subtree: true });
         window.addEventListener('resize', updateHeight);
 
         return () => {
             resizeObserver?.disconnect();
-            mutationObserver.disconnect();
+            mutationObserver?.disconnect();
             window.removeEventListener('resize', updateHeight);
             root.style.removeProperty('--rd-bottom-nav-height');
             root.style.removeProperty('--rd-bottom-nav-clearance');
