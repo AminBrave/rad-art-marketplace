@@ -113,7 +113,7 @@ export function WorkspaceSettingsPage() {
                         id="notification-settings-title"
                         title={t('public.inAppNotifications')}
                         description={t('public.chooseWhichEventsAppearInYourNotificationInbox')}
-                        actions={<span className="text-[11px] font-semibold text-muted">{updatePreference.isPending ? 'در حال ذخیره…' : t('public.savedAutomatically')}</span>}
+                        actions={<span className="text-[11px] font-semibold text-muted">{updatePreference.isPending ? t('common.saving') : t('public.savedAutomatically')}</span>}
                     />
                     {preferencesQuery.isError ? <p role="alert" className="text-sm text-danger">{t('public.couldNotLoadNotificationSettingsReloadThePage')}</p> : preferencesQuery.isPending ? <p className="text-sm text-muted">{t('public.loadingSettings')}</p> : (
                         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
