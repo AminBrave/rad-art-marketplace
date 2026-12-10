@@ -10,13 +10,13 @@
 - **Layout — `layout.jsx`:** semantic layout, typography, media framing, data display and structural primitives.
 - **Navigation — `navigation.jsx`:** tabs, menus, breadcrumbs and pagination.
 - **Feedback — `feedback.jsx` and `skeletons.jsx`:** generic loading, empty, error, success, permission, upload and toast feedback.
-- **Overlays — `Dialog.jsx`, `AlertDialog.jsx`, `Tooltip.jsx`:** modal focus management, dismissal, tooltip timing and positioning use React Aria Components; alert dialogs cannot be dismissed by clicking the backdrop and require an explicit action. Rademan owns the composition API and visual treatment.
+- **Overlays — `Dialog.jsx`, `AlertDialog.jsx`, `Tooltip.jsx`:** modal focus management, outside-click/tap dismissal, tooltip timing and positioning use React Aria Components. Both dialog types support outside dismissal as required by the product interaction contract. Rademan owns the composition API and visual treatment.
 - **Brand — `BrandLogo.jsx`:** shared identity presentation.
 - **Features:** artwork/artist cards and route/workflow-specific skeletons belong to their owning feature, not shared UI. Cross-feature reuse must use a feature's public `index.js` entry point.
 
 ## Primitive and utility strategy
 
-- Use React Aria Components for buttons, tabs, modal dialogs, alert dialogs, tooltips and dropdown menus. React Aria owns their interaction semantics, keyboard behavior, focus management and overlay positioning; this layer owns the Rademan API and styling.
+- Use React Aria Components for buttons, tabs, selects, modal dialogs, alert dialogs, tooltips and dropdown menus. React Aria owns their interaction semantics, keyboard behavior, focus management and overlay positioning; this layer owns the Rademan API and styling.
 - Keep native HTML for simple text, file and checkbox fields when it provides the clearest browser behavior. SelectField uses React Aria Select, Button, Popover and ListBox while preserving its existing value/defaultValue, name, required, disabled and event-style onChange contract.
 - Dropdown menus now wrap React Aria MenuTrigger, Popover, Menu, MenuItem, MenuSection and Separator. Keep the existing compound exports stable; do not reintroduce custom document listeners, focus restoration or manual menu positioning.
 - Use the existing `cn()` helper from `resources/js/lib/utils.js` for conditional classes and Tailwind conflict resolution. Do not introduce a second class merger.
