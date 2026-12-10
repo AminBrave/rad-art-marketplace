@@ -714,7 +714,7 @@ export default function MessagingCenter({ role }) {
                                 openPopover={openPopover}
                                 userId={user?.id}
                             />
-                            {safetyLoading ? <p role="status" className="rounded-editorial border-t border-border bg-surface-muted p-4 text-sm text-muted">{t("messaging.checking-conversation-safety")}</p> : safety.blocked_by_me || safety.blocked_by_other ? <p role="status" className="border-t border-border bg-surface-muted p-4 text-sm text-muted">{safety.blocked_by_me ? t('messaging.label') : t('messaging.label')}</p> : <MessageComposer
+                            {safetyLoading ? <p role="status" className="rounded-editorial border-t border-border bg-surface-muted p-4 text-sm text-muted">{t("messaging.checking-conversation-safety")}</p> : safety.blocked_by_me || safety.blocked_by_other ? <p role="status" className="border-t border-border bg-surface-muted p-4 text-sm text-muted">{safety.blocked_by_me ? t('messaging.blockedByYou') : t('messaging.blockedYou')}</p> : <MessageComposer
                                 draft={draft}
                                 draftRef={draftRef}
                                 fileInputRef={fileInputRef}
