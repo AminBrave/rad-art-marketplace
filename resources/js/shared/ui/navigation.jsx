@@ -160,6 +160,9 @@ export function DropdownMenuContent({
                 'z-50 outline-none',
                 className,
             )}
+            style={{
+                '--rd-menu-content-available-height': `calc(100dvh - ${Number(collisionPadding) * 2}px)`,
+            }}
         >
             <AriaMenu
                 aria-label="Actions"
