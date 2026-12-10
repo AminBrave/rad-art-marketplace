@@ -14,9 +14,9 @@ export function ModalBackdrop({ className = '', style, ...props }) {
                 position: 'fixed',
                 inset: 0,
                 zIndex: 1000,
-                backgroundColor: 'var(--rd-overlay)',
-                WebkitBackdropFilter: 'blur(var(--overlay-backdrop-blur))',
-                backdropFilter: 'blur(var(--overlay-backdrop-blur))',
+                backgroundColor: 'rgb(0 0 0 / 40%)',
+                WebkitBackdropFilter: 'blur(2px)',
+                backdropFilter: 'blur(2px)',
                 pointerEvents: 'auto',
                 ...style,
             }}
