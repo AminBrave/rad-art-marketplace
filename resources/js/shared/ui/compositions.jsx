@@ -7,6 +7,7 @@ import { useLanguage } from '../i18n';
 
 export const PageContainer = Container;
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const PublicBreadcrumbContext = createContext([]);
 
 export function PublicBreadcrumbs() {
