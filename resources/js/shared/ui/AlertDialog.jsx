@@ -51,6 +51,7 @@ export function AlertDialogContent({ className = '', children, ...props }) {
     return (
         <ModalOverlay
             data-testid="alert-dialog-backdrop"
+            isDismissable={false}
             className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4"
         >
             <Modal isOpen={context.open} onOpenChange={context.setOpen} isDismissable className="m-auto flex max-h-full w-full max-w-full items-center justify-center overflow-visible bg-transparent">
