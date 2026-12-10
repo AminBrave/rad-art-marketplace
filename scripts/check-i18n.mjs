@@ -42,9 +42,9 @@ for (const file of await walk(sourceRoot)) {
     for (const match of source.matchAll(semanticPattern)) usedKeys.add(match[2]);
     const legacyPattern = /\b(?:t|tp)\(\s*(['"])([^'"]*[\u0600-\u06FF][^'"]*)\1/g;
     for (const match of source.matchAll(legacyPattern)) {
-        warnings.push(path.relative(root, file) + ': legacy sentence key — ' + match[2]);
-    }
-}
+        const line = source.slice(0, match.index).split('\n').length;
+        warnings.push(path.relative(root, file) + ':' + line + ': legacy sentence key — ' + match[2]);
+    }}
 
 for (const key of [...usedKeys].sort()) {
     const fa = resolveKey(messages.fa, key);
@@ -64,5 +64,5 @@ if (errors.length) {
     console.log('i18n check passed: ' + usedKeys.size + ' semantic keys checked.');
 }
 if (warnings.length) {
-    console.warn('Legacy sentence-key calls remain (' + warnings.length + '); migrate these by feature area.');
+    console.warn('Legacy sentence-key calls remain (' + warnings.length + '):\\n' + warnings.join('\\n'));
 }
