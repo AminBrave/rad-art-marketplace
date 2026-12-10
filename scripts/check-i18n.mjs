@@ -66,5 +66,5 @@ if (errors.length) {
     console.log('i18n check passed: ' + usedKeys.size + ' semantic keys checked.');
 }
 if (warnings.length) {
-    console.warn('Legacy sentence-key calls remain (' + warnings.length + '):\\n' + warnings.join('\\n'));
+    console.warn('Legacy literal translation calls remain (' + warnings.length + '):\n' + warnings.join('\n'));
 }
