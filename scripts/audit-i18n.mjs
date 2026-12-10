@@ -32,7 +32,7 @@ function isComment(line) {
     return value.startsWith('//') || value.startsWith('*') || value.startsWith('/*') || value.startsWith('<!--') || value.startsWith('#');
 }
 
-const semanticKey = /^[a-z][\w]*(?:\.[\w]+)+$/;
+const semanticKey = /^[a-z][\w-]*(?:\.[\w-]+)+$/;
 const translationCall = /\b(?:t|tp)\(\s*(['"])([^'"]+)\1/g;
 const jsxText = />\s*([^<>{}\n]*[\p{L}][^<>{}\n]*)\s*</gu;
 const userFacingAttribute = /\b(?:aria-label|aria-description|placeholder|title|alt|label|description|helperText|emptyText|retryLabel|buttonLabel|confirmLabel|cancelLabel)\s*=\s*(['"])(.*?)\1/gu;
@@ -59,15 +59,19 @@ for (const relativeRoot of scanRoots) {
                 }
             }
 
-            for (const match of line.matchAll(jsxText)) {
-                const value = match[1].trim();
-                if (value.length < 2 || !/[A-Za-z\u0600-\u06FF]/.test(value)) continue;
-                if (persian.test(value)) {
-                    counts.rawPersianUiStrings += 1;
-                    add('raw-persian-jsx-text', file, lineNumber, line, value);
-                } else if (latinWords.test(value) && /\s/.test(value)) {
-                    counts.rawEnglishUiStrings += 1;
-                    add('raw-english-jsx-text', file, lineNumber, line, value);
+            const isJsxSource = /\.(?:jsx|tsx|vue|svelte)$/i.test(relative);
+            const isScriptSource = /\.(?:js|jsx|ts|tsx|vue|svelte)$/i.test(relative);
+            if (isJsxSource) {
+                for (const match of line.matchAll(jsxText)) {
+                    const value = match[1].trim();
+                    if (value.length < 2 || !/[A-Za-z\u0600-\u06FF]/.test(value)) continue;
+                    if (persian.test(value)) {
+                        counts.rawPersianUiStrings += 1;
+                        add('raw-persian-jsx-text', file, lineNumber, line, value);
+                    } else if (latinWords.test(value) && /\s/.test(value)) {
+                        counts.rawEnglishUiStrings += 1;
+                        add('raw-english-jsx-text', file, lineNumber, line, value);
+                    }
                 }
             }
 
@@ -83,7 +87,7 @@ for (const relativeRoot of scanRoots) {
                 }
             }
 
-            for (const match of line.matchAll(userFacingObject)) {
+            if (isScriptSource) for (const match of line.matchAll(userFacingObject)) {
                 const value = match[2].trim();
                 if (!value || value.includes('$' + '{') || value.startsWith('{') || value.length < 2) continue;
                 if (persian.test(value)) {
