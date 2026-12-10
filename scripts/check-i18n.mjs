@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceRoot = path.join(root, 'resources/js');
 const errors = [];
 const warnings = [];
+const nonCanonicalKeys = new Set();
 const usedKeys = new Set();
 
 function resolveKey(resource, key) {
@@ -39,7 +40,10 @@ async function walk(directory) {
 for (const file of await walk(sourceRoot)) {
     const source = await readFile(file, 'utf8');
     const semanticPattern = /\b(?:t|tp)\(\s*(['"])([a-z][\w]*(?:\.[\w]+)+)\1/g;
-    for (const match of source.matchAll(semanticPattern)) usedKeys.add(match[2]);
+    for (const match of source.matchAll(semanticPattern)) {
+        usedKeys.add(match[2]);
+        if (match[2].split('.').some((segment) => segment.includes('-') || segment.includes('_'))) nonCanonicalKeys.add(match[2]);
+    }
     const legacyPattern = /\b(?:t|tp)\(\s*(['"])([^'"]+)\1/g;
     for (const match of source.matchAll(legacyPattern)) {
         if (/^[a-z][\w]*(?:\.[\w]+)+$/.test(match[2])) continue;
@@ -61,8 +65,11 @@ for (const key of [...usedKeys].sort()) {
 
 if (errors.length || warnings.length) {
     if (errors.length) console.error(errors.join('\n'));
-    if (warnings.length) console.error('Legacy literal translation calls remain (' + warnings.length + '):\n' + warnings.join('\n'));
+    if (warnings.length) console.error('Unnamespaced literal translation calls remain (' + warnings.length + '):\n' + warnings.join('\n'));
     process.exitCode = 1;
 } else {
-    console.log('i18n check passed: ' + usedKeys.size + ' semantic keys checked; no legacy literal calls found.');
+    console.log('i18n check passed: ' + usedKeys.size + ' namespaced translation keys checked in Persian and English.');
+}
+if (nonCanonicalKeys.size) {
+    console.warn('Naming cleanup: ' + nonCanonicalKeys.size + ' keys use kebab-case or snake_case. These are valid and translated, but should be migrated to stable camelCase names in a separate refactor.');
 }
