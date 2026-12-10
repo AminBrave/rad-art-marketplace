@@ -69,7 +69,7 @@ function CardDesignPreview({ type, layout, design, selected, onSelect, t }) {
 }
 
 export function MediaCollection({ children, className = '', gridClassName = '', masonryClassName = '', listClassName = '', label }) {
-    const { t, locale } = useLanguage();
+    const { t } = useLanguage();
     const { layout, columns, details, cardDesigns, setLayout, setColumn, setDetail, setCardDesign, resetDetails } = useMediaPreferences();
     const [settingsOpen, setSettingsOpen] = useState(false);
     const settingsScrollRef = useRef(null);
