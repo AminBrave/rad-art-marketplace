@@ -47,7 +47,7 @@ export default function AuthPage({ initialMode = 'login' }) {
             navigate(target, { replace: true });
         } catch (error) {
             if (error.response?.status === 422) {
-                setErrors(Object.fromEntries(Object.entries(error.response.data.errors ?? { form: [error.response.data.message] }).map(([key, messages]) => [key, messages.map(t)])));
+                setErrors(Object.fromEntries(Object.entries(error.response.data.errors ?? { form: [error.response.data.message] }).map(([key, messages]) => [key, messages.map((message) => t(message))])));
                 setMessage(t(error.response.data.message ?? 'لطفاً اطلاعات ورود را بررسی کنید.'));
             } else if (error.response?.status === 429) {
                 setMessage(t('auth.tooManyAttemptsPleaseTryAgainLater'));

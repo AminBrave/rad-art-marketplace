@@ -132,7 +132,7 @@ export default function ArtistProfilePage() {
                         <SectionHeader
                             id="artist-portfolio-heading"
                             title={t("artists.approvedArtworks")}
-                            description={t("artists.exploreThisArtistSPublicWorksAndLatestCreative-")}
+                            description={t("artists.exploreThisArtistSPublicWorksAndLatestCreative")}
                             actions={<span className="text-xs font-semibold tabular-nums text-muted">{allArtworks.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('artists.artwork')}</span>}
                         />
 

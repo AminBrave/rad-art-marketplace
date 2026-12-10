@@ -8,7 +8,7 @@ export function BuyerDashboardHome() {
         <div className="w-full">
             <PageHeader
                 title={t("buyer.discoverArtYouLoveAndContinueTheConversation")}
-                description={t("buyer.exploreIndependentArtworksAndArtistsAndKeepYour-")}
+                description={t("buyer.exploreIndependentArtworksAndArtistsAndKeepYour")}
                 actions={<>
                     <Link to="/artworks" className="inline-flex min-h-11 items-center justify-center rounded-control border border-transparent bg-terracotta px-4 py-2 text-sm font-bold text-inverse no-underline transition-colors hover:bg-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{t("buyer.exploreArtworks")}</Link>
                     <Link to="/artists" className="inline-flex min-h-11 items-center justify-center rounded-control border border-border-strong bg-paper px-4 py-2 text-sm font-semibold text-ink no-underline transition-colors hover:border-terracotta hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{t("buyer.meetTheArtists")}</Link>
@@ -20,7 +20,7 @@ export function BuyerDashboardHome() {
                 <div className="min-w-0">
                     <p className="text-[11px] font-extrabold tracking-[.14em] text-terracotta-strong">{t("buyer.yourConnections")}</p>
                     <h2 id="buyer-messages-heading" className="mt-2 text-xl font-black text-ink">{t("buyer.directMessages")}</h2>
-                    <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">{t("buyer.keepTrackOfConversationsRepliesAndAttachmentsIn-")}</p>
+                    <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">{t("buyer.keepTrackOfConversationsRepliesAndAttachmentsIn")}</p>
                 </div>
                 <Link to="/dashboard/buyer/messages" className="inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-5 py-3 text-sm font-bold text-inverse no-underline transition-colors hover:bg-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{t("buyer.openInbox")} <span aria-hidden="true">←</span></Link>
             </section>
@@ -29,7 +29,7 @@ export function BuyerDashboardHome() {
                 <SectionHeader title={t("buyer.whereToBegin")} actions={<Link to="/artworks" className="text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("buyer.goToGallery")}</Link>} />
                 <ol className="mt-6 grid gap-6 md:grid-cols-3 md:gap-7">
                     <li className="border-t border-ink pt-4"><span className="text-xs font-extrabold tracking-[.12em] text-terracotta-strong">{t("buyer.steps.discover")}</span><h3 className="mt-3 font-bold">{t("buyer.exploreArtworksAndStyles")}</h3><p className="mt-2 text-sm leading-7 text-muted">{t("buyer.browseTheGalleryAndReadTheDetailsOfEachArtwork")}</p></li>
-                    <li className="border-t border-ink pt-4"><span className="text-xs font-extrabold tracking-[.12em] text-terracotta-strong">{t("buyer.steps.connect")}</span><h3 className="mt-3 font-bold">{t("buyer.messageAnArtist")}</h3><p className="mt-2 text-sm leading-7 text-muted">{t("buyer.startADirectConversationFromAnArtworkPageOrAn-")}</p></li>
+                    <li className="border-t border-ink pt-4"><span className="text-xs font-extrabold tracking-[.12em] text-terracotta-strong">{t("buyer.steps.connect")}</span><h3 className="mt-3 font-bold">{t("buyer.messageAnArtist")}</h3><p className="mt-2 text-sm leading-7 text-muted">{t("buyer.startADirectConversationFromAnArtworkPageOrAn")}</p></li>
                     <li className="border-t border-ink pt-4"><span className="text-xs font-extrabold tracking-[.12em] text-terracotta-strong">{t("buyer.steps.continue")}</span><h3 className="mt-3 font-bold">{t("buyer.continueTheConversation")}</h3><p className="mt-2 text-sm leading-7 text-muted">{t("buyer.followNewRepliesAndAttachmentsInYourInbox")}</p></li>
                 </ol>
             </section>

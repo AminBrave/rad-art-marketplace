@@ -83,7 +83,7 @@ export function AdminMessageReportsPage() {
                             </div>
                             {confirmingRemoval && <div className="border border-[color:color-mix(in_srgb,var(--color-danger)_30%,transparent)] bg-[color:color-mix(in_srgb,var(--color-danger)_5%,transparent)] p-4">
                                 <p className="text-sm font-bold text-ink">{t("admin.confirmMessageDeletion")}</p>
-                                <p className="mt-1 text-xs leading-6 text-muted">{t("admin.thisActionDeletesTheReportedMessageContinueOnly-")}</p>
+                                <p className="mt-1 text-xs leading-6 text-muted">{t("admin.thisActionDeletesTheReportedMessageContinueOnly")}</p>
                                 <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant="danger" disabled={busyId !== null} loading={busyId === report.id} onClick={() => review(report, 'remove_message')}>{t("admin.yesDeleteMessage")}</Button><Button size="sm" variant="ghost" disabled={busyId !== null} onClick={() => setConfirmRemovalId(null)}>{t("admin.cancel")}</Button></div>
                             </div>}
                         </>}
