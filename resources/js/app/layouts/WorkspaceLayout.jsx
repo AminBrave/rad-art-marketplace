@@ -79,7 +79,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
 
                     <div className="flex shrink-0 items-center">
                         <DialogTrigger asChild>
-                            <Button variant="ghost" type="button" aria-label={t('باز کردن منوی حساب کاربری')}
+                            <Button variant="ghost" type="button" aria-label={t('common.open-account-menu')}
                                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border-strong bg-paper text-ink transition-colors hover:border-terracotta hover:bg-surface-muted hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                                 <Menu size={21} aria-hidden="true" />
                             </Button>
@@ -101,7 +101,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                     <DialogClose asChild>
                         <Button variant="ghost"
                             type="button"
-                            aria-label={t('بستن منو')}
+                            aria-label={t('common.close-menu')}
                             className="min-h-0 p-0 grid h-10 w-10 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
                         >
                             <X size={19} aria-hidden="true" />
@@ -111,10 +111,10 @@ export function WorkspaceLayout({ title, links, outletContext }) {
 
                 <div className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-3"><LanguageControl /><ThemeControl />{user?.role !== "admin" && <NotificationBell user={user} onNavigate={() => setMobileMenuOpen(false)} />}</div>
                 <SidebarNavigation
-                    description={t('کشف هنر، هنرمندان و فضای کاربری')}
+                    description={t('common.discover-art-artists-and-your-workspace')}
                     sections={[
-                        { label: t('کشف'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
-                        { label: t(user?.role === 'artist' ? 'فضای هنرمند' : user?.role === 'admin' ? 'مدیریت' : 'فضای خریدار'), items: workspaceLinks.map((item) => ({ ...item, label: item.shortLabel ?? (workspaceNavigationLabels[item.to] ? t(workspaceNavigationLabels[item.to]) : item.label) })) .concat([{ action: 'logout', label: t('خروج از حساب'), Icon: LogOut }]) },
+                        { label: t('common.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
+                        { label: t(user?.role === 'artist' ? 'فضای هنرمند' : user?.role === 'admin' ? 'مدیریت' : 'فضای خریدار'), items: workspaceLinks.map((item) => ({ ...item, label: item.shortLabel ?? (workspaceNavigationLabels[item.to] ? t(workspaceNavigationLabels[item.to]) : item.label) })) .concat([{ action: 'logout', label: t('common.sign-out'), Icon: LogOut }]) },
                         { label: t('ردّمن'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
                     ]}
                     onNavigate={() => setMobileMenuOpen(false)}
@@ -133,7 +133,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                         : <div className="rd-page-frame rd-page-frame--workspace">
                             <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
                                 <Container width="wide" className="py-3">
-                                    <Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} />
+                                    <Breadcrumbs items={breadcrumbItems} ariaLabel={t('common.breadcrumb')} />
                                 </Container>
                                 <Outlet context={outletContext} />
                             </PublicBreadcrumbContext.Provider>
