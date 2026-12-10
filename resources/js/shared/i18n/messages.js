@@ -1152,3 +1152,18 @@ Object.assign(messages.en.public ??= {}, {
     "your-submitted-artworks": "Your submitted artworks",
     "edit-artwork": "Edit artwork"
 });
+
+Object.assign(messages.fa.admin ??= {}, { queueForReview: "آثار در صف بررسی" });
+Object.assign(messages.en.admin ??= {}, { queueForReview: "Works awaiting review" });
+
+Object.assign(messages.fa.admin ??= {}, { operationFailed: "عملیات انجام نشد" });
+Object.assign(messages.en.admin ??= {}, { operationFailed: "The operation could not be completed" });
+
+Object.assign(messages.fa.artist ??= {}, { profilePublicChecklist: "برای نمایش عمومی، وضعیت و اطلاعات پروفایل را بررسی کنید." });
+Object.assign(messages.en.artist ??= {}, { profilePublicChecklist: "Review your profile status and details before making it public." });
+
+Object.assign(messages.fa.artists ??= {}, { directoryTitle: "فهرست هنرمندان" });
+Object.assign(messages.en.artists ??= {}, { directoryTitle: "Artist directory" });
+
+Object.assign(messages.fa.artists ??= {}, { artistArtworkCollection: "مجموعه آثار هنرمند" });
+Object.assign(messages.en.artists ??= {}, { artistArtworkCollection: "Artist's artwork collection" });
