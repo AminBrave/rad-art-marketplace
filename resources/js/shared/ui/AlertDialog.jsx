@@ -3,7 +3,6 @@ import {
     Dialog as AriaDialog,
     Heading as AriaHeading,
     Modal,
-    ModalOverlay,
     Text as AriaText,
 } from 'react-aria-components';
 import { Button as AriaButton } from 'react-aria-components';
@@ -49,14 +48,13 @@ export function AlertDialogContent({ className = '', children, ...props }) {
     if (!context.open) return null;
 
     return (
-        <ModalOverlay
+        <Modal
             isOpen={context.open}
             onOpenChange={context.setOpen}
-            data-testid="alert-dialog-backdrop"
             isDismissable={false}
+            data-testid="alert-dialog-backdrop"
             className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4"
         >
-            <Modal isOpen={context.open} onOpenChange={context.setOpen} isDismissable={false} className="m-auto flex max-h-full w-full max-w-full items-center justify-center overflow-visible bg-transparent">
                 <AriaDialog
                     role="alertdialog"
                     aria-labelledby={hasChildType(children, AlertDialogTitle) ? 'alert-dialog-' + context.id + '-title' : undefined}
@@ -66,8 +64,7 @@ export function AlertDialogContent({ className = '', children, ...props }) {
                 >
                     {children}
                 </AriaDialog>
-            </Modal>
-        </ModalOverlay>
+        </Modal>
     );
 }
 export function AlertDialogTitle({ className = '', ...props }) {
