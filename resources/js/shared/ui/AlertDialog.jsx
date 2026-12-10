@@ -52,6 +52,9 @@ export function AlertDialogContent({ className = '', children, ...props }) {
             isOpen={context.open}
             onOpenChange={context.setOpen}
             isDismissable
+            onPointerDown={(event) => {
+                if (event.target === event.currentTarget) context.setOpen(false);
+            }}
             data-testid="alert-dialog-backdrop"
             className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4"
         >
