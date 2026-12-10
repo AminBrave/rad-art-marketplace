@@ -68,12 +68,7 @@ function CardDesignPreview({ type, layout, design, selected, onSelect, locale, t
     );
 }
 
-const defaultDetails = {
-    artworkInfo: true, artworkCategory: true, artworkTitle: true, artworkArtist: true, artworkPrice: true,
-    artistEyebrow: true, artistName: true, artistCity: true, artistBio: true, artistAction: true,
-};
-
-export function MediaCollection({ children, className = '', gridClassName = '', masonryClassName = '', listClassName = '', defaultLayout = 'grid', label }) {
+export function MediaCollection({ children, className = '', gridClassName = '', masonryClassName = '', listClassName = '', label }) {
     const { t, locale } = useLanguage();
     const { layout, columns, details, cardDesigns, setLayout, setColumn, setDetail, setCardDesign, resetDetails } = useMediaPreferences();
     const [settingsOpen, setSettingsOpen] = useState(false);
