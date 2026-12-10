@@ -59,12 +59,10 @@ for (const key of [...usedKeys].sort()) {
     }
 }
 
-if (errors.length) {
-    console.error(errors.join('\n'));
+if (errors.length || warnings.length) {
+    if (errors.length) console.error(errors.join('\n'));
+    if (warnings.length) console.error('Legacy literal translation calls remain (' + warnings.length + '):\n' + warnings.join('\n'));
     process.exitCode = 1;
 } else {
-    console.log('i18n check passed: ' + usedKeys.size + ' semantic keys checked.');
-}
-if (warnings.length) {
-    console.warn('Legacy literal translation calls remain (' + warnings.length + '):\n' + warnings.join('\n'));
+    console.log('i18n check passed: ' + usedKeys.size + ' semantic keys checked; no legacy literal calls found.');
 }
