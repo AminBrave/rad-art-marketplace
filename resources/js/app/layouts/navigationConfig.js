@@ -19,32 +19,32 @@ export const publicInfoLinks = [
 
 export function getPublicWorkspaceLinks(user, profileHref, t) {
     if (!user) return [
-        { to: '/login', label: t('ورود'), Icon: LogIn, end: true },
-        { to: '/register', label: t('ساخت حساب کاربری'), Icon: UserPlus, end: true },
+        { to: '/login', label: t('navigation.sign-in'), Icon: LogIn, end: true },
+        { to: '/register', label: t('navigation.create-an-account'), Icon: UserPlus, end: true },
     ];
 
     const roleLinks = user.role === 'artist' ? [
-        { to: '/dashboard/artist', label: t('داشبورد'), Icon: House, end: true },
+        { to: '/dashboard/artist', label: t('navigation.dashboard'), Icon: House, end: true },
         { to: profileHref, label: t(profileHref.startsWith('/artists/') ? 'پیش‌نمایش پروفایل' : 'تکمیل پروفایل'), Icon: UserRound, end: true },
-        { to: '/dashboard/artist/artworks', label: t('محتوا'), Icon: Images, end: true },
-        { to: '/dashboard/artist/artworks/new', label: t('ثبت اثر'), Icon: PlusCircle, end: true },
-        { to: '/dashboard/artist/messages', label: t('پیام‌ها'), Icon: MessageCircle, end: true },
-        { to: '/dashboard/artist/settings', label: t('تنظیمات'), Icon: SettingsIcon, end: true },
+        { to: '/dashboard/artist/artworks', label: t('navigation.content'), Icon: Images, end: true },
+        { to: '/dashboard/artist/artworks/new', label: t('navigation.create'), Icon: PlusCircle, end: true },
+        { to: '/dashboard/artist/messages', label: t('navigation.messages'), Icon: MessageCircle, end: true },
+        { to: '/dashboard/artist/settings', label: t('navigation.settings'), Icon: SettingsIcon, end: true },
     ] : user.role === 'buyer' ? [
-        { to: '/dashboard/buyer', label: t('داشبورد'), Icon: House, end: true },
-        { to: '/dashboard/buyer/messages', label: t('پیام‌ها'), Icon: MessageCircle, end: true },
-        { to: '/dashboard/buyer/settings', label: t('تنظیمات'), Icon: SettingsIcon, end: true },
+        { to: '/dashboard/buyer', label: t('navigation.dashboard'), Icon: House, end: true },
+        { to: '/dashboard/buyer/messages', label: t('navigation.messages'), Icon: MessageCircle, end: true },
+        { to: '/dashboard/buyer/settings', label: t('navigation.settings'), Icon: SettingsIcon, end: true },
     ] : user.role === 'admin' ? [
-        { to: '/admin', label: t('داشبورد'), Icon: House, end: true },
-        { to: '/admin/users', label: t('کاربران'), Icon: Users, end: true },
-        { to: '/admin/artworks', label: t('آثار'), Icon: ClipboardCheck, end: true },
-        { to: '/admin/message-reports', label: t('ایمنی'), Icon: Flag, end: true },
-        { to: '/admin/artwork-comment-reports', label: t('دیدگاه‌ها'), Icon: Flag, end: true },
-        { to: '/admin/editorial', label: t('سردبیری'), Icon: BookOpen, end: true },
-        { to: '/admin/settings', label: t('تنظیمات'), Icon: SettingsIcon, end: true },
+        { to: '/admin', label: t('navigation.dashboard'), Icon: House, end: true },
+        { to: '/admin/users', label: t('navigation.users'), Icon: Users, end: true },
+        { to: '/admin/artworks', label: t('navigation.artworks'), Icon: ClipboardCheck, end: true },
+        { to: '/admin/message-reports', label: t('navigation.safety'), Icon: Flag, end: true },
+        { to: '/admin/artwork-comment-reports', label: t('navigation.comments'), Icon: Flag, end: true },
+        { to: '/admin/editorial', label: t('navigation.editorial'), Icon: BookOpen, end: true },
+        { to: '/admin/settings', label: t('navigation.settings'), Icon: SettingsIcon, end: true },
     ] : [];
 
-    return [...roleLinks, { action: 'logout', label: t('خروج از حساب'), Icon: LogOut }];
+    return [...roleLinks, { action: 'logout', label: t('navigation.sign-out'), Icon: LogOut }];
 }
 
 export const workspaceNavigationIcons = {
