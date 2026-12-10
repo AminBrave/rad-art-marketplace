@@ -41,7 +41,7 @@ function bundleCompositionReport() {
 
                 console.log('[bundle] Largest individual modules:');
                 for (const module of modules.slice(0, 12)) {
-                    const displayPath = module.id.replaceAll('\\\\', '/').split('/').slice(-5).join('/');
+                    const displayPath = module.id.replaceAll(String.fromCharCode(92), '/').split('/').slice(-5).join('/');
                     console.log('  ' + String(module.bytes).padStart(9) + '  ' + displayPath);
                 }
             }
