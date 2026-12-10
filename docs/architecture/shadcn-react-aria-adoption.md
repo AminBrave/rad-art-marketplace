@@ -35,7 +35,7 @@ This is a copy-into-the-repository component approach: shadcn supplies component
 - [x] Shared Button and IconButton use React Aria Button while retaining Rademan variants and sizing.
 - [x] Shared Tabs use React Aria Tabs, TabList, Tab and TabPanel.
 - [x] Shared Tooltip uses React Aria TooltipTrigger and Tooltip.
-- [x] Shared Dialog and AlertDialog use React Aria Modal, ModalOverlay and Dialog primitives.
+- [x] Shared Dialog and AlertDialog use React Aria Modal, ModalOverlay and Dialog primitives; alert dialogs block backdrop dismissal and require an explicit action.
 - [x] DropdownMenu uses React Aria MenuTrigger, Popover, Menu, MenuItem, MenuSection and Separator behind the existing compound API.
 - [x] SelectField uses React Aria Select, Button, Popover and ListBox; controlled/uncontrolled values, form name/required/disabled attributes, placeholder, translation and the existing event-style onChange contract are retained.
 - [x] Checkbox intentionally remains a native checkbox: it is a simple binary form control, and replacing it would add interaction complexity without a demonstrated accessibility or product benefit.
