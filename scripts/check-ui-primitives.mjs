@@ -79,5 +79,5 @@ if (violations.length) {
     process.stderr.write('Forbidden UI primitive dependencies or references found:\n' + violations.join('\n') + '\n');
     process.exitCode = 1;
 } else {
-    process.stdout.write('UI primitive boundary passed: no Base UI or Radix UI references in scanned application source, documentation, or package manifests.\n');
+    process.stdout.write('UI primitive boundary passed: no Base UI or Radix package imports, DOM attributes, or legacy CSS token references in scanned application source, documentation, or package manifests.\n');
 }
