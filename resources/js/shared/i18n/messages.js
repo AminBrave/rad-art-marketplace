@@ -1722,3 +1722,14 @@ Object.assign(messages.en.artist ??= {}, {
 
 Object.assign(messages.fa.admin ??= {}, { noCollectionsYet: 'مجموعه‌ای ثبت نشده است' });
 Object.assign(messages.en.admin ??= {}, { noCollectionsYet: 'No collections have been created yet' });
+
+
+// Public bottom navigation labels.
+Object.assign(messages.fa.navigation ??= {}, {
+    reports: 'گزارش‌ها',
+    signIn: 'ورود',
+});
+Object.assign(messages.en.navigation ??= {}, {
+    reports: 'Reports',
+    signIn: 'Sign in',
+});
