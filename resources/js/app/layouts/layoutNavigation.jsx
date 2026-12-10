@@ -87,7 +87,7 @@ export function SidebarNavigation({ sections, description, onNavigate, onLogout,
             tabIndex={0}
             className="absolute inset-0 min-h-0 w-full overflow-x-hidden overflow-y-auto overscroll-y-contain px-4 py-5 [touch-action:pan-y] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
         >
-            <Link to="/" onClick={onNavigate} className="mb-6 flex min-h-32 flex-col items-center justify-center gap-2 border-b border-border pb-5 no-underline" aria-label="Rademan home">
+            <Link to="/" onClick={onNavigate} className="mb-6 flex min-h-32 flex-col items-center justify-center gap-2 border-b border-border pb-5 no-underline" aria-label={t('common.brand.homeLink')}>
                 <BrandLogo size="sidebar" />
                 <span className="text-center text-xs leading-6 text-muted">{description}</span>
             </Link>
