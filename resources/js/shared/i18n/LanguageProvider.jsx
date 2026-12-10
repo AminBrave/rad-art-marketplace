@@ -88,7 +88,7 @@ export function LanguageProvider({ children }) {
             const category = new Intl.PluralRules(locale).select(values.count);
             const pluralMessage = localized[category] ?? localized.other;
             if (typeof pluralMessage === 'string') {
-                return interpolate(pluralMessage, { ...values, count: formatNumber(values.count, locale) });
+                return interpolate(pluralMessage, { ...values, count: formatNumber(values.count) });
             }
         }
 
