@@ -156,10 +156,7 @@ export function DropdownMenuContent({
             placement={placement}
             offset={sideOffset}
             containerPadding={collisionPadding}
-            className={cn(
-                'z-50 outline-none',
-                className,
-            )}
+            className="z-50 font-[inherit] outline-none"
             style={{
                 '--rd-menu-content-available-height': `calc(100dvh - ${Number(collisionPadding) * 2}px)`,
             }}
@@ -167,7 +164,7 @@ export function DropdownMenuContent({
             <AriaMenu
                 aria-label="Actions"
                 className={cn(
-                    'max-h-[min(20rem,calc(100dvh-1rem))] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 text-ink shadow-raised outline-none',
+                    'max-h-[min(20rem,calc(100dvh-1rem))] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 font-[inherit] text-ink shadow-raised outline-none',
                     className,
                 )}
                 {...props}
@@ -188,7 +185,7 @@ export function DropdownMenuItem({ className = '', children, onClick, onSelect, 
                 onSelect?.();
             }}
             className={cn(
-                'flex min-h-10 w-full cursor-pointer items-center px-3 py-2 text-start text-sm outline-none focus:bg-surface-muted data-[focused]:bg-surface-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+                'flex min-h-10 w-full cursor-pointer items-center px-3 py-2 font-[inherit] text-start text-sm outline-none focus:bg-surface-muted data-[focused]:bg-surface-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
                 className,
             )}
             {...props}
@@ -199,7 +196,7 @@ export function DropdownMenuItem({ className = '', children, onClick, onSelect, 
 }
 
 export function DropdownMenuLabel({ className = '', ...props }) {
-    return <AriaHeader className={cn('px-3 py-2 text-xs font-bold text-muted', className)} {...props} />;
+    return <AriaHeader className={cn('px-3 py-2 font-[inherit] text-xs font-bold text-muted', className)} {...props} />;
 }
 
 export function DropdownMenuSeparator({ className = '', ...props }) {
