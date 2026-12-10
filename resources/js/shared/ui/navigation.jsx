@@ -1,12 +1,20 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, useCallback, cloneElement, isValidElement } from 'react';
-import { Tabs as AriaTabs, TabList as AriaTabList, Tab as AriaTab, TabPanel as AriaTabPanel } from 'react-aria-components';
-import { createPortal } from 'react-dom';
+import { cloneElement, isValidElement, useState } from 'react';
+import {
+    Button as AriaButton,
+    Menu as AriaMenu,
+    MenuItem as AriaMenuItem,
+    MenuTrigger as AriaMenuTrigger,
+    Popover as AriaPopover,
+    Separator as AriaSeparator,
+    Tabs as AriaTabs,
+    TabList as AriaTabList,
+    Tab as AriaTab,
+    TabPanel as AriaTabPanel,
+} from 'react-aria-components';
 import { Link } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { Button } from './controls';
 import { cn } from '../../lib/utils';
-
-const DropdownMenuContext = createContext(null);
 
 export function Tabs({ value, defaultValue, onValueChange, orientation = 'horizontal', children, ...props }) {
     return (
@@ -57,206 +65,98 @@ export function TabsContent({ value, className = '', ...props }) {
     );
 }
 
-export function DropdownMenu({ open, defaultOpen = false, onOpenChange, children, ...props }) {
+export function DropdownMenu({ open, defaultOpen = false, onOpenChange, children }) {
     const [internalOpen, setInternalOpen] = useState(defaultOpen);
     const isOpen = open === undefined ? internalOpen : open;
-    const rootRef = useRef(null);
-    const triggerRef = useRef(null);
-    const contentRef = useRef(null);
-    const closeAutoFocusRef = useRef(null);
-    const wasOpenRef = useRef(isOpen);
-    const closeReasonRef = useRef('outside');
-    const setOpen = useCallback((next) => {
-        if (open === undefined) setInternalOpen(next);
-        onOpenChange?.(next);
-    }, [open, onOpenChange]);
-    const close = useCallback((reason = 'outside') => {
-        closeReasonRef.current = reason;
-        setOpen(false);
-    }, [setOpen]);
+    const setOpen = (nextOpen) => {
+        if (open === undefined) setInternalOpen(nextOpen);
+        onOpenChange?.(nextOpen);
+    };
 
-    useEffect(() => {
-        if (!isOpen) return undefined;
-        const outside = (event) => {
-            if (!rootRef.current?.contains(event.target) && !contentRef.current?.contains(event.target)) close('outside');
-        };
-        const escape = (event) => {
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                close('escape');
-            }
-        };
-        document.addEventListener('pointerdown', outside);
-        document.addEventListener('keydown', escape);
-        return () => {
-            document.removeEventListener('pointerdown', outside);
-            document.removeEventListener('keydown', escape);
-        };
-    }, [isOpen, close]);
-
-    useEffect(() => {
-        if (wasOpenRef.current && !isOpen) {
-            const event = {
-                defaultPrevented: false,
-                preventDefault() { this.defaultPrevented = true; },
-            };
-            closeAutoFocusRef.current?.(event);
-            if (!event.defaultPrevented && closeReasonRef.current !== 'outside') triggerRef.current?.focus();
-        }
-        wasOpenRef.current = isOpen;
-    }, [isOpen]);
-
-    const context = { open: isOpen, setOpen, close, triggerRef, contentRef, closeAutoFocusRef };
-    return <DropdownMenuContext.Provider value={context}>
-        <div ref={rootRef} className="relative inline-flex" {...props}>{children}</div>
-    </DropdownMenuContext.Provider>;
+    return (
+        <AriaMenuTrigger isOpen={isOpen} onOpenChange={setOpen}>
+            {children}
+        </AriaMenuTrigger>
+    );
 }
 
 export function DropdownMenuTrigger({ asChild = false, render, children, className = '', onClick, ...props }) {
-    const context = useContext(DropdownMenuContext);
-    if (!context) throw new Error('DropdownMenuTrigger must be used inside DropdownMenu.');
-    const renderedChild = render ?? (asChild ? children : null);
-    const triggerProps = {
-        type: 'button',
-        'aria-haspopup': 'menu',
-        'aria-expanded': context.open,
-        ref: context.triggerRef,
-        className: cn('inline-flex items-center justify-center', className),
-        ...props,
-        onClick: (event) => {
-            onClick?.(event);
-            if (!event.defaultPrevented) context.setOpen(!context.open);
-        },
-    };
-    if (isValidElement(renderedChild)) {
-        return cloneElement(renderedChild, {
-            ...renderedChild.props,
-            ...triggerProps,
-            className: cn(renderedChild.props.className, triggerProps.className),
+    const target = render ?? (asChild ? children : null);
+    if (isValidElement(target)) {
+        return cloneElement(target, {
+            ...props,
+            slot: 'trigger',
+            className: cn(target.props.className, className),
             onClick: (event) => {
-                renderedChild.props.onClick?.(event);
-                triggerProps.onClick(event);
+                target.props.onClick?.(event);
+                onClick?.(event);
             },
         });
     }
-    return <button {...triggerProps}>{children}</button>;
+
+    return (
+        <AriaButton slot="trigger" className={className} onPress={onClick} {...props}>
+            {children}
+        </AriaButton>
+    );
 }
 
 export function DropdownMenuPortal({ children }) {
-    if (typeof document === 'undefined') return children;
-    return createPortal(children, document.body);
+    // React Aria's Popover owns the overlay portal and its dismissal/focus lifecycle.
+    return children;
 }
 
 export function DropdownMenuContent({
     className = '', side = 'bottom', sideOffset = 6, align = 'end',
-    collisionPadding = 8, onCloseAutoFocus, children, onKeyDown, ...props
+    collisionPadding = 8, children, ...props
 }) {
-    const context = useContext(DropdownMenuContext);
-    const menuRef = useRef(null);
-    const [position, setPosition] = useState(null);
-    const isOpen = context?.open;
-    const triggerRef = context?.triggerRef;
+    const placement = align === 'center' ? side : `${side} ${align}`;
 
-    if (context) context.closeAutoFocusRef.current = onCloseAutoFocus;
-
-    useLayoutEffect(() => {
-        if (!isOpen) {
-            setPosition(null);
-            return undefined;
-        }
-        const updatePosition = () => {
-            const trigger = triggerRef?.current;
-            const menu = menuRef.current;
-            if (!trigger || !menu) return;
-            const anchor = trigger.getBoundingClientRect();
-            const bounds = menu.getBoundingClientRect();
-            const rtl = window.getComputedStyle(trigger).direction === 'rtl';
-            const gap = Number(sideOffset) || 0;
-            const padding = Number(collisionPadding) || 0;
-            let top = side === 'top' ? anchor.top - bounds.height - gap
-                : side === 'left' || side === 'right' ? anchor.top
-                    : anchor.bottom + gap;
-            let left = align === 'center'
-                ? anchor.left + (anchor.width - bounds.width) / 2
-                : align === 'start'
-                    ? (rtl ? anchor.right - bounds.width : anchor.left)
-                    : (rtl ? anchor.left : anchor.right - bounds.width);
-            if (side === 'top' && top < padding) top = anchor.bottom + gap;
-            if (side === 'bottom' && top + bounds.height > window.innerHeight - padding) {
-                top = Math.max(padding, anchor.top - bounds.height - gap);
-            }
-            if (side === 'left') left = anchor.left - bounds.width - gap;
-            if (side === 'right') left = anchor.right + gap;
-            top = Math.max(padding, Math.min(top, window.innerHeight - bounds.height - padding));
-            left = Math.max(padding, Math.min(left, window.innerWidth - bounds.width - padding));
-            setPosition({ top, left });
-        };
-        updatePosition();
-        window.addEventListener('resize', updatePosition);
-        window.addEventListener('scroll', updatePosition, true);
-        return () => {
-            window.removeEventListener('resize', updatePosition);
-            window.removeEventListener('scroll', updatePosition, true);
-        };
-    }, [isOpen, triggerRef, side, sideOffset, align, collisionPadding]);
-
-    useEffect(() => {
-        if (isOpen) menuRef.current?.querySelector('[role="menuitem"]:not([disabled])')?.focus();
-    }, [isOpen]);
-
-    if (!context) throw new Error('DropdownMenuContent must be used inside DropdownMenu.');
-    if (!context.open) return null;
-
-    return <div ref={(node) => { menuRef.current = node; context.contentRef.current = node; }} role="menu" data-side={side}
-        onKeyDown={(event) => {
-            onKeyDown?.(event);
-            if (event.defaultPrevented) return;
-            const items = Array.from(event.currentTarget.querySelectorAll('[role="menuitem"]:not([disabled])'));
-            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                event.preventDefault();
-                const current = items.indexOf(document.activeElement);
-                const delta = event.key === 'ArrowDown' ? 1 : -1;
-                items[(current + delta + items.length) % items.length]?.focus();
-            } else if (event.key === 'Home') { event.preventDefault(); items[0]?.focus(); }
-            else if (event.key === 'End') { event.preventDefault(); items.at(-1)?.focus(); }
-        }}
-        className={cn('fixed z-50 max-h-[var(--rd-menu-content-available-height)] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 text-ink shadow-raised outline-none', className)}
-        style={{
-            top: position?.top ?? 0,
-            left: position?.left ?? 0,
-            visibility: position ? 'visible' : 'hidden',
-            '--rd-menu-content-available-height': 'calc(100dvh - ' + (Number(collisionPadding) * 2) + 'px)',
-        }}
-        {...props}>{children}</div>;
+    return (
+        <AriaPopover
+            placement={placement}
+            offset={sideOffset}
+            containerPadding={collisionPadding}
+            className={cn(
+                'z-50 outline-none',
+                className,
+            )}
+        >
+            <AriaMenu
+                className="max-h-[min(20rem,var(--rd-menu-content-available-height,calc(100dvh-1rem)))] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 text-ink shadow-raised outline-none"
+                {...props}
+            >
+                {children}
+            </AriaMenu>
+        </AriaPopover>
+    );
 }
 
-export function DropdownMenuItem({ asChild = false, className = '', children, onClick, onSelect, disabled = false, ...props }) {
-    const context = useContext(DropdownMenuContext);
-    const itemProps = {
-        role: 'menuitem',
-        tabIndex: disabled ? -1 : 0,
-        'aria-disabled': disabled || undefined,
-        className: cn('flex min-h-10 w-full cursor-pointer items-center px-3 py-2 text-start text-sm outline-none hover:bg-surface-muted focus:bg-surface-muted aria-disabled:pointer-events-none aria-disabled:opacity-40', className),
-        ...props,
-        onClick: (event) => {
-            if (disabled) { event.preventDefault(); return; }
-            onClick?.(event);
-            onSelect?.(event);
-            if (!event.defaultPrevented) context?.close('select');
-        },
-    };
-    if (asChild && isValidElement(children)) return cloneElement(children, {
-        ...itemProps, ...children.props,
-        onClick: (event) => { children.props.onClick?.(event); itemProps.onClick(event); },
-    });
-    return <button type="button" disabled={disabled} {...itemProps}>{children}</button>;
+export function DropdownMenuItem({ className = '', children, onClick, onSelect, disabled = false, ...props }) {
+    return (
+        <AriaMenuItem
+            isDisabled={disabled}
+            onAction={() => {
+                onClick?.();
+                onSelect?.();
+            }}
+            className={cn(
+                'flex min-h-10 w-full cursor-pointer items-center px-3 py-2 text-start text-sm outline-none focus:bg-surface-muted data-[focused]:bg-surface-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-40',
+                className,
+            )}
+            {...props}
+        >
+            {children}
+        </AriaMenuItem>
+    );
 }
 
 export function DropdownMenuLabel({ className = '', ...props }) {
     return <div role="presentation" className={cn('px-3 py-2 text-xs font-bold text-muted', className)} {...props} />;
 }
+
 export function DropdownMenuSeparator({ className = '', ...props }) {
-    return <div role="separator" className={cn('my-1 h-px bg-border', className)} {...props} />;
+    return <AriaSeparator className={cn('my-1 h-px bg-border', className)} {...props} />;
 }
 DropdownMenu.Root = DropdownMenu;
 DropdownMenu.Trigger = DropdownMenuTrigger;
