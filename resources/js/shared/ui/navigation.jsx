@@ -169,7 +169,7 @@ export function DropdownMenuContent({
                 dir={direction}
                 aria-label="Actions"
                 className={cn(
-                    'max-h-[min(20rem,calc(100dvh-1rem))] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 font-[inherit] text-ink shadow-raised outline-none',
+                    'max-h-[min(20rem,calc(100dvh-1rem))] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 font-[inherit] text-start text-ink shadow-raised outline-none',
                     className,
                 )}
                 {...props}
