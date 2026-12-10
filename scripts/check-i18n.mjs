@@ -152,7 +152,7 @@ if (process.argv.includes('--strict-naming') && nonCanonicalKeys.size) {
 }
 
 const dynamicReview = [...dynamicCalls].sort().map((call) => {
-    const match = call.match(/^(.*):\\d+: (.*)$/);
+    const match = call.match(/^(.*):\d+: (.*)$/);
     const reason = match ? reviewedDynamicFiles.get(match[1]) : undefined;
     return { call, reason };
 });
