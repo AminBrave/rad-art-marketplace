@@ -1466,6 +1466,7 @@ Object.assign(messages.en.artworks ??= {}, {
 Object.assign(messages.fa.messaging ??= {}, {
     label: 'پیام‌ها',
     newMessages: { one: '{{count}} پیام جدید', other: '{{count}} پیام جدید' },
+    unreadMessages: { one: '{{count}} پیام خوانده‌نشده', other: '{{count}} پیام خوانده‌نشده' },
     restoreConversation: 'بازیابی گفتگو از بایگانی', participant: 'کاربر',
     blockedByYou: 'شما این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو، ابتدا مسدودسازی را بردارید.',
     blockedYou: 'این کاربر شما را مسدود کرده است؛ امکان ارسال پیام در این گفتگو وجود ندارد.',
@@ -1474,6 +1475,7 @@ Object.assign(messages.fa.messaging ??= {}, {
 Object.assign(messages.en.messaging ??= {}, {
     label: 'Messages',
     newMessages: { one: '{{count}} new message', other: '{{count}} new messages' },
+    unreadMessages: { one: '{{count}} unread message', other: '{{count}} unread messages' },
     restoreConversation: 'Restore conversation from archive', participant: 'Participant',
     blockedByYou: 'You have blocked this user. Unblock them to continue this conversation.',
     blockedYou: 'This user has blocked you. You cannot send messages in this conversation.',
