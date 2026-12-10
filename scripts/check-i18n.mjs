@@ -7,12 +7,18 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceRoot = path.join(root, 'resources/js');
 const errors = [];
 const warnings = [];
-const nonCanonicalKeys = new Set();
 const usedKeys = new Set();
+const nonCanonicalKeys = new Set();
+const dynamicCalls = new Set();
+let literalReferences = 0;
+
+const namespacedKey = /^[a-z][a-zA-Z0-9_-]*(?:\.[a-zA-Z][a-zA-Z0-9_-]*)+$/;
+const canonicalKey = /^[a-z][A-Za-z0-9]*(?:\.[a-z][A-Za-z0-9]*)+$/;
+const persianScript = /[\u0600-\u06FF]/;
 
 function resolveKey(resource, key) {
-    return key.split('.').reduce((value, part) => (
-        value && typeof value === 'object' ? value[part] : undefined
+    return key.split('.').reduce((value, segment) => (
+        value && typeof value === 'object' ? value[segment] : undefined
     ), resource);
 }
 
@@ -26,6 +32,26 @@ function placeholders(value) {
     return [];
 }
 
+function shape(value) {
+    if (typeof value === 'string') return 'string';
+    if (value && typeof value === 'object') {
+        return Object.keys(value).sort().join('|');
+    }
+    return typeof value;
+}
+
+function inspectEnglishResource(value, keyPath = '') {
+    if (typeof value === 'string') {
+        if (persianScript.test(value)) errors.push('Persian text in English resource ' + keyPath + ': ' + value);
+        return;
+    }
+    if (value && typeof value === 'object') {
+        for (const [key, child] of Object.entries(value)) {
+            inspectEnglishResource(child, keyPath ? keyPath + '.' + key : key);
+        }
+    }
+}
+
 async function walk(directory) {
     const entries = await readdir(directory, { withFileTypes: true });
     const files = [];
@@ -37,39 +63,64 @@ async function walk(directory) {
     return files;
 }
 
+const literalPattern = /\b(?:t|tp)\(\s*(['"])([^'"]+)\1/g;
+const dynamicPattern = /\b(?:t|tp)\(\s*([A-Za-z_$][\w$]*)/g;
+
 for (const file of await walk(sourceRoot)) {
     const source = await readFile(file, 'utf8');
-    const semanticPattern = /\b(?:t|tp)\(\s*(['"])([a-z][\w-]*(?:\.[\w-]+)+)\1/g;
-    for (const match of source.matchAll(semanticPattern)) {
-        usedKeys.add(match[2]);
-        if (match[2].split('.').some((segment) => segment.includes('-') || segment.includes('_'))) nonCanonicalKeys.add(match[2]);
-    }
-    const legacyPattern = /\b(?:t|tp)\(\s*(['"])([^'"]+)\1/g;
-    for (const match of source.matchAll(legacyPattern)) {
-        if (/^[a-z][\w-]*(?:\.[\w-]+)+$/.test(match[2])) continue;
+    const relative = path.relative(root, file).replaceAll(path.sep, '/');
+
+    for (const match of source.matchAll(literalPattern)) {
+        literalReferences += 1;
+        const key = match[2];
         const line = source.slice(0, match.index).split('\n').length;
-        warnings.push(path.relative(root, file) + ':' + line + ': legacy literal translation key — ' + match[2]);
+
+        if (!namespacedKey.test(key)) {
+            errors.push(relative + ':' + line + ': translation key must be namespaced — ' + key);
+            continue;
+        }
+
+        usedKeys.add(key);
+        if (!canonicalKey.test(key)) nonCanonicalKeys.add(key);
+    }
+
+    for (const match of source.matchAll(dynamicPattern)) {
+        dynamicCalls.add(relative + ':' + (source.slice(0, match.index).split('\n').length) + ': ' + match[1]);
     }
 }
 
 for (const key of [...usedKeys].sort()) {
     const fa = resolveKey(messages.fa, key);
     const en = resolveKey(messages.en, key);
+
     if (fa === undefined) errors.push('Missing fa translation: ' + key);
     if (en === undefined) errors.push('Missing en translation: ' + key);
-    if (fa !== undefined && en !== undefined
-        && JSON.stringify(placeholders(fa)) !== JSON.stringify(placeholders(en))) {
-        errors.push('Placeholder mismatch: ' + key);
+    if (fa !== undefined && en !== undefined) {
+        if (shape(fa) !== shape(en)) errors.push('Locale resource shape mismatch: ' + key);
+        if (JSON.stringify(placeholders(fa)) !== JSON.stringify(placeholders(en))) {
+            errors.push('Placeholder mismatch: ' + key);
+        }
     }
 }
 
-if (errors.length || warnings.length) {
-    if (errors.length) console.error(errors.join('\n'));
-    if (warnings.length) console.error('Unnamespaced literal translation calls remain (' + warnings.length + '):\n' + warnings.join('\n'));
+inspectEnglishResource(messages.en);
+
+if (process.argv.includes('--strict-naming') && nonCanonicalKeys.size) {
+    errors.push('Non-canonical translation keys remain (' + nonCanonicalKeys.size + '). Use camelCase segments.');
+}
+
+if (errors.length) {
+    console.error(errors.join('\n'));
     process.exitCode = 1;
 } else {
-    console.log('i18n check passed: ' + usedKeys.size + ' namespaced translation keys checked in Persian and English.');
+    console.log('i18n check passed: ' + literalReferences + ' literal references across ' + usedKeys.size + ' unique keys; Persian/English coverage, resource shape, placeholders, and English locale text are valid.');
 }
+
 if (nonCanonicalKeys.size) {
-    console.warn('Naming cleanup: ' + nonCanonicalKeys.size + ' keys use kebab-case or snake_case. These are valid and translated, but should be migrated to stable camelCase names in a separate refactor.');
+    console.warn('Key naming cleanup: ' + nonCanonicalKeys.size + ' unique keys still use kebab-case or snake_case. Run with --strict-naming to enforce camelCase after migration.');
+}
+if (dynamicCalls.size) {
+    console.warn('Dynamic translation calls need manual review (' + dynamicCalls.size + '): key coverage cannot be statically guaranteed for these calls.');
+    for (const call of [...dynamicCalls].slice(0, 20)) console.warn('  ' + call);
+    if (dynamicCalls.size > 20) console.warn('  …and ' + (dynamicCalls.size - 20) + ' more');
 }
