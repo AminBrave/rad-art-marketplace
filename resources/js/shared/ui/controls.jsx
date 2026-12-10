@@ -206,8 +206,8 @@ export const SelectField = forwardRef(function SelectField({
                 <AriaSelectValue placeholder={typeof placeholder === 'string' ? t(placeholder) : placeholder} className="min-w-0 flex-1 truncate" />
                 <ChevronDown aria-hidden="true" size={16} className="shrink-0 text-muted" />
             </AriaSelectButton>
-            <AriaSelectPopover className="z-[70] w-[--trigger-width] min-w-[--trigger-width] overflow-hidden border border-border bg-paper text-ink shadow-raised">
-                <AriaListBox className="max-h-64 overflow-y-auto p-1 outline-none">
+            <AriaSelectPopover className="z-[70] w-[--trigger-width] min-w-[--trigger-width] overflow-hidden border border-border bg-paper font-[inherit] text-ink shadow-raised">
+                <AriaListBox className="max-h-64 overflow-y-auto p-1 font-[inherit] outline-none">
                     {placeholder && !translatedOptions.some((option) => option.key === '') && (
                         <AriaListBoxItem id="" textValue={typeof placeholder === 'string' ? t(placeholder) : getOptionText(placeholder)} isDisabled
                             className="flex min-h-10 items-center px-3 py-2 text-sm text-muted">
