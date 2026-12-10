@@ -3,8 +3,8 @@ import path from 'node:path';
 
 const root = process.cwd();
 const forbidden = [
-    { label: 'Base UI', pattern: new RegExp('@' + 'base' + '-ui\\\\/|' + 'base' + '-ui|' + 'base' + '_ui', 'i') },
-    { label: 'Radix UI', pattern: new RegExp('@' + 'ra' + 'dix' + '-ui\\\\/|' + 'ra' + 'dix', 'i') },
+    { label: 'Base UI', pattern: new RegExp('@' + 'base' + '-ui/|' + 'base' + '-ui|' + 'base' + '_ui', 'i') },
+    { label: 'Radix UI', pattern: new RegExp('@' + 'ra' + 'dix' + '-ui/|' + 'ra' + 'dix', 'i') },
 ];
 const textExtensions = new Set([
     '.cjs', '.css', '.html', '.js', '.jsx', '.json', '.lock', '.md', '.mdx',
