@@ -341,7 +341,7 @@ Object.assign(messages.en.artworks ??= {}, {
     "focused-search": "Focused search",
     "search-artworks-and-artists": "Search artworks and artists",
     "title-description-medium-or-artist": "Title, description, medium, or artist…",
-    "label": "دسته‌بندی",
+    "label": "Category",
     "filter-by-category": "Filter by category",
     "all-categories": "All categories",
     "filter-by-medium": "Filter by medium",
@@ -718,7 +718,6 @@ Object.assign(messages.fa.messaging ??= {}, {
     "remove-artwork-reference": "حذف ارجاع به اثر",
     "selected-reply": "پاسخ انتخاب‌شده",
     "reply-to": "پاسخ به",
-    "label": "بازگردانی از بایگانی",
     "cancel-reply": "لغو پاسخ",
     "message-text": "متن پیام",
     "write-a-message": "پیام بنویسید…",
@@ -800,7 +799,6 @@ Object.assign(messages.en.messaging ??= {}, {
     "remove-artwork-reference": "Remove artwork reference",
     "selected-reply": "Selected reply",
     "reply-to": "Reply to",
-    "label": "بازگردانی از بایگانی",
     "cancel-reply": "Cancel reply",
     "message-text": "Message text",
     "write-a-message": "Write a message…",
@@ -995,7 +993,6 @@ Object.assign(messages.fa.messaging ??= {}, {
     "messaging-center": "مرکز پیام‌ها",
     "select-a-conversation-to-view-messages": "برای مشاهده پیام‌ها یک گفتگو را انتخاب کنید.",
     "checking-conversation-safety": "در حال بررسی وضعیت ایمنی گفتگو…",
-    "label": "این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.",
     "file-size-must-not-exceed-10-mb": "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد."
 });
 Object.assign(messages.en.messaging ??= {}, {
@@ -1029,7 +1026,6 @@ Object.assign(messages.en.messaging ??= {}, {
     "messaging-center": "Messaging center",
     "select-a-conversation-to-view-messages": "Select a conversation to view messages.",
     "checking-conversation-safety": "Checking conversation safety…",
-    "label": "این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.",
     "file-size-must-not-exceed-10-mb": "File size must not exceed 10 MB."
 });
 
@@ -1056,11 +1052,9 @@ Object.assign(messages.en.artworks ??= {}, {});
 
 Object.assign(messages.fa.messaging ??= {}, {
     "the-message-was-saved-but-the-attachment-failed-to-uplo": "پیام ذخیره شد، اما بارگذاری پیوست انجام نشد. فایل همچنان انتخاب‌شده است؛ برای تلاش دوباره ارسال را بزنید.",
-    "label": "این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد."
 });
 Object.assign(messages.en.messaging ??= {}, {
     "the-message-was-saved-but-the-attachment-failed-to-uplo": "The message was saved, but the attachment failed to upload. The file is still selected; press send to try again.",
-    "label": "این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد."
 });
 
 Object.assign(messages.fa.artists ??= {}, {});
@@ -1239,7 +1233,7 @@ Object.assign(messages.en.public ??= {}, {
     "breadcrumb": "Breadcrumb",
     "a-place-to-discover-independent-art-meet-artists-and-co": "A place to discover independent art, meet artists, and connect through art.",
     "explore-the-gallery": "Explore the gallery",
-    "label": "پیوندهای ردّمن",
+    "label": "Rademan links",
     "artwork-gallery": "Artwork gallery",
     "artists": "Artists",
     "featured-collections": "Featured collections",
@@ -1383,7 +1377,7 @@ Object.assign(messages.fa.common ??= {}, {
     "breadcrumb": "مسیر صفحه"
 });
 Object.assign(messages.en.common ??= {}, {
-    "label": "بستن",
+    "label": "Close",
     "loading": "Loading…",
     "selected-file": "Selected file",
     "upload-progress": "Upload progress",
@@ -1485,6 +1479,3 @@ Object.assign(messages.en.messaging ??= {}, {
     blockedYou: 'This user has blocked you. You cannot send messages in this conversation.',
     conversationRestricted: 'Messaging is unavailable in this conversation due to its safety settings.',
 });
-Object.assign(messages.en.common ??= {}, { label: 'Close' });
-Object.assign(messages.en.artworks ??= {}, { label: 'Category' });
-Object.assign(messages.en.public ??= {}, { label: 'Rademan links' });
