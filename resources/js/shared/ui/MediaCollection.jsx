@@ -30,7 +30,7 @@ const detailGroups = [
     ]},
     { key: 'artist', label: 'mediaCollection.groups.artist', options: [
         { key: 'artistEyebrow', label: 'mediaCollection.details.artistEyebrow' },
-        { key: 'artistName', label: 'mediaCollection.details.artworkArtist' },
+        { key: 'artistName', label: 'mediaCollection.details.artistName' },
         { key: 'artistCity', label: 'mediaCollection.details.artistCity' },
         { key: 'artistBio', label: 'mediaCollection.details.artistBio' },
         { key: 'artistAction', label: 'mediaCollection.details.artistAction' },
@@ -42,7 +42,7 @@ const cardDesignOptions = [
     { value: 'minimal', label: 'mediaCollection.designs.minimal', description: 'mediaCollection.designDescriptions.minimal' },
 ];
 
-function CardDesignPreview({ type, layout, design, selected, onSelect, locale, t }) {
+function CardDesignPreview({ type, layout, design, selected, onSelect, t }) {
     const isList = layout === 'list';
     const isMasonry = layout === 'masonry';
     const option = cardDesignOptions.find((item) => item.value === design);
@@ -141,7 +141,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                         <legend className="mb-2 text-xs font-bold text-ink">{t(label)}</legend>
                                         <div className="grid grid-cols-3 gap-2">
                                             {cardDesignOptions.map((option) => (
-                                                <CardDesignPreview key={option.value} type={key} layout={layout} design={option.value} selected={cardDesigns[key][layout] === option.value} onSelect={() => setCardDesign(key, layout, option.value)} locale={locale} t={t} />
+                                                <CardDesignPreview key={option.value} type={key} layout={layout} design={option.value} selected={cardDesigns[key][layout] === option.value} onSelect={() => setCardDesign(key, layout, option.value)} t={t} />
                                             ))}
                                         </div>
                                     </fieldset>
@@ -209,13 +209,13 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                 <p className="mt-1 text-xs leading-6 text-muted">{t('mediaCollection.cardDetailsDescription')}</p>
                             </div>
                             <div className="space-y-4">
-                                {detailGroups.map(({ key, label: faLabel, labelEn, options }) => (
+                                {detailGroups.map(({ key, label, options }) => (
                                     <fieldset key={key} className="rounded-lg border border-border p-3">
                                         <legend className="px-1 text-xs font-bold text-muted">{t(label)}</legend>
                                         <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-                                            {options.map(({ key: optionKey, label: optionLabel, labelEn: optionLabelEn }) => (
+                                            {options.map(({ key: optionKey, label: optionLabel }) => (
                                                 <label key={optionKey} className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-2 text-sm text-ink transition-colors hover:bg-surface-muted">
-                                                    <span>{locale === 'en' ? optionLabelEn : t(optionLabel)}</span>
+                                                    <span>{t(optionLabel)}</span>
                                                     <input type="checkbox" checked={details[optionKey]} onChange={(event) => setDetail(optionKey, event.target.checked)} className="h-4 w-4 shrink-0 accent-[var(--color-terracotta)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" />
                                                 </label>
                                             ))}
