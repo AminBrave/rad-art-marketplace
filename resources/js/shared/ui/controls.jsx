@@ -183,7 +183,7 @@ export const SelectField = forwardRef(function SelectField({
                 id={id}
                 className={cn(controlClass, 'inline-flex appearance-none items-center justify-between gap-3 text-start', className)}
             >
-                <AriaSelectValue className="min-w-0 flex-1 truncate" />
+                <AriaSelectValue placeholder={typeof placeholder === 'string' ? t(placeholder) : placeholder} className="min-w-0 flex-1 truncate" />
                 <ChevronDown aria-hidden="true" size={16} className="shrink-0 text-muted" />
             </AriaSelectButton>
             <AriaSelectPopover className="z-[70] w-[--trigger-width] min-w-[--trigger-width] overflow-hidden border border-border bg-paper text-ink shadow-raised">
