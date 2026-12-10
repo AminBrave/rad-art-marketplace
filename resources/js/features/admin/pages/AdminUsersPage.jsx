@@ -56,9 +56,9 @@ export function AdminUsersPage() {
             queryClient.setQueryData(queryKey, (current) => current ? { ...current, data: current.data.map((row) => row.id === item.id ? data.data : row) } : current);
             setDrafts((current) => { const next = { ...current }; delete next[item.id]; return next; });
             setConfirmAdminId(null);
-            setMessage(t(data.message ?? "نقش کاربر به‌روزرسانی شد."));
+            setMessage(data.message ? t(data.message) : t('admin.userRoleUpdated'));
         } catch (e) {
-            setActionError(e.response?.status === 403 ? t("admin.theServerDidNotAuthorizeChangingThisAccountSRo") : t(e.response?.data?.errors?.role?.[0] ?? e.response?.data?.message ?? "تغییر نقش کاربر انجام نشد."));
+            setActionError(e.response?.status === 403 ? t("admin.theServerDidNotAuthorizeChangingThisAccountSRo") : t(e.response?.data?.errors?.role?.[0] ?? e.response?.data?.message ?? 'admin.userRoleUpdateFailed'));
         }
     };
     return <div className="w-full">
