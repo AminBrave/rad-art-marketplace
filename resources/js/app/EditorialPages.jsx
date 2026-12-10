@@ -20,9 +20,9 @@ export function CollectionIndexPage() {
     const items = collectionsQuery.data ?? [];
 
     return <div className="w-full min-h-[65vh]">
-        <PageHeader title={t("مجموعه‌های منتخب")} description={t('collections.pageDescription')} />
+        <PageHeader title={t("public.featured-collections")} description={t('collections.pageDescription')} />
         <Container as="section" width="wide">
-            {collectionsQuery.isError ? <ErrorState title={t("دریافت مجموعه‌ها ممکن نشد")} description={t("لطفاً دوباره تلاش کنید.")} onRetry={() => collectionsQuery.refetch()} /> : collectionsQuery.isPending ? <CollectionCardSkeleton count={6} /> : items.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{items.map((item) => <Link key={item.id} to={'/collections/' + item.slug} className="group border-y border-border bg-transparent px-1 py-7 transition-colors hover:border-terracotta sm:px-2"><p className="text-xs text-terracotta-strong">{item.artwork_count} {locale === 'en' ? 'selected artworks' : 'اثر منتخب'}</p><h2 className="mt-3 text-2xl font-black tracking-tight group-hover:text-terracotta-strong">{localizedValue(item, 'title', locale)}</h2><p className="mt-3 line-clamp-4 text-sm leading-7 text-muted">{localizedValue(item, 'intro', locale) || t('home.collectionFallback')}</p><span className="mt-6 inline-flex min-h-10 items-center text-sm font-bold underline underline-offset-4">{t("مشاهده مجموعه")}</span></Link>)}</div> : <EmptyState title={t("هنوز مجموعه‌ای منتشر نشده است")} description={t("مجموعه‌های منتخب پس از آماده‌سازی در این بخش نمایش داده می‌شوند.")} />}
+            {collectionsQuery.isError ? <ErrorState title={t("public.could-not-load-collections")} description={t("public.please-try-again")} onRetry={() => collectionsQuery.refetch()} /> : collectionsQuery.isPending ? <CollectionCardSkeleton count={6} /> : items.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{items.map((item) => <Link key={item.id} to={'/collections/' + item.slug} className="group border-y border-border bg-transparent px-1 py-7 transition-colors hover:border-terracotta sm:px-2"><p className="text-xs text-terracotta-strong">{item.artwork_count} {locale === 'en' ? 'selected artworks' : 'اثر منتخب'}</p><h2 className="mt-3 text-2xl font-black tracking-tight group-hover:text-terracotta-strong">{localizedValue(item, 'title', locale)}</h2><p className="mt-3 line-clamp-4 text-sm leading-7 text-muted">{localizedValue(item, 'intro', locale) || t('home.collectionFallback')}</p><span className="mt-6 inline-flex min-h-10 items-center text-sm font-bold underline underline-offset-4">{t("public.view-collection")}</span></Link>)}</div> : <EmptyState title={t("public.no-collections-have-been-published-yet")} description={t("public.featured-collections-will-appear-here-once-they-are-rea")} />}
         </Container>
     </div>;
 }
@@ -41,12 +41,12 @@ export function CollectionDetailPage() {
     const item = collectionQuery.data ?? null;
 
     if (collectionQuery.isPending) return <CollectionDetailSkeleton />;
-    if (collectionQuery.isError || !item) return <Container as="section" width="wide"><ErrorState title={t("این مجموعه در دسترس نیست")} description={t("ممکن است انتشار آن متوقف شده باشد یا نشانی تغییر کرده باشد.")} onRetry={() => collectionQuery.refetch()} /><Link className="mt-5 inline-block text-sm font-bold underline" to="/collections">{t("بازگشت به مجموعه‌ها")}</Link></Container>;
+    if (collectionQuery.isError || !item) return <Container as="section" width="wide"><ErrorState title={t("public.this-collection-is-unavailable")} description={t("public.it-may-have-been-unpublished-or-its-address-may-have-ch")} onRetry={() => collectionQuery.refetch()} /><Link className="mt-5 inline-block text-sm font-bold underline" to="/collections">{t("public.back-to-collections")}</Link></Container>;
 
     return <div className="w-full min-h-[65vh]">
         <PageHeader title={localizedValue(item, 'title', locale)} description={localizedValue(item, 'intro', locale)} />
         <Container as="section" width="wide">
-            {item.artworks?.length ? <MediaCollection gridClassName="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-5 lg:columns-3" listClassName="gap-4" label={t('آثار این مجموعه')}>{item.artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}</MediaCollection> : <EmptyState title={t("اثری در این مجموعه موجود نیست")} />}
+            {item.artworks?.length ? <MediaCollection gridClassName="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-5 lg:columns-3" listClassName="gap-4" label={t('آثار این مجموعه')}>{item.artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}</MediaCollection> : <EmptyState title={t("public.no-artworks-in-this-collection")} />}
         </Container>
     </div>;
 }
