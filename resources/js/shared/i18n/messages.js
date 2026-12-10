@@ -2035,3 +2035,60 @@ Object.assign(messages.en.navigation ??= {}, {
     profilePreviewShort: 'Preview',
     completeProfileShort: 'Complete',
 });
+
+Object.assign(messages.fa.artist ??= {}, {
+    profileReady: 'پروفایل هنرمند شما آماده است.',
+    completeProfilePrompt: 'برای شروع، پروفایل هنرمند خود را تکمیل کنید.',
+    publicProfilePreview: 'پیش‌نمایش پروفایل عمومی',
+    privateProfilePreview: 'پیش‌نمایش خصوصی پروفایل',
+    categoryHasNoArtworks: 'در این دسته اثری بارگذاری نشده',
+    noArtworksYet: 'هنوز اثری برای نمایش وجود ندارد',
+    profileUnavailable: 'پروفایل در دسترس نیست',
+});
+Object.assign(messages.en.artist ??= {}, {
+    profileReady: 'Your artist profile is ready.',
+    completeProfilePrompt: 'Complete your artist profile to get started.',
+    publicProfilePreview: 'Preview public profile',
+    privateProfilePreview: 'Preview private profile',
+    categoryHasNoArtworks: 'No artworks have been uploaded in this category',
+    noArtworksYet: 'There are no artworks to display yet',
+    profileUnavailable: 'Profile unavailable',
+});
+Object.assign(messages.fa.admin ??= {}, {
+    emptyReviewQueue: 'در حال حاضر اثری در صف بررسی نیست.',
+    reviewQueueSampleUnavailable: 'نمونه‌ای از صف بررسی در دسترس نیست.',
+    editCollection: 'ویرایش مجموعه',
+    createCollection: 'ایجاد مجموعه تازه',
+    saveChanges: 'ذخیره تغییرات',
+    saveDraft: 'ذخیره پیش‌نویس',
+    published: 'منتشرشده',
+    draft: 'پیش‌نویس',
+});
+Object.assign(messages.en.admin ??= {}, {
+    emptyReviewQueue: 'There are no artworks waiting for review.',
+    reviewQueueSampleUnavailable: 'A review queue sample is currently unavailable.',
+    editCollection: 'Edit collection',
+    createCollection: 'Create a new collection',
+    saveChanges: 'Save changes',
+    saveDraft: 'Save draft',
+    published: 'Published',
+    draft: 'Draft',
+});
+Object.assign(messages.fa.artworks ??= {}, {
+    accessDenied: 'دسترسی به این اثر مجاز نیست',
+    unavailable: 'اثر در دسترس نیست',
+    accessDeniedDescription: 'سرور اجازه مشاهده این اثر را صادر نکرد.',
+    unavailableDescription: 'این اثر وجود ندارد یا هنوز برای نمایش عمومی تأیید نشده است.',
+    availabilityAvailable: 'قابل استعلام',
+    availabilitySold: 'فروخته‌شده',
+    availabilityNotForSale: 'برای فروش نیست',
+});
+Object.assign(messages.en.artworks ??= {}, {
+    accessDenied: 'You are not allowed to view this artwork',
+    unavailable: 'Artwork unavailable',
+    accessDeniedDescription: 'The server did not authorize access to this artwork.',
+    unavailableDescription: 'This artwork does not exist or has not been approved for public display.',
+    availabilityAvailable: 'Available on request',
+    availabilitySold: 'Sold',
+    availabilityNotForSale: 'Not for sale',
+});

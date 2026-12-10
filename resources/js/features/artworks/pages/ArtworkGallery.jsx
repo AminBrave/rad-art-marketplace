@@ -57,7 +57,7 @@ export default function ArtworkGallery({ user }) {
                                 <p className="mt-3 text-sm text-muted">{t(detail.medium)} {detail.dimensions ? '· ' + detail.dimensions : ''}</p>
                                 {localizedValue(detail, 'description', locale) && <p className="mt-6 whitespace-pre-line leading-8 text-ink">{localizedValue(detail, 'description', locale)}</p>}
                                 <p className="mt-6 font-bold">{formatArtworkPrice(detail.price, locale)}</p>
-                                <p className="mt-2 text-sm text-muted">{t(detail.availability === 'available' ? 'قابل استعلام' : detail.availability === 'sold' ? 'فروخته‌شده' : 'برای فروش نیست')}</p>
+                                <p className="mt-2 text-sm text-muted">{t(detail.availability === 'available' ? 'artworks.availabilityAvailable' : detail.availability === 'sold' ? 'artworks.availabilitySold' : 'artworks.availabilityNotForSale')}</p>
                                 <a href={'/artists/' + detail.artist.slug} className="mt-8 inline-block rounded-control bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('artworks.viewArtistProfile')} {localizedValue(detail.artist, 'display_name', locale)}</a>
                                 {user?.role === 'buyer' && <a href={'/dashboard/buyer/messages?artist=' + encodeURIComponent(detail.artist.slug) + '&artwork=' + encodeURIComponent(detail.slug)} className="mt-7 inline-flex bg-ink px-5 py-3 text-sm font-bold text-inverse transition hover:bg-terracotta">{t('artworks.messageTheArtistAboutThisArtwork')}</a>}
                                 {!user && <a href="/#account" className="mt-6 inline-block text-sm font-bold text-terracotta-strong underline">{t('artworks.signInOrRegisterToContactTheArtist')}</a>}

@@ -75,8 +75,8 @@ export default function ArtworkDetailPage() {
             {!artwork ? (
                 <Container as="section" width="wide">
                 <section className="border-y border-ink bg-transparent px-5 py-8 sm:px-8">
-                    <h1 className="text-2xl font-black">{t(status === 403 ? 'دسترسی به این اثر مجاز نیست' : 'اثر در دسترس نیست')}</h1>
-                    <p className="mt-3 text-sm leading-7 text-muted">{t(status === 403 ? 'سرور اجازه مشاهده این اثر را صادر نکرد.' : 'این اثر وجود ندارد یا هنوز برای نمایش عمومی تأیید نشده است.')}</p>
+                    <h1 className="text-2xl font-black">{t(status === 403 ? 'artworks.accessDenied' : 'artworks.unavailable')}</h1>
+                    <p className="mt-3 text-sm leading-7 text-muted">{t(status === 403 ? 'artworks.accessDeniedDescription' : 'artworks.unavailableDescription')}</p>
                     {artworkQuery.isError && status !== 403 && status !== 404 && <p role="alert" className="mt-3 text-sm text-danger">{t("artworks.couldNotConnectToTheServer")} <Button variant="ghost" type="button" onClick={() => artworkQuery.refetch()} className="inline p-0 font-bold underline">{t("artworks.tryAgain")}</Button></p>}
                     <Link to="/artworks" className="mt-5 inline-block font-bold text-terracotta-strong underline">{t("artworks.backToGallery")}</Link>
                 </section>

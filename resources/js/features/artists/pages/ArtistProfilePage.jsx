@@ -150,7 +150,7 @@ export default function ArtistProfilePage() {
                                 {visibleArtworks.map((item) => <ArtworkCard key={item.id} className="min-w-0 [overflow-wrap:anywhere]" artwork={{ ...item, artist: { display_name: profile.display_name, display_name_en: profile.display_name_en, slug: profile.slug } }} />)}
                             </MediaCollection>
                         ) : (
-                            <EmptyState className="mt-7" title={t(categoryFilter ? 'در این دسته اثری بارگذاری نشده' : 'هنوز اثری برای نمایش وجود ندارد')} description={t('artists.thisArtistSApprovedArtworksWillAppearHere')} />
+                            <EmptyState className="mt-7" title={t(categoryFilter ? 'artist.categoryHasNoArtworks' : 'artist.noArtworksYet')} description={t('artists.thisArtistSApprovedArtworksWillAppearHere')} />
                         )}
                         {profileQuery.isFetchNextPageError && <ErrorState className="mt-7" title={t("artists.couldNotLoadMoreArtworks")} description={t("artists.couldNotLoadMoreArtworksPleaseTryAgain")} onRetry={() => profileQuery.fetchNextPage()} />}
                         {pagination?.has_more && <div className="mt-9 flex justify-center"><Button variant="outline" type="button" onClick={() => profileQuery.fetchNextPage()} disabled={profileQuery.isFetchingNextPage} className="min-h-11 rounded-md border border-border bg-paper px-7 py-3 text-sm font-bold text-ink transition-colors hover:border-terracotta disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">{profileQuery.isFetchingNextPage ? t('artists.loading') : t('artists.showMoreArtworks')}</Button></div>}
@@ -160,7 +160,7 @@ export default function ArtistProfilePage() {
             ) : (
                 <Container as="section" width="wide">
                 <section className="border border-border bg-paper p-8">
-                    <h1 className="text-2xl font-black">{t(status === 403 ? 'دسترسی به پروفایل مجاز نیست' : 'پروفایل در دسترس نیست')}</h1>
+                    <h1 className="text-2xl font-black">{t(status === 403 ? 'artist.profileAccessDenied' : 'artist.profileUnavailable')}</h1>
                     <p className="mt-3 text-sm leading-7 text-muted">{t("artists.thisProfileDoesNotExistOrIsNotPubliclyAvailabl")}</p>
                     {profileQuery.isError && status !== 403 && status !== 404 && <p role="alert" className="mt-3 text-sm text-danger">{t("artists.couldNotConnectToTheServer")} <Button variant="outline" type="button" onClick={() => profileQuery.refetch()} className="font-bold underline">{t("artists.tryAgain")}</Button></p>}
                 </section>
