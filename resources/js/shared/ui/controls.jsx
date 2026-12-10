@@ -220,7 +220,7 @@ export const SelectField = forwardRef(function SelectField({
                             id={option.key}
                             textValue={option.textValue}
                             isDisabled={option.disabled}
-                            className="flex min-h-10 cursor-pointer items-center px-3 py-2 text-start text-sm outline-none focus:bg-surface-muted data-[focused]:bg-surface-muted data-[selected]:bg-accent-surface data-[selected]:font-semibold data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
+                            className="flex min-h-10 cursor-pointer items-center px-3 py-2 text-start text-sm outline-none data-[focus-visible]:bg-surface-muted data-[selected]:bg-accent-surface data-[selected]:font-semibold data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
                         >
                             {option.label}
                         </AriaListBoxItem>
