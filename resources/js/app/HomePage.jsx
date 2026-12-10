@@ -113,7 +113,7 @@ export default function HomePage() {
                                 <span className="block text-[color:var(--rd-hero-accent)]">{t('آغاز یک نگاه تازه.')}</span>
                             </h1>
                             <p className="mt-7 max-w-xl text-base leading-9 text-[color:var(--rd-hero-muted)] sm:text-lg">
-                                {t('راد آرت جایی برای مکث، کشف آثار هنری مستقل، شناخت هنرمندان و شکل‌گرفتن گفت‌وگوهایی تازه درباره هنر است.')}
+                                {t('home.aboutDescription')}
                             </p>
                             <div className="mt-8 flex flex-wrap items-center gap-3">
                                 <Link to="/artworks" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[color:var(--rd-hero-foreground)] px-6 text-sm font-bold text-[color:var(--rd-hero-background)] no-underline transition-colors hover:bg-[color:var(--rd-hero-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
@@ -140,13 +140,13 @@ export default function HomePage() {
                                             fetchPriority="high"
                                             decoding="async"
                                         />
-                                        <span className="absolute end-4 top-4 bg-[color:var(--rd-hero-background)] px-3 py-2 text-[10px] font-bold text-[color:var(--rd-hero-foreground)] sm:end-5 sm:top-5 sm:text-xs">{t('در گالری راد آرت')}</span>
+                                        <span className="absolute end-4 top-4 bg-[color:var(--rd-hero-background)] px-3 py-2 text-[10px] font-bold text-[color:var(--rd-hero-foreground)] sm:end-5 sm:top-5 sm:text-xs">{t('home.featuredOnBrand')}</span>
                                     </div>
                                     <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-1 pt-4 sm:px-3">
                                         <div className="min-w-0">
                                             <p className="text-[10px] font-bold text-terracotta-strong">{t('تازه در گالری')}</p>
                                             <p className="mt-1 truncate text-sm font-extrabold text-ink sm:text-base">{localizedValue(hero, 'title', locale)}</p>
-                                            <p className="mt-1 truncate text-xs text-muted">{localizedValue(hero.artist, 'display_name', locale) || t('هنرمند راد آرت')}</p>
+                                            <p className="mt-1 truncate text-xs text-muted">{localizedValue(hero.artist, 'display_name', locale) || t('home.artistFallback')}</p>
                                         </div>
                                         <span className="inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-bold text-terracotta-strong">
                                             {t('مشاهده اثر')}
@@ -167,7 +167,7 @@ export default function HomePage() {
                 </Container>
             </section>
 
-            <section aria-label={t('چطور در راد آرت کشف کنیم')} className="rd-section bg-surface-muted">
+            <section aria-label={t('home.discoverHeading')} className="rd-section bg-surface-muted">
                 <Container width="wide" className="grid gap-4 sm:grid-cols-3">
                     {editorialSteps.map((step) => (
                         <Card
@@ -229,7 +229,7 @@ export default function HomePage() {
                 <SectionHeading
                     id="artists-title"
                     title={t('هنرمندان، فراتر از آثار')}
-                    description={t('با هنرمندانی آشنا شوید که پروفایل عمومی خود را در راد آرت منتشر کرده‌اند.')}
+                    description={t('home.artistIntro')}
                     to="/artists"
                     linkLabel={t('دیدن همه هنرمندان')}
                 />
@@ -285,7 +285,7 @@ export default function HomePage() {
                                             <div className="mt-auto pt-10">
                                                 <p className="text-xs text-muted">{item.artwork_count} {t('اثر منتخب')}</p>
                                                 <h3 className="mt-2 text-xl font-black text-ink">{localizedValue(item, 'title', locale)}</h3>
-                                                <p className="mt-2 line-clamp-3 text-sm leading-7 text-muted">{localizedValue(item, 'intro', locale) || t('انتخابی از آثار تأییدشده راد آرت')}</p>
+                                                <p className="mt-2 line-clamp-3 text-sm leading-7 text-muted">{localizedValue(item, 'intro', locale) || t('home.collectionFallback')}</p>
                                                 <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-terracotta-strong">{t('مشاهده مجموعه')} <ArrowLeft size={14} aria-hidden="true" /></span>
                                             </div>
                                         </Link>
