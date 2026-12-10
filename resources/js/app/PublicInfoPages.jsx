@@ -25,8 +25,8 @@ export default function PublicInfoPage({ page }) {
                     ))}
                 </div>
                 <div className="mt-8 flex flex-wrap gap-3">
-                    <Link to="/artworks" className="inline-flex min-h-11 items-center border border-ink bg-ink px-6 py-3 text-sm font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('مشاهده گالری')}</Link>
-                    <Link to="/artists" className="inline-flex min-h-11 items-center border border-border px-5 py-3 text-sm font-bold text-ink transition-colors hover:border-terracotta hover:text-terracotta-strong">{t('هنرمندان')}</Link>
+                    <Link to="/artworks" className="inline-flex min-h-11 items-center border border-ink bg-ink px-6 py-3 text-sm font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('public.view-gallery')}</Link>
+                    <Link to="/artists" className="inline-flex min-h-11 items-center border border-border px-5 py-3 text-sm font-bold text-ink transition-colors hover:border-terracotta hover:text-terracotta-strong">{t('public.artists')}</Link>
                 </div>
             </Container>
         </div>
