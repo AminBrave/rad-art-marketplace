@@ -11,16 +11,16 @@ export function Tooltip({ children, content, side = 'top', sideOffset = 6, delay
     const tooltipRef = useRef(null);
 
     const show = () => {
-        clearTimeout(timer.current);
-        timer.current = setTimeout(() => setVisible(true), delayDuration);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setVisible(true), delayDuration);
     };
     const hide = () => {
-        clearTimeout(timer.current);
+        window.clearTimeout(timer.current);
         setVisible(false);
         setPosition(null);
     };
 
-    useEffect(() => () => clearTimeout(timer.current), []);
+    useEffect(() => () => window.clearTimeout(timer.current), []);
 
     useLayoutEffect(() => {
         if (!visible) return undefined;
