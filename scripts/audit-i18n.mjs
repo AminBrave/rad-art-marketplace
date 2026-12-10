@@ -1,4 +1,4 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -107,22 +107,46 @@ for (const relativeRoot of scanRoots) {
 const grouped = {};
 for (const finding of findings) grouped[finding.category] = (grouped[finding.category] || 0) + 1;
 
-if (process.argv.includes('--json')) {
-    console.log(JSON.stringify({ counts, grouped, findings }, null, 2));
-} else {
-    console.log('Rademan localization audit');
-    console.log('Files scanned: ' + counts.filesScanned);
-    console.log('Legacy translation calls: ' + counts.legacyTranslationCalls);
-    console.log('Hardcoded Persian UI candidates: ' + counts.rawPersianUiStrings);
-    console.log('Hardcoded English UI candidates: ' + counts.rawEnglishUiStrings);
-    console.log('Backend message candidates: ' + counts.backendMessages);
-    console.log('\nFindings by category:');
-    for (const [category, count] of Object.entries(grouped).sort()) console.log('  ' + category + ': ' + count);
-    const limit = process.argv.includes('--all') ? findings.length : 220;
-    console.log('\nFindings (' + Math.min(limit, findings.length) + ' of ' + findings.length + '):');
-    for (const finding of findings.slice(0, limit)) {
-        console.log(finding.file + ':' + finding.line + ' [' + finding.category + '] ' + finding.detail);
-        console.log('  ' + finding.source);
-    }
-    if (findings.length > limit) console.log('\n' + (findings.length - limit) + ' more findings hidden. Run with --all or --json.');
-}
+const reportDirectory = path.join(root, 'reports', 'i18n-audit');
+const timestamp = new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-');
+const textReportPath = path.join(reportDirectory, 'i18n-audit-' + timestamp + '.txt');
+const jsonReportPath = path.join(reportDirectory, 'i18n-audit-' + timestamp + '.json');
+
+const summary = [
+    'Rademan localization audit',
+    'Generated: ' + new Date().toISOString(),
+    'Files scanned: ' + counts.filesScanned,
+    'Legacy translation calls: ' + counts.legacyTranslationCalls,
+    'Hardcoded Persian UI candidates: ' + counts.rawPersianUiStrings,
+    'Hardcoded English UI candidates: ' + counts.rawEnglishUiStrings,
+    'Backend message candidates: ' + counts.backendMessages,
+    '',
+    'Findings by category:',
+    ...Object.entries(grouped).sort().map(([category, count]) => '  ' + category + ': ' + count),
+    '',
+    'All findings (' + findings.length + '):',
+    ...findings.flatMap((finding) => [
+        finding.file + ':' + finding.line + ' [' + finding.category + '] ' + finding.detail,
+        '  ' + finding.source,
+    ]),
+].join('\\n');
+
+const jsonReport = JSON.stringify({ generatedAt: new Date().toISOString(), counts, grouped, findings }, null, 2);
+await mkdir(reportDirectory, { recursive: true });
+await Promise.all([
+    writeFile(textReportPath, summary + '\\n', 'utf8'),
+    writeFile(jsonReportPath, jsonReport + '\\n', 'utf8'),
+]);
+
+console.log('Rademan localization audit completed.');
+console.log('Files scanned: ' + counts.filesScanned);
+console.log('Total findings: ' + findings.length);
+console.log('  Legacy translation calls: ' + counts.legacyTranslationCalls);
+console.log('  Hardcoded Persian UI candidates: ' + counts.rawPersianUiStrings);
+console.log('  Hardcoded English UI candidates: ' + counts.rawEnglishUiStrings);
+console.log('  Backend message candidates: ' + counts.backendMessages);
+console.log('Reports saved:');
+console.log('  ' + path.relative(root, textReportPath));
+console.log('  ' + path.relative(root, jsonReportPath));
+if (process.argv.includes('--all')) console.log('\\n' + summary);
+if (process.argv.includes('--json')) console.log('\\n' + jsonReport);
