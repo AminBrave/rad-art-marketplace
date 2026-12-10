@@ -61,7 +61,7 @@ export function AdminDashboardHome() {
                 {loading ? <DashboardMetricSkeleton count={3} /> : <>
                     <DashboardMetricCard as={Link} label={t("admin.artworks-awaiting-review")} value={summary.pending?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('admin.total-artworks-awaiting-a-publishing-decision')} to="/admin/artworks" />
                     <DashboardMetricCard as={Link} label={t("admin.user-accounts")} value={summary.users?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('admin.total-registered-accounts')} to="/admin/users" />
-                    <DashboardMetricCard as={Link} label={t("گزارش‌های پیام")} value={summary.reports?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('admin.total-reports-submitted-for-review')} to="/admin/message-reports" />
+                    <DashboardMetricCard as={Link} label={t("admin.message-reports")} value={summary.reports?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('admin.total-reports-submitted-for-review')} to="/admin/message-reports" />
                 </>}
             </section>
 
