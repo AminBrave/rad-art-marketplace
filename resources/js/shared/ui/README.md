@@ -4,7 +4,7 @@
 
 ## Layers and ownership
 
-- **Controls — `controls.jsx`:** low-level actions and inputs. Buttons use React Aria Components; straightforward text, file, select and checkbox fields retain native HTML semantics until their dedicated React Aria migrations are justified. Controls preserve forwarded refs, disabled/busy/invalid states and Rademan visual tokens.
+- **Controls — `controls.jsx`:** low-level actions and inputs. Buttons use React Aria Components; text and file fields plus the simple checkbox retain native HTML semantics; SelectField uses React Aria for accessible listbox interaction and keyboard navigation. Controls preserve forwarded refs, disabled/busy/invalid states and Rademan visual tokens.
 - **Forms — `forms.jsx`:** `FormField` and `SearchField` compose controls with labels, hints, errors and submit behavior. A page should pass content and behavior, not rebuild the control chrome.
 - **Compositions — `compositions.jsx`:** reusable page and information patterns such as `PageHeader`, `SectionHeader`, `WorkspaceHero`, `DashboardMetricCard`, `Surface` and `StatusBadge`. They remain domain-independent.
 - **Layout — `layout.jsx`:** semantic layout, typography, media framing, data display and structural primitives.
@@ -17,7 +17,7 @@
 ## Primitive and utility strategy
 
 - Use React Aria Components for buttons, tabs, modal dialogs, alert dialogs, tooltips and dropdown menus. React Aria owns their interaction semantics, keyboard behavior, focus management and overlay positioning; this layer owns the Rademan API and styling.
-- Keep native HTML for simple fields when it provides the clearest browser behavior. Migrate complex fields (comboboxes, date pickers and advanced selects) to React Aria when product usage justifies the added interaction model.
+- Keep native HTML for simple text, file and checkbox fields when it provides the clearest browser behavior. SelectField uses React Aria Select, Button, Popover and ListBox while preserving its existing value/defaultValue, name, required, disabled and event-style onChange contract.
 - Dropdown menus now wrap React Aria MenuTrigger, Popover, Menu, MenuItem, MenuSection and Separator. Keep the existing compound exports stable; do not reintroduce custom document listeners, focus restoration or manual menu positioning.
 - Use the existing `cn()` helper from `resources/js/lib/utils.js` for conditional classes and Tailwind conflict resolution. Do not introduce a second class merger.
 - React Aria Components is the sole headless interaction dependency. Base UI and Radix UI must remain absent from source and dependency manifests; `npm run ui:primitives:check` enforces that boundary.
