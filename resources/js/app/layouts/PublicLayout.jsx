@@ -55,7 +55,7 @@ export function PublicLayout() {
         try {
             await logout();
         } catch {
-            setLogoutError(t('خروج انجام نشد. اتصال را بررسی کنید.'));
+            setLogoutError(t('public.sign-out-failed-check-your-connection'));
         }
     };
 
@@ -65,7 +65,7 @@ export function PublicLayout() {
         <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <div data-experience="discover" className="min-h-screen bg-canvas text-ink pb-[var(--rd-bottom-nav-clearance)]">
             <a href="#main-content" className="sr-only z-[60] bg-paper px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:inset-x-4 focus:top-4">
-                {t("رفتن به محتوای اصلی")}
+                {t("public.skip-to-main-content")}
             </a>
             <header data-site-header className="sticky top-0 z-40 border-b border-divider-section bg-canvas">
                 <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5">
@@ -73,7 +73,7 @@ export function PublicLayout() {
 
                     <div className="flex shrink-0 items-center">
                         <DialogTrigger asChild>
-                            <Button variant="ghost" type="button" aria-label={t('باز کردن منوی اصلی')}
+                            <Button variant="ghost" type="button" aria-label={t('public.open-main-menu')}
                                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border-strong bg-paper text-ink transition-colors hover:border-terracotta hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                                 <Menu size={21} aria-hidden="true" />
                             </Button>
@@ -84,9 +84,9 @@ export function PublicLayout() {
                 <DialogContent placement="drawer" className="flex min-h-0 flex-col p-0">
                     <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-5">
                         <div className="min-w-0">
-                            <DialogTitle className="text-base font-extrabold text-ink">{t('منو')}</DialogTitle>
+                            <DialogTitle className="text-base font-extrabold text-ink">{t('public.menu')}</DialogTitle>
                         </div>
-                        <DialogClose asChild><Button variant="ghost" type="button" aria-label={t('بستن منو')} className="grid h-10 w-10 place-items-center p-0 text-muted hover:bg-surface-muted"><X size={19} aria-hidden="true" /></Button></DialogClose>
+                        <DialogClose asChild><Button variant="ghost" type="button" aria-label={t('public.close-menu')} className="grid h-10 w-10 place-items-center p-0 text-muted hover:bg-surface-muted"><X size={19} aria-hidden="true" /></Button></DialogClose>
                     </div>
                     <div className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-3">
                         <LanguageControl /><ThemeControl />
@@ -94,9 +94,9 @@ export function PublicLayout() {
                         {user && <span className="ms-auto min-w-0 truncate text-sm font-semibold text-ink">{user.name}</span>}
                     </div>
                     <SidebarNavigation
-                        description={t('کشف هنر، هنرمندان و فضای کاربری')}
+                        description={t('public.discover-art-artists-and-your-workspace')}
                         sections={[
-                            { label: t('کشف'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
+                            { label: t('public.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
                             { label: t(user ? (user.role === 'artist' ? 'فضای هنرمند' : user.role === 'admin' ? 'مدیریت' : 'فضای خریدار') : 'حساب کاربری'), items: getPublicWorkspaceLinks(user, profileHref, t) },
                             { label: t('ردّمن'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
                         ]}
@@ -112,7 +112,7 @@ export function PublicLayout() {
             <main id="main-content" className="rd-page-frame">
                 <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
                     <Container width="wide" className="py-3">
-                        <Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} />
+                        <Breadcrumbs items={breadcrumbItems} ariaLabel={t('public.breadcrumb')} />
                     </Container>
                     <Outlet />
                 </PublicBreadcrumbContext.Provider>
@@ -124,26 +124,26 @@ export function PublicLayout() {
                         <div className="max-w-md">
                             <Link to="/" className="inline-flex text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo size="footer" /></Link>
                             <p className="mt-5 text-sm leading-8 text-muted">
-                                {t('فضایی برای کشف آثار هنری مستقل، شناخت هنرمندان و ارتباط درباره هنر.')}
+                                {t('public.a-place-to-discover-independent-art-meet-artists-and-co')}
                             </p>
                             <Link to="/artworks" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-control border border-border-strong px-4 text-sm font-bold text-ink no-underline transition-colors hover:border-terracotta hover:text-terracotta-strong">
-                                {t('گشت‌وگذار در گالری')}
+                                {t('public.explore-the-gallery')}
                                 <span aria-hidden="true">←</span>
                             </Link>
                         </div>
 
-                        <nav aria-label={t('پیوندهای کشف')} className="flex flex-col items-start gap-3">
-                            <h2 className="mb-1 text-sm font-extrabold text-ink">{t('برای کشف')}</h2>
-                            <Link to="/artworks" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('گالری آثار')}</Link>
-                            <Link to="/artists" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('هنرمندان')}</Link>
-                            <Link to="/collections" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('مجموعه‌های منتخب')}</Link>
+                        <nav aria-label={t('public.label')} className="flex flex-col items-start gap-3">
+                            <h2 className="mb-1 text-sm font-extrabold text-ink">{t('public.discover')}</h2>
+                            <Link to="/artworks" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.artwork-gallery')}</Link>
+                            <Link to="/artists" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.artists')}</Link>
+                            <Link to="/collections" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.featured-collections')}</Link>
                         </nav>
 
-                        <nav aria-label={t('پیوندهای ردّمن')} className="flex flex-col items-start gap-3">
+                        <nav aria-label={t('public.label')} className="flex flex-col items-start gap-3">
                             <h2 className="mb-1 text-sm font-extrabold text-ink">{t('ردّمن')}</h2>
-                            <Link to="/about" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('درباره ما')}</Link>
-                            <Link to="/help" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('راهنما')}</Link>
-                            <Link to="/contact" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('تماس با ما')}</Link>
+                            <Link to="/about" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.about-us')}</Link>
+                            <Link to="/help" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.help')}</Link>
+                            <Link to="/contact" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.contact-us')}</Link>
                         </nav>
                     </div>
 
