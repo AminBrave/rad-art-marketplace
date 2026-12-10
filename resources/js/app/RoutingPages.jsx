@@ -146,7 +146,7 @@ export function PublicInfoPage({ title, description }) {
     const { t } = useLanguage();
     return (
         <Container as="div" width="reading">
-            <p className="text-sm font-bold text-terracotta-strong">راد آرت</p>
+            <p className="text-sm font-bold text-terracotta-strong">{t('ردّمن')}</p>
             <h1 className="mt-3 text-3xl font-black">{t(title)}</h1>
             <p className="mt-5 leading-8 text-muted">{t(description)}</p>
             <p className="mt-6 border-y border-border bg-surface-muted px-5 py-5 text-sm text-muted">{t('این صفحه در نقشه مسیرهای MVP 2 ثبت شده و محتوای کامل آن در مرحله محتوای عمومی تکمیل می‌شود.')}</p>
