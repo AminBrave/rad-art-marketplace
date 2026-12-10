@@ -16,6 +16,7 @@ import {
 import { Link } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { Button } from './controls';
+import { useLanguage } from '../i18n';
 import { cn } from '../../lib/utils';
 
 export function Tabs({ value, defaultValue, onValueChange, orientation = 'horizontal', children, ...props }) {
@@ -150,9 +151,12 @@ export function DropdownMenuContent({
     collisionPadding = 8, children, ...props
 }) {
     const placement = align === 'center' ? side : `${side} ${align}`;
+    const { locale } = useLanguage();
+    const direction = locale === 'fa' ? 'rtl' : 'ltr';
 
     return (
         <AriaPopover
+            dir={direction}
             placement={placement}
             offset={sideOffset}
             containerPadding={collisionPadding}
@@ -162,6 +166,7 @@ export function DropdownMenuContent({
             }}
         >
             <AriaMenu
+                dir={direction}
                 aria-label="Actions"
                 className={cn(
                     'max-h-[min(20rem,calc(100dvh-1rem))] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 font-[inherit] text-ink shadow-raised outline-none',
@@ -178,6 +183,7 @@ export function DropdownMenuContent({
 export function DropdownMenuItem({ className = '', children, onClick, onSelect, disabled = false, ...props }) {
     return (
         <AriaMenuItem
+            dir={typeof document !== "undefined" && document.documentElement.dir === "rtl" ? "rtl" : "ltr"}
             isDisabled={disabled}
             textValue={props.textValue ?? getMenuItemText(children)}
             onAction={() => {
