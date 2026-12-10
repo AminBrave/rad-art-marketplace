@@ -1449,3 +1449,6 @@ Object.assign(messages.en.mediaCollection ??= {}, {
     column: 'columns', cardDetails: 'Card details', cardDetailsDescription: 'Toggle the details you want across all layouts. If every option is off, only the image is shown.',
     showAllDetails: 'Show all details', apply: 'Apply settings',
 });
+
+Object.assign(messages.fa.navigation ??= {}, { updateStatusFailed: 'به‌روزرسانی وضعیت اعلان انجام نشد.' });
+Object.assign(messages.en.navigation ??= {}, { updateStatusFailed: 'Could not update the notification status.' });
