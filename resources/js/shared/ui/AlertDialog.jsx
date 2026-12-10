@@ -48,8 +48,7 @@ export function AlertDialogContent({ className = '', children, ...props }) {
         return () => { if (element.open) element.close(); };
     }, [context.open]);
     if (!context.open) return null;
-    const dialog = (
-        <dialog ref={dialogRef} role="alertdialog" data-testid="alert-dialog-backdrop"
+    const dialog = <dialog ref={dialogRef} role="alertdialog" data-testid="alert-dialog-backdrop"
             aria-labelledby={hasChildType(children, AlertDialogTitle) ? 'alert-dialog-' + context.id + '-title' : undefined}
             aria-describedby={hasChildType(children, AlertDialogDescription) ? 'alert-dialog-' + context.id + '-description' : undefined}
             className="fixed inset-0 m-auto flex h-full w-full max-h-none max-w-full items-center justify-center overflow-visible bg-transparent p-4 [&::backdrop]:bg-ink/50"
@@ -60,8 +59,7 @@ export function AlertDialogContent({ className = '', children, ...props }) {
             <div className={cn('max-h-[min(88dvh,48rem)] w-full max-w-lg overflow-y-auto border border-border bg-paper p-5 text-ink shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-focus sm:p-7', className)}>
                 {children}
             </div>
-        </dialog>
-    );
+        </dialog>;
     return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body);
 }
 export function AlertDialogTitle({ className = '', ...props }) {
