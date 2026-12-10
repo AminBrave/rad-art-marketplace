@@ -60,7 +60,7 @@ export function AlertDialogContent({ className = '', children, ...props }) {
             <div className={cn('max-h-[min(88dvh,48rem)] w-full max-w-lg overflow-y-auto border border-border bg-paper p-5 text-ink shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-focus sm:p-7', className)}>
                 {children}
             </div>
-        </dialog>,
+        </dialog>
     );
     return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body);
 }
