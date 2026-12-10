@@ -37,7 +37,7 @@ export function ArtistWorkspaceLayout() {
 
     return (
         <WorkspaceLayout
-            title={t("navigation.artistWorkspace")}
+            title={t('navigation.artistWorkspace')}
             links={links}
             outletContext={{ user, profile, setProfile, profileLoading, profileError, hasProfile }}
         />

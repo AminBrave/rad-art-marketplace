@@ -39,6 +39,8 @@ export function WorkspaceLayout({ title, links, outletContext }) {
     });
     const unreadConversationCount = unreadInboxQuery.data ?? 0;
     const breadcrumbItems = getRouteBreadcrumbItems(pathname, t);
+    const workspaceSectionLabel = user?.role === 'artist' ? t('navigation.artistWorkspace')
+        : user?.role === 'admin' ? t('navigation.adminWorkspace') : t('navigation.buyerWorkspace');
     const wasMessagingRoute = useRef(isMessagingRoute);
     const baseWorkspaceLinks = user?.role === 'artist'
         ? links.map((item) => item.to === '/dashboard/artist/profile'
@@ -95,7 +97,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
             >
                 <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-5">
                     <div className="min-w-0">
-                        <DialogTitle className="text-sm font-extrabold text-ink">{t(title)}</DialogTitle>
+                        <DialogTitle className="text-sm font-extrabold text-ink">{title}</DialogTitle>
                         <DialogDescription className="mt-1 max-w-48 truncate text-xs text-muted">{user?.name}</DialogDescription>
                     </div>
                     <DialogClose asChild>
@@ -114,7 +116,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                     description={t('common.discoverArtArtistsAndYourWorkspace')}
                     sections={[
                         { label: t('common.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
-                        { label: t(user?.role === 'artist' ? 'navigation.artistWorkspace' : user?.role === 'admin' ? 'navigation.adminWorkspace' : 'navigation.buyerWorkspace'), items: workspaceLinks.map((item) => ({ ...item, label: translateNavigationKey(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label, t) })) .concat([{ action: 'logout', label: t('common.signOut'), Icon: LogOut }]) },
+                        { label: workspaceSectionLabel, items: workspaceLinks.map((item) => ({ ...item, label: translateNavigationKey(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label, t) })) .concat([{ action: 'logout', label: t('common.signOut'), Icon: LogOut }]) },
                         { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
                     ]}
                     onNavigate={() => setMobileMenuOpen(false)}
