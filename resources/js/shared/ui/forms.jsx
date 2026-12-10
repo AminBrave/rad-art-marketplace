@@ -1,8 +1,10 @@
 import { cloneElement, isValidElement, useId } from 'react';
 import { cn } from '../../lib/utils';
 import { Button, TextInput } from './controls';
+import { useLanguage } from '../i18n';
 
 export function FormField({ id, label, hint, error, required = false, children, className = '' }) {
+    const { t } = useLanguage();
     const generatedId = useId();
     const fieldId = id ?? generatedId;
     const describedBy = [
@@ -21,12 +23,12 @@ export function FormField({ id, label, hint, error, required = false, children, 
     return (
         <div className={cn('grid gap-2', className)}>
             <label id={`${fieldId}-label`} htmlFor={fieldId} className="text-sm font-semibold text-ink">
-                {label}
+                {t(label)}
                 {required && <span aria-hidden="true" className="ms-1 text-danger">*</span>}
             </label>
             {control}
-            {hint && <p id={`${fieldId}-hint`} className="text-xs leading-relaxed text-muted">{hint}</p>}
-            {error && <p id={`${fieldId}-error`} role="alert" className="text-xs leading-relaxed text-danger">{error}</p>}
+            {hint && <p id={`${fieldId}-hint`} className="text-xs leading-relaxed text-muted">{t(hint)}</p>}
+            {error && <p id={`${fieldId}-error`} role="alert" className="text-xs leading-relaxed text-danger">{t(error)}</p>}
         </div>
     );
 }
@@ -35,12 +37,13 @@ export function SearchField({
     value,
     onChange,
     onSearch,
-    placeholder = 'جست‌وجو…',
-    label = 'جست‌وجو',
-    buttonLabel = 'جست‌وجو',
+    placeholder = 'common.searchPlaceholder',
+    label = 'common.search',
+    buttonLabel = 'common.search',
     disabled = false,
     className = '',
 }) {
+    const { t } = useLanguage();
     const searchId = useId();
     const submit = (event) => {
         event.preventDefault();
@@ -49,16 +52,16 @@ export function SearchField({
 
     return (
         <form onSubmit={submit} role="search" className={cn('flex min-w-0 flex-col gap-2 sm:flex-row [&>input]:min-w-0 [&>input]:flex-1', className)}>
-            <label className="sr-only" htmlFor={searchId}>{label}</label>
+            <label className="sr-only" htmlFor={searchId}>{t(label)}</label>
             <TextInput
                 id={searchId}
                 type="search"
                 value={value}
                 onChange={onChange}
-                placeholder={placeholder}
+                placeholder={t(placeholder)}
                 disabled={disabled}
             />
-            <Button type="submit" size="md" disabled={disabled}>{buttonLabel}</Button>
+            <Button type="submit" size="md" disabled={disabled} >{t(buttonLabel)}</Button>
         </form>
     );
 }
