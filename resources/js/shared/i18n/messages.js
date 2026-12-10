@@ -1682,3 +1682,40 @@ Object.assign(messages.en.common ??= {}, {
     actionsMenu: 'Actions', previous: 'Previous', next: 'Next',
     pagination: { ...(messages.en.common.pagination ?? {}), label: 'Pagination', pageNumber: 'Page {{number}}' },
 });
+
+Object.assign(messages.fa.admin ??= {}, {
+    loadingRecordList: 'در حال دریافت فهرست مدیریت', loadingDashboard: 'در حال دریافت پنل مدیریت',
+    loadingArtworkQueue: 'در حال دریافت آثار برای بررسی', loadingMessageReports: 'در حال دریافت گزارش‌های پیام',
+    loadingUsers: 'در حال دریافت کاربران', loadingEditorial: 'در حال دریافت محتوای سردبیری',
+});
+Object.assign(messages.en.admin ??= {}, {
+    loadingRecordList: 'Loading admin records', loadingDashboard: 'Loading the admin dashboard',
+    loadingArtworkQueue: 'Loading artworks for review', loadingMessageReports: 'Loading message reports',
+    loadingUsers: 'Loading users', loadingEditorial: 'Loading editorial content',
+});
+Object.assign(messages.fa.artists ??= {}, { loadingProfile: 'در حال دریافت پروفایل هنرمند' });
+Object.assign(messages.en.artists ??= {}, { loadingProfile: 'Loading artist profile' });
+Object.assign(messages.fa.artworks ??= {}, { loadingArtistWorks: 'در حال دریافت آثار هنرمند', loadingArtwork: 'در حال دریافت اثر هنری' });
+Object.assign(messages.en.artworks ??= {}, { loadingArtistWorks: 'Loading artist artworks', loadingArtwork: 'Loading artwork' });
+Object.assign(messages.fa.collections ??= {}, { loadingCollections: 'در حال دریافت مجموعه‌ها', loadingFeaturedCollection: 'در حال دریافت مجموعه منتخب' });
+Object.assign(messages.en.collections ??= {}, { loadingCollections: 'Loading collections', loadingFeaturedCollection: 'Loading featured collection' });
+Object.assign(messages.fa.buyer ??= {}, { preparingWorkspace: 'در حال آماده‌سازی فضای خریدار' });
+Object.assign(messages.en.buyer ??= {}, { preparingWorkspace: 'Preparing buyer workspace' });
+Object.assign(messages.fa.home ??= {}, { preparingPage: 'در حال آماده‌سازی صفحه اصلی' });
+Object.assign(messages.en.home ??= {}, { preparingPage: 'Preparing homepage' });
+Object.assign(messages.fa.messaging ??= {}, {
+    loadingConversations: 'در حال دریافت گفتگوها', loadingMessages: 'در حال دریافت پیام‌ها',
+    loadingNotifications: 'در حال دریافت اعلان‌ها',
+});
+Object.assign(messages.en.messaging ??= {}, {
+    loadingConversations: 'Loading conversations', loadingMessages: 'Loading messages',
+    loadingNotifications: 'Loading notifications',
+});
+Object.assign(messages.fa.artist ??= {}, {
+    loadingRecentWorks: 'در حال دریافت آثار اخیر', loadingProfileDetails: 'در حال دریافت اطلاعات پروفایل هنرمند',
+    preparingWorkspace: 'در حال آماده‌سازی فضای هنرمند',
+});
+Object.assign(messages.en.artist ??= {}, {
+    loadingRecentWorks: 'Loading recent artworks', loadingProfileDetails: 'Loading artist profile details',
+    preparingWorkspace: 'Preparing artist workspace',
+});
