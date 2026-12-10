@@ -2,8 +2,8 @@ import { useLanguage } from '../../../shared/i18n';
 import { Skeleton, Container, Section } from '../../../shared/ui';
 export { ArtworkStudioListSkeleton } from '../../artworks';
 
-export function ArtistRecentWorkSkeleton({
-    const { t } = useLanguage(); announce = true }) {
+export function ArtistRecentWorkSkeleton({ announce = true }) {
+    const { t } = useLanguage();
     return (
         <div
             role={announce ? 'status' : undefined}
@@ -24,8 +24,8 @@ export function ArtistRecentWorkSkeleton({
     );
 }
 
-export function WorkspaceIdentitySkeleton({
-    const { t } = useLanguage(); announce = true }) {
+export function WorkspaceIdentitySkeleton({ announce = true }) {
+    const { t } = useLanguage();
     return (
         <section
             role={announce ? 'status' : undefined}
@@ -50,8 +50,7 @@ export function WorkspaceIdentitySkeleton({
 }
 
 export function ArtistWorkspaceOverviewSkeleton() {
-    const { t } = useLanguage();
-    return (
+    const { t } = useLanguage();return (
         <div role="status" aria-live="polite" aria-busy="true" aria-label={t('artist.preparingWorkspace')} className="w-full grid gap-8">
             <Section as="header" bleed className="overflow-hidden border-y border-divider-section bg-ink"><Container width="wide" className="grid gap-4 py-6 sm:py-8">
                 <Skeleton className="h-3 w-36 " />
