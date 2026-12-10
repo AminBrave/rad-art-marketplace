@@ -14,8 +14,8 @@ export default function RelatedArtworkStrip({ contexts, role, onSelectArtwork })
 
     return (
         <div className="flex w-full min-w-0 items-center gap-[.45rem] border-t border-border bg-surface-muted px-5 py-[.45rem] max-md:px-[.65rem] md:gap-[.55rem]">
-            <span className="shrink-0 text-[11px] font-semibold text-muted">{t('آثار مرتبط:')}</span>
-            <div className="flex min-w-0 flex-1 flex-row items-center gap-[.4rem] overflow-x-auto overflow-y-hidden px-[.05rem] py-[.1rem] [scrollbar-width:none] [overscroll-behavior-inline:contain]" role="list" aria-label={t("آثار مرتبط")}>
+            <span className="shrink-0 text-[11px] font-semibold text-muted">{t('messaging.related-artworks')}</span>
+            <div className="flex min-w-0 flex-1 flex-row items-center gap-[.4rem] overflow-x-auto overflow-y-hidden px-[.05rem] py-[.1rem] [scrollbar-width:none] [overscroll-behavior-inline:contain]" role="list" aria-label={t("messaging.related-artworks")}>
                 {artworks.map((artwork) => {
                     const chipContent = (
                         <>
@@ -27,7 +27,7 @@ export default function RelatedArtworkStrip({ contexts, role, onSelectArtwork })
                                 )}
                             </span>
                             <span className="max-w-[7.5rem] truncate">{localizedValue(artwork, 'title', locale)}</span>
-                            {role === 'buyer' && <span className="border-s border-border ps-[.4rem] text-[9px] text-terracotta-strong">{t('پاسخ')}</span>}
+                            {role === 'buyer' && <span className="border-s border-border ps-[.4rem] text-[9px] text-terracotta-strong">{t('messaging.reply')}</span>}
                         </>
                     );
 
@@ -39,7 +39,7 @@ export default function RelatedArtworkStrip({ contexts, role, onSelectArtwork })
                             type="button"
                             role="listitem"
                             onClick={() => onSelectArtwork(artwork)}
-                            aria-label={t('ارسال پیام درباره ') + localizedValue(artwork, 'title', locale)}
+                            aria-label={t('messaging.send-a-message-about') + localizedValue(artwork, 'title', locale)}
                             className={className}
                         >
                             {chipContent}
