@@ -118,7 +118,30 @@ function getOptionText(content) {
         if (typeof child === 'string' || typeof child === 'number') return String(child);
         if (isValidElement(child)) return getOptionText(child.props.children);
         return '';
-    }).join(' ').replace(/\\s+/g, ' ').trim();
+    }).join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function translateSelectChildren(children, translate) {
+    return Children.map(children, (child) => {
+        if (!isValidElement(child)) return child;
+        if (child.type === 'option') {
+            return cloneElement(child, undefined, translateSelectLabel(child.props.children, translate));
+        }
+        if (child.type === 'optgroup') {
+            return cloneElement(child, undefined, translateSelectChildren(child.props.children, translate));
+        }
+        return child;
+    });
+}
+
+function hasEmptySelectOption(children) {
+    return Children.toArray(children).some((child) => {
+        if (!isValidElement(child)) return false;
+        if (child.type === 'option') {
+            return String(child.props.value ?? getOptionText(child.props.children)) === '';
+        }
+        return child.type === 'optgroup' ? hasEmptySelectOption(child.props.children) : false;
+    });
 }
 
 export const SelectField = forwardRef(function SelectField({
@@ -145,18 +168,15 @@ export const SelectField = forwardRef(function SelectField({
 
     // Preserve native select behavior for optgroups or custom option structures.
     if (hasUnsupportedOptionGroups) {
-        const translatedChildren = Children.map(children, (child) => (
-            isValidElement(child) && child.type === 'option'
-                ? cloneElement(child, undefined, translateSelectLabel(child.props.children, t))
-                : child
-        ));
+        const translatedChildren = translateSelectChildren(children, t);
+        const hasEmptyOption = hasEmptySelectOption(children);
         return (
             <div className="relative w-full">
                 <select ref={ref} id={id} value={value === null ? '' : value} defaultValue={defaultValue === null ? '' : defaultValue}
                     onChange={onChange} name={name} required={required} disabled={disabled}
                     aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} aria-invalid={ariaInvalid}
                     className={cn(controlClass, 'appearance-none pe-10 text-start', className)} {...props}>
-                    {placeholder && !options.some((option) => String(option.props.value ?? '') === '') && <option value="" disabled hidden>{typeof placeholder === 'string' ? t(placeholder) : placeholder}</option>}
+                    {placeholder && !hasEmptyOption && <option value="" disabled hidden>{typeof placeholder === 'string' ? t(placeholder) : placeholder}</option>}
                     {translatedChildren}
                 </select>
                 <ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted" />
