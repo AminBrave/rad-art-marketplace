@@ -111,7 +111,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                 <DialogTitle>{t('تنظیمات نمایش')}</DialogTitle>
                                 <DialogDescription id={descriptionId}>{t('چیدمان، تعداد ستون‌ها و جزئیات کارت‌ها را تنظیم کنید.')}</DialogDescription>
                             </div>
-                            <DialogClose render={<IconButton label={t('بستن')}><span aria-hidden="true">×</span></IconButton>} />
+                            <DialogClose render={<IconButton label={t('common.label')}><span aria-hidden="true">×</span></IconButton>} />
                         </div>
 
                         <div className="relative min-h-0 flex-1 overflow-hidden">
