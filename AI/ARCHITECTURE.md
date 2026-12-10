@@ -47,7 +47,7 @@ Feature consumers should use each feature's public `index.js` entry point. Cross
 - `resources/js/shared/i18n/` — locale dictionaries, provider/hook and document language/direction synchronization.
 - `resources/js/shared/theme/` — theme context/provider/hook and theme preference handling.
 - `resources/js/shared/api/` — configured Axios transport and normalized transport-error helpers.
-- `resources/js/shared/ui/` — domain-independent shadcn-style controls, forms, compositions, layout, navigation, native modal dialogs, feedback and generic loading components. Public entry point: `index.js`. Native HTML primitives and React state provide the interaction layer; no third-party primitive runtime is used.
+- `resources/js/shared/ui/` — domain-independent shadcn-style controls, forms, compositions, layout, navigation, modal/alert dialogs, tooltips, feedback and generic loading components. Public entry point: `index.js`. React Aria Components provides accessible interaction primitives for buttons, tabs, selects, menus, dialogs, alert dialogs and tooltips; simple text/file/checkbox fields and semantic layout/content elements remain native HTML. Rademan wrappers own the public API, styling and design tokens.
 - `resources/js/shared/hooks/` — public, domain-independent React hooks for shared browser behavior, including global-header offsets, scroll-direction sticky visibility and horizontal/vertical overflow detection. Import through `shared/hooks/index.js`.
 - `resources/js/lib/` — query client, class-name merger and color-accessibility audit utilities.
 - `resources/js/utils/` — shared non-React helpers, including localized-content, artwork-price and header-aware scroll utilities (`utils/scroll.js`).
