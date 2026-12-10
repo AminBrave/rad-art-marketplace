@@ -1369,3 +1369,28 @@ Object.assign(messages.fa.navigation ??= {}, {
 Object.assign(messages.en.navigation ??= {}, {
     "home": "Home"
 });
+
+Object.assign(messages.fa.common ??= {}, {
+    "label": "بستن",
+    "loading": "در حال بارگذاری…",
+    "selected-file": "فایل انتخاب‌شده",
+    "upload-progress": "پیشرفت بارگذاری",
+    "dismiss-notification": "بستن اعلان",
+    "image-unavailable": "تصویر در دسترس نیست",
+    "image-display-error": "خطا در نمایش تصویر",
+    "the-file-could-not-be-found-or-loaded": "فایل پیدا نشد یا دریافت آن ناموفق بود.",
+    "no-image-url-was-provided": "نشانی تصویر ثبت نشده است.",
+    "breadcrumb": "مسیر صفحه"
+});
+Object.assign(messages.en.common ??= {}, {
+    "label": "بستن",
+    "loading": "Loading…",
+    "selected-file": "Selected file",
+    "upload-progress": "Upload progress",
+    "dismiss-notification": "Dismiss notification",
+    "image-unavailable": "Image unavailable",
+    "image-display-error": "Image display error",
+    "the-file-could-not-be-found-or-loaded": "The file could not be found or loaded.",
+    "no-image-url-was-provided": "No image URL was provided.",
+    "breadcrumb": "Breadcrumb"
+});
