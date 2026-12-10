@@ -1362,3 +1362,10 @@ Object.assign(messages.en.navigation ??= {}, {
     "the-address-is-invalid-or-the-page-may-have-moved": "The address is invalid or the page may have moved.",
     "back-to-homepage": "Back to homepage"
 });
+
+Object.assign(messages.fa.navigation ??= {}, {
+    "home": "خانه"
+});
+Object.assign(messages.en.navigation ??= {}, {
+    "home": "Home"
+});
