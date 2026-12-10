@@ -124,8 +124,7 @@ export function DialogContent({ children, className = '', placement = 'center', 
             ? 'fixed inset-0 m-0 flex h-dvh w-full max-w-none items-stretch justify-end overflow-visible bg-transparent p-0'
             : 'fixed inset-0 m-auto flex h-full w-full max-h-none max-w-full items-center justify-center overflow-visible bg-transparent p-4';
 
-    const dialog = (
-        <dialog ref={dialogRef} data-testid="dialog-backdrop"
+    const dialog = <dialog ref={dialogRef} data-testid="dialog-backdrop"
             aria-labelledby={hasChildType(children, DialogTitle) ? 'dialog-' + context.id + '-title' : undefined}
             aria-describedby={hasChildType(children, DialogDescription) ? 'dialog-' + context.id + '-description' : undefined}
             className={cn(layoutClass, '[&::backdrop]:bg-ink/50')}
@@ -138,8 +137,7 @@ export function DialogContent({ children, className = '', placement = 'center', 
                 style={isMainContent ? { height: 'min(calc(100dvh - var(--rd-main-dialog-top-inset, 12px) - var(--rd-main-dialog-bottom-inset, 12px)), 48rem)', maxHeight: 'calc(100dvh - var(--rd-main-dialog-top-inset, 12px) - var(--rd-main-dialog-bottom-inset, 12px))' } : undefined}>
                 {children}
             </div>
-        </dialog>
-    );
+        </dialog>;
     return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body);
 }
 
