@@ -1,3 +1,4 @@
+import { useLanguage } from '../../../shared/i18n';
 import { Skeleton, Container } from '../../../shared/ui';
 import { ArtworkCardSkeleton } from '../../artworks';
 export function ArtistCardSkeleton({ className = '' }) {
@@ -15,9 +16,10 @@ export function ArtistCardSkeleton({ className = '' }) {
 }
 
 export function ArtistProfileSkeleton() {
+    const { t } = useLanguage();
     return (
-        <div className="w-full min-h-[65vh]" role="status" aria-busy="true" aria-label="در حال دریافت پروفایل هنرمند">
-            <span className="sr-only">در حال دریافت پروفایل هنرمند…</span>
+        <div className="w-full min-h-[65vh]" role="status" aria-busy="true" aria-label={t('artists.loadingProfile')}>
+            <span className="sr-only">{t('artists.loadingProfile')}</span>
             <section aria-hidden="true" className="rd-hero-surface relative isolate overflow-hidden border-y border-[color:var(--rd-hero-line)] rd-bleed">
                 <span className="rd-hero-grid pointer-events-none absolute inset-0" />
                 <Container width="wide" className="relative py-6 sm:py-9 lg:py-12">
