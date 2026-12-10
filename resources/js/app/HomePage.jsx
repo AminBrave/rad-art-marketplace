@@ -17,16 +17,15 @@ const editorialSteps = [
 ];
 
 function SectionHeading({ id, title, description, to, linkLabel }) {
-    const { t } = useLanguage();
     return (
         <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <h2 id={id} className="mt-2 text-2xl font-black leading-tight tracking-tight sm:text-3xl">{t(title)}</h2>
-                {description && <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">{t(description)}</p>}
+                <h2 id={id} className="mt-2 text-2xl font-black leading-tight tracking-tight sm:text-3xl">{title}</h2>
+                {description && <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">{description}</p>}
             </div>
             {to && (
                 <Link to={to} className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-sm font-bold text-terracotta-strong underline-offset-4 transition-colors hover:text-ink hover:underline sm:self-auto">
-                    {t(linkLabel)}
+                    {linkLabel}
                     <ArrowLeft size={16} aria-hidden="true" />
                 </Link>
             )}
@@ -189,7 +188,7 @@ export default function HomePage() {
                 <SectionHeading
                     id="recent-works-title"
                     title={t('home.new-in-the-gallery')}
-                    description="home.recentArtworksDescription"
+                    description={t('home.recentArtworksDescription')}
                     to="/artworks"
                     linkLabel={t('home.view-all-artworks')}
                 />
