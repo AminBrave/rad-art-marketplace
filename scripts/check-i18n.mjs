@@ -141,6 +141,11 @@ if (nonCanonicalKeys.size) {
 }
 if (dynamicCalls.size) {
     console.warn('Dynamic translation calls need manual review (' + dynamicCalls.size + '): key coverage cannot be statically guaranteed for these calls.');
-    for (const call of [...dynamicCalls].slice(0, 20)) console.warn('  ' + call);
-    if (dynamicCalls.size > 20) console.warn('  …and ' + (dynamicCalls.size - 20) + ' more');
+    const showAllDynamic = process.argv.includes('--all-dynamic');
+    const dynamicCallList = [...dynamicCalls].sort();
+    const visibleCalls = showAllDynamic ? dynamicCallList : dynamicCallList.slice(0, 20);
+    for (const call of visibleCalls) console.warn('  ' + call);
+    if (!showAllDynamic && dynamicCalls.size > visibleCalls.length) {
+        console.warn('  …and ' + (dynamicCalls.size - visibleCalls.length) + ' more (use --all-dynamic to show every call)');
+    }
 }
