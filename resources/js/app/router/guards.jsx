@@ -9,10 +9,10 @@ import { ArtistCardSkeleton, ArtistProfileSkeleton } from '../../features/artist
 import {
     AdminDashboardSkeleton, ArtworkModerationSkeleton, AdminUserCardsSkeleton,
     MessageReportsSkeleton, AdminEditorialSkeleton,
-} from '../../features/admin';
-import { ArtistWorkspaceOverviewSkeleton, ArtworkStudioListSkeleton } from '../../features/artist';
-import { BuyerDashboardSkeleton } from '../../features/buyer';
-import { ConversationInboxSkeleton, MessageHistorySkeleton } from '../../features/messaging';
+} from '../../features/admin/components/skeletons';
+import { ArtistWorkspaceOverviewSkeleton, ArtworkStudioListSkeleton } from '../../features/artist/components/skeletons';
+import { BuyerDashboardSkeleton } from '../../features/buyer/components/skeletons';
+import { ConversationInboxSkeleton, MessageHistorySkeleton } from '../../features/messaging/components/skeletons';
 import { CollectionCardSkeleton, CollectionDetailSkeleton } from '../../features/collections';
 import { HomePageSkeleton } from '../../features/home';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
