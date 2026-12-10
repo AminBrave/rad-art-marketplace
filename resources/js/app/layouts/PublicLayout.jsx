@@ -69,7 +69,7 @@ export function PublicLayout() {
             </a>
             <header data-site-header className="sticky top-0 z-40 border-b border-divider-section bg-canvas">
                 <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5">
-                    <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo /></Link>
+                    <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('common.brand.homeLink')}><BrandLogo /></Link>
 
                     <div className="flex shrink-0 items-center">
                         <DialogTrigger asChild>
@@ -98,7 +98,7 @@ export function PublicLayout() {
                         sections={[
                             { label: t('public.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
                             { label: t(user ? (user.role === 'artist' ? 'فضای هنرمند' : user.role === 'admin' ? 'مدیریت' : 'فضای خریدار') : 'حساب کاربری'), items: getPublicWorkspaceLinks(user, profileHref, t) },
-                            { label: t('ردّمن'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
+                            { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
                         ]}
                         onNavigate={() => setMobileMenuOpen(false)}
                         onLogout={handleLogout}
@@ -122,7 +122,7 @@ export function PublicLayout() {
                 <Container width="wide" className="pb-10 pt-14 sm:pb-14 sm:pt-20">
                     <div className="grid gap-10 border-b border-divider-section pb-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-16 lg:pb-14">
                         <div className="max-w-md">
-                            <Link to="/" className="inline-flex text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo size="footer" /></Link>
+                            <Link to="/" className="inline-flex text-ink no-underline" aria-label={t('common.brand.homeLink')}><BrandLogo size="footer" /></Link>
                             <p className="mt-5 text-sm leading-8 text-muted">
                                 {t('public.a-place-to-discover-independent-art-meet-artists-and-co')}
                             </p>
@@ -140,7 +140,7 @@ export function PublicLayout() {
                         </nav>
 
                         <nav aria-label={t('public.label')} className="flex flex-col items-start gap-3">
-                            <h2 className="mb-1 text-sm font-extrabold text-ink">{t('ردّمن')}</h2>
+                            <h2 className="mb-1 text-sm font-extrabold text-ink">{t('common.brand.name')}</h2>
                             <Link to="/about" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.about-us')}</Link>
                             <Link to="/help" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.help')}</Link>
                             <Link to="/contact" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.contact-us')}</Link>
