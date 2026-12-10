@@ -23,61 +23,61 @@ export function AdminDashboardHome() {
             if (responses[0].status === 'fulfilled') {
                 summary.pending = responses[0].value.data.total ?? null;
                 summary.latest = responses[0].value.data.data?.[0] ?? null;
-            } else errors.push(t('دریافت صف بررسی آثار انجام نشد.'));
+            } else errors.push(t('admin.could-not-load-the-artwork-review-queue'));
             if (responses[1].status === 'fulfilled') summary.users = responses[1].value.data.total ?? null;
-            else errors.push(t('دریافت تعداد کاربران انجام نشد.'));
+            else errors.push(t('admin.could-not-load-the-user-count'));
             if (responses[2].status === 'fulfilled') summary.reports = responses[2].value.data.total ?? null;
-            else errors.push(t('دریافت گزارش‌های پیام انجام نشد.'));
+            else errors.push(t('admin.could-not-load-message-reports'));
             return { summary, errors };
         },
         enabled: user?.role === 'admin' && Boolean(user?.id),
     });
     const summary = dashboardQuery.data?.summary ?? { pending: null, users: null, reports: null, latest: null };
-    const errors = dashboardQuery.data?.errors ?? (dashboardQuery.isError ? [t('دریافت آمار مدیریت انجام نشد.')] : []);
+    const errors = dashboardQuery.data?.errors ?? (dashboardQuery.isError ? [t('admin.could-not-load-admin-statistics')] : []);
     const loading = dashboardQuery.isPending;
     const load = () => dashboardQuery.refetch();
 
 
     const shortcuts = [
-        { to: '/admin/artworks', title: t('بررسی آثار'), description: t('صف انتظار، تصمیم‌های انتشار و سوابق اصلاح یا رد آثار'), symbol: '▧' },
-        { to: '/admin/users', title: t('مدیریت کاربران'), description: t('مرور حساب‌ها و مدیریت نقش‌های مجاز در سامانه'), symbol: '◎' },
-        { to: '/admin/editorial', title: t('مجموعه‌های منتخب'), description: t('تنظیم مجموعه‌ها و انتخاب هنرمندان برجسته'), symbol: '✳' },
-        { to: '/admin/message-reports', title: t('گزارش‌های پیام'), description: t('رسیدگی به گزارش‌ها و بررسی محتوای علامت‌گذاری‌شده'), symbol: '⚑' },
-        { to: '/admin/artwork-comment-reports', title: t('گزارش دیدگاه‌ها'), description: t('بررسی دیدگاه‌های گزارش‌شده در صفحه آثار'), symbol: '≋' },
+        { to: '/admin/artworks', title: t('admin.artwork-review'), description: t('admin.review-queue-publication-decisions-and-revision-or-reje'), symbol: '▧' },
+        { to: '/admin/users', title: t('admin.user-management'), description: t('admin.review-accounts-and-manage-permitted-roles'), symbol: '◎' },
+        { to: '/admin/editorial', title: t('admin.featured-collections'), description: t('admin.configure-collections-and-select-featured-artists'), symbol: '✳' },
+        { to: '/admin/message-reports', title: t('admin.message-reports'), description: t('admin.review-reports-and-flagged-content'), symbol: '⚑' },
+        { to: '/admin/artwork-comment-reports', title: t('admin.comment-reports'), description: t('admin.review-comments-reported-on-artwork-pages'), symbol: '≋' },
     ];
 
     return (
         <div className="w-full">
             <PageHeader
-                title={<>{t('خوش آمدید، ')}{user?.name ?? t('مدیر')}</>}
-                description={t("از اینجا صف انتشار، حساب‌های کاربری، مجموعه‌های سردبیری و گزارش‌های ایمنی را مدیریت کنید. شاخص‌ها از داده‌های واقعی سامانه دریافت می‌شوند.")}
-                actions={<Button variant="secondary" onClick={load} loading={loading}>{t("به‌روزرسانی آمار")}</Button>}
+                title={<>{t('admin.welcome')}{user?.name ?? t('admin.administrator')}</>}
+                description={t("admin.manage-the-publishing-queue-user-accounts-editorial-col")}
+                actions={<Button variant="secondary" onClick={load} loading={loading}>{t("admin.refresh-metrics")}</Button>}
             />
 
             <Container as="section" width="wide" className="space-y-8">
-            {errors.length > 0 && <ErrorState title={t("بخشی از اطلاعات دریافت نشد")} description={errors.map(t).join(' ')} onRetry={load} />}
+            {errors.length > 0 && <ErrorState title={t("admin.some-information-could-not-be-loaded")} description={errors.map(t).join(' ')} onRetry={load} />}
 
-            <section aria-label={t("شاخص‌های عملیاتی")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <section aria-label={t("admin.operational-metrics")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {loading ? <DashboardMetricSkeleton count={3} /> : <>
-                    <DashboardMetricCard as={Link} label={t("آثار در انتظار بررسی")} value={summary.pending?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('تعداد کل آثار منتظر تصمیم انتشار')} to="/admin/artworks" />
-                    <DashboardMetricCard as={Link} label={t("حساب‌های کاربری")} value={summary.users?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('تعداد کل حساب‌های ثبت‌شده')} to="/admin/users" />
-                    <DashboardMetricCard as={Link} label={t("گزارش‌های پیام")} value={summary.reports?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('مجموع گزارش‌های ثبت‌شده برای رسیدگی')} to="/admin/message-reports" />
+                    <DashboardMetricCard as={Link} label={t("admin.artworks-awaiting-review")} value={summary.pending?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('admin.total-artworks-awaiting-a-publishing-decision')} to="/admin/artworks" />
+                    <DashboardMetricCard as={Link} label={t("admin.user-accounts")} value={summary.users?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('admin.total-registered-accounts')} to="/admin/users" />
+                    <DashboardMetricCard as={Link} label={t("گزارش‌های پیام")} value={summary.reports?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} detail={t('admin.total-reports-submitted-for-review')} to="/admin/message-reports" />
                 </>}
             </section>
 
             <section className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(18rem,.8fr)]">
                 <div className="border-y border-border bg-transparent py-6 sm:py-7">
-                    <SectionHeader title={t("صف بررسی آثار")} actions={<Link to="/admin/artworks" className="text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("مشاهده صف")}</Link>} />
+                    <SectionHeader title={t("admin.artwork-review-queue")} actions={<Link to="/admin/artworks" className="text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("admin.view-queue")}</Link>} />
                     {loading ? <div aria-hidden="true" className="mt-5 grid gap-5 sm:grid-cols-[8rem_minmax(0,1fr)]"><Skeleton className="aspect-artwork w-full rounded-none sm:max-w-32" /><div className="grid gap-3"><SkeletonLines lines={3} /><SkeletonLines lines={1} /></div></div> : summary.latest ? (
                         <div className="mt-5 grid gap-5 sm:grid-cols-[8rem_minmax(0,1fr)]">
                             <div className="aspect-artwork overflow-hidden bg-surface-muted p-3">
-                                <MediaImage src={summary.latest.image_url} alt={t('تصویر اثر ') + localizedValue(summary.latest, 'title', locale)} className="h-full w-full" imageClassName="object-contain" loading="lazy" decoding="async" fallback={<div className="grid h-full place-items-center text-xs text-muted">{t('بدون تصویر')}</div>} />
+                                <MediaImage src={summary.latest.image_url} alt={t('admin.artwork-image') + localizedValue(summary.latest, 'title', locale)} className="h-full w-full" imageClassName="object-contain" loading="lazy" decoding="async" fallback={<div className="grid h-full place-items-center text-xs text-muted">{t('admin.no-image')}</div>} />
                             </div>
                             <div className="flex min-w-0 flex-col items-start">
                                 <Badge variant="warning">{t(statusLabels[summary.latest.status] ?? summary.latest.status)}</Badge>
                                 <h3 className="mt-3 text-lg font-black">{localizedValue(summary.latest, 'title', locale)}</h3>
-                                <p className="mt-2 text-sm text-muted">{localizedValue(summary.latest.artist, 'display_name', locale) || t('هنرمند نامشخص')} · {dateLabel(summary.latest.created_at, locale)}</p>
-                                <Link to="/admin/artworks" className="mt-auto pt-5 text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("رفتن به بررسی اثر")}</Link>
+                                <p className="mt-2 text-sm text-muted">{localizedValue(summary.latest.artist, 'display_name', locale) || t('admin.unknown-artist')} · {dateLabel(summary.latest.created_at, locale)}</p>
+                                <Link to="/admin/artworks" className="mt-auto pt-5 text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("admin.review-artwork")}</Link>
                             </div>
                         </div>
                     ) : (
@@ -86,20 +86,20 @@ export function AdminDashboardHome() {
                 </div>
 
                 <aside className="border-y border-border bg-surface-muted/60 py-6 sm:px-6 sm:py-7">
-                    <SectionHeader title={t("رسیدگی منظم و قابل پیگیری")} className="border-0 pb-0" />
-                    <p className="mt-3 text-sm leading-7 text-muted">{t("تصمیم‌های انتشار را همراه با توضیح ثبت کنید، نقش‌ها را با دقت مدیریت کنید و گزارش‌های ایمنی را از مسیر اختصاصی بررسی کنید.")}</p>
-                    <Link to="/admin/artworks" className="mt-5 inline-flex min-h-11 items-center bg-ink px-4 py-3 text-sm font-bold text-inverse transition-colors hover:bg-terracotta">{t('شروع بررسی آثار')} <span aria-hidden="true" className="ms-3 rtl:rotate-180">→</span></Link>
+                    <SectionHeader title={t("admin.consistent-traceable-moderation")} className="border-0 pb-0" />
+                    <p className="mt-3 text-sm leading-7 text-muted">{t("admin.record-publishing-decisions-with-explanations-manage-ro")}</p>
+                    <Link to="/admin/artworks" className="mt-5 inline-flex min-h-11 items-center bg-ink px-4 py-3 text-sm font-bold text-inverse transition-colors hover:bg-terracotta">{t('admin.start-reviewing-artworks')} <span aria-hidden="true" className="ms-3 rtl:rotate-180">→</span></Link>
                 </aside>
             </section>
 
             <section aria-labelledby="admin-shortcuts-heading">
-                <SectionHeader id="admin-shortcuts-heading" title={t("بخش‌های مدیریتی")} />
+                <SectionHeader id="admin-shortcuts-heading" title={t("admin.administration")} />
                 <div className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
                     {shortcuts.map((item, index) => <Link key={item.to} to={item.to} className="group flex min-h-40 flex-col border-t border-border py-5 transition-colors hover:border-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                         <div className="flex items-center justify-between gap-3"><span dir="ltr" className="font-latin text-[10px] font-bold tracking-widest text-terracotta-strong">AREA / 0{index + 1}</span><span aria-hidden="true" className="text-lg text-muted transition-colors group-hover:text-terracotta-strong">{item.symbol}</span></div>
                         <h3 className="mt-1 font-black text-ink">{item.title}</h3>
                         <p className="mt-2 text-xs leading-6 text-muted">{item.description}</p>
-                        <span className="mt-auto pt-4 text-xs font-bold text-terracotta-strong">{t('ورود به بخش')} <span aria-hidden="true" className="rtl:rotate-180">→</span></span>
+                        <span className="mt-auto pt-4 text-xs font-bold text-terracotta-strong">{t('admin.open-section')} <span aria-hidden="true" className="rtl:rotate-180">→</span></span>
                     </Link>)}
                 </div>
             </section>
