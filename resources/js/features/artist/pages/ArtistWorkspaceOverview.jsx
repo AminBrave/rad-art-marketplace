@@ -8,8 +8,10 @@ import { ArtistRecentWorkSkeleton } from '../components/skeletons';
 import { localizedValue } from '../../../utils/localizedContent';
 
 const statusLabels = {
-    pending_review: 'در انتظار بررسی', approved: 'منتشرشده', rejected: 'ردشده',
-    changes_requested: 'نیازمند اصلاح',
+    pending_review: 'admin.status.pendingReview',
+    approved: 'admin.status.approved',
+    rejected: 'admin.status.rejected',
+    changes_requested: 'admin.status.changesRequested',
 };
 
 function formatCount(value, locale) {
@@ -18,7 +20,7 @@ function formatCount(value, locale) {
 
 function StatusLabel({ status }) {
     const { t } = useLanguage();
-    return <StatusBadge status={status} label={t(statusLabels[status] ?? status ?? 'نامشخص')} className="shrink-0" />;
+    return <StatusBadge status={status} label={statusLabels[status] ? t(statusLabels[status]) : (status ?? '—')} className="shrink-0" />;
 }
 
 export default function ArtistWorkspaceOverview() {
