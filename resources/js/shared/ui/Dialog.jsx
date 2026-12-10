@@ -128,12 +128,13 @@ export function DialogContent({ children, className = '', placement = 'center', 
 
     return (
         <ModalOverlay
+            isOpen={context.open}
+            onOpenChange={context.setOpen}
+            isDismissable
             data-testid="dialog-backdrop"
             className={overlayClass}
         >
             <Modal
-                isOpen={context.open}
-                onOpenChange={context.setOpen}
                 isDismissable
                 className={cn(layoutClass, isMainContent && 'fixed inset-0')}
                 style={isMainContent ? {
