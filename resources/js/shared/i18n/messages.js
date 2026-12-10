@@ -106,3 +106,36 @@ export const messages = {
         },
     },
 };
+
+Object.assign(messages.fa, {
+    "home": {
+        "aboutDescription": "ردّمن فضایی برای مکث، کشف آثار هنری مستقل، شناخت هنرمندان و شکل‌گرفتن گفت‌وگوهایی تازه درباره هنر است.",
+        "featuredOnBrand": "در ردّمن",
+        "artistFallback": "هنرمند ردّمن",
+        "discoverHeading": "چطور در ردّمن کشف کنیم",
+        "artistIntro": "با هنرمندانی آشنا شوید که پروفایل عمومی خود را در ردّمن منتشر کرده‌اند.",
+        "collectionFallback": "انتخابی از آثار تأییدشده ردّمن"
+    },
+    "settings": {
+        "appearanceDescription": "ظاهر ردّمن را با نور محیط یا ترجیح خود هماهنگ کنید."
+    },
+    "collections": {
+        "pageDescription": "روایت‌های موضوعی و انتخاب‌های هنری ردّمن؛ هر مجموعه مسیری تازه برای کشف آثار است."
+    }
+});
+Object.assign(messages.en, {
+    "home": {
+        "aboutDescription": "Rademan is a place to pause, discover independent art, meet artists, and start new conversations about art.",
+        "featuredOnBrand": "Featured on Rademan",
+        "artistFallback": "Rademan artist",
+        "discoverHeading": "How to discover on Rademan",
+        "artistIntro": "Meet artists who have published a public profile on Rademan.",
+        "collectionFallback": "A selection of approved Rademan artworks"
+    },
+    "settings": {
+        "appearanceDescription": "Adjust the Rademan interface to your surroundings or personal preference."
+    },
+    "collections": {
+        "pageDescription": "Thematic stories and artistic selections from Rademan; each collection offers a new path to discover art."
+    }
+});
