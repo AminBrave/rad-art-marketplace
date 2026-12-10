@@ -40,7 +40,7 @@ export function EmptyState({ title, description, action, className = '' }) {
     );
 }
 
-export function ErrorState({ title = 'مشکلی پیش آمد', description, onRetry, retryLabel = 'تلاش دوباره', className = '' }) {
+export function ErrorState({ title = 'common.errorTitle', description, onRetry, retryLabel = 'common.retry', className = '' }) {
     const { t } = useLanguage();
     return (
         <section role="alert" className={`grid justify-items-start gap-3  border border-[color:color-mix(in_srgb,var(--color-danger)_30%,transparent)] bg-surface p-5 ${className}`}>
@@ -61,7 +61,7 @@ export function SuccessState({ title, description, className = '' }) {
     );
 }
 
-export function PermissionState({ title = 'دسترسی مجاز نیست', description, className = '' }) {
+export function PermissionState({ title = 'common.permissionDenied', description, className = '' }) {
     const { t } = useLanguage();
     return (
         <section role="status" className={` border border-border bg-surface-muted p-5 ${className}`}>
@@ -76,9 +76,9 @@ export function UploadFeedback({ fileName, status = 'idle', progress = 0, messag
     if (status === 'idle' && !message) return null;
     const safeProgress = Math.max(0, Math.min(100, Number(progress) || 0));
     const labels = {
-        uploading: 'در حال بارگذاری',
-        success: 'بارگذاری انجام شد',
-        error: 'بارگذاری ناموفق بود',
+        uploading: 'common.uploading',
+        success: 'common.uploadComplete',
+        error: 'common.uploadFailed',
     };
 
     return (
