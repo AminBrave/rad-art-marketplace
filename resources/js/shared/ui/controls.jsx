@@ -1,6 +1,14 @@
 import { Children, cloneElement, forwardRef, isValidElement } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
-import { Button as AriaButton } from 'react-aria-components';
+import {
+    Button as AriaButton,
+    Button as AriaSelectButton,
+    ListBox as AriaListBox,
+    ListBoxItem as AriaListBoxItem,
+    Popover as AriaSelectPopover,
+    Select as AriaSelect,
+    SelectValue as AriaSelectValue,
+} from 'react-aria-components';
 import { Tooltip } from './Tooltip';
 import { cn } from '../../lib/utils';
 import { useLanguage } from '../i18n';
@@ -105,29 +113,101 @@ function translateSelectLabel(content, translate) {
     });
 }
 
+function getOptionText(content) {
+    return Children.toArray(content).map((child) => {
+        if (typeof child === 'string' || typeof child === 'number') return String(child);
+        if (isValidElement(child)) return getOptionText(child.props.children);
+        return '';
+    }).join(' ').replace(/\\s+/g, ' ').trim();
+}
+
 export const SelectField = forwardRef(function SelectField({
     className = '', children, value, defaultValue, onChange, name,
-    required = false, disabled = false, placeholder, ...props
+    required = false, disabled = false, placeholder, id,
+    'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy,
+    'aria-invalid': ariaInvalid, ...props
 }, ref) {
     const { t } = useLanguage();
     const options = Children.toArray(children).filter((child) => isValidElement(child) && child.type === 'option');
-    const emptyOption = options.find((option) => String(option.props.value ?? '') === '');
-    const translatedChildren = Children.map(children, (child) => (
-        isValidElement(child) && child.type === 'option'
-            ? cloneElement(child, undefined, translateSelectLabel(child.props.children, t))
-            : child
-    ));
+    const hasUnsupportedOptionGroups = Children.toArray(children).some((child) => isValidElement(child) && child.type !== 'option');
+    const selectedKey = value === undefined ? undefined : value === null ? '' : String(value);
+    const initialSelectedKey = defaultValue === undefined ? undefined : defaultValue === null ? '' : String(defaultValue);
+    const translatedOptions = options.map((option) => {
+        const optionValue = String(option.props.value ?? getOptionText(option.props.children));
+        const label = translateSelectLabel(option.props.children, t);
+        return {
+            key: optionValue,
+            label,
+            textValue: getOptionText(label) || optionValue,
+            disabled: Boolean(option.props.disabled),
+        };
+    });
+
+    // Preserve native select behavior for optgroups or custom option structures.
+    if (hasUnsupportedOptionGroups) {
+        const translatedChildren = Children.map(children, (child) => (
+            isValidElement(child) && child.type === 'option'
+                ? cloneElement(child, undefined, translateSelectLabel(child.props.children, t))
+                : child
+        ));
+        return (
+            <div className="relative w-full">
+                <select ref={ref} id={id} value={value === null ? '' : value} defaultValue={defaultValue === null ? '' : defaultValue}
+                    onChange={onChange} name={name} required={required} disabled={disabled}
+                    aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} aria-invalid={ariaInvalid}
+                    className={cn(controlClass, 'appearance-none pe-10 text-start', className)} {...props}>
+                    {placeholder && !options.some((option) => String(option.props.value ?? '') === '') && <option value="" disabled hidden>{typeof placeholder === 'string' ? t(placeholder) : placeholder}</option>}
+                    {translatedChildren}
+                </select>
+                <ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted" />
+            </div>
+        );
+    }
 
     return (
-        <div className="relative w-full">
-            <select ref={ref} value={value === null ? '' : value} defaultValue={defaultValue === null ? '' : defaultValue}
-                onChange={onChange} name={name} required={required} disabled={disabled}
-                className={cn(controlClass, 'appearance-none pe-10 text-start', className)} {...props}>
-                {placeholder && !emptyOption && <option value="" disabled hidden>{typeof placeholder === 'string' ? t(placeholder) : placeholder}</option>}
-                {translatedChildren}
-            </select>
-            <ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted" />
-        </div>
+        <AriaSelect
+            ref={ref}
+            selectedKey={selectedKey}
+            defaultSelectedKey={initialSelectedKey}
+            onSelectionChange={(key) => onChange?.({ target: { name, value: key == null ? '' : String(key) } })}
+            name={name}
+            isRequired={required}
+            isDisabled={disabled}
+            aria-labelledby={ariaLabelledBy}
+            aria-describedby={ariaDescribedBy}
+            aria-invalid={ariaInvalid}
+            {...props}
+            className="w-full"
+        >
+            <AriaSelectButton
+                id={id}
+                className={cn(controlClass, 'inline-flex appearance-none items-center justify-between gap-3 text-start', className)}
+            >
+                <AriaSelectValue className="min-w-0 flex-1 truncate" />
+                <ChevronDown aria-hidden="true" size={16} className="shrink-0 text-muted" />
+            </AriaSelectButton>
+            <AriaSelectPopover className="z-[70] w-[--trigger-width] min-w-[--trigger-width] overflow-hidden border border-border bg-paper text-ink shadow-raised">
+                <AriaListBox className="max-h-64 overflow-y-auto p-1 outline-none">
+                    {placeholder && !translatedOptions.some((option) => option.key === '') && (
+                        <AriaListBoxItem id="" textValue={typeof placeholder === 'string' ? t(placeholder) : getOptionText(placeholder)} isDisabled
+                            className="flex min-h-10 items-center px-3 py-2 text-sm text-muted">
+                            {typeof placeholder === 'string' ? t(placeholder) : placeholder}
+                        </AriaListBoxItem>
+                    )}
+                    {translatedOptions.map((option) => (
+                        <AriaListBoxItem
+                            key={option.key}
+                            id={option.key}
+                            textValue={option.textValue}
+                            isDisabled={option.disabled}
+                            className="flex min-h-10 cursor-pointer items-center px-3 py-2 text-start text-sm outline-none focus:bg-surface-muted data-[focused]:bg-surface-muted data-[selected]:bg-accent-surface data-[selected]:font-semibold data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
+                        >
+                            {option.label}
+                        </AriaListBoxItem>
+                    ))}
+                </AriaListBox>
+            </AriaSelectPopover>
+        </AriaSelect>
     );
 });
 
