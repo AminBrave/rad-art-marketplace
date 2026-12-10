@@ -242,7 +242,7 @@ export function NotificationBell({ user, onNavigate }) {
             try {
                 await markOneRead.mutateAsync(item);
             } catch {
-                setActionError(t('به‌روزرسانی وضعیت اعلان انجام نشد.'));
+                setActionError(t('navigation.updateStatusFailed'));
             }
         }
 
@@ -276,7 +276,7 @@ export function NotificationBell({ user, onNavigate }) {
                     className="relative inline-flex min-h-11 items-center gap-2 rounded-md border border-border-strong bg-paper px-3.5 py-2 text-sm font-bold text-ink shadow-soft transition-colors hover:border-terracotta hover:bg-surface-muted hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                     <Bell aria-hidden="true" size={17} strokeWidth={1.8} />
-                    <span className="hidden sm:inline">{t("اعلان‌ها")}</span>
+                    <span className="hidden sm:inline">{t('navigation.notifications')}</span>
                     {unreadCount > 0 && <span className="min-w-5 rounded-full bg-terracotta px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-inverse" aria-live="polite">{unreadCount > 99 ? (locale === 'fa' ? '۹۹+' : '99+') : unreadCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span>}
                 </Button>
             </DialogTrigger>
@@ -289,7 +289,7 @@ export function NotificationBell({ user, onNavigate }) {
                 <div className="flex shrink-0 items-start justify-between gap-3 border-b border-border px-4 py-4 sm:px-5">
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                            <DialogTitle className="text-base tracking-tight">{t("اعلان‌ها")}</DialogTitle>
+                            <DialogTitle className="text-base tracking-tight">{t('navigation.notifications')}</DialogTitle>
                             {unreadCount > 0 && <Badge variant="accent">{unreadCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t("navigation.new")}</Badge>}
                         </div>
                         <DialogDescription className="mt-1 text-xs leading-6">{t("navigation.updates-about-messages-artworks-and-artists")}</DialogDescription>
