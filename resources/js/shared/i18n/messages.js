@@ -1598,3 +1598,38 @@ Object.assign(messages.en.common ??= {}, {
 });
 Object.assign(messages.fa.mediaCollection.details, { artistName: 'نام هنرمند' });
 Object.assign(messages.en.mediaCollection.details, { artistName: 'Artist name' });
+
+
+// Home page editorial labels and step copy.
+Object.assign(messages.fa.home ??= {}, {
+    steps: {
+        discovery: { title: 'کشف', description: 'در میان آثار تأییدشده جست‌وجو کنید و مسیرهای تازه‌ای برای دیدن پیدا کنید.' },
+        getToKnow: { title: 'شناخت', description: 'با هنرمندان مستقل، نگاه شخصی و جهان تصویری آن‌ها آشنا شوید.' },
+        connection: { title: 'ارتباط', description: 'برای گفت‌وگو درباره یک اثر یا هنرمند، مسیر ارتباط را آغاز کنید.' },
+    },
+    brandDiscoverConnect: 'RADEMAN / DISCOVER & CONNECT',
+    artPeopleStories: 'ART / PEOPLE / STORIES',
+    recentArtworksDescription: 'آثاری که به‌تازگی برای نمایش عمومی تأیید شده‌اند.',
+    artistSpotlight: 'ARTIST SPOTLIGHT / هنرمند منتخب',
+    featuredArtist: 'هنرمند منتخب',
+    brandPeople: 'RADEMAN / PEOPLE',
+    selectionLabel: 'SELECTION / {{number}}',
+    selectedVoicesEyebrow: 'SELECTED VOICES',
+    becomePartOfStory: 'BECOME PART OF THE STORY',
+});
+Object.assign(messages.en.home ??= {}, {
+    steps: {
+        discovery: { title: 'Discover', description: 'Explore approved artworks and find new paths through the gallery.' },
+        getToKnow: { title: 'Get to know', description: 'Meet independent artists and discover their perspectives and visual worlds.' },
+        connection: { title: 'Connect', description: 'Start a conversation about an artwork or an artist.' },
+    },
+    brandDiscoverConnect: 'RADEMAN / DISCOVER & CONNECT',
+    artPeopleStories: 'ART / PEOPLE / STORIES',
+    recentArtworksDescription: 'Recently approved artworks available for public viewing.',
+    artistSpotlight: 'ARTIST SPOTLIGHT / Featured artist',
+    featuredArtist: 'Featured artist',
+    brandPeople: 'RADEMAN / PEOPLE',
+    selectionLabel: 'SELECTION / {{number}}',
+    selectedVoicesEyebrow: 'SELECTED VOICES',
+    becomePartOfStory: 'BECOME PART OF THE STORY',
+});
