@@ -14,7 +14,7 @@ export function ArtistDashboardHome() {
         <div className="w-full">
             <PageHeader
                 title={<>{t('public.welcome')}{user.name}</>}
-                description={t('public.manageYourProfileAndSubmittedArtworksAndConnect-')}
+                description={t('public.manageYourProfileAndSubmittedArtworksAndConnect')}
             />
             <Container as="section" width="wide" className="space-y-6">
             {profileError && <p role="alert" className="mt-5 text-sm text-warning">{t(profileError)}</p>}
