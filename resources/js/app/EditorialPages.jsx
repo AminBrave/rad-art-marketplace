@@ -50,4 +50,4 @@ export function CollectionDetailPage() {
         </Container>
     </div>;
 }
-\n
+
