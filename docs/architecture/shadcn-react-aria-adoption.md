@@ -36,19 +36,19 @@ This is a copy-into-the-repository component approach: shadcn supplies component
 - [x] Shared Tabs use React Aria Tabs, TabList, Tab and TabPanel.
 - [x] Shared Tooltip uses React Aria TooltipTrigger and Tooltip.
 - [x] Shared Dialog and AlertDialog use React Aria Modal, ModalOverlay and Dialog primitives.
-- [ ] DropdownMenu still uses project-owned interaction logic.
+- [x] DropdownMenu uses React Aria MenuTrigger, Popover, Menu, MenuItem, MenuSection and Separator behind the existing compound API.
 - [ ] Checkbox and SelectField still use native HTML; evaluate React Aria wrappers without breaking their current controlled/uncontrolled and form APIs.
-- [ ] Audit every consumer for event semantics, accessible labels, keyboard behavior, RTL, focus restoration and overlay stacking.
-- [ ] Run local lint, architecture, primitive-boundary, production build and browser/accessibility checks.
+- [ ] Audit every consumer for event semantics, accessible labels, keyboard behavior, RTL, focus restoration and overlay stacking; specifically verify menu actions and popup placement in both RTL and LTR.
+- [ ] Re-run local lint, architecture, primitive-boundary and production build after the latest menu and route-splitting changes; perform browser/accessibility checks.
 
 ## Migration sequence
 
 1. **Foundation:** preserve the existing React/Tailwind toolchain and aliases; confirm the selected React Aria registry/style and package peer ranges.
 2. **Pilot (completed):** install React Aria Components with npm locally so the lockfile is generated correctly. Port Button, Tabs, Tooltip, Dialog and AlertDialog behind the current shared UI exports; do not change all call sites at once.
-3. **Interaction migration:** migrate DropdownMenu, Select and other complex patterns according to actual application usage. Keep native controls for straightforward inputs where they provide the best behavior.
+3. **Interaction migration (in progress):** DropdownMenu is now on React Aria. Evaluate SelectField and Checkbox based on form contracts and actual application usage. Keep native controls for straightforward inputs where they provide the best behavior.
 4. **Application audit:** search all call sites, confirm no Base UI/Radix imports or packages, verify focus management, keyboard support, accessible names, disabled/loading states, portals, Escape/outside dismissal, RTL, and reduced motion.
 5. **Validation:** run the existing local lint, architecture, primitive-boundary, production build and relevant browser/accessibility checks. Do not run GitHub Actions/CI as part of this work unless explicitly requested.
 
-## Why the dependency is not added in this documentation-only step
+## Validation boundary
 
-The repository is edited through GitHub and this step cannot execute `npm install` against the user's working tree. Adding `react-aria-components` to only `package.json` would leave `package-lock.json` inconsistent; hand-authoring its transitive lock entries would be unsafe. The dependency must be installed with npm in the working tree and both manifests committed together before React Aria imports are introduced.
+The production build, ESLint and primitive-boundary checks were reported as passing before the latest dropdown and route-import changes. Those checks must be rerun locally against this commit. No browser interaction/accessibility suite has been reported, and GitHub Actions/CI are intentionally not run.
