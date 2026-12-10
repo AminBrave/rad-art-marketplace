@@ -29,11 +29,23 @@ This is a copy-into-the-repository component approach: shadcn supplies component
 9. Keep RTL and locale behavior explicit. Prefer logical CSS properties and React Aria's direction/localization support; test keyboard navigation in both LTR and RTL.
 10. Add only useful utilities. `scroll-fade` and `shimmer` are optional presentation utilities, not a requirement to use every shadcn utility. Implement or import them only after checking Tailwind 3 compatibility and reduced-motion behavior.
 
+## Current implementation status
+
+- [x] React Aria Components installed in the app manifest and lockfile (`^1.23.0`, resolved to 1.23.0).
+- [x] Shared Button and IconButton use React Aria Button while retaining Rademan variants and sizing.
+- [x] Shared Tabs use React Aria Tabs, TabList, Tab and TabPanel.
+- [x] Shared Tooltip uses React Aria TooltipTrigger and Tooltip.
+- [x] Shared Dialog and AlertDialog use React Aria Modal, ModalOverlay and Dialog primitives.
+- [ ] DropdownMenu still uses project-owned interaction logic.
+- [ ] Checkbox and SelectField still use native HTML; evaluate React Aria wrappers without breaking their current controlled/uncontrolled and form APIs.
+- [ ] Audit every consumer for event semantics, accessible labels, keyboard behavior, RTL, focus restoration and overlay stacking.
+- [ ] Run local lint, architecture, primitive-boundary, production build and browser/accessibility checks.
+
 ## Migration sequence
 
 1. **Foundation:** preserve the existing React/Tailwind toolchain and aliases; confirm the selected React Aria registry/style and package peer ranges.
-2. **Pilot:** install React Aria Components with npm locally so the lockfile is generated correctly. Port Button and Dialog behind the current shared UI exports; do not change all call sites at once.
-3. **Interaction migration:** migrate Menu, Tabs, Select, Tooltip, Popover and other complex patterns according to actual application usage. Keep native controls for straightforward inputs where they provide the best behavior.
+2. **Pilot (completed):** install React Aria Components with npm locally so the lockfile is generated correctly. Port Button, Tabs, Tooltip, Dialog and AlertDialog behind the current shared UI exports; do not change all call sites at once.
+3. **Interaction migration:** migrate DropdownMenu, Select and other complex patterns according to actual application usage. Keep native controls for straightforward inputs where they provide the best behavior.
 4. **Application audit:** search all call sites, confirm no Base UI/Radix imports or packages, verify focus management, keyboard support, accessible names, disabled/loading states, portals, Escape/outside dismissal, RTL, and reduced motion.
 5. **Validation:** run the existing local lint, architecture, primitive-boundary, production build and relevant browser/accessibility checks. Do not run GitHub Actions/CI as part of this work unless explicitly requested.
 
