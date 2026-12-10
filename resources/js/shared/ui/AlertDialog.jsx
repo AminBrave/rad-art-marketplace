@@ -6,6 +6,7 @@ import {
     ModalOverlay,
     Text as AriaText,
 } from 'react-aria-components';
+import { Button as AriaButton } from 'react-aria-components';
 import { cn } from '../../lib/utils';
 
 const AlertDialogContext = createContext(null);
@@ -35,7 +36,7 @@ function createAction(nextOpen) {
             ...props, ...target.props,
             onClick: (event) => { target.props.onClick?.(event); handleClick(event); },
         });
-        return <button type="button" onClick={handleClick} {...props}>{children}</button>;
+        return <AriaButton type="button" onClick={handleClick} {...props}>{children}</AriaButton>;
     };
 }
 export const AlertDialogTrigger = createAction(true);
