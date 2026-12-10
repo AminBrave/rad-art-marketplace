@@ -48,13 +48,13 @@ function ArtworkFilterControls({
     return (
         <div className="grid gap-5">
             <div className="grid gap-2">
-                <h3 className="text-xs font-extrabold tracking-[.1em] text-terracotta-strong">{t('artworks.focused-search')}</h3>
+                <h3 className="text-xs font-extrabold tracking-[.1em] text-terracotta-strong">{t('artworks.focusedSearch')}</h3>
                 <SearchField
                     value={searchValue}
                     onChange={onSearchChange}
                     onSearch={onSearch}
-                    label={t('artworks.search-artworks-and-artists')}
-                    placeholder={t('artworks.title-description-medium-or-artist')}
+                    label={t('artworks.searchArtworksAndArtists')}
+                    placeholder={t('artworks.titleDescriptionMediumOrArtist')}
                     className={idPrefix === 'desktop' ? 'sm:flex-col' : ''}
                 />
             </div>
@@ -65,10 +65,10 @@ function ArtworkFilterControls({
                     id={idPrefix + "-artwork-filter-category"}
                     value={values.category}
                     onChange={(event) => onChange({ category: event.target.value })}
-                    aria-label={t('artworks.filter-by-category')}
+                    aria-label={t('artworks.filterByCategory')}
                     className="min-h-11 w-full"
                 >
-                    <option value="">{t('artworks.all-categories')}</option>
+                    <option value="">{t('artworks.allCategories')}</option>
                     {categories.map((item) => (
                         <option key={item.id} value={item.slug}>{localizedValue(item, 'name', locale)}</option>
                     ))}
@@ -81,10 +81,10 @@ function ArtworkFilterControls({
                     id={idPrefix + "-artwork-filter-medium"}
                     value={values.medium}
                     onChange={(event) => onChange({ medium: event.target.value })}
-                    aria-label={t('artworks.filter-by-medium')}
+                    aria-label={t('artworks.filterByMedium')}
                     className="min-h-11 w-full"
                 >
-                    <option value="">{t('artworks.all-media')}</option>
+                    <option value="">{t('artworks.allMedia')}</option>
                     {(filters.mediums ?? []).map((item) => <option key={item} value={item}>{t(item)}</option>)}
                 </SelectField>
             </div>
@@ -95,10 +95,10 @@ function ArtworkFilterControls({
                     id={idPrefix + "-artwork-filter-availability"}
                     value={values.availability}
                     onChange={(event) => onChange({ availability: event.target.value })}
-                    aria-label={t('artworks.filter-by-availability')}
+                    aria-label={t('artworks.filterByAvailability')}
                     className="min-h-11 w-full"
                 >
-                    <option value="">{t('artworks.all-statuses')}</option>
+                    <option value="">{t('artworks.allStatuses')}</option>
                     {(filters.availability ?? []).map((item) => (
                         <option key={item.value} value={item.value}>
                             {locale === 'en' ? (item.label_en || item.label) : item.label}
@@ -108,12 +108,12 @@ function ArtworkFilterControls({
             </div>
 
             <div className="grid gap-2 border-t border-divider-section pt-4">
-                <label className="text-sm font-bold text-ink" htmlFor={idPrefix + "-artwork-filter-sort"}>{t('artworks.sort-artworks')}</label>
+                <label className="text-sm font-bold text-ink" htmlFor={idPrefix + "-artwork-filter-sort"}>{t('artworks.sortArtworks')}</label>
                 <SelectField
                     id={idPrefix + "-artwork-filter-sort"}
                     value={values.sort}
                     onChange={(event) => onChange({ sort: event.target.value })}
-                    aria-label={t('artworks.sort-artworks')}
+                    aria-label={t('artworks.sortArtworks')}
                     className="min-h-11 w-full"
                 >
                     {sortOptions.map((item) => (
@@ -126,10 +126,10 @@ function ArtworkFilterControls({
 
             {filtersError && (
                 <p role="status" className="text-xs leading-relaxed text-muted">
-                    {t('artworks.some-filter-options-could-not-be-loaded-you-can-still-s')}
+                    {t('artworks.someFilterOptionsCouldNotBeLoadedYouCanStillS')}
                 </p>
             )}
-            {filtersLoading && <p role="status" className="text-xs text-muted">{t('artworks.preparing-filter-options')}</p>}
+            {filtersLoading && <p role="status" className="text-xs text-muted">{t('artworks.preparingFilterOptions')}</p>}
         </div>
     );
 }
@@ -163,7 +163,7 @@ function ArtworkActiveFilterChips({
         : "inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-paper px-3 text-xs font-semibold text-ink hover:border-terracotta";
     const content = (
         <>
-            <span className="shrink-0 text-xs font-bold text-muted">{t('artworks.your-selection')}</span>
+            <span className="shrink-0 text-xs font-bold text-muted">{t('artworks.yourSelection')}</span>
             {search && <Button variant="outline" type="button" onClick={() => onRemove({ q: '' })} className={chipClass}>{search}<X size={12} aria-hidden="true" /></Button>}
             {category && <Button variant="outline" type="button" onClick={() => onRemove({ category: '' })} className={chipClass}>{localizedValue(categories.find((item) => item.slug === category), 'name', locale) || category}<X size={12} aria-hidden="true" /></Button>}
             {medium && <Button variant="outline" type="button" onClick={() => onRemove({ medium: '' })} className={chipClass}>{medium}<X size={12} aria-hidden="true" /></Button>}
@@ -173,14 +173,14 @@ function ArtworkActiveFilterChips({
     );
 
     if (!dark) {
-        return <div className="mt-5 flex min-w-0 flex-wrap items-center gap-2" aria-label={t('artworks.active-filters')}>{content}</div>;
+        return <div className="mt-5 flex min-w-0 flex-wrap items-center gap-2" aria-label={t('artworks.activeFilters')}>{content}</div>;
     }
 
     const startFadeClass = isRtl ? 'bg-gradient-to-l' : 'bg-gradient-to-r';
     const endFadeClass = isRtl ? 'bg-gradient-to-r' : 'bg-gradient-to-l';
 
     return (
-        <div className="relative min-w-0" aria-label={t('artworks.active-filters')}>
+        <div className="relative min-w-0" aria-label={t('artworks.activeFilters')}>
             <div
                 ref={scrollRef}
                 className="flex min-w-0 items-center gap-2 overflow-x-auto overscroll-x-contain whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -418,8 +418,8 @@ export default function ArtworkCatalogue() {
         <div className="w-full min-w-0 min-h-[65vh]">
             <div className="w-full">
                 <PageHeader
-                    title={t('artworks.artwork-gallery')}
-                    description={t('artworks.explore-approved-artworks-and-refine-your-search-by-cat')}
+                    title={t('artworks.artworkGallery')}
+                    description={t('artworks.exploreApprovedArtworksAndRefineYourSearchByCat')}
                 />
                 <Container as="section" width="wide">
 
@@ -440,13 +440,13 @@ export default function ArtworkCatalogue() {
                                 transition: 'max-height 200ms cubic-bezier(0.4, 0, 0.2, 1)',
                             }}
                             className="min-w-0 overscroll-y-contain overflow-y-auto pe-3"
-                            aria-label={t('artworks.filter-and-sort-artworks')}
+                            aria-label={t('artworks.filterAndSortArtworks')}
                         >
                             <div className="flex items-center justify-between gap-3 border-b border-ink pb-4">
-                                <h2 className="text-base font-extrabold text-ink">{t('artworks.filter-and-sort-artworks')}</h2>
+                                <h2 className="text-base font-extrabold text-ink">{t('artworks.filterAndSortArtworks')}</h2>
                                 {activeFilterCount > 0 && (
                                     <Button variant="ghost" size="sm" type="button" onClick={clearFilters} className="px-1 text-xs text-terracotta-strong">
-                                        {t('artworks.clear-filters')}
+                                        {t('artworks.clearFilters')}
                                     </Button>
                                 )}
                             </div>
@@ -469,7 +469,7 @@ export default function ArtworkCatalogue() {
                     <div className="min-w-0">
                         <div ref={archiveSectionRef} className="flex min-w-0 items-center gap-3 border-b border-ink pb-4">
                             <p aria-live="polite" className="shrink-0 whitespace-nowrap text-xs font-bold text-ink sm:text-sm">
-                                {loading ? t('artworks.loading-artworks') : meta.total.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('artworks.artwork')}
+                                {loading ? t('artworks.loadingArtworks') : meta.total.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('artworks.artwork')}
                             </p>
                             <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border" />
                             <div className="min-w-0 flex-1">
@@ -487,7 +487,7 @@ export default function ArtworkCatalogue() {
                                         dark
                                     />
                                 ) : (
-                                    <p className="truncate text-xs text-muted">{t('artworks.showing-public-and-approved-artworks')}</p>
+                                    <p className="truncate text-xs text-muted">{t('artworks.showingPublicAndApprovedArtworks')}</p>
                                 )}
                             </div>
                             <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border lg:hidden" />
@@ -514,17 +514,17 @@ export default function ArtworkCatalogue() {
                                 {[0, 1, 2, 3, 4, 5].map((item) => <ArtworkCardSkeleton key={item} />)}
                             </div>
                         ) : error ? (
-                            <ErrorState className="mt-8" title={t('artworks.could-not-load-the-gallery')} description={t('artworks.check-your-connection-and-try-again')} onRetry={() => artworksQuery.refetch()} />
+                            <ErrorState className="mt-8" title={t('artworks.couldNotLoadTheGallery')} description={t('artworks.checkYourConnectionAndTryAgain')} onRetry={() => artworksQuery.refetch()} />
                         ) : artworks.length ? (
                             <MediaCollection className="mt-6" gridClassName="grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 xl:grid-cols-4" masonryClassName="gap-5 md:columns-3 xl:columns-4" listClassName="gap-4">
                                 {artworks.map((artwork) => <ArtworkCard key={artwork.id} artwork={artwork} />)}
                             </MediaCollection>
                         ) : (
                             <div className="mt-8">
-                                <EmptyState title={t('artworks.no-artworks-match-these-filters')} description={t('artworks.change-your-search-or-filter-options')} />
+                                <EmptyState title={t('artworks.noArtworksMatchTheseFilters')} description={t('artworks.changeYourSearchOrFilterOptions')} />
                                 {activeFilterCount > 0 && (
                                     <div className="mt-4 flex justify-center">
-                                        <Button variant="outline" type="button" onClick={clearFilters}>{t('artworks.clear-filters')}</Button>
+                                        <Button variant="outline" type="button" onClick={clearFilters}>{t('artworks.clearFilters')}</Button>
                                     </div>
                                 )}
                             </div>
@@ -532,12 +532,12 @@ export default function ArtworkCatalogue() {
 
                         {!loading && !error && artworks.length > 0 && (
                             <div className="mt-8 flex min-h-16 flex-col items-center justify-center gap-3 border-t border-border pt-6" aria-live="polite">
-                                {artworksQuery.isFetchNextPageError && <p role="alert" className="text-sm text-danger">{t('artworks.could-not-load-more-artworks')}</p>}
+                                {artworksQuery.isFetchNextPageError && <p role="alert" className="text-sm text-danger">{t('artworks.couldNotLoadMoreArtworks')}</p>}
                                 {artworksQuery.hasNextPage ? (
                                     <>
                                         <span ref={loadMoreRef} className="h-px w-full" aria-hidden="true" />
                                         <Button type="button" variant="outline" disabled={loadingMore} onClick={() => artworksQuery.fetchNextPage()}>
-                                            {loadingMore ? t('artworks.loading-artworks') : t('artworks.load-more-artworks')}
+                                            {loadingMore ? t('artworks.loadingArtworks') : t('artworks.loadMoreArtworks')}
                                         </Button>
                                     </>
                                 ) : (
@@ -561,7 +561,7 @@ export default function ArtworkCatalogue() {
                     <Container width="wide">
                         <div className="flex min-w-0 items-center gap-3 py-3">
                             <p aria-live="polite" className="shrink-0 whitespace-nowrap text-xs font-bold text-ink sm:text-sm">
-                                {loading ? t('artworks.loading-artworks') : meta.total.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('artworks.artwork')}
+                                {loading ? t('artworks.loadingArtworks') : meta.total.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('artworks.artwork')}
                             </p>
                             <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border" />
                             <div className="min-w-0 flex-1">
@@ -579,7 +579,7 @@ export default function ArtworkCatalogue() {
                                         dark
                                     />
                                 ) : (
-                                    <p className="truncate text-xs text-muted">{t('artworks.showing-public-and-approved-artworks')}</p>
+                                    <p className="truncate text-xs text-muted">{t('artworks.showingPublicAndApprovedArtworks')}</p>
                                 )}
                             </div>
                             <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border lg:hidden" />
@@ -608,7 +608,7 @@ export default function ArtworkCatalogue() {
                 <DialogContent
                     placement="main-content"
                     className="flex w-[min(42rem,calc(100vw-1.5rem))] min-h-0 flex-col gap-0 overflow-hidden p-0"
-                    aria-label={t('artworks.filter-and-sort-artworks')}
+                    aria-label={t('artworks.filterAndSortArtworks')}
                 >
                     <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section p-5">
                         <div>

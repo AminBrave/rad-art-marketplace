@@ -19,15 +19,15 @@ function CommentItem({ comment, user, onReply, onDelete, onReport }) {
                 </div>
                 {canDelete && <Button variant="ghost" type="button" onClick={() => onDelete(comment.id)} className="shrink-0 text-xs text-muted underline hover:text-danger">{t("artworks.delete")}</Button>}
             </header>
-            <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-8 text-ink">{comment.is_deleted ? t("artworks.this-comment-was-deleted") : comment.body}</p>
+            <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-8 text-ink">{comment.is_deleted ? t("artworks.thisCommentWasDeleted") : comment.body}</p>
             {!comment.is_deleted && user && (
                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-divider-group pt-3">
                     {comment.parent_id === null && <Button variant="ghost" type="button" onClick={() => onReply(comment)} className="text-xs font-semibold text-terracotta-strong underline">{t("artworks.reply")}</Button>}
-                    {!comment.is_mine && <Button variant="ghost" type="button" onClick={() => onReport(comment)} className="text-xs text-muted underline">{t("artworks.report-comment")}</Button>}
+                    {!comment.is_mine && <Button variant="ghost" type="button" onClick={() => onReport(comment)} className="text-xs text-muted underline">{t("artworks.reportComment")}</Button>}
                 </div>
             )}
             {comment.replies?.length > 0 && (
-                <div role="group" aria-label={t("artworks.replies-to-this-comment")} className="mt-5 space-y-3 border-s-2 border-terracotta/40 ps-3 sm:ps-5">
+                <div role="group" aria-label={t("artworks.repliesToThisComment")} className="mt-5 space-y-3 border-s-2 border-terracotta/40 ps-3 sm:ps-5">
                     {comment.replies.map((reply) => (
                         <article id={'comment-' + reply.id} key={reply.id} className="min-w-0 border border-border bg-surface-muted p-3 sm:p-4">
                             <header className="flex min-w-0 items-start justify-between gap-3">
@@ -37,8 +37,8 @@ function CommentItem({ comment, user, onReply, onDelete, onReport }) {
                                 </div>
                                 {user && reply.is_mine && !reply.is_deleted && <Button variant="ghost" type="button" onClick={() => onDelete(reply.id)} className="shrink-0 text-xs text-muted underline hover:text-danger">{t("artworks.delete")}</Button>}
                             </header>
-                            <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-ink">{reply.is_deleted ? t("artworks.this-reply-was-deleted") : reply.body}</p>
-                            {!reply.is_deleted && user && !reply.is_mine && <Button variant="ghost" type="button" onClick={() => onReport(reply)} className="mt-2 text-xs text-muted underline">{t("artworks.report-reply")}</Button>}
+                            <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-ink">{reply.is_deleted ? t("artworks.thisReplyWasDeleted") : reply.body}</p>
+                            {!reply.is_deleted && user && !reply.is_mine && <Button variant="ghost" type="button" onClick={() => onReport(reply)} className="mt-2 text-xs text-muted underline">{t("artworks.reportReply")}</Button>}
                         </article>
                     ))}
                 </div>
@@ -119,7 +119,7 @@ export default function ArtworkEngagement({ artwork, slug }) {
         }),
         onSuccess: () => {
             setReportTarget(null);
-            setReportMessage(t("artworks.your-report-has-been-submitted-for-review"));
+            setReportMessage(t("artworks.yourReportHasBeenSubmittedForReview"));
         },
     });
 
@@ -129,27 +129,27 @@ export default function ArtworkEngagement({ artwork, slug }) {
         try {
             if (typeof window.navigator.share === 'function') {
                 await window.navigator.share({ title: artwork.title, url });
-                setShareMessage(t("artworks.artwork-link-shared"));
+                setShareMessage(t("artworks.artworkLinkShared"));
                 return;
             }
             if (window.navigator.clipboard?.writeText) {
                 await window.navigator.clipboard.writeText(url);
-                setShareMessage(t("artworks.artwork-link-copied"));
+                setShareMessage(t("artworks.artworkLinkCopied"));
                 return;
             }
-            setShareMessage(t("artworks.automatic-copying-is-unavailable-artwork-url") + url);
+            setShareMessage(t("artworks.automaticCopyingIsUnavailableArtworkUrl") + url);
         } catch (error) {
             if (error?.name === 'AbortError') return;
             try {
                 if (window.navigator.clipboard?.writeText) {
                     await window.navigator.clipboard.writeText(url);
-                    setShareMessage(t("artworks.direct-sharing-was-unavailable-the-artwork-link-was-cop"));
+                    setShareMessage(t("artworks.directSharingWasUnavailableTheArtworkLinkWasCop"));
                     return;
                 }
             } catch {
                 // Fall through to the accessible manual-copy message.
             }
-            setShareMessage(t("artworks.sharing-failed-artwork-url") + url);
+            setShareMessage(t("artworks.sharingFailedArtworkUrl") + url);
         }
     };
 
@@ -161,10 +161,10 @@ export default function ArtworkEngagement({ artwork, slug }) {
         <section className="mt-12 border-t border-border pt-8" aria-labelledby="artwork-engagement-title">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h2 id="artwork-engagement-title" className="text-xl font-black">{t("artworks.discussion-about-this-artwork")}</h2>
-                    <p className="mt-1 text-xs text-muted">{t("artworks.engage-with-the-artwork-and-connect-respectfully-with-t")}</p>
+                    <h2 id="artwork-engagement-title" className="text-xl font-black">{t("artworks.discussionAboutThisArtwork")}</h2>
+                    <p className="mt-1 text-xs text-muted">{t("artworks.engageWithTheArtworkAndConnectRespectfullyWithT")}</p>
                 </div>
-                <Button variant="ghost" type="button" onClick={shareArtwork} className="border border-border px-4 py-2 text-sm font-semibold hover:border-terracotta-strong">{t("artworks.share-artwork")}</Button>
+                <Button variant="ghost" type="button" onClick={shareArtwork} className="border border-border px-4 py-2 text-sm font-semibold hover:border-terracotta-strong">{t("artworks.shareArtwork")}</Button>
             </div>
             {shareMessage && <p role="status" className="mt-3 break-words text-xs text-muted">{shareMessage}</p>}
 
@@ -175,52 +175,52 @@ export default function ArtworkEngagement({ artwork, slug }) {
                         {artwork.liked_by_me ? t("artworks.liked") : t("artworks.like")}
                     </Button>
                 ) : (
-                    <Link to="/login" state={{ from: { pathname: '/artworks/' + slug } }} className="border border-border px-4 py-2 text-sm font-bold">{t("artworks.sign-in-to-like")}</Link>
+                    <Link to="/login" state={{ from: { pathname: '/artworks/' + slug } }} className="border border-border px-4 py-2 text-sm font-bold">{t("artworks.signInToLike")}</Link>
                 )}
                 <span className="text-sm text-muted">{Number(artwork.likes_count || 0).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} پسند</span>
                 <span className="text-sm text-muted">{Number(artwork.comments_count || 0).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} دیدگاه</span>
-                {likeMutation.isError && <span role="alert" className="text-xs text-danger">{t("artworks.could-not-save-your-like")}</span>}
+                {likeMutation.isError && <span role="alert" className="text-xs text-danger">{t("artworks.couldNotSaveYourLike")}</span>}
             </div>
 
             {canInteract ? (
                 <form onSubmit={(event) => { event.preventDefault(); if (draft.trim() && !commentMutation.isPending) commentMutation.mutate(); }} className="mt-6">
-                    {replyTo && <div className="mb-2 flex items-center justify-between text-xs text-muted"><span>در پاسخ به {replyTo.user?.name || t("artworks.user")}</span><Button variant="ghost" type="button" onClick={() => setReplyTo(null)} className="underline">{t("artworks.cancel-reply")}</Button></div>}
-                    <label htmlFor="artwork-comment-body" className="mb-2 block text-sm font-semibold">{replyTo ? t("artworks.your-reply") : t("artworks.your-comment")}</label>
-                    <TextareaField id="artwork-comment-body" value={draft} onChange={(event) => setDraft(event.target.value)} rows={3} maxLength={2000} required placeholder={t("artworks.write-your-comment")} className="w-full resize-y border border-border bg-surface px-3 py-3 text-sm leading-7 outline-none focus:border-terracotta-strong" />
+                    {replyTo && <div className="mb-2 flex items-center justify-between text-xs text-muted"><span>در پاسخ به {replyTo.user?.name || t("artworks.user")}</span><Button variant="ghost" type="button" onClick={() => setReplyTo(null)} className="underline">{t("artworks.cancelReply")}</Button></div>}
+                    <label htmlFor="artwork-comment-body" className="mb-2 block text-sm font-semibold">{replyTo ? t("artworks.yourReply") : t("artworks.yourComment")}</label>
+                    <TextareaField id="artwork-comment-body" value={draft} onChange={(event) => setDraft(event.target.value)} rows={3} maxLength={2000} required placeholder={t("artworks.writeYourComment")} className="w-full resize-y border border-border bg-surface px-3 py-3 text-sm leading-7 outline-none focus:border-terracotta-strong" />
                     <div className="mt-2 flex items-center justify-between gap-3">
                         <span className="text-xs text-muted">{draft.length.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} / ۲۰۰۰</span>
-                        <Button variant="ghost" type="submit" disabled={!draft.trim() || commentMutation.isPending} className="bg-ink px-4 py-2 text-sm font-bold text-inverse disabled:opacity-50">{commentMutation.isPending ? t("artworks.submitting") : t("artworks.post-comment")}</Button>
+                        <Button variant="ghost" type="submit" disabled={!draft.trim() || commentMutation.isPending} className="bg-ink px-4 py-2 text-sm font-bold text-inverse disabled:opacity-50">{commentMutation.isPending ? t("artworks.submitting") : t("artworks.postComment")}</Button>
                     </div>
-                    {commentMutation.isError && <p role="alert" className="mt-2 text-xs text-danger">{t("artworks.could-not-post-comment-check-the-text-and-try-again")}</p>}
+                    {commentMutation.isError && <p role="alert" className="mt-2 text-xs text-danger">{t("artworks.couldNotPostCommentCheckTheTextAndTryAgain")}</p>}
                 </form>
             ) : (
-                <p className="mt-6 text-sm text-muted"><Link to="/login" state={{ from: { pathname: '/artworks/' + slug } }} className="font-bold text-terracotta-strong underline">{t("artworks.sign-in")}</Link>{t("artworks.to-comment-or-reply")}</p>
+                <p className="mt-6 text-sm text-muted"><Link to="/login" state={{ from: { pathname: '/artworks/' + slug } }} className="font-bold text-terracotta-strong underline">{t("artworks.signIn")}</Link>{t("artworks.toCommentOrReply")}</p>
             )}
 
             {reportMessage && <p role="status" className="mt-4 text-xs text-muted">{reportMessage}</p>}
             {reportTarget && (
                 <form onSubmit={(event) => { event.preventDefault(); setReportMessage(''); reportMutation.mutate(); }} className="mt-4 border border-border p-4">
-                    <p className="text-sm font-bold">{t("artworks.report-comment")}</p>
-                    <label htmlFor="artwork-report-reason" className="mt-3 block text-xs text-muted">{t("artworks.reason-for-report")}</label>
+                    <p className="text-sm font-bold">{t("artworks.reportComment")}</p>
+                    <label htmlFor="artwork-report-reason" className="mt-3 block text-xs text-muted">{t("artworks.reasonForReport")}</label>
                     <SelectField id="artwork-report-reason" value={reportReason} onChange={(event) => setReportReason(event.target.value)} className="mt-1">
                         <option value="spam">{t("artworks.spam")}</option>
-                        <option value="harassment">{t("artworks.harassment-or-abuse")}</option>
-                        <option value="copyright">{t("artworks.copyright-infringement")}</option>
+                        <option value="harassment">{t("artworks.harassmentOrAbuse")}</option>
+                        <option value="copyright">{t("artworks.copyrightInfringement")}</option>
                         <option value="other">{t("artworks.other")}</option>
                     </SelectField>
                     <div className="mt-3 flex gap-3">
-                        <Button variant="ghost" type="submit" disabled={reportMutation.isPending} className="bg-ink px-3 py-2 text-xs font-bold text-inverse">{t("artworks.submit-report")}</Button>
+                        <Button variant="ghost" type="submit" disabled={reportMutation.isPending} className="bg-ink px-3 py-2 text-xs font-bold text-inverse">{t("artworks.submitReport")}</Button>
                         <Button variant="ghost" type="button" onClick={() => setReportTarget(null)} className="px-3 py-2 text-xs underline">{t("artworks.cancel")}</Button>
                     </div>
-                    {reportMutation.isError && <p role="alert" className="mt-2 text-xs text-danger">{t("artworks.could-not-submit-report")}</p>}
+                    {reportMutation.isError && <p role="alert" className="mt-2 text-xs text-danger">{t("artworks.couldNotSubmitReport")}</p>}
                 </form>
             )}
 
-            {deleteMutation.isError && <p role="alert" className="mt-3 text-xs text-danger">{t("artworks.could-not-delete-comment-please-try-again")}</p>}
+            {deleteMutation.isError && <p role="alert" className="mt-3 text-xs text-danger">{t("artworks.couldNotDeleteCommentPleaseTryAgain")}</p>}
             <div className="mt-7 space-y-3">
-                {commentsQuery.isPending ? <p className="py-6 text-sm text-muted">{t("artworks.loading-comments")}</p> : null}
-                {commentsQuery.isError ? <div className="py-6 text-sm text-danger" role="alert">{t('artworks.could-not-load-comments')} <Button variant="ghost" type="button" onClick={() => commentsQuery.refetch()} className="underline">{t("artworks.try-again")}</Button></div> : null}
-                {!commentsQuery.isPending && !commentsQuery.isError && comments.length === 0 ? <p className="py-6 text-sm text-muted">{t("artworks.no-comments-yet")}</p> : null}
+                {commentsQuery.isPending ? <p className="py-6 text-sm text-muted">{t("artworks.loadingComments")}</p> : null}
+                {commentsQuery.isError ? <div className="py-6 text-sm text-danger" role="alert">{t('artworks.couldNotLoadComments')} <Button variant="ghost" type="button" onClick={() => commentsQuery.refetch()} className="underline">{t("artworks.tryAgain")}</Button></div> : null}
+                {!commentsQuery.isPending && !commentsQuery.isError && comments.length === 0 ? <p className="py-6 text-sm text-muted">{t("artworks.noCommentsYet")}</p> : null}
                 {comments.map((comment) => (
                     <CommentItem
                         key={comment.id}
@@ -233,10 +233,10 @@ export default function ArtworkEngagement({ artwork, slug }) {
                 ))}
             </div>
             {pagination.last_page > 1 && (
-                <nav aria-label={t("artworks.comment-pages")} className="mt-5 flex items-center justify-between gap-3">
-                    <Button variant="ghost" type="button" disabled={currentPage <= 1 || commentsQuery.isFetching} onClick={() => { setCommentTargetId(''); setPage(currentPage - 1); }} className="border border-border px-3 py-2 text-xs disabled:opacity-40">{t("artworks.previous-comments")}</Button>
+                <nav aria-label={t("artworks.commentPages")} className="mt-5 flex items-center justify-between gap-3">
+                    <Button variant="ghost" type="button" disabled={currentPage <= 1 || commentsQuery.isFetching} onClick={() => { setCommentTargetId(''); setPage(currentPage - 1); }} className="border border-border px-3 py-2 text-xs disabled:opacity-40">{t("artworks.previousComments")}</Button>
                     <span className="text-xs text-muted">{Number(currentPage).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} از {Number(pagination.last_page).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')}</span>
-                    <Button variant="ghost" type="button" disabled={currentPage >= pagination.last_page || commentsQuery.isFetching} onClick={() => { setCommentTargetId(''); setPage(currentPage + 1); }} className="border border-border px-3 py-2 text-xs disabled:opacity-40">{t("artworks.next-comments")}</Button>
+                    <Button variant="ghost" type="button" disabled={currentPage >= pagination.last_page || commentsQuery.isFetching} onClick={() => { setCommentTargetId(''); setPage(currentPage + 1); }} className="border border-border px-3 py-2 text-xs disabled:opacity-40">{t("artworks.nextComments")}</Button>
                 </nav>
             )}
         </section>

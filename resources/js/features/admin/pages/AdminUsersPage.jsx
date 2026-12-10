@@ -35,12 +35,12 @@ export function AdminUsersPage() {
     const loading = usersQuery.isPending;
     const load = () => { setActionError(''); return usersQuery.refetch(); };
     const error = actionError || (usersQuery.isError
-        ? (usersQuery.error.response?.status === 403 ? t("admin.this-account-cannot-view-users") : t("admin.could-not-load-the-user-list-please-try-again"))
+        ? (usersQuery.error.response?.status === 403 ? t("admin.thisAccountCannotViewUsers") : t("admin.couldNotLoadTheUserListPleaseTryAgain"))
         : '');
     const changePage = (next) => setParams(next > 1 ? { page: String(next) } : {});
     const updateRole = async (item) => {
         const role = drafts[item.id] ?? (item.role === 'buyer' ? '' : item.role);
-        if (!['artist', 'admin'].includes(role)) { setActionError(t("admin.choose-one-of-the-supported-roles")); return; }
+        if (!['artist', 'admin'].includes(role)) { setActionError(t("admin.chooseOneOfTheSupportedRoles")); return; }
         if (role === 'admin' && item.role !== 'admin' && confirmAdminId !== item.id) {
             setConfirmAdminId(item.id);
             return;
@@ -53,16 +53,16 @@ export function AdminUsersPage() {
             setConfirmAdminId(null);
             setMessage(t(data.message ?? "نقش کاربر به‌روزرسانی شد."));
         } catch (e) {
-            setActionError(e.response?.status === 403 ? t("admin.the-server-did-not-authorize-changing-this-account-s-ro") : t(e.response?.data?.errors?.role?.[0] ?? e.response?.data?.message ?? "تغییر نقش کاربر انجام نشد."));
+            setActionError(e.response?.status === 403 ? t("admin.theServerDidNotAuthorizeChangingThisAccountSRo") : t(e.response?.data?.errors?.role?.[0] ?? e.response?.data?.message ?? "تغییر نقش کاربر انجام نشد."));
         }
     };
     return <div className="w-full">
-        <PageHeader title={t("admin.users")} description={t("admin.view-accounts-and-manage-permitted-roles-promoting-an-a")} actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("admin.refresh")}</Button>} />
+        <PageHeader title={t("admin.users")} description={t("admin.viewAccountsAndManagePermittedRolesPromotingAnA")} actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("admin.refresh")}</Button>} />
         <Container as="section" width="wide" className="space-y-6">
-        <dl className="grid grid-cols-2 gap-4 border-y border-border py-4 sm:max-w-xl sm:gap-8"><div><dt className="text-xs text-muted">{t("admin.accounts-on-this-page")}</dt><dd className="mt-1 text-2xl font-black tabular-nums">{result?.data?.length?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</dd></div><div><dt className="text-xs text-muted">{t('admin.total-accounts')}</dt><dd className="mt-1 text-2xl font-black tabular-nums">{result?.total?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</dd></div></dl>
-        <p className="border-s-2 border-sand py-2 pe-4 text-xs leading-7 text-muted">{t("admin.available-roles-are-artist-and-administrator-buyers-reg")}</p>
+        <dl className="grid grid-cols-2 gap-4 border-y border-border py-4 sm:max-w-xl sm:gap-8"><div><dt className="text-xs text-muted">{t("admin.accountsOnThisPage")}</dt><dd className="mt-1 text-2xl font-black tabular-nums">{result?.data?.length?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</dd></div><div><dt className="text-xs text-muted">{t('admin.totalAccounts')}</dt><dd className="mt-1 text-2xl font-black tabular-nums">{result?.total?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</dd></div></dl>
+        <p className="border-s-2 border-sand py-2 pe-4 text-xs leading-7 text-muted">{t("admin.availableRolesAreArtistAndAdministratorBuyersReg")}</p>
         {message && <SuccessState title={message} />}{error && <ErrorState title={t('admin.operationFailed')} description={error} onRetry={load} />}
-        {loading ? <AdminUserCardsSkeleton count={4} /> : !result?.data?.length ? <EmptyState title={t("admin.no-users-to-display")} /> : <>
+        {loading ? <AdminUserCardsSkeleton count={4} /> : !result?.data?.length ? <EmptyState title={t("admin.noUsersToDisplay")} /> : <>
             <div className="grid gap-x-6 gap-y-2 xl:grid-cols-2">{result.data.map((item) => {
                 const selected = drafts[item.id] ?? (item.role === 'buyer' ? '' : item.role);
                 const selfAdmin = item.id === user?.id && item.role === 'admin';
@@ -73,16 +73,16 @@ export function AdminUsersPage() {
                         <Badge variant={item.role === 'admin' ? 'accent' : item.role === 'artist' ? 'info' : 'neutral'}>{t(roleLabels[item.role] ?? item.role)}</Badge>
                     </div>
                     <div className="mt-5 border-t border-border/70 pt-4">
-                        {selfAdmin ? <p className="text-xs leading-6 text-muted">{t("admin.this-is-the-current-administrator-account-you-cannot-ch")}</p> : <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+                        {selfAdmin ? <p className="text-xs leading-6 text-muted">{t("admin.thisIsTheCurrentAdministratorAccountYouCannotCh")}</p> : <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
                             <SelectField aria-label={'نقش جدید برای ' + item.name} value={selected} disabled={busyId === item.id} onChange={(event) => { setDrafts((current) => ({ ...current, [item.id]: event.target.value })); setConfirmAdminId(null); }} className="w-full">
-                                {item.role === 'buyer' && <option value="">{t("admin.select-a-role")}</option>}
+                                {item.role === 'buyer' && <option value="">{t("admin.selectARole")}</option>}
                                 <option value="artist">{t("admin.artist")}</option><option value="admin">{t("admin.administrator")}</option>
                             </SelectField>
-                            <Button size="sm" variant="outline" disabled={busyId !== null || !selected || selected === item.role} loading={busyId === item.id} onClick={() => updateRole(item)}>{t("admin.save-changes")}</Button>
+                            <Button size="sm" variant="outline" disabled={busyId !== null || !selected || selected === item.role} loading={busyId === item.id} onClick={() => updateRole(item)}>{t("admin.saveChanges")}</Button>
                         </div>}
                         {needsAdminConfirmation && <div className="mt-4 border border-[color:color-mix(in_srgb,var(--color-warning)_30%,transparent)] bg-[color:color-mix(in_srgb,var(--color-warning)_5%,transparent)] p-3">
-                            <p className="text-xs leading-6 text-ink">{t("admin.this-change-grants-administrator-access-and-enables-man")}</p>
-                            <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" onClick={() => updateRole(item)} loading={busyId === item.id}>{t("admin.confirm-administrator-promotion")}</Button><Button size="sm" variant="ghost" onClick={() => setConfirmAdminId(null)} disabled={busyId !== null}>{t("admin.cancel")}</Button></div>
+                            <p className="text-xs leading-6 text-ink">{t("admin.thisChangeGrantsAdministratorAccessAndEnablesMan")}</p>
+                            <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" onClick={() => updateRole(item)} loading={busyId === item.id}>{t("admin.confirmAdministratorPromotion")}</Button><Button size="sm" variant="ghost" onClick={() => setConfirmAdminId(null)} disabled={busyId !== null}>{t("admin.cancel")}</Button></div>
                         </div>}
                     </div>
                 </article>;

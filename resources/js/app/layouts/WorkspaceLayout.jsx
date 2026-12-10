@@ -79,7 +79,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
 
                     <div className="flex shrink-0 items-center">
                         <DialogTrigger asChild>
-                            <Button variant="ghost" type="button" aria-label={t('common.open-account-menu')}
+                            <Button variant="ghost" type="button" aria-label={t('common.openAccountMenu')}
                                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border-strong bg-paper text-ink transition-colors hover:border-terracotta hover:bg-surface-muted hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                                 <Menu size={21} aria-hidden="true" />
                             </Button>
@@ -101,7 +101,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                     <DialogClose asChild>
                         <Button variant="ghost"
                             type="button"
-                            aria-label={t('common.close-menu')}
+                            aria-label={t('common.closeMenu')}
                             className="min-h-0 p-0 grid h-10 w-10 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
                         >
                             <X size={19} aria-hidden="true" />
@@ -111,10 +111,10 @@ export function WorkspaceLayout({ title, links, outletContext }) {
 
                 <div className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-3"><LanguageControl /><ThemeControl />{user?.role !== "admin" && <NotificationBell user={user} onNavigate={() => setMobileMenuOpen(false)} />}</div>
                 <SidebarNavigation
-                    description={t('common.discover-art-artists-and-your-workspace')}
+                    description={t('common.discoverArtArtistsAndYourWorkspace')}
                     sections={[
                         { label: t('common.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
-                        { label: t(user?.role === 'artist' ? 'navigation.artistWorkspace' : user?.role === 'admin' ? 'navigation.adminWorkspace' : 'navigation.buyerWorkspace'), items: workspaceLinks.map((item) => ({ ...item, label: t(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label) })) .concat([{ action: 'logout', label: t('common.sign-out'), Icon: LogOut }]) },
+                        { label: t(user?.role === 'artist' ? 'navigation.artistWorkspace' : user?.role === 'admin' ? 'navigation.adminWorkspace' : 'navigation.buyerWorkspace'), items: workspaceLinks.map((item) => ({ ...item, label: t(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label) })) .concat([{ action: 'logout', label: t('common.signOut'), Icon: LogOut }]) },
                         { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
                     ]}
                     onNavigate={() => setMobileMenuOpen(false)}

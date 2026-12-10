@@ -25,8 +25,8 @@ export default function AuthPage({ initialMode = 'login' }) {
 
     useEffect(() => { setMode(initialMode); }, [initialMode]);
 
-    if (status === 'loading') return <RouteLoading label={t('auth.checking-your-account')} />;
-    if (status === 'error') return <Container width="reading" className="text-center"><p className="text-sm text-danger">{t("auth.could-not-retrieve-account-status-reload-the-page")}</p></Container>;
+    if (status === 'loading') return <RouteLoading label={t('auth.checkingYourAccount')} />;
+    if (status === 'error') return <Container width="reading" className="text-center"><p className="text-sm text-danger">{t("auth.couldNotRetrieveAccountStatusReloadThePage")}</p></Container>;
     if (user) return <Navigate to={location.state?.from?.pathname ?? (user.role === 'admin' ? '/admin' : user.role === 'buyer' ? '/dashboard/buyer' : '/dashboard/artist')} replace />;
 
     const update = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -50,9 +50,9 @@ export default function AuthPage({ initialMode = 'login' }) {
                 setErrors(Object.fromEntries(Object.entries(error.response.data.errors ?? { form: [error.response.data.message] }).map(([key, messages]) => [key, messages.map(t)])));
                 setMessage(t(error.response.data.message ?? 'لطفاً اطلاعات ورود را بررسی کنید.'));
             } else if (error.response?.status === 429) {
-                setMessage(t('auth.too-many-attempts-please-try-again-later'));
+                setMessage(t('auth.tooManyAttemptsPleaseTryAgainLater'));
             } else {
-                setMessage(t('auth.sign-in-or-registration-failed-check-your-connection-an'));
+                setMessage(t('auth.signInOrRegistrationFailedCheckYourConnectionAn'));
             }
         } finally {
             submittingRef.current = false;
@@ -62,25 +62,25 @@ export default function AuthPage({ initialMode = 'login' }) {
     return (
         <Container as="div" width="reading">
             <section className="border-y border-ink bg-paper p-6 sm:p-9">
-                <Link to="/" className="text-sm font-bold text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2">{t("auth.back-to-rademan")}</Link>
-                <h1 className="mt-5 text-3xl font-black tracking-tight">{mode === 'register' ? t('auth.create-an-account') : t('auth.sign-in-to-your-account')}</h1>
+                <Link to="/" className="text-sm font-bold text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2">{t("auth.backToRademan")}</Link>
+                <h1 className="mt-5 text-3xl font-black tracking-tight">{mode === 'register' ? t('auth.createAnAccount') : t('auth.signInToYourAccount')}</h1>
                 <div className="mt-7 flex gap-5 border-b-2 border-ink pb-4">
-                    <Button variant="ghost" type="button" onClick={() => { setMode('login'); setErrors({}); setMessage(''); }} className={`focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 ${mode === 'login' ? 'font-extrabold text-terracotta-strong' : 'text-muted'}`}>{t("auth.sign-in")}</Button>
-                    <Button variant="ghost" type="button" onClick={() => { setMode('register'); setErrors({}); setMessage(''); }} className={`focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 ${mode === 'register' ? 'font-extrabold text-terracotta-strong' : 'text-muted'}`}>{t("auth.create-account")}</Button>
+                    <Button variant="ghost" type="button" onClick={() => { setMode('login'); setErrors({}); setMessage(''); }} className={`focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 ${mode === 'login' ? 'font-extrabold text-terracotta-strong' : 'text-muted'}`}>{t("auth.signIn")}</Button>
+                    <Button variant="ghost" type="button" onClick={() => { setMode('register'); setErrors({}); setMessage(''); }} className={`focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 ${mode === 'register' ? 'font-extrabold text-terracotta-strong' : 'text-muted'}`}>{t("auth.createAccount")}</Button>
                 </div>
                 <form onSubmit={submit} className="mt-6 space-y-4">
                     {mode === 'register' && <>
-                        <FormField label={t("auth.account-type")}><SelectField name="role" value={form.role} onChange={update}><option value="buyer">{t("auth.buyer")}</option><option value="artist">{t("auth.artist")}</option></SelectField></FormField>
-                        <FormField label={t("auth.full-name")} required error={errors.name?.join(' ')}><TextInput name="name" value={form.name} onChange={update} required maxLength="120" autoComplete="name" /></FormField>
+                        <FormField label={t("auth.accountType")}><SelectField name="role" value={form.role} onChange={update}><option value="buyer">{t("auth.buyer")}</option><option value="artist">{t("auth.artist")}</option></SelectField></FormField>
+                        <FormField label={t("auth.fullName")} required error={errors.name?.join(' ')}><TextInput name="name" value={form.name} onChange={update} required maxLength="120" autoComplete="name" /></FormField>
                     </>}
                     <FormField label={t("auth.email")} required error={errors.email?.join(' ')}><TextInput type="email" name="email" value={form.email} onChange={update} required autoComplete="email" dir="ltr" className="text-start" /></FormField>
                     <FormField label={t("auth.password")} required error={errors.password?.join(' ')}><TextInput type="password" name="password" value={form.password} onChange={update} required minLength="10" autoComplete={mode === 'register' ? 'new-password' : 'current-password'} dir="ltr" className="text-start" /></FormField>
-                    {mode === 'register' && <FormField label={t("auth.confirm-password")} required><TextInput type="password" name="password_confirmation" value={form.password_confirmation} onChange={update} required minLength="10" autoComplete="new-password" dir="ltr" className="text-start" /></FormField>}
+                    {mode === 'register' && <FormField label={t("auth.confirmPassword")} required><TextInput type="password" name="password_confirmation" value={form.password_confirmation} onChange={update} required minLength="10" autoComplete="new-password" dir="ltr" className="text-start" /></FormField>}
                     {errors.form?.map((item) => <p key={item} role="alert" className="text-sm text-danger">{t(item)}</p>)}
                     {message && <p role="status" className="text-sm text-muted">{t(message)}</p>}
-                    <Button variant="ghost" type="submit" disabled={busy} className="w-full rounded-sm bg-ink px-6 py-3.5 font-bold text-inverse transition hover:bg-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60">{busy ? t('auth.please-wait') : mode === 'register' ? t('auth.create-account') : t('auth.sign-in-to-your-account')}</Button>
+                    <Button variant="ghost" type="submit" disabled={busy} className="w-full rounded-sm bg-ink px-6 py-3.5 font-bold text-inverse transition hover:bg-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60">{busy ? t('auth.pleaseWait') : mode === 'register' ? t('auth.createAccount') : t('auth.signInToYourAccount')}</Button>
                 </form>
-                <p className="mt-5 text-xs leading-6 text-subtle">{t("auth.public-registration-is-available-for-buyers-and-artists")}</p>
+                <p className="mt-5 text-xs leading-6 text-subtle">{t("auth.publicRegistrationIsAvailableForBuyersAndArtists")}</p>
             </section>
         </Container>
     );

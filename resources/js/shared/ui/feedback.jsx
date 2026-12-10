@@ -84,7 +84,7 @@ export function UploadFeedback({ fileName, status = 'idle', progress = 0, messag
     return (
         <div className="grid gap-2  border border-border bg-paper p-3 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-ink">{fileName || t('common.selected-file')}</span>
+                <span className="font-semibold text-ink">{fileName || t('common.selectedFile')}</span>
                 <span className={status === 'error' ? 'text-danger' : status === 'success' ? 'text-olive' : 'text-muted'}>
                     {t(labels[status] ?? message)}
                 </span>
@@ -92,7 +92,7 @@ export function UploadFeedback({ fileName, status = 'idle', progress = 0, messag
             {status === 'uploading' && (
                 <div
                     role="progressbar"
-                    aria-label={t('common.upload-progress')}
+                    aria-label={t('common.uploadProgress')}
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-valuenow={safeProgress}
@@ -147,7 +147,7 @@ export function Toast({ open, title, description, variant = 'info', onDismiss, d
                     variant="ghost"
                     type="button"
                     onClick={dismiss}
-                    aria-label={t("common.dismiss-notification")}
+                    aria-label={t("common.dismissNotification")}
                     className="min-h-0 px-2 py-1 text-muted hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
                 >
                     ×
@@ -188,7 +188,7 @@ export function MediaImage({
             {unavailable ? (
                 <span
                     role={alt ? 'img' : 'status'}
-                    aria-label={alt ? `${alt}: ${t('common.image-unavailable')}` : undefined}
+                    aria-label={alt ? `${alt}: ${t('common.imageUnavailable')}` : undefined}
                     className="absolute inset-0 grid min-h-32 place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_18%_20%,color-mix(in_srgb,var(--color-sand)_55%,transparent),transparent_42%),radial-gradient(ellipse_at_82%_78%,color-mix(in_srgb,var(--color-terracotta)_18%,transparent),transparent_45%),linear-gradient(135deg,var(--color-paper),var(--color-surface-muted))] text-center"
                 >
                     <span aria-hidden="true" className="pointer-events-none absolute -end-8 -top-10 h-36 w-36  border border-terracotta/20" />
@@ -197,7 +197,7 @@ export function MediaImage({
                         <span className="grid h-14 w-14 place-items-center  border border-terracotta/30 bg-paper/80 text-terracotta shadow-sm">
                             <ImageOff size={27} strokeWidth={1.5} aria-hidden="true" />
                         </span>
-                        <span className="tracking-wide" >{t('common.image-unavailable')}</span>
+                        <span className="tracking-wide" >{t('common.imageUnavailable')}</span>
                     </span>
                     <span
                         role="note"
@@ -206,11 +206,11 @@ export function MediaImage({
                     >
                         <AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
                         <span className="min-w-0">
-                            <span className="block font-bold" >{t('common.image-display-error')}</span>
+                            <span className="block font-bold" >{t('common.imageDisplayError')}</span>
                             <span className="block opacity-95">
                                 {imageSrc
-                                    ? t('common.the-file-could-not-be-found-or-loaded')
-                                    : t('common.no-image-url-was-provided')}
+                                    ? t('common.theFileCouldNotBeFoundOrLoaded')
+                                    : t('common.noImageUrlWasProvided')}
                             </span>
                         </span>
                     </span>

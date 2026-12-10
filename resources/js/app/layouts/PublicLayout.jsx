@@ -55,7 +55,7 @@ export function PublicLayout() {
         try {
             await logout();
         } catch {
-            setLogoutError(t('public.sign-out-failed-check-your-connection'));
+            setLogoutError(t('public.signOutFailedCheckYourConnection'));
         }
     };
 
@@ -65,7 +65,7 @@ export function PublicLayout() {
         <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <div data-experience="discover" className="min-h-screen bg-canvas text-ink pb-[var(--rd-bottom-nav-clearance)]">
             <a href="#main-content" className="sr-only z-[60] bg-paper px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:inset-x-4 focus:top-4">
-                {t("public.skip-to-main-content")}
+                {t("public.skipToMainContent")}
             </a>
             <header data-site-header className="sticky top-0 z-40 border-b border-divider-section bg-canvas">
                 <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5">
@@ -73,7 +73,7 @@ export function PublicLayout() {
 
                     <div className="flex shrink-0 items-center">
                         <DialogTrigger asChild>
-                            <Button variant="ghost" type="button" aria-label={t('public.open-main-menu')}
+                            <Button variant="ghost" type="button" aria-label={t('public.openMainMenu')}
                                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border-strong bg-paper text-ink transition-colors hover:border-terracotta hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                                 <Menu size={21} aria-hidden="true" />
                             </Button>
@@ -86,7 +86,7 @@ export function PublicLayout() {
                         <div className="min-w-0">
                             <DialogTitle className="text-base font-extrabold text-ink">{t('public.menu')}</DialogTitle>
                         </div>
-                        <DialogClose asChild><Button variant="ghost" type="button" aria-label={t('public.close-menu')} className="grid h-10 w-10 place-items-center p-0 text-muted hover:bg-surface-muted"><X size={19} aria-hidden="true" /></Button></DialogClose>
+                        <DialogClose asChild><Button variant="ghost" type="button" aria-label={t('public.closeMenu')} className="grid h-10 w-10 place-items-center p-0 text-muted hover:bg-surface-muted"><X size={19} aria-hidden="true" /></Button></DialogClose>
                     </div>
                     <div className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-3">
                         <LanguageControl /><ThemeControl />
@@ -94,7 +94,7 @@ export function PublicLayout() {
                         {user && <span className="ms-auto min-w-0 truncate text-sm font-semibold text-ink">{user.name}</span>}
                     </div>
                     <SidebarNavigation
-                        description={t('public.discover-art-artists-and-your-workspace')}
+                        description={t('public.discoverArtArtistsAndYourWorkspace')}
                         sections={[
                             { label: t('public.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
                             { label: t(user ? (user.role === 'artist' ? 'navigation.artistWorkspace' : user.role === 'admin' ? 'navigation.adminWorkspace' : 'navigation.buyerWorkspace') : 'navigation.account'), items: getPublicWorkspaceLinks(user, profileHref, t) },
@@ -124,26 +124,26 @@ export function PublicLayout() {
                         <div className="max-w-md">
                             <Link to="/" className="inline-flex text-ink no-underline" aria-label={t('common.brand.homeLink')}><BrandLogo size="footer" /></Link>
                             <p className="mt-5 text-sm leading-8 text-muted">
-                                {t('public.a-place-to-discover-independent-art-meet-artists-and-co')}
+                                {t('public.aPlaceToDiscoverIndependentArtMeetArtistsAndCo')}
                             </p>
                             <Link to="/artworks" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-control border border-border-strong px-4 text-sm font-bold text-ink no-underline transition-colors hover:border-terracotta hover:text-terracotta-strong">
-                                {t('public.explore-the-gallery')}
+                                {t('public.exploreTheGallery')}
                                 <span aria-hidden="true">←</span>
                             </Link>
                         </div>
 
                         <nav aria-label={t('public.label')} className="flex flex-col items-start gap-3">
                             <h2 className="mb-1 text-sm font-extrabold text-ink">{t('public.discover')}</h2>
-                            <Link to="/artworks" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.artwork-gallery')}</Link>
+                            <Link to="/artworks" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.artworkGallery')}</Link>
                             <Link to="/artists" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.artists')}</Link>
-                            <Link to="/collections" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.featured-collections')}</Link>
+                            <Link to="/collections" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.featuredCollections')}</Link>
                         </nav>
 
                         <nav aria-label={t('public.label')} className="flex flex-col items-start gap-3">
                             <h2 className="mb-1 text-sm font-extrabold text-ink">{t('common.brand.name')}</h2>
-                            <Link to="/about" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.about-us')}</Link>
+                            <Link to="/about" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.aboutUs')}</Link>
                             <Link to="/help" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.help')}</Link>
-                            <Link to="/contact" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.contact-us')}</Link>
+                            <Link to="/contact" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('public.contactUs')}</Link>
                         </nav>
                     </div>
 

@@ -39,7 +39,7 @@ export function AdminArtworkCommentReportsPage() {
     const loading = reportsQuery.isPending;
     const load = () => { setActionError(''); return reportsQuery.refetch(); };
     const error = actionError || (reportsQuery.isError
-        ? (reportsQuery.error.response?.status === 403 ? t("admin.you-do-not-have-permission-to-access-comment-reports") : t("admin.could-not-load-reports"))
+        ? (reportsQuery.error.response?.status === 403 ? t("admin.youDoNotHavePermissionToAccessCommentReports") : t("admin.couldNotLoadReports"))
         : '');
 
     const review = async (report, action) => {
@@ -56,7 +56,7 @@ export function AdminArtworkCommentReportsPage() {
                 action,
                 note: (notes[report.id] ?? '').trim() || null,
             });
-            setMessage(data.message ?? t("admin.decision-saved"));
+            setMessage(data.message ?? t("admin.decisionSaved"));
             setConfirmRemovalId(null);
             setNotes((current) => {
                 const next = { ...current };
@@ -71,25 +71,25 @@ export function AdminArtworkCommentReportsPage() {
 
     return <div className="w-full">
         <PageHeader
-            title={t("admin.artwork-comment-reports")}
-            description={t("admin.review-reports-in-the-context-of-the-comment-and-artwor")}
+            title={t("admin.artworkCommentReports")}
+            description={t("admin.reviewReportsInTheContextOfTheCommentAndArtwor")}
             actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("admin.refresh")}</Button>}
         />
         <Container as="section" width="wide" className="space-y-6">
         <div className="grid gap-3 sm:grid-cols-2">
             <div className="border border-border bg-paper p-4">
-                <p className="text-xs text-muted">{t("admin.reports-on-this-page")}</p>
+                <p className="text-xs text-muted">{t("admin.reportsOnThisPage")}</p>
                 <p className="mt-2 text-2xl font-black tabular-nums">{result?.data?.length?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</p>
             </div>
             <div className="border border-border bg-paper p-4">
-                <p className="text-xs text-muted">{t("admin.total-reports")}</p>
+                <p className="text-xs text-muted">{t("admin.totalReports")}</p>
                 <p className="mt-2 text-2xl font-black tabular-nums">{result?.total?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</p>
             </div>
         </div>
         {message && <SuccessState title={message} />}
-        {error && <ErrorState title={t("admin.action-failed")} description={error} onRetry={load} />}
+        {error && <ErrorState title={t("admin.actionFailed")} description={error} onRetry={load} />}
         {loading ? <MessageReportsSkeleton count={3} /> : !result?.data?.length ? (
-            <EmptyState title={t("admin.no-reports-to-display")} description={t("admin.artwork-comment-reports-appear-here-after-submission")} />
+            <EmptyState title={t("admin.noReportsToDisplay")} description={t("admin.artworkCommentReportsAppearHereAfterSubmission")} />
         ) : <>
             <div className="space-y-4">
                 {result.data.map((report) => {
@@ -98,37 +98,37 @@ export function AdminArtworkCommentReportsPage() {
                     return <article key={report.id} className="overflow-hidden border-t border-border bg-transparent pt-1">
                         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border py-5">
                             <div>
-                                <p className="text-xs font-bold text-terracotta-strong" >{t('admin.report-number')} {report.id}</p>
+                                <p className="text-xs font-bold text-terracotta-strong" >{t('admin.reportNumber')} {report.id}</p>
                                 <h2 className="mt-1 font-black">{report.reason}</h2>
                                 <p className="mt-2 text-xs text-muted">گزارش‌دهنده: {report.reporter?.name ?? t("admin.user")} · {dateLabel(report.created_at, locale)}</p>
                             </div>
                             <Badge variant={isOpen ? 'warning' : report.status === 'dismissed' ? 'neutral' : 'success'}>
-                                {isOpen ? t("admin.awaiting-review") : report.status === 'dismissed' ? t("admin.dismiss-report") : t("admin.reviewed")}
+                                {isOpen ? t("admin.awaitingReview") : report.status === 'dismissed' ? t("admin.dismissReport") : t("admin.reviewed")}
                             </Badge>
                         </div>
                         <div className="space-y-5 py-5">
                             {report.details && <div>
-                                <p className="text-xs font-bold text-muted">{t("admin.report-details")}</p>
+                                <p className="text-xs font-bold text-muted">{t("admin.reportDetails")}</p>
                                 <p className="mt-2 whitespace-pre-line break-words text-sm leading-7">{report.details}</p>
                             </div>}
                             <div className="border-s-2 border-terracotta bg-surface-muted/50 p-4 sm:p-5">
-                                <p className="text-[11px] font-bold text-muted">{t("admin.reported-comment")}</p>
-                                <blockquote className="mt-2 whitespace-pre-line break-words text-sm leading-7">{report.comment?.body ?? t("admin.the-comment-text-has-been-deleted")}</blockquote>
+                                <p className="text-[11px] font-bold text-muted">{t("admin.reportedComment")}</p>
+                                <blockquote className="mt-2 whitespace-pre-line break-words text-sm leading-7">{report.comment?.body ?? t("admin.theCommentTextHasBeenDeleted")}</blockquote>
                                 <p className="mt-2 text-xs text-muted" >{t('admin.author')} {report.comment?.author ?? t("admin.user")}</p>
-                                {report.comment?.artwork?.slug && <Link to={'/artworks/' + report.comment.artwork.slug + '#comment-' + report.comment.id} className="mt-2 inline-block text-xs font-bold text-terracotta-strong underline">{localizedValue(report.comment.artwork, 'title', locale) || t("admin.view-artwork")}</Link>}
+                                {report.comment?.artwork?.slug && <Link to={'/artworks/' + report.comment.artwork.slug + '#comment-' + report.comment.id} className="mt-2 inline-block text-xs font-bold text-terracotta-strong underline">{localizedValue(report.comment.artwork, 'title', locale) || t("admin.viewArtwork")}</Link>}
                             </div>
                             {isOpen && <>
-                                <FormField label={t("admin.review-note-optional")}><TextareaField value={notes[report.id] ?? ''} onChange={(event) => setNotes((current) => ({ ...current, [report.id]: event.target.value }))} maxLength={1000} rows={2} placeholder={t("admin.brief-decision-or-review-context")} /></FormField>
+                                <FormField label={t("admin.reviewNoteOptional")}><TextareaField value={notes[report.id] ?? ''} onChange={(event) => setNotes((current) => ({ ...current, [report.id]: event.target.value }))} maxLength={1000} rows={2} placeholder={t("admin.briefDecisionOrReviewContext")} /></FormField>
                                 <div className="flex flex-wrap gap-2">
-                                    <Button size="sm" variant="primary" disabled={busyId !== null} loading={busyId === report.id} onClick={() => review(report, 'reviewed')}>{t("admin.mark-reviewed")}</Button>
-                                    <Button size="sm" variant="outline" disabled={busyId !== null} onClick={() => review(report, 'dismissed')}>{t("admin.dismiss-report")}</Button>
-                                    <Button size="sm" variant="danger" disabled={busyId !== null} onClick={() => review(report, 'remove_comment')}>{t("admin.delete-comment")}</Button>
+                                    <Button size="sm" variant="primary" disabled={busyId !== null} loading={busyId === report.id} onClick={() => review(report, 'reviewed')}>{t("admin.markReviewed")}</Button>
+                                    <Button size="sm" variant="outline" disabled={busyId !== null} onClick={() => review(report, 'dismissed')}>{t("admin.dismissReport")}</Button>
+                                    <Button size="sm" variant="danger" disabled={busyId !== null} onClick={() => review(report, 'remove_comment')}>{t("admin.deleteComment")}</Button>
                                 </div>
                                 {confirmingRemoval && <div className="border border-danger/30 bg-danger-surface p-4">
-                                    <p className="text-sm font-bold text-ink">{t("admin.confirm-comment-deletion")}</p>
-                                    <p className="mt-1 text-xs leading-6 text-muted">{t("admin.the-comment-will-be-hidden-from-users-and-the-action-wi")}</p>
+                                    <p className="text-sm font-bold text-ink">{t("admin.confirmCommentDeletion")}</p>
+                                    <p className="mt-1 text-xs leading-6 text-muted">{t("admin.theCommentWillBeHiddenFromUsersAndTheActionWi")}</p>
                                     <div className="mt-3 flex flex-wrap gap-2">
-                                        <Button size="sm" variant="danger" disabled={busyId !== null} loading={busyId === report.id} onClick={() => review(report, 'remove_comment')}>{t("admin.yes-delete-comment")}</Button>
+                                        <Button size="sm" variant="danger" disabled={busyId !== null} loading={busyId === report.id} onClick={() => review(report, 'remove_comment')}>{t("admin.yesDeleteComment")}</Button>
                                         <Button size="sm" variant="ghost" disabled={busyId !== null} onClick={() => setConfirmRemovalId(null)}>{t("admin.cancel")}</Button>
                                     </div>
                                 </div>}

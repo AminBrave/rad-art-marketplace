@@ -19,8 +19,8 @@ export const publicInfoLinks = [
 
 export function getPublicWorkspaceLinks(user, profileHref, t) {
     if (!user) return [
-        { to: '/login', label: t('navigation.sign-in'), Icon: LogIn, end: true },
-        { to: '/register', label: t('navigation.create-an-account'), Icon: UserPlus, end: true },
+        { to: '/login', label: t('navigation.signIn'), Icon: LogIn, end: true },
+        { to: '/register', label: t('navigation.createAnAccount'), Icon: UserPlus, end: true },
     ];
 
     const roleLinks = user.role === 'artist' ? [
@@ -44,7 +44,7 @@ export function getPublicWorkspaceLinks(user, profileHref, t) {
         { to: '/admin/settings', label: t('navigation.settings'), Icon: SettingsIcon, end: true },
     ] : [];
 
-    return [...roleLinks, { action: 'logout', label: t('navigation.sign-out'), Icon: LogOut }];
+    return [...roleLinks, { action: 'logout', label: t('navigation.signOut'), Icon: LogOut }];
 }
 
 export const workspaceNavigationIcons = {

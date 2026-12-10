@@ -42,7 +42,7 @@ export default function MessagingCenter({ role }) {
     const hasMoreThreads = Boolean(inboxQuery.hasNextPage);
     const loadingMoreThreads = inboxQuery.isFetchingNextPage;
     const messagesLoading = messagesQuery.isLoading;
-    const messagesError = messagesQuery.isError && messages.length === 0 ? t("messaging.could-not-load-messages-please-try-again") : '';
+    const messagesError = messagesQuery.isError && messages.length === 0 ? t("messaging.couldNotLoadMessagesPleaseTryAgain") : '';
     const [draft, setDraft] = useState('');
     const [selectedFile, setSelectedFile] = useState(null);
     const [filePreview, setFilePreview] = useState('');
@@ -116,7 +116,7 @@ export default function MessagingCenter({ role }) {
             }
             await loadThreads();
         } catch {
-            setError(t("messaging.could-not-update-conversation-settings"));
+            setError(t("messaging.couldNotUpdateConversationSettings"));
         }
     };
 
@@ -238,10 +238,10 @@ export default function MessagingCenter({ role }) {
                     directStartKeyRef.current = null;
                     setDirectStartError(
                         requestError.response?.status === 403
-                            ? t("messaging.a-conversation-cannot-be-started-because-of-access-rest")
+                            ? t("messaging.aConversationCannotBeStartedBecauseOfAccessRest")
                             : requestError.response?.status === 404
-                                ? t("messaging.this-artist-or-artwork-is-no-longer-publicly-available")
-                                : t("messaging.could-not-start-a-direct-conversation-check-your-connec"),
+                                ? t("messaging.thisArtistOrArtworkIsNoLongerPubliclyAvailable")
+                                : t("messaging.couldNotStartADirectConversationCheckYourConnec"),
                     );
                 }
             } finally {
@@ -313,7 +313,7 @@ export default function MessagingCenter({ role }) {
 
     useEffect(() => {
         setSafetyLoading(Boolean(active) && safetyQuery.isLoading);
-        if (active && safetyQuery.isError) setError(t("messaging.could-not-load-conversation-safety-status"));
+        if (active && safetyQuery.isError) setError(t("messaging.couldNotLoadConversationSafetyStatus"));
     }, [active, safetyQuery.isLoading, safetyQuery.isError, t]);
 
     useEffect(() => {
@@ -384,7 +384,7 @@ export default function MessagingCenter({ role }) {
             hasOlderMessagesRef.current = Number(data.current_page ?? 1) < Number(data.last_page ?? 1);
             setMessagesMeta({ hasOlder: hasOlderMessagesRef.current });
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setOlderMessagesError(t("messaging.could-not-load-older-messages-please-try-again"));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setOlderMessagesError(t("messaging.couldNotLoadOlderMessagesPleaseTryAgain"));
         } finally {
             if (Number(activeConversationRef.current) === Number(conversationId)) {
                 historyLoadingRef.current = false;
@@ -468,10 +468,10 @@ export default function MessagingCenter({ role }) {
             loadThreads();
         } catch (requestError) {
             const sendError = requestError.response?.status === 503 && pendingArtwork
-                ? t("messaging.the-database-has-not-yet-been-updated-to-support-artwor")
+                ? t("messaging.theDatabaseHasNotYetBeenUpdatedToSupportArtwor")
                 : messageCreated && selectedFile
-                    ? t("messaging.the-message-was-saved-but-the-attachment-failed-to-uplo")
-                    : t("messaging.could-not-send-the-message-or-attachment-check-your-con");
+                    ? t("messaging.theMessageWasSavedButTheAttachmentFailedToUplo")
+                    : t("messaging.couldNotSendTheMessageOrAttachmentCheckYourCon");
             sendErrorsByConversationRef.current.set(Number(conversationId), sendError);
             if (Number(activeConversationRef.current) === Number(conversationId)) setError(sendError);
         } finally {
@@ -498,7 +498,7 @@ export default function MessagingCenter({ role }) {
                 setEditDraft('');
             }
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.could-not-edit-the-message-please-try-again"));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotEditTheMessagePleaseTryAgain"));
         } finally {
             if (Number(activeConversationRef.current) === Number(conversationId)) setActionId(null);
         }
@@ -506,7 +506,7 @@ export default function MessagingCenter({ role }) {
 
     const deleteMessage = async (message) => {
         const conversationId = active;
-        if (actionId || !window.confirm(t("messaging.delete-this-message-for-both-participants"))) return;
+        if (actionId || !window.confirm(t("messaging.deleteThisMessageForBothParticipants"))) return;
         setActionId(message.id);
         try {
             const { data } = await request({ method: 'delete', url: '/api/v1/conversations/' + conversationId + '/messages/' + message.id });
@@ -515,7 +515,7 @@ export default function MessagingCenter({ role }) {
                 loadThreads();
             }
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.could-not-delete-the-message-please-try-again"));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotDeleteTheMessagePleaseTryAgain"));
         } finally {
             if (Number(activeConversationRef.current) === Number(conversationId)) setActionId(null);
         }
@@ -523,25 +523,25 @@ export default function MessagingCenter({ role }) {
 
     const reportMessage = async (message) => {
         const conversationId = active;
-        const details = window.prompt(t("messaging.briefly-explain-why-you-are-reporting-this-message"));
+        const details = window.prompt(t("messaging.brieflyExplainWhyYouAreReportingThisMessage"));
         if (details === null) return;
         try {
             await request({ method: 'post', url: '/api/v1/conversations/' + conversationId + '/messages/' + message.id + '/report', data: { reason: 'other', details } });
-            if (Number(activeConversationRef.current) === Number(conversationId)) setNotice(t("messaging.your-report-has-been-submitted-for-review"));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setNotice(t("messaging.yourReportHasBeenSubmittedForReview"));
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.could-not-submit-the-report-please-try-again"));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotSubmitTheReportPleaseTryAgain"));
         }
     };
 
     const reportConversation = async () => {
         const conversationId = active;
-        const details = window.prompt(t("messaging.briefly-explain-why-you-are-reporting-this-conversation"));
+        const details = window.prompt(t("messaging.brieflyExplainWhyYouAreReportingThisConversation"));
         if (details === null) return;
         try {
             await request({ method: 'post', url: '/api/v1/conversations/' + conversationId + '/report', data: { reason: 'other', details } });
-            if (Number(activeConversationRef.current) === Number(conversationId)) setNotice(t("messaging.conversation-report-submitted-for-review"));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setNotice(t("messaging.conversationReportSubmittedForReview"));
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.could-not-submit-the-conversation-report"));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotSubmitTheConversationReport"));
         }
     };
 
@@ -552,17 +552,17 @@ export default function MessagingCenter({ role }) {
                 await request({ method: 'delete', url: '/api/v1/conversations/' + conversationId + '/block' });
                 if (Number(activeConversationRef.current) === Number(conversationId)) {
                     setSafety((current) => ({ ...current, blocked_by_me: false }));
-                    setNotice(t("messaging.user-unblocked"));
+                    setNotice(t("messaging.userUnblocked"));
                 }
-            } else if (window.confirm(t("messaging.blocking-this-user-will-stop-both-participants-from-sen"))) {
+            } else if (window.confirm(t("messaging.blockingThisUserWillStopBothParticipantsFromSen"))) {
                 await request({ method: 'post', url: '/api/v1/conversations/' + conversationId + '/block' });
                 if (Number(activeConversationRef.current) === Number(conversationId)) {
                     setSafety((current) => ({ ...current, blocked_by_me: true }));
-                    setNotice(t("messaging.user-blocked"));
+                    setNotice(t("messaging.userBlocked"));
                 }
             }
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.could-not-update-the-block-status"));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotUpdateTheBlockStatus"));
         }
     };
 
@@ -578,7 +578,7 @@ export default function MessagingCenter({ role }) {
             } });
             if (Number(activeConversationRef.current) === Number(conversationId)) replaceMessage(data.data);
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.could-not-add-the-reaction-please-try-again"));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotAddTheReactionPleaseTryAgain"));
         } finally { setActionId(null); }
     };
 
@@ -595,7 +595,7 @@ export default function MessagingCenter({ role }) {
             <div className="shrink-0 py-2">
                 <PublicBreadcrumbs />
             </div>
-        <section aria-label={t('messaging.messaging-center')} className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans">
+        <section aria-label={t('messaging.messagingCenter')} className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans">
             <MessagingStatusBanners
                 notice={notice}
                 error={error}
@@ -637,7 +637,7 @@ export default function MessagingCenter({ role }) {
                     updateThreadSetting={updateThreadSetting}
                 />
                 <div className={active ? 'flex h-full min-h-0 min-w-0 flex-col bg-canvas' : 'hidden h-full min-h-0 min-w-0 flex-col bg-canvas lg:flex'}>
-                    {!active ? <div className="m-auto p-8 text-center text-sm text-muted">{t("messaging.select-a-conversation-to-view-messages")}</div> : (
+                    {!active ? <div className="m-auto p-8 text-center text-sm text-muted">{t("messaging.selectAConversationToViewMessages")}</div> : (
                         <>
                             <ConversationHeader
                                 avatarInitial={avatarInitial}
@@ -714,7 +714,7 @@ export default function MessagingCenter({ role }) {
                                 openPopover={openPopover}
                                 userId={user?.id}
                             />
-                            {safetyLoading ? <p role="status" className="rounded-editorial border-t border-border bg-surface-muted p-4 text-sm text-muted">{t("messaging.checking-conversation-safety")}</p> : safety.blocked_by_me || safety.blocked_by_other ? <p role="status" className="border-t border-border bg-surface-muted p-4 text-sm text-muted">{safety.blocked_by_me ? t('messaging.blockedByYou') : t('messaging.blockedYou')}</p> : <MessageComposer
+                            {safetyLoading ? <p role="status" className="rounded-editorial border-t border-border bg-surface-muted p-4 text-sm text-muted">{t("messaging.checkingConversationSafety")}</p> : safety.blocked_by_me || safety.blocked_by_other ? <p role="status" className="border-t border-border bg-surface-muted p-4 text-sm text-muted">{safety.blocked_by_me ? t('messaging.blockedByYou') : t('messaging.blockedYou')}</p> : <MessageComposer
                                 draft={draft}
                                 draftRef={draftRef}
                                 fileInputRef={fileInputRef}
@@ -724,7 +724,7 @@ export default function MessagingCenter({ role }) {
                                 onFileChange={(event) => {
                                     const file = event.target.files?.[0] ?? null;
                                     if (file && file.size > 10 * 1024 * 1024) {
-                                        setError(t("messaging.file-size-must-not-exceed-10-mb"));
+                                        setError(t("messaging.fileSizeMustNotExceed10Mb"));
                                         event.target.value = '';
                                         return;
                                     }

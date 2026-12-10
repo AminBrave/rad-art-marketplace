@@ -14,19 +14,19 @@ export function ArtistDashboardHome() {
         <div className="w-full">
             <PageHeader
                 title={<>{t('public.welcome')}{user.name}</>}
-                description={t('public.manage-your-profile-and-submitted-artworks-and-connect-')}
+                description={t('public.manageYourProfileAndSubmittedArtworksAndConnect-')}
             />
             <Container as="section" width="wide" className="space-y-6">
             {profileError && <p role="alert" className="mt-5 text-sm text-warning">{t(profileError)}</p>}
-            {profileLoading ? <p className="mt-5 text-sm text-muted">{t('public.loading-profile')}</p> : (
+            {profileLoading ? <p className="mt-5 text-sm text-muted">{t('public.loadingProfile')}</p> : (
                 <div className="mt-6 rounded-xl bg-canvas p-4">
                     <p className="font-semibold">{t(profile?.slug ? 'پروفایل هنرمند شما آماده است.' : 'برای شروع، پروفایل هنرمند خود را تکمیل کنید.')}</p>
-                    <Link to="/dashboard/artist/profile" className="mt-3 inline-block text-sm font-bold text-terracotta-strong underline">{t('public.manage-profile')}</Link>
+                    <Link to="/dashboard/artist/profile" className="mt-3 inline-block text-sm font-bold text-terracotta-strong underline">{t('public.manageProfile')}</Link>
                 </div>
             )}
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <Link to="/dashboard/artist/artworks" className="rounded-xl border border-border p-5 font-bold hover:border-terracotta">{t('public.artwork-management')}</Link>
-                <Link to="/dashboard/artist/messages" className="rounded-xl border border-border p-5 font-bold hover:border-terracotta">{t('public.direct-messages')}</Link>
+                <Link to="/dashboard/artist/artworks" className="rounded-xl border border-border p-5 font-bold hover:border-terracotta">{t('public.artworkManagement')}</Link>
+                <Link to="/dashboard/artist/messages" className="rounded-xl border border-border p-5 font-bold hover:border-terracotta">{t('public.directMessages')}</Link>
             </div>
             </Container>
         </div>
@@ -73,11 +73,11 @@ export function WorkspaceSettingsPage() {
         in_app_artwork_comments: true, in_app_comment_replies: true,
     };
     const preferenceOptions = [
-        ['in_app_messages', t('public.new-messages'), t('public.when-you-receive-a-new-workspace-message')],
-        ['in_app_follows', t('public.new-followers'), t('public.when-someone-follows-you')],
-        ['in_app_artwork_likes', t('public.artwork-likes'), t('public.when-someone-likes-one-of-your-artworks')],
-        ['in_app_artwork_comments', t('public.artwork-comments'), t('public.when-someone-comments-on-one-of-your-artworks')],
-        ['in_app_comment_replies', t('public.comment-replies'), t('public.when-someone-replies-to-your-comment')],
+        ['in_app_messages', t('public.newMessages'), t('public.whenYouReceiveANewWorkspaceMessage')],
+        ['in_app_follows', t('public.newFollowers'), t('public.whenSomeoneFollowsYou')],
+        ['in_app_artwork_likes', t('public.artworkLikes'), t('public.whenSomeoneLikesOneOfYourArtworks')],
+        ['in_app_artwork_comments', t('public.artworkComments'), t('public.whenSomeoneCommentsOnOneOfYourArtworks')],
+        ['in_app_comment_replies', t('public.commentReplies'), t('public.whenSomeoneRepliesToYourComment')],
     ];
     const [error, setError] = useState('');
     const changePreference = async (key, enabled) => {
@@ -85,25 +85,25 @@ export function WorkspaceSettingsPage() {
         try {
             await updatePreference.mutateAsync({ key, enabled });
         } catch {
-            setError(t('public.could-not-save-settings-please-try-again'));
+            setError(t('public.couldNotSaveSettingsPleaseTryAgain'));
         }
     };
 
     return (
         <div className="w-full">
-            <PageHeader title={t('public.settings')} description={t('public.manage-workspace-appearance-and-notification-preference')} />
+            <PageHeader title={t('public.settings')} description={t('public.manageWorkspaceAppearanceAndNotificationPreference')} />
             <Container as="section" width="wide" className="space-y-8">
 
             <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_16rem]" aria-labelledby="appearance-settings-title">
                 <div className="min-w-0 border border-divider-group bg-paper p-5 sm:p-6">
-                    <SectionHeader id="appearance-settings-title" title={t('public.workspace-theme')} description={t('settings.appearanceDescription')} />
+                    <SectionHeader id="appearance-settings-title" title={t('public.workspaceTheme')} description={t('settings.appearanceDescription')} />
                 </div>
                 <div className="flex flex-col justify-center gap-3 border border-divider-group bg-surface-muted p-5">
                     <div>
-                        <p className="text-[11px] font-semibold text-muted">{t('public.current-mode')}</p>
+                        <p className="text-[11px] font-semibold text-muted">{t('public.currentMode')}</p>
                         <p className="mt-1 text-sm font-bold text-ink">{t(theme === 'dark' ? 'تیره' : theme === 'light' ? 'روشن' : 'هماهنگ با دستگاه')}</p>
                     </div>
-                    <Button type="button" variant="outline" onClick={cycleTheme}>{t('public.change-theme')}</Button>
+                    <Button type="button" variant="outline" onClick={cycleTheme}>{t('public.changeTheme')}</Button>
                 </div>
             </section>
 
@@ -111,11 +111,11 @@ export function WorkspaceSettingsPage() {
                 <section className="space-y-4" aria-labelledby="notification-settings-title">
                     <SectionHeader
                         id="notification-settings-title"
-                        title={t('public.in-app-notifications')}
-                        description={t('public.choose-which-events-appear-in-your-notification-inbox')}
-                        actions={<span className="text-[11px] font-semibold text-muted">{updatePreference.isPending ? 'در حال ذخیره…' : t('public.saved-automatically')}</span>}
+                        title={t('public.inAppNotifications')}
+                        description={t('public.chooseWhichEventsAppearInYourNotificationInbox')}
+                        actions={<span className="text-[11px] font-semibold text-muted">{updatePreference.isPending ? 'در حال ذخیره…' : t('public.savedAutomatically')}</span>}
                     />
-                    {preferencesQuery.isError ? <p role="alert" className="text-sm text-danger">{t('public.could-not-load-notification-settings-reload-the-page')}</p> : preferencesQuery.isPending ? <p className="text-sm text-muted">{t('public.loading-settings')}</p> : (
+                    {preferencesQuery.isError ? <p role="alert" className="text-sm text-danger">{t('public.couldNotLoadNotificationSettingsReloadThePage')}</p> : preferencesQuery.isPending ? <p className="text-sm text-muted">{t('public.loadingSettings')}</p> : (
                         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                             {preferenceOptions.map(([key, label, description]) => (
                                 <Checkbox
@@ -133,7 +133,7 @@ export function WorkspaceSettingsPage() {
                             ))}
                         </div>
                     )}
-                    <p className="text-xs leading-6 text-muted">{t('public.email-and-sms-notifications-are-disabled-in-this-versio')}</p>
+                    <p className="text-xs leading-6 text-muted">{t('public.emailAndSmsNotificationsAreDisabledInThisVersio')}</p>
                 </section>
             )}
             {error && <p role="alert" className="text-sm text-danger">{t(error)}</p>}
@@ -149,7 +149,7 @@ export function PublicInfoPage({ title, description }) {
             <p className="text-sm font-bold text-terracotta-strong">{t('common.brand.name')}</p>
             <h1 className="mt-3 text-3xl font-black">{t(title)}</h1>
             <p className="mt-5 leading-8 text-muted">{t(description)}</p>
-            <p className="mt-6 border-y border-border bg-surface-muted px-5 py-5 text-sm text-muted">{t('public.this-page-is-listed-in-the-mvp-2-roadmap-its-full-publi')}</p>
+            <p className="mt-6 border-y border-border bg-surface-muted px-5 py-5 text-sm text-muted">{t('public.thisPageIsListedInTheMvp2RoadmapItsFullPubli')}</p>
         </Container>
     );
 }

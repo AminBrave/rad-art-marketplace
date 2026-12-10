@@ -143,11 +143,11 @@ export function ThemeControl() {
 
     return (
         <Button variant="ghost" type="button" onClick={cycleTheme}
-            aria-label={`${t('navigation.change-theme')}؛ ${label}`}
+            aria-label={`${t('navigation.changeTheme')}؛ ${label}`}
             title={`${t('navigation.theme')} ${label}`}
             className="min-h-0 p-0 inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface text-ink transition-colors hover:border-terracotta hover:bg-surface-muted hover:text-terracotta-strong">
             <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
-            <span className="sr-only">{t('navigation.change-theme')}</span>
+            <span className="sr-only">{t('navigation.changeTheme')}</span>
         </Button>
     );
 }
@@ -231,7 +231,7 @@ export function NotificationBell({ user, onNavigate }) {
     const lastPage = notificationsQuery.data?.lastPage ?? 1;
     const loading = notificationsQuery.isPending;
     const busy = markOneRead.isPending || markAllRead.isPending;
-    const error = actionError || (notificationsQuery.isError ? t('navigation.could-not-load-notifications') : '');
+    const error = actionError || (notificationsQuery.isError ? t('navigation.couldNotLoadNotifications') : '');
 
     const openNotification = async (item) => {
         if (busy) return;
@@ -259,7 +259,7 @@ export function NotificationBell({ user, onNavigate }) {
         try {
             await markAllRead.mutateAsync();
         } catch {
-            setActionError(t('navigation.could-not-update-notifications'));
+            setActionError(t('navigation.couldNotUpdateNotifications'));
         }
     };
 
@@ -293,7 +293,7 @@ export function NotificationBell({ user, onNavigate }) {
                             <DialogTitle className="text-base tracking-tight">{t('navigation.notifications')}</DialogTitle>
                             {unreadCount > 0 && <Badge variant="accent">{unreadCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t("navigation.new")}</Badge>}
                         </div>
-                        <DialogDescription className="mt-1 text-xs leading-6">{t("navigation.updates-about-messages-artworks-and-artists")}</DialogDescription>
+                        <DialogDescription className="mt-1 text-xs leading-6">{t("navigation.updatesAboutMessagesArtworksAndArtists")}</DialogDescription>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                         <Button variant="ghost"
@@ -303,12 +303,12 @@ export function NotificationBell({ user, onNavigate }) {
                             className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-[11px] font-bold text-terracotta-strong transition-colors hover:bg-accent-surface disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             <CheckCheck size={14} aria-hidden="true" />
-                            <span>{t("navigation.mark-all-as-read")}</span>
+                            <span>{t("navigation.markAllAsRead")}</span>
                         </Button>
                         <DialogClose asChild>
                             <Button variant="ghost"
                                 type="button"
-                                aria-label={t("navigation.close-notifications")}
+                                aria-label={t("navigation.closeNotifications")}
                                 className="min-h-0 p-0 grid h-9 w-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
                             >
                                 <X size={17} aria-hidden="true" />
@@ -325,8 +325,8 @@ export function NotificationBell({ user, onNavigate }) {
                     ) : items.length === 0 ? (
                         <div className="flex min-h-44 flex-col items-center justify-center rounded-lg border border-dashed border-border bg-surface-muted px-5 py-7 text-center">
                             <span className="min-h-0 p-0 grid h-11 w-11 place-items-center rounded-full bg-paper text-muted shadow-soft"><Bell size={19} aria-hidden="true" /></span>
-                            <p className="mt-3 text-sm font-bold text-ink">{t("navigation.no-notifications-yet")}</p>
-                            <p className="mt-1 text-xs leading-6 text-muted">{t("navigation.recent-activity-will-appear-here")}</p>
+                            <p className="mt-3 text-sm font-bold text-ink">{t("navigation.noNotificationsYet")}</p>
+                            <p className="mt-1 text-xs leading-6 text-muted">{t("navigation.recentActivityWillAppearHere")}</p>
                         </div>
                     ) : (
                         <ul className="space-y-2">
@@ -365,7 +365,7 @@ export function NotificationBell({ user, onNavigate }) {
                         </ul>
                     )}
                     {!loading && lastPage > 1 && (
-                        <nav aria-label={t("navigation.notification-pages")} className="mt-4 flex items-center justify-between gap-3">
+                        <nav aria-label={t("navigation.notificationPages")} className="mt-4 flex items-center justify-between gap-3">
                             <Button variant="ghost" type="button" disabled={page <= 1 || notificationsQuery.isFetching} onClick={() => setPage((value) => value - 1)} className="border border-border px-3 py-2 text-xs disabled:opacity-40">{t("navigation.newer")}</Button>
                             <span className="text-xs tabular-nums text-muted">{locale === 'fa' ? `${page.toLocaleString('fa-IR')} از ${lastPage.toLocaleString('fa-IR')}` : `${page.toLocaleString('en-US')} of ${lastPage.toLocaleString('en-US')}`}</span>
                             <Button variant="ghost" type="button" disabled={page >= lastPage || notificationsQuery.isFetching} onClick={() => setPage((value) => value + 1)} className="border border-border px-3 py-2 text-xs disabled:opacity-40">{t("navigation.older")}</Button>
@@ -403,7 +403,7 @@ export function PublicBottomNavigation({ user, unreadConversationCount = 0 }) {
                     const isMessagesLink = to.endsWith('/messages');
                     const localizedUnreadCount = unreadConversationCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US');
                     const accessibleLabel = isMessagesLink && unreadConversationCount > 0
-                        ? `${label}، ${localizedUnreadCount} ${t('navigation.unread-conversations')}`
+                        ? `${label}، ${localizedUnreadCount} ${t('navigation.unreadConversations')}`
                         : label;
                     return (
                         <NavLink key={to} to={to} end={end} aria-label={accessibleLabel} title={accessibleLabel} className={({ isActive }) => [
@@ -430,14 +430,14 @@ export function AuthenticatedBottomNavigation({ mobileLinks, unreadConversationC
             data-testid="authenticated-bottom-navigation"
             className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-paper pb-[env(safe-area-inset-bottom)] shadow-raised"
         >
-            <Container width="wide" className="py-0"><nav aria-label={t("navigation.your-workspace")} data-nav-priority="primary" className="mx-auto grid h-[var(--workspace-bottom-nav-primary-height)] w-full grid-flow-col auto-cols-fr gap-0 px-1 lg:h-16 lg:w-fit lg:grid-flow-col lg:auto-cols-[7rem]">
+            <Container width="wide" className="py-0"><nav aria-label={t("navigation.yourWorkspace")} data-nav-priority="primary" className="mx-auto grid h-[var(--workspace-bottom-nav-primary-height)] w-full grid-flow-col auto-cols-fr gap-0 px-1 lg:h-16 lg:w-fit lg:grid-flow-col lg:auto-cols-[7rem]">
                 {mobileLinks.map((item) => {
                     const Icon = item.to.startsWith('/artists/') ? UserRound : workspaceNavigationIcons[item.to] ?? LayoutDashboard;
                     const accessibleLabel = t(item.label);
                     const isMessagesLink = item.to.endsWith('/messages');
                     const localizedUnreadCount = unreadConversationCount.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US');
                     const navigationLabel = isMessagesLink && unreadConversationCount > 0
-                        ? `${accessibleLabel}، ${localizedUnreadCount} ${t('navigation.unread-conversations')}`
+                        ? `${accessibleLabel}، ${localizedUnreadCount} ${t('navigation.unreadConversations')}`
                         : accessibleLabel;
                     const visibleLabel = t(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label);
                     return (
