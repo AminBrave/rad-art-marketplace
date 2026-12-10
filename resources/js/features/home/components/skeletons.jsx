@@ -1,6 +1,6 @@
 import { Skeleton, Container } from '../../../shared/ui';
 import { ArtworkCardSkeleton } from '../../artworks';
-import { ArtistCardSkeleton } from '../../artists';
+import { ArtistCardSkeleton } from '../../artists/components/skeletons';
 export function HomePageSkeleton() {
     return (
         <div role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی صفحه اصلی" className="w-full overflow-hidden">
