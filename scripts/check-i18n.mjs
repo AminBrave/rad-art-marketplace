@@ -88,6 +88,27 @@ for (const file of await walk(sourceRoot)) {
     }
 }
 
+const resourceSource = await readFile(path.join(sourceRoot, 'shared/i18n/messages.js'), 'utf8');
+const assignmentValues = new Map();
+let activeResourceBlock = null;
+for (const [index, line] of resourceSource.split('\n').entries()) {
+    const header = line.match(/Object\.assign\(messages\.(fa|en)\.([A-Za-z_$][\w$]*)\s*\?\?=/);
+    if (header) activeResourceBlock = { locale: header[1], namespace: header[2] };
+    if (!activeResourceBlock) continue;
+    const property = line.match(/^ {4}(?:"([^"]+)"|([A-Za-z_$][\w$]*))\s*:\s*(['"])(.*?)\3/);
+    if (property) {
+        const key = activeResourceBlock.locale + '.' + activeResourceBlock.namespace + '.' + (property[1] ?? property[2]);
+        const value = property[4];
+        const previous = assignmentValues.get(key);
+        if (previous && previous.value !== value) {
+            errors.push('Conflicting translation resource assignments: ' + key + ' (lines ' + previous.line + ' and ' + (index + 1) + ')');
+        } else if (!previous) {
+            assignmentValues.set(key, { value, line: index + 1 });
+        }
+    }
+    if (/^\s*\}\);/.test(line)) activeResourceBlock = null;
+}
+
 for (const key of [...usedKeys].sort()) {
     const fa = resolveKey(messages.fa, key);
     const en = resolveKey(messages.en, key);
