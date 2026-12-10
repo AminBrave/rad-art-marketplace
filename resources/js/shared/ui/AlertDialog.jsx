@@ -1,6 +1,7 @@
 import { forwardRef, isValidElement } from 'react';
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import { cn } from '../../lib/utils';
+import { ModalBackdrop } from './ModalBackdrop';
 
 export const AlertDialog = AlertDialogPrimitive.Root;
 function createAlertDialogAction(Primitive) {
@@ -25,11 +26,9 @@ export const AlertDialogAction = createAlertDialogAction(AlertDialogPrimitive.Cl
 export function AlertDialogContent({ className = '', overlayClassName = '', ...props }) {
     return (
         <AlertDialogPrimitive.Portal>
-            <AlertDialogPrimitive.Backdrop
-                className={cn('fixed inset-0 z-[80] bg-[color:var(--color-overlay)] backdrop-blur-[var(--overlay-backdrop-blur)]', overlayClassName)}
-            />
+            <ModalBackdrop className={overlayClassName} data-testid="alert-dialog-backdrop" />
             <AlertDialogPrimitive.Popup
-                className={cn('fixed start-1/2 top-1/2 z-[81] max-h-[min(88dvh,48rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-border bg-paper p-5 text-ink shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-focus sm:p-7', className)}
+                className={cn('fixed start-1/2 top-1/2 z-[1001] max-h-[min(88dvh,48rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-border bg-paper p-5 text-ink shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-focus sm:p-7', className)}
                 {...props}
             />
         </AlertDialogPrimitive.Portal>
