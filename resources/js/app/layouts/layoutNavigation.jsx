@@ -392,9 +392,9 @@ export function PublicBottomNavigation({ user, unreadConversationCount = 0 }) {
         { to: '/artworks', label: t('navigation.discover'), Icon: Compass, end: true },
         { to: '/artists', label: t('navigation.artists'), Icon: Users, end: true },
         inboxHref
-            ? { to: inboxHref, label: t(user?.role === 'admin' ? 'گزارش‌ها' : 'پیام‌ها'), Icon: user?.role === 'admin' ? Flag : MessageCircle, end: true }
+            ? { to: inboxHref, label: t(user?.role === 'admin' ? 'navigation.reports' : 'navigation.messages'), Icon: user?.role === 'admin' ? Flag : MessageCircle, end: true }
             : { to: '/collections', label: t('navigation.collections'), Icon: Bookmark, end: true },
-        { to: dashboardHref, label: t(user ? 'حساب کاربری' : 'ورود'), Icon: UserRound, end: true },
+        { to: dashboardHref, label: t(user ? 'navigation.account' : 'navigation.signIn'), Icon: UserRound, end: true },
     ];
     return (
         <div data-testid="public-bottom-navigation" className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-paper pb-[env(safe-area-inset-bottom)] shadow-raised">
