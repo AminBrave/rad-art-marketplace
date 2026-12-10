@@ -31,7 +31,8 @@
     "skills:check": "node scripts/check-skills.mjs",
     "ui:primitives:check": "node scripts/check-ui-primitives.mjs",
     "analyze:bundle": "node scripts/project.mjs analyze:bundle",
-    "i18n:check": "node scripts/check-i18n.mjs"
+    "i18n:check": "node scripts/check-i18n.mjs",
+    "i18n:audit": "node scripts/audit-i18n.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.107.1",
