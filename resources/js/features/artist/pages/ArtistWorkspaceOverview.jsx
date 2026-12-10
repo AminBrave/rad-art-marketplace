@@ -7,20 +7,19 @@ import { EmptyState, ErrorState, StatusBadge, Badge, PageHeader, SectionHeader, 
 import { ArtistRecentWorkSkeleton } from '../components/skeletons';
 import { localizedValue } from '../../../utils/localizedContent';
 
-const statusLabels = {
-    pending_review: 'admin.status.pendingReview',
-    approved: 'admin.status.approved',
-    rejected: 'admin.status.rejected',
-    changes_requested: 'admin.status.changesRequested',
-};
-
 function formatCount(value, locale) {
     return typeof value === 'number' ? value.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') : (value ?? '—');
 }
 
 function StatusLabel({ status }) {
     const { t } = useLanguage();
-    return <StatusBadge status={status} label={statusLabels[status] ? t(statusLabels[status]) : (status ?? '—')} className="shrink-0" />;
+    const labels = {
+        pending_review: t('admin.status.pendingReview'),
+        approved: t('admin.status.approved'),
+        rejected: t('admin.status.rejected'),
+        changes_requested: t('admin.status.changesRequested'),
+    };
+    return <StatusBadge status={status} label={labels[status] ?? status ?? '—'} className="shrink-0" />;
 }
 
 export default function ArtistWorkspaceOverview() {
