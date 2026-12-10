@@ -148,7 +148,7 @@ export function PublicLayout() {
                     </div>
 
                     <div className="flex flex-col gap-2 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-                        <p>{t('راد آرت — گالری هنر مستقل معاصر')}</p>
+                        <p>{t('common.brand.descriptor')}</p>
                         <p className="font-latin tracking-wide">RADEMAN · DISCOVER INDEPENDENT ART</p>
                     </div>
                 </Container>
