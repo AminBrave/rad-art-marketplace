@@ -5,7 +5,8 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from './LanguageContext';
 import { EmptyState, ErrorState, MediaImage, Skeleton, Container, Card, MediaCollection } from '../shared/ui';
 import { ArtworkCard } from '../features/artworks';
-import { ArtistCard, ArtistCardSkeleton } from '../features/artists';
+import { ArtistCard } from '../features/artists/components/ArtistCard';
+import { ArtistCardSkeleton } from '../features/artists/components/skeletons';
 import { ArtworkCardSkeleton } from '../features/artworks';
 import { localizedValue } from '../utils/localizedContent';
 
