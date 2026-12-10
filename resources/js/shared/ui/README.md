@@ -16,9 +16,9 @@
 
 ## Primitive and utility strategy
 
-- Use React Aria Components for buttons, tabs, modal dialogs, alert dialogs and tooltips. React Aria owns their interaction semantics, keyboard behavior, focus management and overlay positioning; this layer owns the Rademan API and styling.
+- Use React Aria Components for buttons, tabs, modal dialogs, alert dialogs, tooltips and dropdown menus. React Aria owns their interaction semantics, keyboard behavior, focus management and overlay positioning; this layer owns the Rademan API and styling.
 - Keep native HTML for simple fields when it provides the clearest browser behavior. Migrate complex fields (comboboxes, date pickers and advanced selects) to React Aria when product usage justifies the added interaction model.
-- Dropdown menus are still Rademan-owned and are a remaining React Aria migration target; do not describe the entire shared UI as migrated yet.
+- Dropdown menus now wrap React Aria MenuTrigger, Popover, Menu, MenuItem, MenuSection and Separator. Keep the existing compound exports stable; do not reintroduce custom document listeners, focus restoration or manual menu positioning.
 - Use the existing `cn()` helper from `resources/js/lib/utils.js` for conditional classes and Tailwind conflict resolution. Do not introduce a second class merger.
 - React Aria Components is the sole headless interaction dependency. Base UI and Radix UI must remain absent from source and dependency manifests; `npm run ui:primitives:check` enforces that boundary.
 
