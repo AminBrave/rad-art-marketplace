@@ -102,7 +102,7 @@ export function ArtistProfileSettings() {
                 <Checkbox name="is_public" checked={Boolean(form.is_public)} onChange={update} className="flex min-h-11 items-center gap-3 text-sm font-semibold sm:col-span-2">{t("artist.makeProfilePublic")}</Checkbox>
                 <div className="sm:col-span-2">
                     <Button type="submit" disabled={busy || Boolean(avatarError)} loading={busy}>{busy ? t('artist.saving') : t('artist.saveProfile')}</Button>
-                    {profile?.slug && <Link to={'/artists/' + profile.slug} className="ms-4 text-sm font-semibold text-terracotta-strong underline">{t(profile.is_public ? 'artist.publicProfilePreview' : 'artist.privateProfilePreview')}</Link>}
+                    {profile?.slug && <Link to={'/artists/' + profile.slug} className="ms-4 text-sm font-semibold text-terracotta-strong underline">{profile.is_public ? t('artist.publicProfilePreview') : t('artist.privateProfilePreview')}</Link>}
                     {profile?.slug && !profile.is_public && <p className="mt-3 text-xs leading-6 text-muted sm:col-span-2">{t("artist.thisPreviewIsVisibleOnlyToYouAndAuthorizedAdmi")}</p>}
                     <p className="mt-2 text-xs text-muted sm:col-span-2">{(form.bio?.length ?? 0).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('artist.of2000CharactersUsedForYourArtistBio')}</p>
                 </div>
