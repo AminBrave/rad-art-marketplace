@@ -138,7 +138,7 @@ export function DialogContent({ children, className = '', placement = 'center', 
                 style={isMainContent ? { height: 'min(calc(100dvh - var(--rd-main-dialog-top-inset, 12px) - var(--rd-main-dialog-bottom-inset, 12px)), 48rem)', maxHeight: 'calc(100dvh - var(--rd-main-dialog-top-inset, 12px) - var(--rd-main-dialog-bottom-inset, 12px))' } : undefined}>
                 {children}
             </div>
-        </dialog>,
+        </dialog>
     );
     return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body);
 }
