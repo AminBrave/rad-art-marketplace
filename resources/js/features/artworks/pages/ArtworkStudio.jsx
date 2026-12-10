@@ -50,7 +50,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const hasMoreArtworks = Boolean(artworksQuery.data?.next_page_url);
     const loading = artworksQuery.isPending;
     const loadError = artworksQuery.isError
-        ? (artworksQuery.error.response?.status === 403 ? t("artworks.thisAccountCannotManageArtworks") : 'دریافت آثار انجام نشد. دوباره تلاش کنید.')
+        ? (artworksQuery.error.response?.status === 403 ? t("artworks.thisAccountCannotManageArtworks") : t('artworks.couldNotLoadArtworksTryAgain'))
         : categoriesQuery.isError ? t("artworks.couldNotLoadCategories") : '';
     const [form, setForm] = useState(emptyArtwork);
     const [image, setImage] = useState(null);
@@ -150,7 +150,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             const endpoint = editingId ? '/api/v1/artist/artworks/' + editingId : '/api/v1/artist/artworks';
             const { data } = await saveArtworkMutation.mutateAsync({ endpoint, payload });
             resetForm();
-            setMessage(t(data.message ?? "اثر ذخیره شد."));
+            setMessage(data.message ? t(data.message) : t('artworks.artworkSaved'));
             await Promise.all([
                 queryClient.invalidateQueries({ queryKey: ['artist', 'artworks', user?.id] }),
                 queryClient.invalidateQueries({ queryKey: ['artist-workspace', 'artworks', user?.id] }),
