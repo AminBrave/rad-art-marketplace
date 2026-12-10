@@ -70,7 +70,7 @@ const surfaceVariants = {
     default: 'border border-divider-group bg-surface',
     muted: 'border border-divider-group bg-surface-muted',
     raised: 'border border-divider-group bg-surface shadow-soft',
-    interactive: 'border border-divider-group bg-surface transition-colors hover:border-terracotta hover:bg-surface-muted focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus',
+    interactive: 'border border-divider-group bg-surface transition-colors hover:border-terracotta hover:bg-surface-muted has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus',
 };
 
 export function Surface({ as: Element = 'section', variant = 'default', className = '', children, ...props }) {
