@@ -11,9 +11,9 @@ import { ArtworkCardSkeleton } from '../features/artworks';
 import { localizedValue } from '../utils/localizedContent';
 
 const editorialSteps = [
-    { number: '01', title: 'کشف', description: 'در میان آثار تأییدشده جست‌وجو کنید و مسیرهای تازه‌ای برای دیدن پیدا کنید.' },
-    { number: '02', title: 'شناخت', description: 'با هنرمندان مستقل، نگاه شخصی و جهان تصویری آن‌ها آشنا شوید.' },
-    { number: '03', title: 'ارتباط', description: 'برای گفت‌وگو درباره یک اثر یا هنرمند، مسیر ارتباط را آغاز کنید.' },
+    { number: '01', title: 'home.steps.discovery.title', description: 'home.steps.discovery.description' },
+    { number: '02', title: 'home.steps.getToKnow.title', description: 'home.steps.getToKnow.description' },
+    { number: '03', title: 'home.steps.connection.title', description: 'home.steps.connection.description' },
 ];
 
 function SectionHeading({ id, title, description, to, linkLabel }) {
@@ -98,7 +98,7 @@ export default function HomePage() {
                 <Container className="pb-16 pt-10 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
                     <div className="mb-8 flex items-center justify-between border-y border-[color:var(--rd-hero-line)] py-3.5 text-[10px] font-extrabold tracking-[.18em] text-[color:var(--rd-hero-muted)] sm:text-xs">
                         <span>{t('home.contemporary-independent-art-gallery')}</span>
-                        <span className="font-latin" lang="en">RADEMAN / DISCOVER &amp; CONNECT</span>
+                        <span className="font-latin" lang="en">{t('home.brandDiscoverConnect')}</span>
                     </div>
                     <div className="relative isolate flex w-full min-w-0 flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
                         <span aria-hidden="true" className="pointer-events-none absolute end-6 top-0 z-0 hidden h-20 w-20 border border-[color:var(--rd-hero-line)] sm:block lg:end-10 lg:h-28 lg:w-28" />
@@ -159,7 +159,7 @@ export default function HomePage() {
                                     <div aria-hidden="true" className="absolute inset-5 border border-[color:var(--rd-hero-line)] sm:inset-8" />
                                     <div aria-hidden="true" className="absolute start-[12%] top-[12%] h-[48%] w-[48%] bg-[color:var(--rd-hero-accent)]" />
                                     <div aria-hidden="true" className="absolute bottom-[12%] end-[10%] h-[58%] w-[48%] bg-[color:var(--rd-hero-background)]" />
-                                    <span className="absolute bottom-8 start-8 font-latin text-[10px] font-bold tracking-[.25em] text-[color:var(--rd-hero-foreground)]">ART / PEOPLE / STORIES</span>
+                                    <span className="absolute bottom-8 start-8 font-latin text-[10px] font-bold tracking-[.25em] text-[color:var(--rd-hero-foreground)]">{t('home.artPeopleStories')}</span>
                                 </div>
                             )}
                         </div>
@@ -189,7 +189,7 @@ export default function HomePage() {
                 <SectionHeading
                     id="recent-works-title"
                     title={t('home.new-in-the-gallery')}
-                    description="آثاری که به‌تازگی برای نمایش عمومی تأیید شده‌اند."
+                    description="home.recentArtworksDescription"
                     to="/artworks"
                     linkLabel={t('home.view-all-artworks')}
                 />
@@ -246,7 +246,7 @@ export default function HomePage() {
                         className="rd-hero-surface mt-8 grid min-w-0 overflow-hidden border border-[color:var(--rd-hero-line)] sm:grid-cols-[minmax(0,1fr)_15rem]"
                     >
                         <div className="flex min-w-0 flex-col justify-center p-6 sm:p-8 lg:p-10">
-                            <p className="text-[10px] font-extrabold tracking-[.14em] text-[color:var(--rd-hero-accent)]">ARTIST SPOTLIGHT / {t('home.featured-artist')}</p>
+                            <p className="text-[10px] font-extrabold tracking-[.14em] text-[color:var(--rd-hero-accent)]">{t('home.artistSpotlight')}</p>
                             <h3 className="mt-3 break-words text-2xl font-black leading-heading text-[color:var(--rd-hero-foreground)] sm:text-3xl">{localizedValue(spotlight, 'display_name', locale)}</h3>
                             {localizedValue(spotlight, 'city', locale) && <p className="mt-2 text-xs font-semibold text-[color:var(--rd-hero-muted)]">{localizedValue(spotlight, 'city', locale)}</p>}
                             <p className="mt-4 max-w-3xl text-sm leading-8 text-[color:var(--rd-hero-muted)]">{localizedValue(spotlight, 'bio', locale) || t('home.explore-this-artist-s-public-portfolio-and-approved-art')}</p>
@@ -256,11 +256,11 @@ export default function HomePage() {
                             </Link>
                         </div>
                         <div className="relative grid min-h-48 place-items-center border-t border-[color:var(--rd-hero-line)] bg-[color:var(--rd-hero-background-alt)] p-8 text-[color:var(--rd-hero-foreground)] sm:border-t-0 sm:border-s">
-                            <span aria-hidden="true" className="absolute start-5 top-4 font-latin text-[10px] font-bold tracking-[.2em] text-[color:var(--rd-hero-muted)]">RADEMAN / PEOPLE</span>
+                            <span aria-hidden="true" className="absolute start-5 top-4 font-latin text-[10px] font-bold tracking-[.2em] text-[color:var(--rd-hero-muted)]">{t('home.brandPeople')}</span>
                             <span aria-hidden="true" className="grid h-28 w-28 place-items-center border border-[color:var(--rd-hero-line)] bg-[color:var(--rd-hero-background)] text-5xl font-black text-[color:var(--rd-hero-accent)] sm:h-36 sm:w-36">
                                 {(localizedValue(spotlight, 'display_name', locale) || (locale === 'en' ? 'A' : 'ه')).trim().slice(0, 1)}
                             </span>
-                            <span aria-hidden="true" className="absolute bottom-4 end-5 font-latin text-[10px] font-bold tracking-widest text-[color:var(--rd-hero-muted)]">FEATURED ARTIST</span>
+                            <span aria-hidden="true" className="absolute bottom-4 end-5 font-latin text-[10px] font-bold tracking-widest text-[color:var(--rd-hero-muted)]">{t('home.featuredArtist')}</span>
                         </div>
                     </Card>
                 )}
@@ -281,7 +281,7 @@ export default function HomePage() {
                                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                                     {collections.slice(0, 3).map((item, index) => (
                                         <Link key={item.id} to={'/collections/' + item.slug} className="group flex min-h-56 flex-col border border-border bg-paper p-6 no-underline transition-colors hover:border-terracotta">
-                                            <span lang="en" className="font-latin text-[10px] font-bold tracking-widest text-terracotta-strong">SELECTION / 0{index + 1}</span>
+                                            <span lang="en" className="font-latin text-[10px] font-bold tracking-widest text-terracotta-strong">{t('home.selectionLabel', { number: String(index + 1).padStart(2, '0') })}</span>
                                             <div className="mt-auto pt-10">
                                                 <p className="text-xs text-muted">{item.artwork_count} {t('home.selected-artworks')}</p>
                                                 <h3 className="mt-2 text-xl font-black text-ink">{localizedValue(item, 'title', locale)}</h3>
@@ -295,7 +295,7 @@ export default function HomePage() {
                         )}
                         {featuredArtists.length > 0 && (
                             <div className={collections.length > 0 ? 'mt-14 border-t border-border pt-10' : ''}>
-                                <p className="text-[10px] font-extrabold tracking-[.14em] text-terracotta-strong">SELECTED VOICES</p>
+                                <p className="text-[10px] font-extrabold tracking-[.14em] text-terracotta-strong">{t('home.selectedVoicesEyebrow')}</p>
                                 <h2 className="mt-2 text-2xl font-black">{t('home.selected-voices')}</h2>
                                 <div className="mt-6 grid gap-4 sm:grid-cols-3">
                                     {featuredArtists.slice(0, 3).map((item) => (
@@ -314,7 +314,7 @@ export default function HomePage() {
             <section className="rd-hero-surface border-y border-[color:var(--rd-hero-line)]">
                 <Container className="grid gap-8 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:items-center">
                     <div>
-                        <p className="text-[10px] font-extrabold tracking-[.16em] text-[color:var(--rd-hero-accent)]">BECOME PART OF THE STORY</p>
+                        <p className="text-[10px] font-extrabold tracking-[.16em] text-[color:var(--rd-hero-accent)]">{t('home.becomePartOfStory')}</p>
                         <h2 className="mt-3 max-w-3xl text-2xl font-black leading-relaxed text-[color:var(--rd-hero-foreground)] sm:text-3xl">{t('home.share-your-artistic-world-with-others')}</h2>
                         <p className="mt-3 max-w-2xl text-sm leading-8 text-[color:var(--rd-hero-muted)]">{t('home.artists-can-create-an-account-complete-their-profile-an')}</p>
                     </div>
