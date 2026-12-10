@@ -97,7 +97,7 @@ export default function HomePage() {
             <section aria-labelledby="home-hero-title" className="relative isolate border-b border-[color:var(--rd-hero-line)] rd-hero-surface">
                 <Container className="pb-16 pt-10 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
                     <div className="mb-8 flex items-center justify-between border-y border-[color:var(--rd-hero-line)] py-3.5 text-[10px] font-extrabold tracking-[.18em] text-[color:var(--rd-hero-muted)] sm:text-xs">
-                        <span>{t('گالری هنر مستقل معاصر')}</span>
+                        <span>{t('home.contemporary-independent-art-gallery')}</span>
                         <span className="font-latin" lang="en">RADEMAN / DISCOVER &amp; CONNECT</span>
                     </div>
                     <div className="relative isolate flex w-full min-w-0 flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
@@ -106,25 +106,25 @@ export default function HomePage() {
                         <div className="relative z-10 order-2 w-full min-w-0 max-w-2xl py-2 lg:order-none lg:flex-1 lg:py-10">
                             <p className="mb-5 flex items-center gap-3 text-xs font-extrabold text-[color:var(--rd-hero-accent)]">
                                 <span className="h-px w-9 bg-[color:var(--rd-hero-accent)]" />
-                                {t('هنر معاصر، از نگاه مستقل')}
+                                {t('home.contemporary-art-independent-perspectives')}
                             </p>
                             <h1 id="home-hero-title" className="max-w-2xl text-[2.55rem] font-black leading-[1.38] tracking-[-.055em] text-[color:var(--rd-hero-foreground)] sm:text-6xl sm:leading-[1.24] lg:text-[5rem]">
-                                {t('هر اثر،')}
-                                <span className="block text-[color:var(--rd-hero-accent)]">{t('آغاز یک نگاه تازه.')}</span>
+                                {t('home.every-artwork')}
+                                <span className="block text-[color:var(--rd-hero-accent)]">{t('home.the-beginning-of-a-new-perspective')}</span>
                             </h1>
                             <p className="mt-7 max-w-xl text-base leading-9 text-[color:var(--rd-hero-muted)] sm:text-lg">
                                 {t('home.aboutDescription')}
                             </p>
                             <div className="mt-8 flex flex-wrap items-center gap-3">
                                 <Link to="/artworks" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[color:var(--rd-hero-foreground)] px-6 text-sm font-bold text-[color:var(--rd-hero-background)] no-underline transition-colors hover:bg-[color:var(--rd-hero-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-                                    {t('ورود به گالری آثار')}
+                                    {t('home.explore-the-gallery')}
                                     <ArrowLeft size={17} aria-hidden="true" />
                                 </Link>
                                 <Link to="/artists" className="inline-flex min-h-12 items-center justify-center border border-[color:var(--rd-hero-line)] bg-transparent px-6 text-sm font-bold text-[color:var(--rd-hero-foreground)] no-underline transition-colors hover:border-[color:var(--rd-hero-accent)] hover:text-[color:var(--rd-hero-accent)]">
-                                    {t('آشنایی با هنرمندان')}
+                                    {t('home.meet-the-artists')}
                                 </Link>
                             </div>
-                            <p className="mt-7 text-xs leading-6 text-[color:var(--rd-hero-muted)]">{t('نمایش عمومی به آثار تأییدشده و پروفایل‌های عمومی محدود است.')}</p>
+                            <p className="mt-7 text-xs leading-6 text-[color:var(--rd-hero-muted)]">{t('home.public-pages-feature-approved-artworks-and-public-artis')}</p>
                         </div>
 
                         <div className="relative z-10 order-1 mx-auto w-full min-w-0 max-w-2xl lg:order-none lg:mx-0 lg:w-2/5 lg:max-w-[28rem] lg:shrink-0">
@@ -144,12 +144,12 @@ export default function HomePage() {
                                     </div>
                                     <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-1 pt-4 sm:px-3">
                                         <div className="min-w-0">
-                                            <p className="text-[10px] font-bold text-terracotta-strong">{t('تازه در گالری')}</p>
+                                            <p className="text-[10px] font-bold text-terracotta-strong">{t('home.new-in-the-gallery')}</p>
                                             <p className="mt-1 truncate text-sm font-extrabold text-ink sm:text-base">{localizedValue(hero, 'title', locale)}</p>
                                             <p className="mt-1 truncate text-xs text-muted">{localizedValue(hero.artist, 'display_name', locale) || t('home.artistFallback')}</p>
                                         </div>
                                         <span className="inline-flex min-h-10 shrink-0 items-center gap-2 text-xs font-bold text-terracotta-strong">
-                                            {t('مشاهده اثر')}
+                                            {t('home.view-artwork')}
                                             <ArrowUpLeft size={16} aria-hidden="true" />
                                         </span>
                                     </div>
@@ -188,19 +188,19 @@ export default function HomePage() {
             <Container as="section" width="wide" aria-labelledby="recent-works-title">
                 <SectionHeading
                     id="recent-works-title"
-                    title={t('تازه در گالری')}
+                    title={t('home.new-in-the-gallery')}
                     description="آثاری که به‌تازگی برای نمایش عمومی تأیید شده‌اند."
                     to="/artworks"
-                    linkLabel={t('دیدن همه آثار')}
+                    linkLabel={t('home.view-all-artworks')}
                 />
                 {error ? (
-                    <ErrorState className="mt-8" title={t('دریافت محتوای گالری ممکن نشد')} description={t('برای دریافت دوباره تلاش کنید.')} onRetry={() => artworksQuery.refetch()} />
+                    <ErrorState className="mt-8" title={t('home.could-not-load-gallery-content')} description={t('home.please-try-again')} onRetry={() => artworksQuery.refetch()} />
                 ) : loading ? (
                     <div className="mt-8 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2, 3, 4, 5].map((item) => <ArtworkCardSkeleton key={item} />)}</div>
                 ) : recentWorks.length ? (
-                    <MediaCollection className="mt-8" gridClassName="grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-5 lg:columns-3" listClassName="gap-4" label={t('تازه در گالری')}>{recentWorks.map((item) => <ArtworkCard key={item.id} artwork={item} />)}</MediaCollection>
+                    <MediaCollection className="mt-8" gridClassName="grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-5 lg:columns-3" listClassName="gap-4" label={t('home.new-in-the-gallery')}>{recentWorks.map((item) => <ArtworkCard key={item.id} artwork={item} />)}</MediaCollection>
                 ) : (
-                    <EmptyState className="mt-8" title={t('هنوز اثر دیگری برای نمایش نیست')} description={t('آثار تازه پس از تأیید در این بخش قرار می‌گیرند.')} />
+                    <EmptyState className="mt-8" title={t('home.no-other-artworks-to-show-yet')} description={t('home.new-artworks-appear-here-after-approval')} />
                 )}
             </Container>
 
@@ -208,8 +208,8 @@ export default function HomePage() {
                 <Container>
                     <SectionHeading
                         id="categories-title"
-                        title={t('از کجا شروع کنیم؟')}
-                        description={t('دسته‌بندی‌های فعال گالری را مرور کنید و به جهان هر شاخه هنری وارد شوید.')}
+                        title={t('home.where-should-we-start')}
+                        description={t('home.browse-active-gallery-categories-and-explore-each-artis')}
                     />
                     <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {loading ? [0, 1, 2, 3].map((item) => <Skeleton key={item} height={null} className="h-28 w-full " />) : categories.length ? categories.slice(0, 8).map((category, index) => (
@@ -220,7 +220,7 @@ export default function HomePage() {
                                 </span>
                                 <ArrowUpLeft size={18} className="shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-terracotta-strong" aria-hidden="true" />
                             </Link>
-                        )) : <p className="text-sm text-muted">{t('دسته‌بندی فعالی برای نمایش وجود ندارد.')}</p>}
+                        )) : <p className="text-sm text-muted">{t('home.no-active-categories-to-display')}</p>}
                     </div>
                 </Container>
             </section>
@@ -228,17 +228,17 @@ export default function HomePage() {
             <Container as="section" width="wide" aria-labelledby="artists-title">
                 <SectionHeading
                     id="artists-title"
-                    title={t('هنرمندان، فراتر از آثار')}
+                    title={t('home.artists-beyond-their-work')}
                     description={t('home.artistIntro')}
                     to="/artists"
-                    linkLabel={t('دیدن همه هنرمندان')}
+                    linkLabel={t('home.view-all-artists')}
                 />
                 {loading ? (
                     <div className="mt-8 grid gap-4 sm:grid-cols-3">{[0, 1, 2].map((item) => <ArtistCardSkeleton key={item} />)}</div>
                 ) : artists.length ? (
-                    <MediaCollection className="mt-8" gridClassName="grid-cols-1 gap-4 sm:grid-cols-3" masonryClassName="gap-4 sm:columns-3" listClassName="gap-3" label={t('هنرمندان منتخب')}>{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</MediaCollection>
+                    <MediaCollection className="mt-8" gridClassName="grid-cols-1 gap-4 sm:grid-cols-3" masonryClassName="gap-4 sm:columns-3" listClassName="gap-3" label={t('home.featured-artists')}>{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</MediaCollection>
                 ) : (
-                    <p className="mt-6 text-sm text-muted">{t('هنرمندان دارای پروفایل عمومی در این بخش معرفی می‌شوند.')}</p>
+                    <p className="mt-6 text-sm text-muted">{t('home.artists-with-public-profiles-will-appear-here')}</p>
                 )}
                 {spotlight && (
                     <Card
@@ -246,12 +246,12 @@ export default function HomePage() {
                         className="rd-hero-surface mt-8 grid min-w-0 overflow-hidden border border-[color:var(--rd-hero-line)] sm:grid-cols-[minmax(0,1fr)_15rem]"
                     >
                         <div className="flex min-w-0 flex-col justify-center p-6 sm:p-8 lg:p-10">
-                            <p className="text-[10px] font-extrabold tracking-[.14em] text-[color:var(--rd-hero-accent)]">ARTIST SPOTLIGHT / {t('هنرمند منتخب')}</p>
+                            <p className="text-[10px] font-extrabold tracking-[.14em] text-[color:var(--rd-hero-accent)]">ARTIST SPOTLIGHT / {t('home.featured-artist')}</p>
                             <h3 className="mt-3 break-words text-2xl font-black leading-heading text-[color:var(--rd-hero-foreground)] sm:text-3xl">{localizedValue(spotlight, 'display_name', locale)}</h3>
                             {localizedValue(spotlight, 'city', locale) && <p className="mt-2 text-xs font-semibold text-[color:var(--rd-hero-muted)]">{localizedValue(spotlight, 'city', locale)}</p>}
-                            <p className="mt-4 max-w-3xl text-sm leading-8 text-[color:var(--rd-hero-muted)]">{localizedValue(spotlight, 'bio', locale) || t('پورتفولیوی عمومی این هنرمند را ببینید و با آثار تأییدشده او آشنا شوید.')}</p>
+                            <p className="mt-4 max-w-3xl text-sm leading-8 text-[color:var(--rd-hero-muted)]">{localizedValue(spotlight, 'bio', locale) || t('home.explore-this-artist-s-public-portfolio-and-approved-art')}</p>
                             <Link to={'/artists/' + spotlight.slug} className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 border border-[color:var(--rd-hero-line)] px-4 py-2 text-sm font-bold text-[color:var(--rd-hero-foreground)] no-underline transition-colors hover:border-[color:var(--rd-hero-accent)] hover:bg-[color:var(--rd-hero-foreground)] hover:text-[color:var(--rd-hero-background)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
-                                {t('ورود به پورتفولیو')}
+                                {t('home.view-portfolio')}
                                 <ArrowLeft size={16} aria-hidden="true" />
                             </Link>
                         </div>
@@ -267,26 +267,26 @@ export default function HomePage() {
             </Container>
 
             {(collections.length > 0 || featuredArtists.length > 0) && (
-                <section aria-label={t('مجموعه‌ها و هنرمندان منتخب')} className="rd-section border-y border-border bg-surface-muted">
+                <section aria-label={t('home.featured-collections-and-artists')} className="rd-section border-y border-border bg-surface-muted">
                     <Container>
                         {collections.length > 0 && (
                             <div>
                                 <SectionHeading
                                     id="collections-title"
-                                    title={t('روایت‌هایی از نگاه سردبیر')}
-                                    description={t('مجموعه‌هایی برای دیدن آثار در کنار یکدیگر و کشف ارتباط‌های تازه.')}
+                                    title={t('home.stories-selected-by-the-editor')}
+                                    description={t('home.curated-collections-that-reveal-new-connections-between')}
                                     to="/collections"
-                                    linkLabel={t('همه مجموعه‌ها')}
+                                    linkLabel={t('home.all-collections')}
                                 />
                                 <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                                     {collections.slice(0, 3).map((item, index) => (
                                         <Link key={item.id} to={'/collections/' + item.slug} className="group flex min-h-56 flex-col border border-border bg-paper p-6 no-underline transition-colors hover:border-terracotta">
                                             <span lang="en" className="font-latin text-[10px] font-bold tracking-widest text-terracotta-strong">SELECTION / 0{index + 1}</span>
                                             <div className="mt-auto pt-10">
-                                                <p className="text-xs text-muted">{item.artwork_count} {t('اثر منتخب')}</p>
+                                                <p className="text-xs text-muted">{item.artwork_count} {t('home.selected-artworks')}</p>
                                                 <h3 className="mt-2 text-xl font-black text-ink">{localizedValue(item, 'title', locale)}</h3>
                                                 <p className="mt-2 line-clamp-3 text-sm leading-7 text-muted">{localizedValue(item, 'intro', locale) || t('home.collectionFallback')}</p>
-                                                <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-terracotta-strong">{t('مشاهده مجموعه')} <ArrowLeft size={14} aria-hidden="true" /></span>
+                                                <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-terracotta-strong">{t('home.view-collection')} <ArrowLeft size={14} aria-hidden="true" /></span>
                                             </div>
                                         </Link>
                                     ))}
@@ -296,12 +296,12 @@ export default function HomePage() {
                         {featuredArtists.length > 0 && (
                             <div className={collections.length > 0 ? 'mt-14 border-t border-border pt-10' : ''}>
                                 <p className="text-[10px] font-extrabold tracking-[.14em] text-terracotta-strong">SELECTED VOICES</p>
-                                <h2 className="mt-2 text-2xl font-black">{t('صداهای منتخب')}</h2>
+                                <h2 className="mt-2 text-2xl font-black">{t('home.selected-voices')}</h2>
                                 <div className="mt-6 grid gap-4 sm:grid-cols-3">
                                     {featuredArtists.slice(0, 3).map((item) => (
                                         <Link key={item.id} to={'/artists/' + item.artist.slug} className="border-s-2 border-sand bg-paper p-5 no-underline transition-colors hover:border-terracotta">
                                             <h3 className="font-black text-ink">{localizedValue(item.artist, 'display_name', locale)}</h3>
-                                            <p className="mt-2 text-sm leading-7 text-muted">{item.editorial_intro_en && locale === 'en' ? item.editorial_intro_en : item.editorial_intro || localizedValue(item.artist, 'bio', locale) || t('با پورتفولیوی این هنرمند آشنا شوید.')}</p>
+                                            <p className="mt-2 text-sm leading-7 text-muted">{item.editorial_intro_en && locale === 'en' ? item.editorial_intro_en : item.editorial_intro || localizedValue(item.artist, 'bio', locale) || t('home.explore-this-artist-s-portfolio')}</p>
                                         </Link>
                                     ))}
                                 </div>
@@ -315,11 +315,11 @@ export default function HomePage() {
                 <Container className="grid gap-8 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:items-center">
                     <div>
                         <p className="text-[10px] font-extrabold tracking-[.16em] text-[color:var(--rd-hero-accent)]">BECOME PART OF THE STORY</p>
-                        <h2 className="mt-3 max-w-3xl text-2xl font-black leading-relaxed text-[color:var(--rd-hero-foreground)] sm:text-3xl">{t('جهان هنری خود را با دیگران به اشتراک بگذارید.')}</h2>
-                        <p className="mt-3 max-w-2xl text-sm leading-8 text-[color:var(--rd-hero-muted)]">{t('هنرمندان می‌توانند حساب بسازند، پروفایل خود را تکمیل کنند و آثارشان را برای بررسی ارسال کنند.')}</p>
+                        <h2 className="mt-3 max-w-3xl text-2xl font-black leading-relaxed text-[color:var(--rd-hero-foreground)] sm:text-3xl">{t('home.share-your-artistic-world-with-others')}</h2>
+                        <p className="mt-3 max-w-2xl text-sm leading-8 text-[color:var(--rd-hero-muted)]">{t('home.artists-can-create-an-account-complete-their-profile-an')}</p>
                     </div>
                     <Link to="/register" className="inline-flex min-h-12 items-center justify-center gap-3 bg-[color:var(--rd-hero-foreground)] px-6 text-sm font-bold text-[color:var(--rd-hero-background)] no-underline transition-colors hover:bg-[color:var(--rd-hero-accent)]">
-                        {t('شروع به‌عنوان هنرمند')}
+                        {t('home.join-as-an-artist')}
                         <ArrowUpLeft size={17} aria-hidden="true" />
                     </Link>
                 </Container>
