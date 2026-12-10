@@ -926,3 +926,23 @@ Object.assign(fa, {
     "وضعیت اثر": "وضعیت اثر",
     "آثار را با معیارهای دلخواه محدود کنید و سپس نتایج را ببینید.": "آثار را با معیارهای دلخواه محدود کنید و سپس نتایج را ببینید.",
 });
+
+
+Object.assign(english, {
+    "پیام جدید": "New message",
+    "بازگردانی از بایگانی": "Restore from archive",
+    "پیام خوانده‌نشده": "unread message",
+    "این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.": "You have blocked this user. Unblock them to continue the conversation.",
+    "این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد.": "Messaging is unavailable in this conversation because of its safety settings."
+});
+Object.assign(fa, {
+    "پیام جدید": "پیام جدید",
+    "بازگردانی از بایگانی": "بازگردانی از بایگانی",
+    "پیام خوانده‌نشده": "پیام خوانده‌نشده",
+    "این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.": "این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.",
+    "این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد.": "این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد."
+});
+for (const key of Object.keys(fa)) fa[key] = fa[key].replaceAll("راد آرت", "ردّمن");
+for (const key of Object.keys(english)) {
+    english[key] = english[key].replaceAll("Rad Art", "Rademan").replaceAll("RAD ART", "RADEMAN");
+}
