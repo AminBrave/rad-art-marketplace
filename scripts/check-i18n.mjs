@@ -6,7 +6,6 @@ import { messages } from '../resources/js/shared/i18n/messages.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceRoot = path.join(root, 'resources/js');
 const errors = [];
-const warnings = [];
 const usedKeys = new Set();
 const nonCanonicalKeys = new Set();
 const dynamicCalls = new Set();
