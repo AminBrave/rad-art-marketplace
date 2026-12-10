@@ -1719,3 +1719,6 @@ Object.assign(messages.en.artist ??= {}, {
     loadingRecentWorks: 'Loading recent artworks', loadingProfileDetails: 'Loading artist profile details',
     preparingWorkspace: 'Preparing artist workspace',
 });
+
+Object.assign(messages.fa.admin ??= {}, { noCollectionsYet: 'مجموعه‌ای ثبت نشده است' });
+Object.assign(messages.en.admin ??= {}, { noCollectionsYet: 'No collections have been created yet' });
