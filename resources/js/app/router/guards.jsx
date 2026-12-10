@@ -157,7 +157,7 @@ export function RouteLoading({ label = 'common.loadingPage' }) {
     }
 
     return (
-        <Container as="div" width="full" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
+        <Container as="div" width="full" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={t(label)}>
             <span className="sr-only">{t(label)}</span>
             <div className="mb-8 flex items-center justify-between gap-5 border-b border-border pb-6">
                 <div className="grid min-w-0 flex-1 gap-3">
