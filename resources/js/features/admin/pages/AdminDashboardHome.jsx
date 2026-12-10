@@ -74,7 +74,7 @@ export function AdminDashboardHome() {
                                 <MediaImage src={summary.latest.image_url} alt={t('admin.artworkImage') + localizedValue(summary.latest, 'title', locale)} className="h-full w-full" imageClassName="object-contain" loading="lazy" decoding="async" fallback={<div className="grid h-full place-items-center text-xs text-muted">{t('admin.noImage')}</div>} />
                             </div>
                             <div className="flex min-w-0 flex-col items-start">
-                                <Badge variant="warning">{t(statusLabels[summary.latest.status] ?? summary.latest.status)}</Badge>
+                                <Badge variant="warning">{statusLabels[summary.latest.status] ? t(statusLabels[summary.latest.status]) : summary.latest.status}</Badge>
                                 <h3 className="mt-3 text-lg font-black">{localizedValue(summary.latest, 'title', locale)}</h3>
                                 <p className="mt-2 text-sm text-muted">{localizedValue(summary.latest.artist, 'display_name', locale) || t('admin.unknownArtist')} · {dateLabel(summary.latest.created_at, locale)}</p>
                                 <Link to="/admin/artworks" className="mt-auto pt-5 text-sm font-bold text-terracotta-strong underline underline-offset-4">{t("admin.reviewArtwork")}</Link>
