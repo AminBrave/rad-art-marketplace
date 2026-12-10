@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { english, fa } from './dictionaries';
 
 const STORAGE_KEY = 'rademan-locale';
 const LOCALES = ['fa', 'en'];
@@ -17,10 +16,34 @@ function readLocale() {
 
 export function LanguageProvider({ children }) {
     const [locale, setLocaleState] = useState(readLocale);
-    const setLocale = useCallback((nextLocale) => {
-        if (LOCALES.includes(nextLocale)) setLocaleState(nextLocale);
+    const [english, setEnglish] = useState(null);
+
+    const loadEnglish = useCallback(async () => {
+        const dictionary = await import('./dictionaries');
+        setEnglish(dictionary.english);
     }, []);
-    const t = useCallback((value) => locale === 'en' ? (english[value] ?? value) : (fa[value] ?? value), [locale]);
+
+    const setLocale = useCallback(async (nextLocale) => {
+        if (!LOCALES.includes(nextLocale)) return;
+        if (nextLocale === 'en') await loadEnglish();
+        setLocaleState(nextLocale);
+    }, [loadEnglish]);
+
+    const t = useCallback((value) => {
+        if (locale === 'en') return english?.[value] ?? value;
+        return typeof value === 'string' ? value.replaceAll('راد آرت', 'ردّمن') : value;
+    }, [locale, english]);
+
+    useEffect(() => {
+        if (locale !== 'en' || english) return undefined;
+        let active = true;
+        import('./dictionaries').then((dictionary) => {
+            if (active) setEnglish(dictionary.english);
+        });
+        return () => {
+            active = false;
+        };
+    }, [locale, english]);
 
     useEffect(() => {
         const root = document.documentElement;
@@ -35,11 +58,11 @@ export function LanguageProvider({ children }) {
 
     useEffect(() => {
         const syncLocale = (event) => {
-            if (event.key === STORAGE_KEY && LOCALES.includes(event.newValue)) setLocaleState(event.newValue);
+            if (LOCALES.includes(event.newValue)) void setLocale(event.newValue);
         };
         window.addEventListener('storage', syncLocale);
         return () => window.removeEventListener('storage', syncLocale);
-    }, []);
+    }, [setLocale]);
 
     const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t]);
     return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
