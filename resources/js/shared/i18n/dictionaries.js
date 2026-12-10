@@ -964,3 +964,7 @@ for (const key of Object.keys(fa)) fa[key] = fa[key].replaceAll("راد آرت",
 for (const key of Object.keys(english)) {
     english[key] = english[key].replaceAll("Rad Art", "Rademan").replaceAll("RAD ART", "RADEMAN");
 }
+
+
+Object.assign(english, { "پیام": "Message" });
+Object.assign(fa, { "پیام": "پیام" });
