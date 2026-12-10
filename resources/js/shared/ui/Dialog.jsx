@@ -119,10 +119,10 @@ export function DialogContent({ children, className = '', placement = 'center', 
             ? 'ms-auto h-dvh max-h-dvh min-h-0 w-[min(22rem,calc(100vw-2.75rem))] overflow-y-auto overscroll-y-contain border-y-0 border-e border-border bg-paper p-0 text-ink shadow-raised outline-none'
             : 'max-h-[min(88dvh,48rem)] w-full max-w-xl overflow-y-auto border border-border bg-paper p-5 text-ink shadow-raised outline-none sm:p-7';
     const layoutClass = isMainContent
-        ? 'm-0 flex h-full w-full max-w-none items-center justify-center overflow-visible bg-transparent p-3'
+        ? 'm-0 flex h-full w-full max-w-none items-center justify-center overflow-visible p-3'
         : isDrawer
-            ? 'm-0 flex h-dvh w-full max-w-none items-stretch justify-end overflow-visible bg-transparent p-0'
-            : 'm-auto flex h-full w-full max-h-none max-w-full items-center justify-center overflow-visible bg-transparent p-4';
+            ? 'm-0 flex h-dvh w-full max-w-none items-stretch justify-end overflow-visible p-0'
+            : 'm-auto flex h-full w-full max-h-none max-w-full items-center justify-center overflow-visible p-4';
     const overlayClass = 'fixed inset-0 z-50 flex items-center justify-center bg-[var(--rd-overlay)] backdrop-blur-[var(--rd-overlay-backdrop-blur)]';
 
     return (
