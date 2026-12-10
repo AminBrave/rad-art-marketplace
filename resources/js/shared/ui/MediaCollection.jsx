@@ -101,15 +101,15 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
     };
 
     return (
-        <section className={`min-w-0 ${className}`} aria-label={label || t('نمایش مجموعه رسانه‌ها')}>
+        <section className={`min-w-0 ${className}`} aria-label={label || t('mediaCollection.ariaLabel')}>
             <div className="mb-4 flex items-center justify-end">
                 <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
-                    <DialogTrigger render={<IconButton label={t('تنظیمات نمایش')} title={t('تنظیمات نمایش')}><Settings2 size={18} aria-hidden="true" /></IconButton>} />
+                    <DialogTrigger render={<IconButton label={t('mediaCollection.settings')} title={t('mediaCollection.settings')}><Settings2 size={18} aria-hidden="true" /></IconButton>} />
                     <DialogContent placement="main-content" className="flex w-[min(42rem,calc(100vw-1.5rem))] max-w-2xl flex-col gap-0 overflow-hidden p-0" aria-describedby={descriptionId}>
                         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section bg-paper p-5 sm:px-7">
                             <div>
-                                <DialogTitle>{t('تنظیمات نمایش')}</DialogTitle>
-                                <DialogDescription id={descriptionId}>{t('چیدمان، تعداد ستون‌ها و جزئیات کارت‌ها را تنظیم کنید.')}</DialogDescription>
+                                <DialogTitle>{t('mediaCollection.settings')}</DialogTitle>
+                                <DialogDescription id={descriptionId}>{t('mediaCollection.description')}</DialogDescription>
                             </div>
                             <DialogClose render={<IconButton label={t('common.label')}><span aria-hidden="true">×</span></IconButton>} />
                         </div>
@@ -117,8 +117,8 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                         <div className="relative min-h-0 flex-1 overflow-hidden">
                         <div ref={settingsScrollRef} data-testid="media-settings-scroll" className="absolute inset-0 touch-pan-y overflow-x-hidden overflow-y-auto overscroll-y-contain p-5 sm:px-7">
                         <div className="mt-2">
-                            <h3 className="mb-3 text-sm font-bold text-ink">{t('نوع چیدمان')}</h3>
-                            <div className="grid grid-cols-3 gap-2" role="group" aria-label={t('نوع چیدمان')}>
+                            <h3 className="mb-3 text-sm font-bold text-ink">{t('mediaCollection.layoutType')}</h3>
+                            <div className="grid grid-cols-3 gap-2" role="group" aria-label={t('mediaCollection.layoutType')}>
                                 {layouts.map(({ value, label: faLabel, labelEn, Icon }) => (
                                     <button key={value} type="button" aria-pressed={layout === value} onClick={() => setLayout(value)} className={`flex min-h-20 flex-col items-center justify-center gap-2 border px-2 py-3 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus ${layout === value ? 'border-terracotta bg-accent-surface text-terracotta-strong' : 'border-border bg-paper text-muted hover:border-border-strong hover:text-ink'}`}>
                                         <Icon size={19} aria-hidden="true" />
@@ -132,8 +132,8 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
 
                         <div className="mt-7 border-t border-border pt-6">
                             <div className="mb-4">
-                                <h3 className="text-sm font-bold text-ink">{t('طراحی کارت‌ها')}</h3>
-                                <p className="mt-1 text-xs leading-6 text-muted">{t('برای چیدمان انتخاب‌شده، ظاهر کارت آثار و هنرمندان را جداگانه انتخاب کنید.')}</p>
+                                <h3 className="text-sm font-bold text-ink">{t('mediaCollection.cardDesign')}</h3>
+                                <p className="mt-1 text-xs leading-6 text-muted">{t('mediaCollection.cardDesignDescription')}</p>
                             </div>
                             <div className="space-y-5">
                                 {[{ key: 'artwork', label: 'کارت اثر هنری', labelEn: 'Artwork card' }, { key: 'artist', label: 'کارت هنرمند', labelEn: 'Artist card' }].map(({ key, label: faLabel, labelEn }) => (
@@ -150,13 +150,13 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                         </div>
                         <div className="mt-7 border-t border-border pt-6">
                             <div className="mb-4">
-                                <h3 className="text-sm font-bold text-ink">{t('تعداد ستون‌ها')}</h3>
-                                <p className="mt-1 text-xs leading-6 text-muted">{t('تعداد ستون‌ها را برای هر اندازه صفحه جداگانه انتخاب کنید.')}</p>
+                                <h3 className="text-sm font-bold text-ink">{t('mediaCollection.columnCount')}</h3>
+                                <p className="mt-1 text-xs leading-6 text-muted">{t('mediaCollection.columnCountDescription')}</p>
                             </div>
                             {layout === 'list' ? (
                                 <div className="flex items-start gap-2 rounded-lg border border-border bg-surface-muted p-3 text-xs leading-5 text-muted">
                                     <List size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-                                    <span>{t('تنظیم تعداد ستون‌ها فقط در چیدمان شبکه‌ای و آجری کاربرد دارد.')}</span>
+                                    <span>{t('mediaCollection.columnCountHint')}</span>
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -191,7 +191,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                                 <div className="grid grid-cols-2 gap-1 rounded-lg bg-surface-muted p-1" role="group" aria-label={locale === 'en' ? labelEn : t(faLabel)}>
                                                     {values.map((value) => (
                                                         <button key={value} type="button" aria-pressed={selectedColumns === value} onClick={() => setColumn(key, value)} className={cn('min-h-9 rounded-md px-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus', selectedColumns === value ? 'bg-paper text-terracotta-strong shadow-sm ring-1 ring-border' : 'text-muted hover:bg-paper/70 hover:text-ink')}>
-                                                            {value} <span className="text-[10px] font-normal">{t('ستون')}</span>
+                                                            {value} <span className="text-[10px] font-normal">{t('mediaCollection.column')}</span>
                                                         </button>
                                                     ))}
                                                 </div>
@@ -205,8 +205,8 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
 
                         <div className="mt-7 border-t border-border pt-6">
                             <div className="mb-4">
-                                <h3 className="text-sm font-bold text-ink">{t('نمایش جزئیات کارت‌ها')}</h3>
-                                <p className="mt-1 text-xs leading-6 text-muted">{t('جزئیات دلخواه را در همه چیدمان‌ها روشن یا خاموش کنید. اگر همه گزینه‌ها خاموش باشند، فقط تصویر نمایش داده می‌شود.')}</p>
+                                <h3 className="text-sm font-bold text-ink">{t('mediaCollection.cardDetails')}</h3>
+                                <p className="mt-1 text-xs leading-6 text-muted">{t('mediaCollection.cardDetailsDescription')}</p>
                             </div>
                             <div className="space-y-4">
                                 {detailGroups.map(({ key, label: faLabel, labelEn, options }) => (
@@ -224,7 +224,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                                 ))}
                             </div>
                             <div className="mt-3 flex justify-end">
-                                <button type="button" onClick={() => resetDetails()} className="text-xs font-semibold text-terracotta-strong underline-offset-4 hover:underline">{t('نمایش همه جزئیات')}</button>
+                                <button type="button" onClick={() => resetDetails()} className="text-xs font-semibold text-terracotta-strong underline-offset-4 hover:underline">{t('mediaCollection.showAllDetails')}</button>
                             </div>
                         </div>
 
@@ -234,7 +234,7 @@ export function MediaCollection({ children, className = '', gridClassName = '', 
                     </div>
                         <div className="shrink-0 border-t border-divider-section bg-paper p-4 sm:px-7">
                             <div className="flex justify-end">
-                            <Button onClick={() => setSettingsOpen(false)}>{t('اعمال تنظیمات')}</Button>
+                            <Button onClick={() => setSettingsOpen(false)}>{t('mediaCollection.apply')}</Button>
                             </div>
                         </div>
                     </DialogContent>
