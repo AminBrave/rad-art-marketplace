@@ -4,8 +4,8 @@ import { useLanguage } from '../i18n';
 
 /**
  * RAD's semantic/layout catalogue.
- * These are intentionally project-owned HTML components: Radix Primitives
- * provide interaction behavior, not a replacement for static HTML elements.
+ * These are project-owned HTML components built on native semantic elements.
+ * Interactive behavior belongs in the dedicated shared controls.
  */
 
 export const Box = forwardRef(function Box({ as: Element = 'div', className = '', ...props }, ref) {
