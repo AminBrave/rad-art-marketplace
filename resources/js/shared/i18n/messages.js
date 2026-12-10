@@ -1481,3 +1481,66 @@ Object.assign(messages.en.messaging ??= {}, {
     blockedYou: 'This user has blocked you. You cannot send messages in this conversation.',
     conversationRestricted: 'Messaging is unavailable in this conversation due to its safety settings.',
 });
+
+
+// Public information pages use semantic keys so copy and presentation stay separate.
+Object.assign(messages.fa.publicInfo ??= {}, {
+    about: {
+        title: 'هنر را از نزدیک‌تر ببینیم.',
+        intro: 'ردّمن بستری برای کشف آثار هنری مستقل، شناخت هنرمندان و شکل‌گرفتن ارتباطی مستقیم و محترمانه میان هنرمند و علاقه‌مند به هنر است.',
+        sections: {
+            perspective: { title: 'نگاه ما', body: 'ما باور داریم هر اثر هنری روایتی مستقل دارد. ردّمن تلاش می‌کند این روایت‌ها را در فضایی آرام، روشن و قابل دسترس کنار هم قرار دهد.' },
+            howItWorks: { title: 'چطور کار می‌کند؟', body: 'هنرمندان پس از ساخت حساب، پروفایل خود را تکمیل و آثارشان را برای بررسی ارسال می‌کنند. آثار تأییدشده در گالری عمومی قرار می‌گیرند و بازدیدکنندگان می‌توانند آن‌ها را ببینند.' },
+            connection: { title: 'ارتباط انسانی', body: 'خریداران می‌توانند از صفحه یک اثر یا پروفایل هنرمند، گفت‌وگوی مستقیم را آغاز کنند. پیام‌ها و پیوست‌ها در مرکز پیام‌ها در دسترس هستند.' },
+        },
+    },
+    help: {
+        title: 'پرسش‌های رایج',
+        intro: 'راهنمای کوتاه امکاناتی که اکنون در ردّمن فعال هستند.',
+        sections: {
+            findArtworks: { title: 'چطور آثار را پیدا کنم؟', body: 'از بخش گالری می‌توانید آثار تأییدشده را بر اساس عنوان، توضیحات یا تکنیک جست‌وجو کنید و دسته‌بندی‌ها را فیلتر کنید. فهرست آثار صفحه‌بندی شده است.' },
+            becomeArtist: { title: 'چطور هنرمند شوم؟', body: 'ثبت‌نام را انتخاب کنید و نقش هنرمند را برگزینید. پس از ورود، پروفایل خود را تکمیل کنید و آثار را برای بررسی مدیر ارسال کنید. ارسال اثر به‌معنای انتشار فوری آن نیست.' },
+            contactArtist: { title: 'چطور با هنرمند ارتباط بگیرم؟', body: 'برای آغاز گفت‌وگو با هنرمند، با حساب خریدار وارد شوید و در صفحه اثر یا پروفایل عمومی او گزینه «پیام مستقیم» را انتخاب کنید. گفت‌وگو در مرکز پیام‌ها برای هر دو طرف ثبت می‌شود.' },
+            messagingAndPurchases: { title: 'آیا پیام‌رسانی زنده یا خرید آنلاین وجود دارد؟', body: 'گفت‌وگوی مستقیم میان خریدار و هنرمند در مرکز پیام‌ها فعال است؛ بااین‌حال خرید آنلاین، پرداخت، سبد خرید، ثبت سفارش و ارسال کالا در این نسخه ارائه نمی‌شوند.' },
+            missingContent: { title: 'چرا اثر یا پروفایلی را نمی‌بینم؟', body: 'فقط آثار تأییدشده و پروفایل‌هایی که نمایش عمومی آن‌ها فعال است برای بازدیدکنندگان نمایش داده می‌شوند.' },
+        },
+    },
+    contact: {
+        title: 'ارتباط با ردّمن',
+        intro: 'برای گفت‌وگو درباره یک اثر، از گزینه «پیام مستقیم» در صفحه همان اثر یا پروفایل هنرمند استفاده کنید. گفت‌وگو در مرکز پیام‌ها ثبت می‌شود.',
+        sections: {
+            support: { title: 'درخواست پشتیبانی', body: 'در این نسخه نشانی ایمیل، شماره تلفن یا فرم تماس عمومی مستقلی برای پشتیبانی تعریف نشده است؛ برای همین اطلاعات تماس تأییدنشده‌ای منتشر نمی‌کنیم.' },
+            artworkEnquiries: { title: 'ارتباط درباره آثار', body: 'با حساب خریدار وارد شوید و از صفحه اثر یا پروفایل عمومی هنرمند گزینه «پیام مستقیم» را انتخاب کنید. می‌توانید گفت‌وگو و پیوست‌ها را در مرکز پیام‌ها پیگیری کنید.' },
+        },
+    },
+});
+Object.assign(messages.en.publicInfo ??= {}, {
+    about: {
+        title: 'A closer look at art.',
+        intro: 'Rademan is a place to discover independent artworks, get to know artists, and build direct, respectful connections between artists and people who appreciate art.',
+        sections: {
+            perspective: { title: 'Our perspective', body: 'We believe every artwork has a story of its own. Rademan brings these stories together in a calm, clear, and accessible space.' },
+            howItWorks: { title: 'How it works', body: 'Artists create an account, complete their profile, and submit artworks for review. Approved works appear in the public gallery for visitors to explore.' },
+            connection: { title: 'Human connection', body: 'Buyers can start a direct conversation from an artwork page or an artist profile. Messages and attachments are available in the messaging centre.' },
+        },
+    },
+    help: {
+        title: 'Frequently asked questions',
+        intro: 'A short guide to the features currently available on Rademan.',
+        sections: {
+            findArtworks: { title: 'How do I find artworks?', body: 'Use the gallery to search approved artworks by title, description, or medium, and filter by category. Artwork listings are paginated.' },
+            becomeArtist: { title: 'How do I become an artist?', body: 'Choose registration and select the artist role. After signing in, complete your profile and submit artworks for administrator review. Submission does not mean immediate publication.' },
+            contactArtist: { title: 'How do I contact an artist?', body: 'Sign in with a buyer account, then choose “Direct message” on the artwork page or the artist’s public profile. The conversation is recorded in the messaging centre for both parties.' },
+            messagingAndPurchases: { title: 'Are live messaging or online purchases available?', body: 'Direct conversations between buyers and artists are available in the messaging centre. Online purchasing, payments, shopping carts, order placement, and shipping are not available in this version.' },
+            missingContent: { title: 'Why can’t I see an artwork or profile?', body: 'Visitors can only see approved artworks and profiles whose public visibility is enabled.' },
+        },
+    },
+    contact: {
+        title: 'Contact Rademan',
+        intro: 'To discuss an artwork, use “Direct message” on its page or on the artist’s public profile. The conversation will appear in the messaging centre.',
+        sections: {
+            support: { title: 'Support requests', body: 'This version does not provide a dedicated public support email address, phone number, or contact form, so we do not publish unverified contact details.' },
+            artworkEnquiries: { title: 'Artwork enquiries', body: 'Sign in with a buyer account and choose “Direct message” on the artwork page or the artist’s public profile. You can follow the conversation and attachments in the messaging centre.' },
+        },
+    },
+});
