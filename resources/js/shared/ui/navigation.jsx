@@ -1,8 +1,10 @@
-import { cloneElement, isValidElement, useState } from 'react';
+import { Children, cloneElement, isValidElement, useState } from 'react';
 import {
     Button as AriaButton,
     Menu as AriaMenu,
     MenuItem as AriaMenuItem,
+    MenuSection as AriaMenuSection,
+    Header as AriaHeader,
     MenuTrigger as AriaMenuTrigger,
     Popover as AriaPopover,
     Separator as AriaSeparator,
@@ -106,6 +108,43 @@ export function DropdownMenuPortal({ children }) {
     return children;
 }
 
+
+function getMenuItemText(children) {
+    return Children.toArray(children).map((child) => {
+        if (typeof child === 'string' || typeof child === 'number') return String(child);
+        if (isValidElement(child)) return getMenuItemText(child.props.children);
+        return '';
+    }).join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function groupMenuSections(children) {
+    const items = Children.toArray(children);
+    const grouped = [];
+
+    for (let index = 0; index < items.length; index += 1) {
+        const child = items[index];
+        if (isValidElement(child) && child.type === DropdownMenuLabel) {
+            const sectionItems = [child];
+            while (index + 1 < items.length
+                && !(isValidElement(items[index + 1]) && (
+                    items[index + 1].type === DropdownMenuLabel
+                    || items[index + 1].type === DropdownMenuSeparator
+                ))) {
+                sectionItems.push(items[++index]);
+            }
+            grouped.push(
+                <AriaMenuSection key={child.key ?? 'menu-section-' + index}>
+                    {sectionItems}
+                </AriaMenuSection>,
+            );
+        } else {
+            grouped.push(child);
+        }
+    }
+
+    return grouped;
+}
+
 export function DropdownMenuContent({
     className = '', side = 'bottom', sideOffset = 6, align = 'end',
     collisionPadding = 8, children, ...props
@@ -123,10 +162,14 @@ export function DropdownMenuContent({
             )}
         >
             <AriaMenu
-                className="max-h-[min(20rem,var(--rd-menu-content-available-height,calc(100dvh-1rem)))] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 text-ink shadow-raised outline-none"
+                aria-label="Actions"
+                className={cn(
+                    'max-h-[min(20rem,calc(100dvh-1rem))] min-w-44 overflow-y-auto border border-border bg-paper p-1.5 text-ink shadow-raised outline-none',
+                    className,
+                )}
                 {...props}
             >
-                {children}
+                {groupMenuSections(children)}
             </AriaMenu>
         </AriaPopover>
     );
@@ -136,6 +179,7 @@ export function DropdownMenuItem({ className = '', children, onClick, onSelect, 
     return (
         <AriaMenuItem
             isDisabled={disabled}
+            textValue={props.textValue ?? getMenuItemText(children)}
             onAction={() => {
                 onClick?.();
                 onSelect?.();
@@ -152,7 +196,7 @@ export function DropdownMenuItem({ className = '', children, onClick, onSelect, 
 }
 
 export function DropdownMenuLabel({ className = '', ...props }) {
-    return <div role="presentation" className={cn('px-3 py-2 text-xs font-bold text-muted', className)} {...props} />;
+    return <AriaHeader className={cn('px-3 py-2 text-xs font-bold text-muted', className)} {...props} />;
 }
 
 export function DropdownMenuSeparator({ className = '', ...props }) {
