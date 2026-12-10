@@ -1,0 +1,68 @@
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { messages } from '../resources/js/shared/i18n/messages.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const sourceRoot = path.join(root, 'resources/js');
+const errors = [];
+const warnings = [];
+const usedKeys = new Set();
+
+function resolveKey(resource, key) {
+    return key.split('.').reduce((value, part) => (
+        value && typeof value === 'object' ? value[part] : undefined
+    ), resource);
+}
+
+function placeholders(value) {
+    if (typeof value === 'string') {
+        return [...value.matchAll(/\\{\\{\\s*([\\w.-]+)\\s*\\}\\}/g)].map((match) => match[1]).sort();
+    }
+    if (value && typeof value === 'object') {
+        return Object.values(value).flatMap(placeholders).sort();
+    }
+    return [];
+}
+
+async function walk(directory) {
+    const entries = await readdir(directory, { withFileTypes: true });
+    const files = [];
+    for (const entry of entries) {
+        const absolute = path.join(directory, entry.name);
+        if (entry.isDirectory()) files.push(...await walk(absolute));
+        else if (/\\.(jsx?|tsx?)$/.test(entry.name)) files.push(absolute);
+    }
+    return files;
+}
+
+for (const file of await walk(sourceRoot)) {
+    const source = await readFile(file, 'utf8');
+    const semanticPattern = /\\b(?:t|tp)\\(\\s*(['"])([a-z][\\w]*(?:\\.[\\w]+)+)\\1/g;
+    for (const match of source.matchAll(semanticPattern)) usedKeys.add(match[2]);
+    const legacyPattern = /\\b(?:t|tp)\\(\\s*(['"])([^'"]*[\\u0600-\\u06FF][^'"]*)\\1/g;
+    for (const match of source.matchAll(legacyPattern)) {
+        warnings.push(`${path.relative(root, file)}: legacy sentence key — ${match[2]}`);
+    }
+}
+
+for (const key of [...usedKeys].sort()) {
+    const fa = resolveKey(messages.fa, key);
+    const en = resolveKey(messages.en, key);
+    if (fa === undefined) errors.push(`Missing fa translation: ${key}`);
+    if (en === undefined) errors.push(`Missing en translation: ${key}`);
+    if (fa !== undefined && en !== undefined
+        && JSON.stringify(placeholders(fa)) !== JSON.stringify(placeholders(en))) {
+        errors.push(`Placeholder mismatch: ${key}`);
+    }
+}
+
+if (errors.length) {
+    console.error(errors.join('\\n'));
+    process.exitCode = 1;
+} else {
+    console.log(`i18n check passed: ${usedKeys.size} semantic keys checked.`);
+}
+if (warnings.length) {
+    console.warn(`Legacy sentence-key calls remain (${warnings.length}); migrate these by feature area.`);
+}
