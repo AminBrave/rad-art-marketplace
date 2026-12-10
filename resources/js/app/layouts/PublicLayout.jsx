@@ -132,14 +132,14 @@ export function PublicLayout() {
                             </Link>
                         </div>
 
-                        <nav aria-label="پیوندهای کشف" className="flex flex-col items-start gap-3">
+                        <nav aria-label={t('پیوندهای کشف')} className="flex flex-col items-start gap-3">
                             <h2 className="mb-1 text-sm font-extrabold text-ink">{t('برای کشف')}</h2>
                             <Link to="/artworks" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('گالری آثار')}</Link>
                             <Link to="/artists" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('هنرمندان')}</Link>
                             <Link to="/collections" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('مجموعه‌های منتخب')}</Link>
                         </nav>
 
-                        <nav aria-label="پیوندهای ردّمن" className="flex flex-col items-start gap-3">
+                        <nav aria-label={t('پیوندهای ردّمن')} className="flex flex-col items-start gap-3">
                             <h2 className="mb-1 text-sm font-extrabold text-ink">{t('ردّمن')}</h2>
                             <Link to="/about" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('درباره ما')}</Link>
                             <Link to="/help" className="text-sm text-muted no-underline transition-colors hover:text-terracotta-strong">{t('راهنما')}</Link>
@@ -149,7 +149,7 @@ export function PublicLayout() {
 
                     <div className="flex flex-col gap-2 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
                         <p>{t('راد آرت — گالری هنر مستقل معاصر')}</p>
-                        <p className="font-latin tracking-wide">RAD ART · DISCOVER INDEPENDENT ART</p>
+                        <p className="font-latin tracking-wide">RADEMAN · DISCOVER INDEPENDENT ART</p>
                     </div>
                 </Container>
             </footer>
