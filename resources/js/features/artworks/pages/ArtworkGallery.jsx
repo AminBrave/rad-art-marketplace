@@ -54,7 +54,7 @@ export default function ArtworkGallery({ user }) {
                             <div>
                                 <p className="text-sm font-bold text-terracotta-strong">{localizedValue(detail.category, 'name', locale)}</p>
                                 <h1 className="mt-3 text-3xl font-black leading-relaxed">{localizedValue(detail, 'title', locale)}</h1>
-                                <p className="mt-3 text-sm text-muted">{t(detail.medium)} {detail.dimensions ? '· ' + detail.dimensions : ''}</p>
+                                <p className="mt-3 text-sm text-muted">{detail.medium} {detail.dimensions ? '· ' + detail.dimensions : ''}</p>
                                 {localizedValue(detail, 'description', locale) && <p className="mt-6 whitespace-pre-line leading-8 text-ink">{localizedValue(detail, 'description', locale)}</p>}
                                 <p className="mt-6 font-bold">{formatArtworkPrice(detail.price, locale)}</p>
                                 <p className="mt-2 text-sm text-muted">{detail.availability === 'available' ? t('artworks.availabilityAvailable') : detail.availability === 'sold' ? t('artworks.availabilitySold') : t('artworks.availabilityNotForSale')}</p>
