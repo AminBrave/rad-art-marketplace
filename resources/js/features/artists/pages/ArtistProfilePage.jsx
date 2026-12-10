@@ -146,7 +146,7 @@ export default function ArtistProfilePage() {
                         )}
 
                         {visibleArtworks.length ? (
-                            <MediaCollection className="mt-7" gridClassName="grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" masonryClassName="gap-5 md:columns-3 xl:columns-4" listClassName="gap-4" label={t('مجموعه آثار هنرمند')}>
+                            <MediaCollection className="mt-7" gridClassName="grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" masonryClassName="gap-5 md:columns-3 xl:columns-4" listClassName="gap-4" label={t('artists.artistArtworkCollection')}>
                                 {visibleArtworks.map((item) => <ArtworkCard key={item.id} className="min-w-0 [overflow-wrap:anywhere]" artwork={{ ...item, artist: { display_name: profile.display_name, display_name_en: profile.display_name_en, slug: profile.slug } }} />)}
                             </MediaCollection>
                         ) : (
