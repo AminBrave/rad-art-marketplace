@@ -129,7 +129,7 @@ a {
     color: var(--rd-text-primary);
 }
 
-[dir='ltr'] {
+html[dir='ltr'] {
     font-family: var(--rd-font-latin), sans-serif;
 }
 
