@@ -13,7 +13,7 @@ export const PublicBreadcrumbContext = createContext([]);
 export function PublicBreadcrumbs() {
     const items = useContext(PublicBreadcrumbContext);
     const { t } = useLanguage();
-    return items.length ? <Breadcrumbs items={items} ariaLabel={t('مسیر صفحه')} /> : null;
+    return items.length ? <Breadcrumbs items={items} ariaLabel={t('common.breadcrumb')} /> : null;
 }
 
 export function PageHeader({ title, description, actions, level = 1 }) {
