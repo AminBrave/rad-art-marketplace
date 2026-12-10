@@ -149,7 +149,8 @@ await Promise.all([
 console.log('Rademan localization audit completed.');
 console.log('Files scanned: ' + counts.filesScanned);
 console.log('Total findings: ' + findings.length);
-console.log('  Legacy translation calls: ' + counts.legacyTranslationCalls);\nconsole.log('  Non-canonical translation-key references: ' + counts.nonCanonicalTranslationKeys);
+console.log('  Legacy translation calls: ' + counts.legacyTranslationCalls);
+console.log('  Non-canonical translation-key references: ' + counts.nonCanonicalTranslationKeys);
 console.log('  Hardcoded Persian UI candidates: ' + counts.rawPersianUiStrings);
 console.log('  Hardcoded English UI candidates: ' + counts.rawEnglishUiStrings);
 console.log('  Backend message candidates: ' + counts.backendMessages);
