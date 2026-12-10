@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLanguage } from '../../../shared/i18n';
-import { fetchArtistWorkspaceArtworks, artistKeys } from '../../artists';
+import { fetchArtistWorkspaceArtworks } from '../../artists/api/artists';
+import { artistKeys } from '../../artists/model/queryKeys';
 import { Link, useOutletContext } from 'react-router-dom';
 import { EmptyState, ErrorState, StatusBadge, Badge, PageHeader, SectionHeader, DashboardMetricCard, DashboardMetricSkeleton, Container } from '../../../shared/ui';
 import { ArtistRecentWorkSkeleton } from '../components/skeletons';
