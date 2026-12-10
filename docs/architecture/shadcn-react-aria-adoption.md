@@ -13,8 +13,8 @@ This is a copy-into-the-repository component approach: shadcn supplies component
 - JavaScript/JSX (not TypeScript).
 - `components.json` already selects `aria-nova`, points the UI alias at `@/shared/ui`, and enables RTL.
 - `cn()` already combines `clsx` and `tailwind-merge`; keep this single class-merging utility.
-- Shared controls, dialogs, menus, tabs, and tooltips are currently Rademan-owned implementations. The configuration file does not convert them into shadcn React Aria components.
-- `react-aria-components` is not currently a direct dependency.
+- `react-aria-components` is a direct runtime dependency at `^1.23.0`, resolved to 1.23.0 in the lockfile; its published peer range includes React 18.
+- Shared UI remains Rademan-owned source styled with Rademan tokens. The `aria-nova` config and React Aria dependency do not automatically install the full shadcn registry component set.
 
 ## Compatibility rules
 
@@ -23,7 +23,7 @@ This is a copy-into-the-repository component approach: shadcn supplies component
 3. Use the React Aria component source from shadcn's React Aria registry and install only the runtime dependencies required by the components actually adopted. React Aria Components supports React 18; verify peer dependencies for the selected version at installation time.
 4. Use the shadcn CLI as a development-time source installer when useful; do not add a CLI/runtime dependency merely to claim that shadcn is installed. Add the `shadcn` package only if a compatible stylesheet/tooling feature actually requires it.
 5. Update `package.json` and `package-lock.json` together using npm. Never hand-edit the lockfile or leave it out of sync.
-6. Migrate one interaction family at a time, starting with Button and Dialog. Verify API compatibility at call sites before replacing an implementation. Preserve Rademan's public exports during the transition.
+6. Migrate one interaction family at a time. Preserve Rademan's public exports and callback contracts; keep each migration small enough to review and validate.
 7. Prefer React Aria for behavior that is difficult to implement correctly: dialogs, menus, comboboxes, selects, popovers, date pickers, tabs, and keyboard-managed collections. Keep simple semantic layout and content primitives as native HTML.
 8. Keep styles in Rademan's existing tokens and component variants. Do not adopt a shadcn preset's default palette, radius, or spacing wholesale.
 9. Keep RTL and locale behavior explicit. Prefer logical CSS properties and React Aria's direction/localization support; test keyboard navigation in both LTR and RTL.
