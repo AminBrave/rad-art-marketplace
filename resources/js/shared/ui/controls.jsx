@@ -166,7 +166,6 @@ export const SelectField = forwardRef(function SelectField({
 
     return (
         <AriaSelect
-            ref={ref}
             selectedKey={selectedKey}
             defaultSelectedKey={initialSelectedKey}
             onSelectionChange={(key) => onChange?.({ target: { name, value: key == null ? '' : String(key) } })}
@@ -180,6 +179,7 @@ export const SelectField = forwardRef(function SelectField({
             className="w-full"
         >
             <AriaSelectButton
+                ref={ref}
                 id={id}
                 className={cn(controlClass, 'inline-flex appearance-none items-center justify-between gap-3 text-start', className)}
             >
