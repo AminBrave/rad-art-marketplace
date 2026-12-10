@@ -3,8 +3,7 @@ import { Skeleton, Container } from '../../../shared/ui';
 import { ArtworkCardSkeleton } from '../../artworks';
 import { ArtistCardSkeleton } from '../../artists/components/skeletons';
 export function HomePageSkeleton() {
-    const { t } = useLanguage();
-    return (
+    const { t } = useLanguage();return (
         <div role="status" aria-live="polite" aria-busy="true" aria-label={t('home.preparingPage')} className="w-full overflow-hidden">
             <Container as="section" width="wide" className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_.9fr] lg:gap-16 lg:py-24">
                 <div className="grid max-w-2xl content-center gap-5"><Skeleton className="h-4 w-56 " /><Skeleton className="h-12 w-11/12  sm:h-14" /><Skeleton className="h-12 w-3/4  sm:h-14" /><div className="mt-2 grid gap-2"><Skeleton className="h-4 w-full max-w-xl " /><Skeleton className="h-4 w-4/5 " /></div><div className="mt-4 flex flex-wrap gap-3"><Skeleton className="h-12 w-40 " /><Skeleton className="h-12 w-36 " /></div><Skeleton className="mt-2 h-3 w-64 " /></div>
