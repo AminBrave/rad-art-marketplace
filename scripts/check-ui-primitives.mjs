@@ -43,7 +43,7 @@ async function walk(directory) {
         const absolute = path.join(directory, entry.name);
         if (entry.isDirectory()) await walk(absolute);
         else if (entry.isFile() && textExtensions.has(path.extname(entry.name).toLowerCase())
-            && path.relative(root, absolute) !== 'scripts/check-ui-primitives.mjs') {
+            && path.relative(root, absolute).split(path.sep).join('/') !== 'scripts/check-ui-primitives.mjs') {
             files.push(absolute);
         }
     }
