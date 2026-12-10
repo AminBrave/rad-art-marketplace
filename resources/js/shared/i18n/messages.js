@@ -1452,3 +1452,8 @@ Object.assign(messages.en.mediaCollection ??= {}, {
 
 Object.assign(messages.fa.navigation ??= {}, { updateStatusFailed: 'به‌روزرسانی وضعیت اعلان انجام نشد.' });
 Object.assign(messages.en.navigation ??= {}, { updateStatusFailed: 'Could not update the notification status.' });
+
+Object.assign(messages.fa.messaging ??= {}, { archiveConversation: 'بایگانی گفتگو' });
+Object.assign(messages.en.messaging ??= {}, { archiveConversation: 'Archive conversation' });
+Object.assign(messages.fa.collections ??= {}, { artworksInCollection: 'آثار این مجموعه' });
+Object.assign(messages.en.collections ??= {}, { artworksInCollection: 'Artworks in this collection' });
