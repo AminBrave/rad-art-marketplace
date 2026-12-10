@@ -81,7 +81,8 @@ export function LanguageProvider({ children }) {
     ), [locale]);
 
     const t = useCallback((key, values = {}) => {
-        if (typeof key !== 'string') return key;\n        const localized = resolvePath(messages[locale], key);
+        if (typeof key !== 'string') return key;
+        const localized = resolvePath(messages[locale], key);
         if (typeof localized === 'string') return interpolate(localized, values);
         if (localized && typeof localized === 'object' && Number.isFinite(values.count)) {
             const category = new Intl.PluralRules(locale).select(values.count);
