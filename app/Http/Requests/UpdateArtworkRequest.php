@@ -19,10 +19,7 @@ class UpdateArtworkRequest extends FormRequest
     {
         $artwork = $this->route('artwork');
         $type = $this->input('artwork_type', $artwork instanceof Artwork ? $artwork->artwork_type : null);
-        if ($type !== null) {
-            $this->merge(['artwork_type' => $type]);
-        }
-
+        if ($type !== null) $this->merge(['artwork_type' => $type]);
         $specifications = $this->input('specifications');
         if (is_string($specifications)) {
             $decoded = json_decode($specifications, true);
@@ -39,15 +36,21 @@ class UpdateArtworkRequest extends FormRequest
         $artwork = $this->route('artwork');
         $type = $this->input('artwork_type', $artwork instanceof Artwork ? $artwork->artwork_type : null);
         $fields = is_string($type) ? ($types[$type]['fields'] ?? []) : [];
+        $allowedSpecificationKeys = [];
         $specificationRules = [];
         foreach ($fields as $field) {
             $key = 'specifications.'.$field['key'];
+            $allowedSpecificationKeys[] = $field['key'];
             $specificationRules[$key] = match ($field['type']) {
                 'number' => ['nullable', 'numeric', 'min:0', 'max:100000'],
                 'integer' => ['nullable', 'integer', 'min:0', 'max:1000000'],
                 'boolean' => ['nullable', 'boolean'],
                 default => ['nullable', 'string', 'max:'.($field['max'] ?? 240)],
             };
+            if (($field['translatable'] ?? false) === true) {
+                $allowedSpecificationKeys[] = $field['key'].'_en';
+                $specificationRules[$key.'_en'] = ['nullable', 'string', 'max:'.($field['max'] ?? 240)];
+            }
         }
 
         return [
@@ -57,15 +60,17 @@ class UpdateArtworkRequest extends FormRequest
             'description_en' => ['nullable', 'string', 'max:3000'],
             'city' => ['nullable', 'string', 'max:120'],
             'city_en' => ['nullable', 'string', 'max:120'],
-            'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('is_active', true)],
             'medium' => ['nullable', 'string', 'max:120'],
+            'medium_en' => ['nullable', 'string', 'max:120'],
             'artwork_type' => ['sometimes', 'required', 'string', Rule::in(array_keys($types))],
-            'specifications' => ['sometimes', 'nullable', 'array:'.implode(',', array_column($fields, 'key'))],
+            'specifications' => ['sometimes', 'nullable', 'array:'.implode(',', $allowedSpecificationKeys)],
             'dimensions' => ['nullable', 'string', 'max:120'],
+            'dimensions_en' => ['nullable', 'string', 'max:120'],
             'year' => ['nullable', 'integer', 'min:1000', 'max:'.(now()->year + 1)],
             'price' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
             'availability' => ['required', Rule::in(['available', 'sold', 'not_for_sale'])],
-            'image' => ['sometimes', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:max_width=6000,max_height=6000', 'max:5120'],
+            'images' => ['sometimes', 'array', 'max:5'],
+            'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:max_width=6000,max_height=6000', 'max:5120'],
         ] + $specificationRules;
     }
 }
