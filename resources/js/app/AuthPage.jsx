@@ -3,7 +3,7 @@ import axios from '../shared/api/httpClient';
 import { useMutation } from '@tanstack/react-query';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 import { RouteLoading } from './RoutingPages';
 import { SelectField, FormField, TextInput, Button, Container } from '../shared/ui';
 
