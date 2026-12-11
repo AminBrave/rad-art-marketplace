@@ -1531,11 +1531,11 @@ Object.assign(messages.en.publicInfo ??= {}, {
 // Semantic labels for navigation and responsive media collection controls.
 Object.assign(messages.fa.navigation ??= {}, {
     profile: 'پروفایل', artistWorkspace: 'فضای هنرمند', adminWorkspace: 'مدیریت', buyerWorkspace: 'فضای خریدار',
-    profilePreview: 'پیش‌نمایش پروفایل', completeProfile: 'تکمیل پروفایل',
+    profilePreview: 'پیش‌نمایش پروفایل', completeProfile: 'تکمیل پروفایل', myArtworks: 'آثار من',
 });
 Object.assign(messages.en.navigation ??= {}, {
     profile: 'Profile', artistWorkspace: 'Artist workspace', adminWorkspace: 'Administration', buyerWorkspace: 'Buyer workspace',
-    profilePreview: 'Preview profile', completeProfile: 'Complete profile',
+    profilePreview: 'Preview profile', completeProfile: 'Complete profile', myArtworks: 'My artworks',
 });
 Object.assign(messages.fa.mediaCollection ??= {}, {
     layouts: { grid: 'شبکه‌ای', masonry: 'آجری', list: 'فهرستی' },
@@ -2383,10 +2383,10 @@ Object.assign(messages.fa.artworks ??= {}, {
     registerNewArtwork: 'ثبت اثر جدید',
     viewMyArtworks: 'مشاهده آثار من',
     stepOne: '۰۱ / گونه اثر',
-    stepTwo: '۰۲ / معرفی',
-    stepThree: '۰۳ / ویژگی‌ها',
-    stepFour: '۰۴ / اطلاعات تکمیلی',
-    stepFive: '۰۵ / تصاویر',
+    stepTwo: '۰۲ / تصاویر',
+    stepThree: '۰۳ / معرفی',
+    stepFour: '۰۴ / ویژگی‌ها',
+    stepFive: '۰۵ / اطلاعات تکمیلی',
     typeControlsVisibleFields: 'با انتخاب نوع اثر، فقط فیلدهای مرتبط با همان گونه نمایش داده می‌شوند.',
     typeSpecificFieldsHint: 'ویژگی‌های زیر متناسب با این نوع اثر تنظیم شده‌اند.',
     artworkStory: 'معرفی و روایت اثر',
@@ -2454,10 +2454,10 @@ Object.assign(messages.en.artworks ??= {}, {
     registerNewArtwork: 'Register a new artwork',
     viewMyArtworks: 'View my artworks',
     stepOne: '01 / TYPE',
-    stepTwo: '02 / STORY',
-    stepThree: '03 / SPECIFICATIONS',
-    stepFour: '04 / DETAILS',
-    stepFive: '05 / IMAGES',
+    stepTwo: '02 / IMAGES',
+    stepThree: '03 / STORY',
+    stepFour: '04 / SPECIFICATIONS',
+    stepFive: '05 / DETAILS',
     typeControlsVisibleFields: 'Choose an artwork type to reveal only the fields relevant to that medium.',
     typeSpecificFieldsHint: 'The fields below are tailored to this artwork type.',
     artworkStory: 'Artwork story',
