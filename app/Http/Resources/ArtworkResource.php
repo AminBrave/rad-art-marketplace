@@ -34,7 +34,6 @@ class ArtworkResource extends JsonResource
             'slug' => $this->slug,
             'title' => $this->title,
             'description' => $this->description,
-            'city' => $this->city,
             'medium' => $this->medium,
             'artwork_type' => $this->artwork_type,
             'specifications' => $this->specifications ?? [],
