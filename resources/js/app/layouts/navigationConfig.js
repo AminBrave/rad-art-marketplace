@@ -100,7 +100,6 @@ const navigationKeyResolvers = {
     'navigation.create': (t) => t('navigation.create'),
     'navigation.messages': (t) => t('navigation.messages'),
     'navigation.settings': (t) => t('navigation.settings'),
-    'navigation.artworks': (t) => t('navigation.artworks'),
     'navigation.editorial': (t) => t('navigation.editorial'),
     'navigation.users': (t) => t('navigation.users'),
     'navigation.safety': (t) => t('navigation.safety'),
