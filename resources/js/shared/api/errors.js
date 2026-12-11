@@ -29,7 +29,7 @@ export function normalizeApiError(error) {
         message: messageKey,
         messageKey,
         errors: isRecord(payload?.errors)
-            ? Object.fromEntries(Object.keys(payload.errors).map((field) => [field, ['validation.invalid']]))
+            ? Object.fromEntries(Object.entries(payload.errors).map(([field, messages]) => [field, (Array.isArray(messages) ? messages : [messages]).map((item) => typeof item === 'string' && /^[a-z][a-zA-Z0-9]*(?:[._-][a-zA-Z0-9]+)+$/.test(item) ? item : 'validation.invalid')]))
             : {},
         isCanceled,
         isNetworkError: !response && !isCanceled,
