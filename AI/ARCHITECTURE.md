@@ -31,7 +31,7 @@ Route screens still implemented in `resources/js/app/` include the homepage, aut
 
 ## Feature ownership
 
-- `resources/js/features/artworks/` — artwork catalogue/detail/studio/gallery, artwork components, API functions and query keys.
+- `resources/js/features/artworks/` — artwork catalogue/detail/studio/gallery, artwork components, API functions and query keys. Artwork type definitions are server-owned in `config/artwork_types.php`, exposed through `GET /api/v1/artwork-types`, and stored with each artwork as a type key plus validated JSON specifications; the studio renders a localized three-step editor from that schema.
 - `resources/js/features/artists/` — public artist directory/profile, artist components, API functions and query keys.
 - `resources/js/features/artist/` — artist workspace overview, profile settings and artwork route composition.
 - `resources/js/features/buyer/` — buyer workspace experience.

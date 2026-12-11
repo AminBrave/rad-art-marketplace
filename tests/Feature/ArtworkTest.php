@@ -58,6 +58,45 @@ class ArtworkTest extends TestCase
         ]);
     }
 
+    public function test_artist_can_submit_type_specific_artwork_specifications(): void
+    {
+        [$artist, $profile] = $this->artistWithProfile();
+
+        $response = $this->actingAs($artist)->post('/api/v1/artist/artworks', [
+            ...$this->validArtwork(),
+            'artwork_type' => 'sculpture_3d',
+            'specifications' => [
+                'materials' => 'Bronze',
+                'height_cm' => 24.5,
+                'width_cm' => 10,
+            ],
+            'image' => UploadedFile::fake()->image('sculpture.jpg', 900, 900),
+        ]);
+
+        $response->assertCreated()
+            ->assertJsonPath('data.artwork_type', 'sculpture_3d')
+            ->assertJsonPath('data.specifications.materials', 'Bronze')
+            ->assertJsonPath('data.specifications.height_cm', '24.5');
+
+        $this->assertSame([
+            'materials' => 'Bronze',
+            'height_cm' => 24.5,
+            'width_cm' => 10,
+        ], $profile->artworks()->firstOrFail()->specifications);
+    }
+
+    public function test_artwork_specifications_reject_fields_not_defined_for_the_selected_type(): void
+    {
+        [$artist] = $this->artistWithProfile();
+
+        $this->actingAs($artist)->post('/api/v1/artist/artworks', [
+            ...$this->validArtwork(),
+            'artwork_type' => 'photography',
+            'specifications' => ['software' => 'Not a photography field'],
+            'image' => UploadedFile::fake()->image('photo.jpg', 900, 900),
+        ])->assertUnprocessable()->assertJsonValidationErrors(['specifications']);
+    }
+
     public function test_artwork_upload_generates_bounded_private_image_variants(): void
     {
         [$artist] = $this->artistWithProfile();
