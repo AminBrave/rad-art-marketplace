@@ -423,7 +423,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 
             {!initialCreate && <section id="submitted-artworks" className="space-y-4">
                 {message && <p role="status" className="border-s-2 border-success bg-surface-muted px-3 py-2 text-sm text-success">{message}</p>}
-                <SectionHeader title={t('navigation.myArtworks')} actions={<Button variant="outline" size="sm" onClick={() => artworksQuery.refetch()} disabled={loading}>{t('artworks.refresh')}</Button>} />
+                <SectionHeader title={t('navigation.artworks')} actions={<Button variant="outline" size="sm" onClick={() => artworksQuery.refetch()} disabled={loading}>{t('artworks.refresh')}</Button>} />
                 {loadError && <ErrorState title={t('artworks.couldNotLoadArtworks')} description={loadError} onRetry={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} />}
                 {loading ? <ArtworkStudioListSkeleton count={3} /> : artworks.length === 0 ? <EmptyState title={t('artworks.youHaveNotSubmittedAnyArtworksYet')} description={t('artworks.useTheFormAboveToSubmitYourFirstArtworkForRev')} /> :
                     <MediaCollection gridClassName="grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3" masonryClassName="gap-6 xl:columns-3" listClassName="gap-4" label="public.yourSubmittedArtworks">{artworks.map((item) => <article key={item.id} className="min-w-0 border-b border-border pb-6">
