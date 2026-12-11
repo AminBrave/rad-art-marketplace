@@ -25,7 +25,7 @@ class CreateArtwork
     {
         /** @var array<int, UploadedFile> $images */
         $images = $attributes['images'] ?? [];
-        unset($attributes['images']);
+        unset($attributes['images'], $attributes['image']);
         if ($images === []) throw new RuntimeException('At least one artwork image is required.');
 
         $storedPaths = [];
