@@ -47,7 +47,7 @@ const backendMessage = /(?:'message'|"message"|'detail'|"detail"|'body\.required
 const persian = /[\u0600-\u06FF]/;
 const jsxExpressionFragment = /^(?:[:=]\s|.*(?:&&|\|\||=>)\s*[A-Za-z_$])/;
 const latinWords = /[A-Za-z]{2,}/;
-const utilityClassToken = /^(?:-?[a-z][\w-]*|(?:sm|md|lg|xl|2xl|hover|focus|active|disabled|data-\[[^\]]+\]):.+)$/;
+const utilityClassToken = /^(?:[a-z0-9-]+:)*(?:[a-z][\w]*-[\w-]+|flex|grid|block|inline|hidden|relative|absolute|fixed|sticky|sr-only|truncate|contents|static|isolate|container|transform|transition|animate|cursor|select|pointer-events|overflow-hidden|overflow-auto|overflow-x-auto)$/;
 
 for (const relativeRoot of scanRoots) {
     for (const file of await walk(path.join(root, relativeRoot))) {
