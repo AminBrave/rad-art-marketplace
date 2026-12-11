@@ -15,20 +15,20 @@ const ArtistProfilePage = lazy(() => import('../../features/artists').then((modu
 const ArtistDirectoryPage = lazy(() => import('../../features/artists').then((module) => ({ default: module.ArtistDirectoryPage })));
 const PublicInfoPage = lazy(() => import('../PublicInfoPages'));
 const AuthPage = lazy(() => import('../AuthPage'));
-const ArtistWorkspaceOverview = lazy(() => import('../../features/artist/pages/ArtistWorkspaceOverview.jsx'));
-const BuyerDashboardHome = lazy(() => import('../../features/buyer/pages/BuyerDashboardHome.jsx').then((module) => ({ default: module.BuyerDashboardHome })));
-const AdminDashboardHome = lazy(() => import('../../features/admin/pages/AdminDashboardHome.jsx').then((module) => ({ default: module.AdminDashboardHome })));
-const AdminArtworkModeration = lazy(() => import('../../features/admin/pages/AdminArtworkModeration.jsx').then((module) => ({ default: module.AdminArtworkModeration })));
-const AdminUsersPage = lazy(() => import('../../features/admin/pages/AdminUsersPage.jsx').then((module) => ({ default: module.AdminUsersPage })));
-const AdminMessageReportsPage = lazy(() => import('../../features/admin/pages/AdminMessageReportsPage.jsx').then((module) => ({ default: module.AdminMessageReportsPage })));
-const AdminArtworkCommentReportsPage = lazy(() => import('../../features/admin/pages/AdminArtworkCommentReportsPage.jsx').then((module) => ({ default: module.AdminArtworkCommentReportsPage })));
-const AdminEditorialPage = lazy(() => import('../../features/admin/pages/AdminEditorialPage.jsx').then((module) => ({ default: module.AdminEditorialPage })));
+const ArtistWorkspaceOverview = lazy(() => import('../../features/artist').then((module) => ({ default: module.ArtistWorkspaceOverview })));
+const BuyerDashboardHome = lazy(() => import('../../features/buyer').then((module) => ({ default: module.BuyerDashboardHome })));
+const AdminDashboardHome = lazy(() => import('../../features/admin').then((module) => ({ default: module.AdminDashboardHome })));
+const AdminArtworkModeration = lazy(() => import('../../features/admin').then((module) => ({ default: module.AdminArtworkModeration })));
+const AdminUsersPage = lazy(() => import('../../features/admin').then((module) => ({ default: module.AdminUsersPage })));
+const AdminMessageReportsPage = lazy(() => import('../../features/admin').then((module) => ({ default: module.AdminMessageReportsPage })));
+const AdminArtworkCommentReportsPage = lazy(() => import('../../features/admin').then((module) => ({ default: module.AdminArtworkCommentReportsPage })));
+const AdminEditorialPage = lazy(() => import('../../features/admin').then((module) => ({ default: module.AdminEditorialPage })));
 const CollectionIndexPage = lazy(() => import('../EditorialPages').then((module) => ({ default: module.CollectionIndexPage })));
 const CollectionDetailPage = lazy(() => import('../EditorialPages').then((module) => ({ default: module.CollectionDetailPage })));
-const MessagingCenter = lazy(() => import('../../features/messaging/pages/MessagingCenter.jsx'));
-const ArtistProfileSettings = lazy(() => import('../../features/artist/pages/ArtistProfileSettings.jsx').then((module) => ({ default: module.ArtistProfileSettings })));
+const MessagingCenter = lazy(() => import('../../features/messaging').then((module) => ({ default: module.MessagingCenter })));
+const ArtistProfileSettings = lazy(() => import('../../features/artist').then((module) => ({ default: module.ArtistProfileSettings })));
 const WorkspaceSettingsPage = lazy(() => import('../RoutingPages').then((module) => ({ default: module.WorkspaceSettingsPage })));
-const ArtistArtworkPage = lazy(() => import('../../features/artist/pages/ArtistArtworkPage.jsx'));
+const ArtistArtworkPage = lazy(() => import('../../features/artist').then((module) => ({ default: module.ArtistArtworkPage })));
 
 function withRouteFallback(element) {
     return <Suspense fallback={<RouteLoading />}>{element}</Suspense>;
