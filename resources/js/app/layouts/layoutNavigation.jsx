@@ -12,7 +12,7 @@ import {
     Badge, Button, Container, Dialog, DialogClose, DialogContent, DialogDescription,
     DialogTitle, DialogTrigger, BrandLogo,
 } from '../../shared/ui';
-import { NotificationListSkeleton } from '../../features/messaging/components/skeletons';
+import { NotificationListSkeleton } from '../../features/messaging';
 import { workspaceNavigationIcons, workspaceNavigationLabels, translateNavigationKey } from './navigationConfig';
 import { useScrollOverflow } from '../../shared/hooks';
 
