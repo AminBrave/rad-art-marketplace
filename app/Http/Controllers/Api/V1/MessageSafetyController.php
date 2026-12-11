@@ -84,7 +84,7 @@ class MessageSafetyController extends Controller
             'blocked_user_id' => $otherId,
         ]);
 
-        return response()->json(['message' => 'این کاربر مسدود شد.']);
+        return response()->json(['message' => 'messaging.userBlocked']);
     }
 
     public function unblock(Request $request, Conversation $conversation): JsonResponse
@@ -97,7 +97,7 @@ class MessageSafetyController extends Controller
 
         UserBlock::query()->where('blocker_user_id', $user->id)->where('blocked_user_id', $otherId)->delete();
 
-        return response()->json(['message' => 'مسدودسازی برداشته شد.']);
+        return response()->json(['message' => 'messaging.userUnblocked']);
     }
 
     private function isParticipant(User $user, Conversation $conversation): bool
