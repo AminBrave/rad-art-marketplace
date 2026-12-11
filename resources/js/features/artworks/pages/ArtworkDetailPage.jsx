@@ -52,7 +52,7 @@ export default function ArtworkDetailPage() {
     const artworkTypeLabels = {
         painting_drawing: t('artworks.types.paintingDrawing'), sculpture_3d: t('artworks.types.sculpture3d'),
         photography: t('artworks.types.photography'), digital_art: t('artworks.types.digitalArt'),
-        textile_fiber: t('artworks.types.textileFiber'), installation_mixed_media: t('artworks.types.installationMixedMedia'),
+        textile_fiber: t('artworks.types.textileFiber'), installation_mixed_media: t('artworks.types.installationMixedMedia'), calligraphy: t('artworks.types.calligraphy'), other: t('artworks.types.other'), calligraphy: t('artworks.types.calligraphy'), other: t('artworks.types.other'),
     };
     const specificationFieldLabels = {
         technique: t('artworks.specificationFields.technique'), support: t('artworks.specificationFields.support'),
@@ -80,6 +80,11 @@ export default function ArtworkDetailPage() {
         setup_time: t('artworks.specificationFields.setupTime'), duration: t('artworks.specificationFields.duration'),
         audience_interaction: t('artworks.specificationFields.audienceInteraction'), sound: t('artworks.specificationFields.sound'),
         lighting: t('artworks.specificationFields.lighting'), transport: t('artworks.specificationFields.transport'),
+        script_style: t('artworks.specificationFields.scriptStyle'), script_language: t('artworks.specificationFields.scriptLanguage'),
+        calligraphy_tool: t('artworks.specificationFields.calligraphyTool'), ink_type: t('artworks.specificationFields.inkType'),
+        composition: t('artworks.specificationFields.composition'), line_count: t('artworks.specificationFields.lineCount'),
+        seal_signature: t('artworks.specificationFields.sealSignature'), discipline: t('artworks.specificationFields.discipline'),
+        interaction: t('artworks.specificationFields.interaction'), installation_requirements: t('artworks.specificationFields.installationRequirements'),
     };
     const artworkQuery = useQuery({
         queryKey: artworkKeys.detail(slug, user?.id),
