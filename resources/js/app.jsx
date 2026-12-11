@@ -7,7 +7,6 @@ import AppRouter from './app/router/AppRouter';
 import { ThemeProvider } from './shared/theme';
 import { LanguageProvider } from './shared/i18n';
 import { MediaPreferencesProvider } from './shared/MediaPreferencesContext';
-import './bootstrap';
 import { auditColorAccessibility } from './lib/colorAccessibility';
 
 if (import.meta.env.DEV && typeof window !== 'undefined') {
