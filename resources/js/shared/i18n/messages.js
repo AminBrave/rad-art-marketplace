@@ -2292,3 +2292,29 @@ Object.assign(messages.en.validation ??= {}, {
         invalidAttachment: "The attachment is invalid.",
         invalidAttachmentDimensions: "The attachment image dimensions are invalid.",
 });
+
+// Remaining API validation and conversation-state keys.
+Object.assign(messages.fa.admin ??= {}, {
+        onlyPublicProfilesCanBeSelected: "فقط پروفایل‌های عمومی قابل انتخاب‌اند.",
+        collectionsRequireApprovedPublicArtworks: "مجموعه فقط می‌تواند شامل آثار تأییدشده از هنرمندان عمومی باشد.",
+});
+Object.assign(messages.fa.messaging ??= {}, {
+        cannotMessageYourself: "امکان شروع گفتگو با حساب خودتان وجود ندارد.",
+        conversationCannotStart: "شروع گفتگو در این وضعیت امکان‌پذیر نیست.",
+        conversationBlocked: "ارسال پیام در این گفتگو امکان‌پذیر نیست.",
+});
+Object.assign(messages.fa.validation ??= {}, {
+        attachmentLimit: "برای هر پیام حداکثر پنج پیوست مجاز است.",
+});
+Object.assign(messages.en.admin ??= {}, {
+        onlyPublicProfilesCanBeSelected: "Only public profiles can be selected.",
+        collectionsRequireApprovedPublicArtworks: "Collections can only include approved artworks by artists with public profiles.",
+});
+Object.assign(messages.en.messaging ??= {}, {
+        cannotMessageYourself: "You cannot start a conversation with your own account.",
+        conversationCannotStart: "A conversation cannot be started in the current state.",
+        conversationBlocked: "Messaging is unavailable in this conversation.",
+});
+Object.assign(messages.en.validation ??= {}, {
+        attachmentLimit: "A maximum of five attachments is allowed per message.",
+});
