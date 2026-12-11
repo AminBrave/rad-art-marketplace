@@ -46,12 +46,12 @@ export function AdminMessageReportsPage() {
         setActionError(''); setMessage('');
         try {
             const { data } = await reviewMutation.mutateAsync({ report, action, note: (notes[report.id] ?? '').trim() || null });
-            setMessage(data.message ?? t("admin.decisionSaved"));
+            setMessage(data.message ? t(data.message) : t("admin.decisionSaved"));
             setConfirmRemovalId(null);
             setNotes((current) => { const next = { ...current }; delete next[report.id]; return next; });
             await queryClient.invalidateQueries({ queryKey: ['admin', 'message-reports', user?.id] });
         } catch (e) {
-            setActionError(t(e.response?.data?.message ?? "ثبت تصمیم انجام نشد."));
+            setActionError(t(e.response?.data?.message ?? 'errors.request'));
         }
     };
     return <div className="w-full">
