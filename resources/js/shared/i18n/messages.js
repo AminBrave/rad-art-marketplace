@@ -2218,10 +2218,8 @@ Object.assign(messages.fa.auth ??= {}, {
 Object.assign(messages.fa.messaging ??= {}, {
         artworkReferencesUnavailable: "ارجاع اثر تا زمان به‌روزرسانی پایگاه داده در دسترس نیست.",
         artworkNotOwnedByArtist: "این اثر متعلق به هنرمند این گفتگو نیست.",
-        messageDeleted: "پیام حذف شد.",
         readStatusUpdated: "وضعیت خواندن گفتگو به‌روزرسانی شد.",
         attachmentSaveFailed: "ذخیره فایل پیوست انجام نشد. دوباره تلاش کنید.",
-        userBlocked: "این کاربر مسدود شد.",
         userUnblocked: "مسدودسازی برداشته شد.",
 });
 Object.assign(messages.fa.artist ??= {}, {
@@ -2273,10 +2271,8 @@ Object.assign(messages.en.auth ??= {}, {
 Object.assign(messages.en.messaging ??= {}, {
         artworkReferencesUnavailable: "Artwork references are unavailable until the database is updated.",
         artworkNotOwnedByArtist: "This artwork does not belong to the artist in this conversation.",
-        messageDeleted: "Message deleted.",
         readStatusUpdated: "Conversation read status updated.",
         attachmentSaveFailed: "Could not save the attachment. Please try again.",
-        userBlocked: "User blocked.",
         userUnblocked: "User unblocked.",
 });
 Object.assign(messages.en.artist ??= {}, {
