@@ -20,7 +20,7 @@ function ArtworkImage({ artwork }) {
     const title = localizedValue(artwork, 'title', locale);
     return (
         <div className="space-y-3">
-            <div className="relative flex aspect-artwork items-center justify-center overflow-hidden border border-ink bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-3 sm:p-6 lg:p-8">
+            <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden border border-ink bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-3 sm:p-6 lg:p-8">
                 <span aria-hidden="true" className="absolute inset-3 border border-ink/15 sm:inset-5" />
                 <MediaImage src={activeImage?.url} alt={title} variant="detail" className="h-full max-h-[78vh] w-full" imageClassName="object-contain" loading="eager" fetchPriority="high" decoding="async" />
                 {images.length > 1 && <>
@@ -31,7 +31,7 @@ function ArtworkImage({ artwork }) {
             </div>
             {images.length > 1 && <div className="grid grid-cols-5 gap-2" aria-label={t('artworks.imagePreviewGallery')}>
                 {images.map((image, index) => <button key={image.id ?? image.url} type="button" onClick={() => setActiveIndex(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activeIndex === index} className={'overflow-hidden border-2 ' + (activeIndex === index ? 'border-terracotta' : 'border-border')}>
-                    <MediaImage src={image.url} alt="" className="aspect-square w-full" imageClassName="object-cover" />
+                    <MediaImage src={image.url} alt="" className="aspect-[3/4] w-full" imageClassName="object-contain" />
                 </button>)}
             </div>}
         </div>
