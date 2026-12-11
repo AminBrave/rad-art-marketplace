@@ -18,6 +18,9 @@ class UpdateArtworkRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        if ($this->hasFile('image') && ! $this->hasFile('images')) {
+            $this->files->set('images', [$this->file('image')]);
+        }
         $artwork = $this->route('artwork');
         $type = $this->input('artwork_type', $artwork instanceof Artwork ? $artwork->artwork_type : null);
         if ($type !== null) $this->merge(['artwork_type' => $type]);
