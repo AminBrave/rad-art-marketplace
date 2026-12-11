@@ -37,7 +37,7 @@ export function AdminEditorialPage() {
     const [actionError, setActionError] = useState(''), [message, setMessage] = useState('');
     const loading = editorialQuery.isPending;
     const error = actionError || (editorialQuery.isError
-        ? (t(editorialQuery.error.response?.data?.message || 'دریافت اطلاعات مدیریت محتوای منتخب انجام نشد.'))
+        ? (t(editorialQuery.error.response?.data?.message || 'errors.request'))
         : '');
     const load = () => { setActionError(''); return editorialQuery.refetch(); };
     const saveCollectionMutation = useMutation({
@@ -90,15 +90,15 @@ export function AdminEditorialPage() {
         try {
             const payload = { title, title_en: titleEn, intro, intro_en: introEn, artwork_ids: artworkIds };
             const response = await saveCollectionMutation.mutateAsync({ editing, payload, publish });
-            setMessage(t(response.data.message || 'مجموعه ذخیره شد.')); reset(); await refreshEditorialQueries();
-        } catch (e) { setActionError(t(e.response?.data?.message || e.response?.data?.errors?.title?.[0] || 'ذخیره مجموعه انجام نشد.')); }
+            setMessage(t(response.data.message || 'admin.collectionUpdated')); reset(); await refreshEditorialQueries();
+        } catch (e) { setActionError(t(e.response?.data?.message || e.response?.data?.errors?.title?.[0] || 'errors.request')); }
     };
     const publish = async (collection, next) => {
         setActionError(''); setMessage('');
         try {
             const { data } = await publishCollectionMutation.mutateAsync({ collection, next });
             setMessage(t(data.message)); setConfirmUnpublishId(null); await refreshEditorialQueries();
-        } catch (e) { setActionError(t(e.response?.data?.message || 'تغییر وضعیت انتشار انجام نشد.')); }
+        } catch (e) { setActionError(t(e.response?.data?.message || 'errors.request')); }
     };
     const moveCollection = (index, delta) => {
         const next = [...collections]; const target = index + delta;
@@ -108,7 +108,7 @@ export function AdminEditorialPage() {
     const saveCollectionOrder = async () => {
         setActionError(''); setMessage('');
         try { const { data } = await saveCollectionOrderMutation.mutateAsync(collections.map((item) => item.id)); setMessage(t(data.message)); await refreshEditorialQueries(); }
-        catch (e) { setActionError(t(e.response?.data?.message || 'ثبت ترتیب مجموعه‌ها انجام نشد.')); }
+        catch (e) { setActionError(t(e.response?.data?.message || 'errors.request')); }
     };
     const saveFeatured = async () => {
         setActionError(''); setMessage('');
@@ -116,7 +116,7 @@ export function AdminEditorialPage() {
             const selections = featuredIds.map((id) => ({ artist_profile_id: id, editorial_intro: featuredIntros[id] || '', editorial_intro_en: featuredIntrosEn[id] || '' }));
             const { data } = await saveFeaturedMutation.mutateAsync(selections);
             setMessage(t(data.message)); await refreshEditorialQueries();
-        } catch (e) { setActionError(t(e.response?.data?.message || 'ذخیره انتخاب هنرمندان انجام نشد.')); }
+        } catch (e) { setActionError(t(e.response?.data?.message || 'errors.request')); }
     };
     return <div className="w-full">
         <PageHeader title={t("admin.featuredCollectionsAndArtists")} description={t("admin.onlyApprovedArtworksAndPublicProfilesAppearPubli")} />
