@@ -98,7 +98,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const artworkTypeLabels = {
         painting_drawing: t('artworks.types.paintingDrawing'), sculpture_3d: t('artworks.types.sculpture3d'),
         photography: t('artworks.types.photography'), digital_art: t('artworks.types.digitalArt'),
-        textile_fiber: t('artworks.types.textileFiber'), installation_mixed_media: t('artworks.types.installationMixedMedia'), calligraphy: t('artworks.types.calligraphy'), other: t('artworks.types.other'), calligraphy: t('artworks.types.calligraphy'), other: t('artworks.types.other'),
+        textile_fiber: t('artworks.types.textileFiber'), installation_mixed_media: t('artworks.types.installationMixedMedia'), calligraphy: t('artworks.types.calligraphy'), other: t('artworks.types.other'),
     };
     const statusLabels = {
         pending_review: t('admin.status.pendingReview'), approved: t('admin.status.approved'),
