@@ -26,7 +26,7 @@ export function getPublicWorkspaceLinks(user, profileHref, t) {
     const roleLinks = user.role === 'artist' ? [
         { to: '/dashboard/artist', label: t('navigation.dashboard'), Icon: House, end: true },
         { to: profileHref, label: profileHref.startsWith('/artists/') ? t('navigation.profilePreview') : t('navigation.completeProfile'), Icon: UserRound, end: true },
-        { to: '/dashboard/artist/artworks', label: t('navigation.myArtworks'), Icon: Images, end: true },
+        { to: '/dashboard/artist/artworks', label: t('navigation.artworks'), Icon: Images, end: true },
         { to: '/dashboard/artist/artworks/new', label: t('navigation.create'), Icon: PlusCircle, end: true },
         { to: '/dashboard/artist/messages', label: t('navigation.messages'), Icon: MessageCircle, end: true },
         { to: '/dashboard/artist/settings', label: t('navigation.settings'), Icon: SettingsIcon, end: true },
@@ -69,7 +69,7 @@ export const workspaceNavigationIcons = {
 export const workspaceNavigationLabels = {
     '/dashboard/artist': 'navigation.dashboard',
     '/dashboard/artist/profile': 'navigation.profile',
-    '/dashboard/artist/artworks': 'navigation.myArtworks',
+    '/dashboard/artist/artworks': 'navigation.artworks',
     '/dashboard/artist/artworks/new': 'navigation.create',
     '/dashboard/artist/messages': 'navigation.messages',
     '/dashboard/artist/settings': 'navigation.settings',
@@ -96,7 +96,7 @@ const navigationKeyResolvers = {
     'navigation.dashboard': (t) => t('navigation.dashboard'),
     'navigation.profile': (t) => t('navigation.profile'),
     'navigation.content': (t) => t('navigation.content'),
-    'navigation.myArtworks': (t) => t('navigation.myArtworks'),
+    'navigation.artworks': (t) => t('navigation.artworks'),
     'navigation.create': (t) => t('navigation.create'),
     'navigation.messages': (t) => t('navigation.messages'),
     'navigation.settings': (t) => t('navigation.settings'),
