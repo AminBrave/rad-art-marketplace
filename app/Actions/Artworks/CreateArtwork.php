@@ -19,37 +19,41 @@ class CreateArtwork
     {
     }
 
-    /**
-     * @param  array<string, mixed>  $attributes  Validated StoreArtworkRequest data.
-     */
+    /** @param array<string, mixed> $attributes */
     public function handle(ArtistProfile $profile, array $attributes): Artwork
     {
-        /** @var UploadedFile $image */
-        $image = $attributes['image'];
-        unset($attributes['image']);
+        /** @var array<int, UploadedFile> $images */
+        $images = $attributes['images'] ?? [];
+        unset($attributes['images']);
+        if ($images === []) throw new RuntimeException('At least one artwork image is required.');
 
-        $imagePath = $image->store('artworks', 'local');
-
-        if (! is_string($imagePath) || $imagePath === '') {
-            throw new RuntimeException('The artwork image could not be stored.');
-        }
-
+        $storedPaths = [];
         try {
+            foreach ($images as $image) {
+                $path = $image->store('artworks', 'local');
+                if (! is_string($path) || $path === '') throw new RuntimeException('An artwork image could not be stored.');
+                $storedPaths[] = $path;
+            }
+
             $baseSlug = Str::slug($attributes['title']) ?: 'artwork';
             $artwork = $profile->artworks()->create([
                 ...$attributes,
                 'slug' => $baseSlug.'-'.Str::lower(Str::random(10)),
-                'image_path' => $imagePath,
+                'image_path' => $storedPaths[0],
                 'status' => Artwork::STATUS_PENDING_REVIEW,
             ]);
 
-            $this->imageVariants->generate($imagePath);
+            foreach (array_slice($storedPaths, 1) as $index => $path) {
+                $artwork->media()->create(['path' => $path, 'sort_order' => $index + 1]);
+            }
+            foreach ($storedPaths as $path) $this->imageVariants->generate($path);
 
-            return $artwork;
+            return $artwork->load('media');
         } catch (Throwable $exception) {
-            $this->imageVariants->deleteForOriginal($imagePath);
-            Storage::disk('local')->delete($imagePath);
-
+            foreach ($storedPaths as $path) {
+                $this->imageVariants->deleteForOriginal($path);
+                Storage::disk('local')->delete($path);
+            }
             throw $exception;
         }
     }
