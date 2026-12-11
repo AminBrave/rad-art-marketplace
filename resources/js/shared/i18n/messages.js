@@ -160,7 +160,7 @@ Object.assign(messages.fa.artists ??= {}, {
     "artistProfile": "پروفایل هنرمند",
     "artistProfileImage": "تصویر نمایه هنرمند",
     "yourProfile": "پروفایل شما",
-    "artwork": "اثر",
+    "artwork": "اثر"
     "followers": "دنبال‌کننده",
     "following": "دنبال می‌کنید",
     "follow": "دنبال کردن",
@@ -202,7 +202,7 @@ Object.assign(messages.en.artists ??= {}, {
     "artistProfile": "Artist profile",
     "artistProfileImage": "Artist profile image",
     "yourProfile": "Your profile",
-    "artwork": "artwork",
+    "artwork": "artwork"
     "followers": "Followers",
     "following": "Following",
     "follow": "Follow",
@@ -245,7 +245,7 @@ Object.assign(messages.fa.artworks ??= {}, {
     "artworkGallery": "گالری آثار",
     "exploreApprovedArtworksAndRefineYourSearchByCat": "در میان آثار تأییدشده هنرمندان جست‌وجو کنید؛ بر اساس دسته، تکنیک و وضعیت اثر مسیر کشف خود را دقیق‌تر کنید.",
     "filterAndSortArtworks": "فیلتر و مرتب‌سازی آثار",
-    "clearFilters": "پاک‌کردن فیلترها",
+    "clearFilters": "پاک‌کردن فیلترها', applyFilters: 'اعمال فیلترها",
     "loadingArtworks": "در حال بارگذاری آثار…",
     "artwork": "اثر",
     "showingPublicAndApprovedArtworks": "نمایش آثار عمومی و تأییدشده",
@@ -274,7 +274,7 @@ Object.assign(messages.fa.artworks ??= {}, {
     "signInToSendADirectMessage": "برای ارسال پیام مستقیم وارد شوید",
     "directMessagesAreAvailableFromBuyerAccounts": "ارسال پیام مستقیم از حساب خریدار امکان‌پذیر است.",
     "continueExploring": "ادامه مسیر کشف",
-    "relatedArtworks": "آثار مرتبط",
+    "relatedArtworks": "آثار مرتبط"
     "moreFromThisCategoryOrArtist": "آثاری از همین دسته یا همین هنرمند",
     "viewAllArtworks": "مشاهده همه آثار",
     "backToRademan": "بازگشت به ردّمن",
@@ -356,7 +356,7 @@ Object.assign(messages.en.artworks ??= {}, {
     "artworkGallery": "Artwork gallery",
     "exploreApprovedArtworksAndRefineYourSearchByCat": "Explore approved artworks and refine your search by category, medium, and availability.",
     "filterAndSortArtworks": "Filter and sort artworks",
-    "clearFilters": "Clear filters",
+    "clearFilters": "Clear filters', applyFilters: 'Apply filters",
     "loadingArtworks": "Loading artworks…",
     "artwork": "artwork",
     "showingPublicAndApprovedArtworks": "Showing public and approved artworks",
@@ -385,7 +385,7 @@ Object.assign(messages.en.artworks ??= {}, {
     "signInToSendADirectMessage": "Sign in to send a direct message",
     "directMessagesAreAvailableFromBuyerAccounts": "Direct messages are available from buyer accounts.",
     "continueExploring": "Continue exploring",
-    "relatedArtworks": "Related artworks",
+    "relatedArtworks": "Related artworks"
     "moreFromThisCategoryOrArtist": "More from this category or artist",
     "viewAllArtworks": "View all artworks",
     "backToRademan": "Back to Rademan",
@@ -578,7 +578,7 @@ Object.assign(messages.fa.public ??= {}, {
     "settings": "تنظیمات",
     "themeAndNotifications": "پوسته و اعلان‌ها",
     "viewGallery": "مشاهده گالری",
-    "artists": "هنرمندان"
+    "artists": "هنرمندان",
 });
 Object.assign(messages.en.public ??= {}, {
     "couldNotLoadArtworkStatistics": "Could not load artwork statistics.",
@@ -620,7 +620,7 @@ Object.assign(messages.en.public ??= {}, {
     "settings": "Settings",
     "themeAndNotifications": "Theme and notifications",
     "viewGallery": "View gallery",
-    "artists": "Artists"
+    "artists": "Artists",
 });
 
 Object.assign(messages.fa.home ??= {}, {
@@ -904,12 +904,10 @@ Object.assign(messages.fa.artworks ??= {}, {
     "couldNotDeleteCommentPleaseTryAgain": "حذف دیدگاه انجام نشد. دوباره تلاش کنید.",
     "loadingComments": "در حال دریافت دیدگاه‌ها...",
     "couldNotLoadComments": "دریافت دیدگاه‌ها انجام نشد.",
-    "tryAgain": "تلاش دوباره",
     "noCommentsYet": "هنوز دیدگاهی ثبت نشده است.",
     "commentPages": "صفحه‌بندی دیدگاه‌ها",
     "previousComments": "دیدگاه‌های قبلی",
     "nextComments": "دیدگاه‌های بعدی",
-    "relatedArtworks": "آثار مرتبط"
 });
 Object.assign(messages.en.artworks ??= {}, {
     "comment": "Comment",
@@ -954,17 +952,14 @@ Object.assign(messages.en.artworks ??= {}, {
     "couldNotDeleteCommentPleaseTryAgain": "Could not delete comment. Please try again.",
     "loadingComments": "Loading comments...",
     "couldNotLoadComments": "Could not load comments.",
-    "tryAgain": "Try again",
     "noCommentsYet": "No comments yet.",
     "commentPages": "Comment pages",
     "previousComments": "Previous comments",
     "nextComments": "Next comments",
-    "relatedArtworks": "Related artworks"
 });
 
 Object.assign(messages.fa.messaging ??= {}, {
     "relatedArtworks": "آثار مرتبط",
-    "reply": "پاسخ",
     "sendAMessageAbout": "ارسال پیام درباره ",
     "couldNotLoadMessagesPleaseTryAgain": "دریافت پیام‌ها انجام نشد. دوباره تلاش کنید.",
     "couldNotUpdateConversationSettings": "به‌روزرسانی وضعیت گفتگو انجام نشد.",
@@ -997,7 +992,6 @@ Object.assign(messages.fa.messaging ??= {}, {
 });
 Object.assign(messages.en.messaging ??= {}, {
     "relatedArtworks": "Related artworks",
-    "reply": "Reply",
     "sendAMessageAbout": "Send a message about ",
     "couldNotLoadMessagesPleaseTryAgain": "Could not load messages. Please try again.",
     "couldNotUpdateConversationSettings": "Could not update conversation settings.",
@@ -1030,12 +1024,8 @@ Object.assign(messages.en.messaging ??= {}, {
 });
 
 Object.assign(messages.fa.artists ??= {}, {
-    "follow": "دنبال کردن",
-    "artwork": "اثر"
 });
 Object.assign(messages.en.artists ??= {}, {
-    "follow": "Follow",
-    "artwork": "artwork"
 });
 
 Object.assign(messages.fa.admin ??= {}, {
@@ -1071,12 +1061,9 @@ Object.assign(messages.fa.public ??= {}, {
     "itMayHaveBeenUnpublishedOrItsAddressMayHaveCh": "ممکن است انتشار آن متوقف شده باشد یا نشانی تغییر کرده باشد.",
     "backToCollections": "بازگشت به مجموعه‌ها",
     "noArtworksInThisCollection": "اثری در این مجموعه موجود نیست",
-    "welcome": "خوش آمدید، ",
     "manageYourProfileAndSubmittedArtworksAndConnect": "پروفایل و آثار ارسالی خود را مدیریت کنید و از بخش پیام‌های مستقیم با خریداران در ارتباط باشید.",
     "loadingProfile": "در حال دریافت پروفایل…",
     "manageProfile": "مدیریت پروفایل",
-    "artworkManagement": "مدیریت آثار",
-    "directMessages": "پیام‌های مستقیم",
     "newMessages": "پیام‌های جدید",
     "whenYouReceiveANewWorkspaceMessage": "هنگامی که پیام تازه‌ای در فضای کاربری دریافت می‌کنید",
     "newFollowers": "دنبال‌کننده‌های تازه",
@@ -1088,7 +1075,6 @@ Object.assign(messages.fa.public ??= {}, {
     "commentReplies": "پاسخ به دیدگاه‌ها",
     "whenSomeoneRepliesToYourComment": "هنگامی که کسی به دیدگاه شما پاسخ می‌دهد",
     "couldNotSaveSettingsPleaseTryAgain": "ذخیره تنظیمات انجام نشد. دوباره تلاش کنید.",
-    "settings": "تنظیمات",
     "manageWorkspaceAppearanceAndNotificationPreference": "ترجیحات نمایش و اعلان‌های فضای کاربری را از یک بخش مدیریت کنید.",
     "workspaceTheme": "پوسته محیط کاربری",
     "currentMode": "حالت فعلی",
@@ -1114,12 +1100,9 @@ Object.assign(messages.en.public ??= {}, {
     "itMayHaveBeenUnpublishedOrItsAddressMayHaveCh": "It may have been unpublished or its address may have changed.",
     "backToCollections": "Back to collections",
     "noArtworksInThisCollection": "No artworks in this collection",
-    "welcome": "Welcome, ",
     "manageYourProfileAndSubmittedArtworksAndConnect": "Manage your profile and submitted artworks, and connect with buyers through direct messages.",
     "loadingProfile": "Loading profile…",
     "manageProfile": "Manage profile",
-    "artworkManagement": "Artwork management",
-    "directMessages": "Direct messages",
     "newMessages": "New messages",
     "whenYouReceiveANewWorkspaceMessage": "When you receive a new workspace message",
     "newFollowers": "New followers",
@@ -1131,7 +1114,6 @@ Object.assign(messages.en.public ??= {}, {
     "commentReplies": "Comment replies",
     "whenSomeoneRepliesToYourComment": "When someone replies to your comment",
     "couldNotSaveSettingsPleaseTryAgain": "Could not save settings. Please try again.",
-    "settings": "Settings",
     "manageWorkspaceAppearanceAndNotificationPreference": "Manage workspace appearance and notification preferences in one place.",
     "workspaceTheme": "Workspace theme",
     "currentMode": "Current mode",
@@ -1216,8 +1198,6 @@ Object.assign(messages.fa.public ??= {}, {
     "exploreTheGallery": "گشت‌وگذار در گالری",
     "label": "پیوندهای ردّمن",
     "artworkGallery": "گالری آثار",
-    "artists": "هنرمندان",
-    "featuredCollections": "مجموعه‌های منتخب",
     "aboutUs": "درباره ما",
     "help": "راهنما",
     "contactUs": "تماس با ما"
@@ -1235,8 +1215,6 @@ Object.assign(messages.en.public ??= {}, {
     "exploreTheGallery": "Explore the gallery",
     "label": "Rademan links",
     "artworkGallery": "Artwork gallery",
-    "artists": "Artists",
-    "featuredCollections": "Featured collections",
     "aboutUs": "About us",
     "help": "Help",
     "contactUs": "Contact us"
@@ -1275,8 +1253,8 @@ Object.assign(messages.fa.navigation ??= {}, {
     "notificationPages": "صفحه‌بندی اعلان‌ها",
     "newer": "جدیدتر",
     "older": "قدیمی‌تر",
-    "home": "خانه",
-    "discover": "کشف",
+    "home": "خانه"
+    "discover": "کشف', about: 'درباره ما', help: 'راهنما', contact: 'تماس",
     "artists": "هنرمندان",
     "collections": "مجموعه‌ها",
     "explore": "ناوبری بخش‌های عمومی",
@@ -1312,8 +1290,8 @@ Object.assign(messages.en.navigation ??= {}, {
     "notificationPages": "Notification pages",
     "newer": "Newer",
     "older": "Older",
-    "home": "Home",
-    "discover": "Discover",
+    "home": "Home"
+    "discover": "Discover', about: 'About', help: 'Help', contact: 'Contact",
     "artists": "Artists",
     "collections": "Collections",
     "explore": "Explore",
@@ -1358,10 +1336,8 @@ Object.assign(messages.en.navigation ??= {}, {
 });
 
 Object.assign(messages.fa.navigation ??= {}, {
-    "home": "خانه"
 });
 Object.assign(messages.en.navigation ??= {}, {
-    "home": "Home"
 });
 
 Object.assign(messages.fa.common ??= {}, {
@@ -1374,7 +1350,6 @@ Object.assign(messages.fa.common ??= {}, {
     "imageDisplayError": "خطا در نمایش تصویر",
     "theFileCouldNotBeFoundOrLoaded": "فایل پیدا نشد یا دریافت آن ناموفق بود.",
     "noImageUrlWasProvided": "نشانی تصویر ثبت نشده است.",
-    "breadcrumb": "مسیر صفحه"
 });
 Object.assign(messages.en.common ??= {}, {
     "label": "Close",
@@ -1386,7 +1361,6 @@ Object.assign(messages.en.common ??= {}, {
     "imageDisplayError": "Image display error",
     "theFileCouldNotBeFoundOrLoaded": "The file could not be found or loaded.",
     "noImageUrlWasProvided": "No image URL was provided.",
-    "breadcrumb": "Breadcrumb"
 });
 
 Object.assign(messages.fa.admin ??= {}, {
@@ -1456,12 +1430,10 @@ Object.assign(messages.en.collections ??= {}, { artworksInCollection: 'Artworks 
 Object.assign(messages.fa.artworks ??= {}, {
     category: 'دسته‌بندی', medium: 'تکنیک و مواد', availability: 'وضعیت دسترسی',
     filters: 'فیلترها', filterAndSortArtworks: 'فیلتر و مرتب‌سازی آثار',
-    clearFilters: 'پاک‌کردن فیلترها', applyFilters: 'اعمال فیلترها',
 });
 Object.assign(messages.en.artworks ??= {}, {
     category: 'Category', medium: 'Medium', availability: 'Availability',
     filters: 'Filters', filterAndSortArtworks: 'Filter and sort artworks',
-    clearFilters: 'Clear filters', applyFilters: 'Apply filters',
 });
 Object.assign(messages.fa.messaging ??= {}, {
     label: 'پیام‌ها',
@@ -1548,12 +1520,10 @@ Object.assign(messages.en.publicInfo ??= {}, {
 
 // Semantic labels for navigation and responsive media collection controls.
 Object.assign(messages.fa.navigation ??= {}, {
-    discover: 'کشف', about: 'درباره ما', help: 'راهنما', contact: 'تماس',
     profile: 'پروفایل', artistWorkspace: 'فضای هنرمند', adminWorkspace: 'مدیریت', buyerWorkspace: 'فضای خریدار',
     profilePreview: 'پیش‌نمایش پروفایل', completeProfile: 'تکمیل پروفایل',
 });
 Object.assign(messages.en.navigation ??= {}, {
-    discover: 'Discover', about: 'About', help: 'Help', contact: 'Contact',
     profile: 'Profile', artistWorkspace: 'Artist workspace', adminWorkspace: 'Administration', buyerWorkspace: 'Buyer workspace',
     profilePreview: 'Preview profile', completeProfile: 'Complete profile',
 });
@@ -1611,7 +1581,6 @@ Object.assign(messages.fa.home ??= {}, {
     artPeopleStories: 'ART / PEOPLE / STORIES',
     recentArtworksDescription: 'آثاری که به‌تازگی برای نمایش عمومی تأیید شده‌اند.',
     artistSpotlight: 'ARTIST SPOTLIGHT / هنرمند منتخب',
-    featuredArtist: 'هنرمند منتخب',
     brandPeople: 'RADEMAN / PEOPLE',
     selectionLabel: 'SELECTION / {{number}}',
     selectedVoicesEyebrow: 'SELECTED VOICES',
@@ -1627,7 +1596,6 @@ Object.assign(messages.en.home ??= {}, {
     artPeopleStories: 'ART / PEOPLE / STORIES',
     recentArtworksDescription: 'Recently approved artworks available for public viewing.',
     artistSpotlight: 'ARTIST SPOTLIGHT / Featured artist',
-    featuredArtist: 'Featured artist',
     brandPeople: 'RADEMAN / PEOPLE',
     selectionLabel: 'SELECTION / {{number}}',
     selectedVoicesEyebrow: 'SELECTED VOICES',
@@ -1729,11 +1697,9 @@ Object.assign(messages.en.admin ??= {}, { noCollectionsYet: 'No collections have
 // Public bottom navigation labels.
 Object.assign(messages.fa.navigation ??= {}, {
     reports: 'گزارش‌ها',
-    signIn: 'ورود',
 });
 Object.assign(messages.en.navigation ??= {}, {
     reports: 'Reports',
-    signIn: 'Sign in',
 });
 
 
@@ -2011,7 +1977,6 @@ Object.assign(messages.fa.navigation ??= {}, {
     artistProfile: 'پروفایل هنرمند',
     collectionDetails: 'جزئیات مجموعه',
     unauthorized: 'دسترسی غیرمجاز',
-    pageNotFound: 'این صفحه پیدا نشد',
 });
 Object.assign(messages.en.navigation ??= {}, {
     themeDark: 'Dark',
@@ -2021,7 +1986,6 @@ Object.assign(messages.en.navigation ??= {}, {
     artistProfile: 'Artist profile',
     collectionDetails: 'Collection details',
     unauthorized: 'Unauthorized',
-    pageNotFound: 'Page not found',
 });
 
 Object.assign(messages.fa.navigation ??= {}, {
@@ -2054,7 +2018,6 @@ Object.assign(messages.en.artist ??= {}, {
 Object.assign(messages.fa.admin ??= {}, {
     emptyReviewQueue: 'در حال حاضر اثری در صف بررسی نیست.',
     reviewQueueSampleUnavailable: 'نمونه‌ای از صف بررسی در دسترس نیست.',
-    editCollection: 'ویرایش مجموعه',
     createCollection: 'ایجاد مجموعه تازه',
     saveDraft: 'ذخیره پیش‌نویس',
     published: 'منتشرشده',
@@ -2063,7 +2026,6 @@ Object.assign(messages.fa.admin ??= {}, {
 Object.assign(messages.en.admin ??= {}, {
     emptyReviewQueue: 'There are no artworks waiting for review.',
     reviewQueueSampleUnavailable: 'A review queue sample is currently unavailable.',
-    editCollection: 'Edit collection',
     createCollection: 'Create a new collection',
     saveDraft: 'Save draft',
     published: 'Published',
@@ -2192,7 +2154,6 @@ Object.assign(messages.fa.admin ??= {}, {
         featuredArtistsSaved: "انتخاب هنرمندان ویژه ذخیره شد.",
         messageReportReviewed: "گزارش بررسی شد.",
         cannotRemoveOwnAdminRole: "نمی‌توانید نقش مدیر حساب خود را حذف کنید.",
-        userRoleUpdated: "نقش کاربر به‌روزرسانی شد.",
 });
 Object.assign(messages.fa.artworks ??= {}, {
         submittedForReview: "اثر برای بررسی مدیر ثبت شد.",
@@ -2215,7 +2176,6 @@ Object.assign(messages.fa.messaging ??= {}, {
         artworkNotOwnedByArtist: "این اثر متعلق به هنرمند این گفتگو نیست.",
         readStatusUpdated: "وضعیت خواندن گفتگو به‌روزرسانی شد.",
         attachmentSaveFailed: "ذخیره فایل پیوست انجام نشد. دوباره تلاش کنید.",
-        userUnblocked: "مسدودسازی برداشته شد.",
 });
 Object.assign(messages.fa.artist ??= {}, {
         profileSaved: "پروفایل هنرمند ذخیره شد.",
@@ -2245,7 +2205,6 @@ Object.assign(messages.en.admin ??= {}, {
         featuredArtistsSaved: "Featured artists saved.",
         messageReportReviewed: "Message report reviewed.",
         cannotRemoveOwnAdminRole: "You cannot remove the administrator role from your own account.",
-        userRoleUpdated: "User role updated.",
 });
 Object.assign(messages.en.artworks ??= {}, {
         submittedForReview: "Artwork submitted for review.",
@@ -2268,7 +2227,6 @@ Object.assign(messages.en.messaging ??= {}, {
         artworkNotOwnedByArtist: "This artwork does not belong to the artist in this conversation.",
         readStatusUpdated: "Conversation read status updated.",
         attachmentSaveFailed: "Could not save the attachment. Please try again.",
-        userUnblocked: "User unblocked.",
 });
 Object.assign(messages.en.artist ??= {}, {
         profileSaved: "Artist profile saved.",
