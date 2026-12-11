@@ -47,7 +47,6 @@ const backendMessage = /(?:'message'|"message"|'detail'|"detail"|'body\.required
 const persian = /[\u0600-\u06FF]/;
 const jsxExpressionFragment = /^(?:[:=]\s|.*(?:&&|\|\||=>)\s*[A-Za-z_$])/;
 const latinWords = /[A-Za-z]{2,}/;
-const utilityClassList = /^(?:[!\w-]+:)*(?:-?[a-z][\w-]*)(?:\s+(?:[!\w-]+:)*(?:-?[a-z][\w-]*))*$/;
 const utilityClassToken = /^(?:-?[a-z][\w-]*|(?:sm|md|lg|xl|2xl|hover|focus|active|disabled|data-\[[^\]]+\]):.+)$/;
 
 for (const relativeRoot of scanRoots) {
