@@ -171,14 +171,17 @@ class PublicArtworkController extends Controller
         $this->authorize('view', $artwork);
 
         $disk = Storage::disk('local');
-        abort_unless($disk->exists($artwork->image_path), 404);
+        $imagePath = (string) $artwork->image_path;
+        if ($request->filled('media_id')) {
+            $media = $artwork->media()->whereKey($request->integer('media_id'))->firstOrFail();
+            $imagePath = (string) $media->path;
+        }
+        abort_unless($disk->exists($imagePath), 404);
 
-        $variantPath = $variants->pathFor((string) $artwork->image_path, (string) $request->query('variant', ''));
-        $imagePath = $variantPath !== null && $disk->exists($variantPath)
-            ? $variantPath
-            : $imagePath;
+        $variantPath = $variants->pathFor($imagePath, (string) $request->query('variant', ''));
+        $responsePath = $variantPath !== null && $disk->exists($variantPath) ? $variantPath : $imagePath;
 
-        return $disk->response($imagePath, null, [
+        return $disk->response($responsePath, null, [
             'Cache-Control' => 'private, max-age=60',
             'X-Content-Type-Options' => 'nosniff',
         ]);
