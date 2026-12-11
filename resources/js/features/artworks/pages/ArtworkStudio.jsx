@@ -301,6 +301,136 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     ];
 
     const editorPanel = (
+            <section id="artwork-editor" className="border-y border-border py-6 sm:py-8">
+                {successInfo ? (
+                    <div className="mx-auto max-w-2xl py-10 text-center" role="status" aria-live="polite">
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-surface text-success">
+                            <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m5 12 4 4L19 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        </div>
+                        <p className="mt-5 text-xs font-extrabold tracking-[.14em] text-success">{t('artworks.submissionComplete')}</p>
+                        <h2 className="mt-3 text-2xl font-black">{t('artworks.artworkSubmittedSuccessfully')}</h2>
+                        <p className="mt-3 text-sm leading-7 text-muted">{successInfo.message}</p>
+                        {successInfo.title && <p className="mt-2 font-semibold">{successInfo.title}</p>}
+                        <div className="mt-7 flex flex-wrap justify-center gap-3">
+                            <Button onClick={startNewArtwork}>{t('artworks.registerNewArtwork')}</Button>
+                            <Button variant="outline" onClick={() => navigate('/dashboard/artist/artworks')}>{t('artworks.viewMyArtworks')}</Button>
+                        </div>
+                    </div>
+                ) : (
+                    <>
+                        <div className="mb-7 flex flex-wrap items-start justify-between gap-3">
+                            <SectionHeader title={editingId ? t('artworks.editArtwork') : t('artworks.createArtwork')} description={t('artworks.requiredFieldsAreMarkedWith')} className="min-w-0 flex-1 border-0 pb-0" />
+                            {editingId && <Button variant="outline" size="sm" onClick={resetForm}>{t('artworks.cancelEditing')}</Button>}
+                        </div>
+                        <form ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-6">
+                            <section aria-labelledby="artwork-type-heading" className="space-y-3">
+                                <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepOne')}</p><h3 id="artwork-type-heading" className="mt-1 text-lg font-black">{t('artworks.chooseArtworkType')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.typeControlsVisibleFields')}</p></div>
+                                <FormField label="artworks.artworkType" required error={errors.artwork_type?.[0]} className="gap-1.5 max-w-xl">
+                                    <SelectField translateOptions={false} name="artwork_type" value={form.artwork_type} onChange={updateForm} required className="min-h-10 px-2.5 py-1.5">
+                                        <option value="">{t('artworks.chooseArtworkType')}</option>
+                                        {artworkTypes.map((type) => <option key={type.value} value={type.value}>{artworkTypeLabels[type.value] ?? type.value}</option>)}
+                                    </SelectField>
+                                </FormField>
+                                {selectedArtworkType && <div className="border-s-2 border-terracotta bg-surface-muted px-4 py-3 text-sm leading-6 text-muted">{typeLabel} — {t('artworks.typeSpecificFieldsHint')}</div>}
+                            </section>
+
+                            <div className="border-t border-border" />
+
+<section aria-labelledby="artwork-images-heading" className="space-y-3">
+    <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepTwo')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
+    <div className="space-y-3">
+        <label htmlFor="artwork-images" className="block text-sm font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</label>
+        <FileInput id="artwork-images" aria-invalid={Boolean(errors.images || errors.image)} multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="bg-canvas px-3 py-3 file:ms-3" />
+        <p id="artwork-images-help" className="text-xs leading-6 text-muted">{t('artworks.imageGalleryUploadHelp')}</p>
+        {fieldError('images')}{fieldError('image')}{imageError && <p role="alert" className="text-xs text-danger">{imageError}</p>}
+        {previewItems.length > 0 && (
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
+                <div className="min-w-0 md:col-span-1">
+                    <div className="relative overflow-hidden border border-border bg-surface-muted">
+                        <MediaImage src={previewItems[Math.min(activePreview, previewItems.length - 1)]?.src} alt={previewItems[Math.min(activePreview, previewItems.length - 1)]?.name || t('artworks.selectedImagePreview')} className="aspect-[3/4] w-full" imageClassName="object-contain" loading="eager" />
+                    </div>
+                    <div className="mt-2 flex items-center justify-between gap-1">
+                        <Button size="sm" variant="outline" disabled={activePreview <= 0} onClick={() => setActivePreview((value) => Math.max(0, value - 1))}>{t('artworks.previousImage')}</Button>
+                        <span className="text-xs font-bold tabular-nums">{activePreview + 1} / {previewItems.length}</span>
+                        <Button size="sm" variant="outline" disabled={activePreview >= previewItems.length - 1} onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))}>{t('artworks.nextImage')}</Button>
+                    </div>
+                </div>
+                <div className="grid min-w-0 grid-cols-2 content-start gap-2 sm:grid-cols-3 lg:grid-cols-5 md:col-span-3">
+                    {previewItems.map((item, index) => <div key={item.src} className="relative min-w-0">
+                        <button type="button" onClick={() => setActivePreview(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activePreview === index} className={`block w-full overflow-hidden border-2 ${activePreview === index ? 'border-terracotta' : 'border-border'}`}>
+                            <MediaImage src={item.src} alt="" className="aspect-[3/4] w-full" imageClassName="object-contain" />
+                        </button>
+                        {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute -end-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs text-inverse">×</button>}
+                    </div>)}
+                </div>
+            </div>
+        )}
+        <UploadFeedback fileName={imageFiles.map((file) => file.name).join(', ')} status={busy ? 'uploading' : uploadProgress === 100 ? 'success' : 'idle'} progress={uploadProgress} />
+    </div>
+</section>
+
+<section aria-labelledby="artwork-story-heading" className="space-y-3">
+                                <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepThree')}</p><h3 id="artwork-story-heading" className="mt-1 text-lg font-black">{t('artworks.artworkStory')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.describeTheWorkClearly')}</p></div>
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+                                    {bilingualField({ name: 'title', label: 'artworks.artworkTitle', required: true })}
+                                    {bilingualField({ name: 'description', label: 'artworks.artworkDescription', multiline: true, rows: 3, maxLength: 3000, className: 'col-span-2 sm:col-span-3 xl:col-span-4' })}
+                                </div>
+                            </section>
+
+                            <div className="border-t border-border" />
+
+<section aria-labelledby="artwork-specs-heading" className="space-y-3">
+                                <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepFour')}</p><h3 id="artwork-specs-heading" className="mt-1 text-lg font-black">{t('artworks.artisticSpecifications')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.specificationsChangeWithArtworkType')}</p></div>
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+                                    {bilingualField({ name: 'medium', label: 'artworks.mediumMaterials', maxLength: 120 })}
+                                    {bilingualField({ name: 'dimensions', label: 'artworks.dimensions', maxLength: 120 })}
+                                    <FormField label="artworks.yearCreated" error={errors.year?.[0]} className="gap-1.5"><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} className="min-h-10 px-2.5 py-1.5" /></FormField>
+                                    {selectedArtworkType?.fields?.map((field) => {
+                                        const label = fieldLabels[field.key] ?? field.label ?? field.key;
+                                        const key = field.key;
+                                        const isText = field.type === 'text';
+                                        return <FormField key={key} label={label} error={errors['specifications.' + key]?.[0]} className="gap-1.5">
+                                            {field.type === 'boolean' ? (
+                                                <SelectField translateOptions={false} value={String(form.specifications?.[key] ?? '')} onChange={(event) => updateSpecification(key, event.target.value === '' ? '' : event.target.value === 'true')} className="min-h-10 px-2.5 py-1.5">
+                                                    <option value="">{t('artworks.statusNotSpecified')}</option><option value="true">{t('artworks.yes')}</option><option value="false">{t('artworks.no')}</option>
+                                                </SelectField>
+                                            ) : isText ? (
+                                                <>
+                                                    <TextInput value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} maxLength={field.max ?? 240} className="min-h-10 px-2.5 py-1.5" />
+                                                </>
+                                            ) : <TextInput type="number" value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} min="0" step={field.type === 'integer' ? '1' : '0.01'} className="min-h-10 px-2.5 py-1.5" />}
+                                        </FormField>;
+                                    })}
+                                </div>
+                            </section>
+
+                            <div className="border-t border-border" />
+
+<section aria-labelledby="artwork-context-heading" className="space-y-3">
+                                <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepFive')}</p><h3 id="artwork-context-heading" className="mt-1 text-lg font-black">{t('artworks.contextAndAvailability')}</h3></div>
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+                                    {bilingualField({ name: 'city', label: 'artworks.artworkCity', maxLength: 120 })}
+                                    <FormField label="artworks.priceIrr" error={errors.price?.[0]} className="gap-1.5"><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" className="min-h-10 px-2.5 py-1.5" /></FormField>
+                                    <FormField label="artworks.availability" required error={errors.availability?.[0]} className="gap-1.5"><SelectField translateOptions={false} name="availability" value={form.availability} onChange={updateForm} className="min-h-10 px-2.5 py-1.5"><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
+                                </div>
+                            </section>
+
+                            <div className="border-t border-border" />
+
+<div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+                                {message && <p role="alert" className="text-sm text-danger">{message}</p>}
+                                <Button type="submit" disabled={busy || Boolean(imageError)} loading={busy}>{editingId ? t('artworks.saveAndResubmitForReview') : t('artworks.submitArtworkForReview')}</Button>
+                            </div>
+                        </form>
+                    </>
+                )}
+            </section>
+            </section>
+    );
+
+    return <div className="w-full">
+        <PageHeader title={t('artworks.artworkManagement')} description={t('artworks.newAndEditedArtworksAreResubmittedForAdministrat')} />
+        <Container as="section" width="wide" className="space-y-6">
             {initialCreate && editorPanel}
 
             {!initialCreate && <section id="submitted-artworks" className="scroll-mt-24 space-y-4">
