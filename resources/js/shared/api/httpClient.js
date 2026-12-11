@@ -12,8 +12,7 @@ axios.defaults.headers.common.Accept = 'application/json';
 axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;
 
-// Add a normalized view without replacing AxiosError: existing callers retain
-// response, request, config, message and status semantics.
+// Normalize response message fields in place while retaining AxiosError transport metadata.
 axios.interceptors.response.use(
     (response) => response,
     (error) => {
