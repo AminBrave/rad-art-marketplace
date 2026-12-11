@@ -8,8 +8,7 @@ import { ArtworkStudioListSkeleton } from '../components/skeletons';
 import { MediaCollection } from '../../../shared/ui';
 
 const emptyArtwork = {
-    title: '', title_en: '', description: '', description_en: '', city: '', city_en: '',
-    medium: '', medium_en: '', dimensions: '', dimensions_en: '', year: '', price: '',
+    title: '', description: '', city: '', medium: '', dimensions: '', year: '', price: '',
     availability: 'available', artwork_type: 'painting_drawing', specifications: {},
 };
 const fieldLabels = {
@@ -45,15 +44,6 @@ const fieldLabels = {
     interaction: 'artworks.specificationFields.interaction', installation_requirements: 'artworks.specificationFields.installationRequirements',
 };
 
-function EnglishFieldToggle({ checked, onChange, label }) {
-    return (
-        <label className="mt-2 inline-flex min-h-8 cursor-pointer items-center gap-2 text-xs font-medium text-muted">
-            <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 accent-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus" />
-            <span>{label}</span>
-        </label>
-    );
-}
-
 export default function ArtworkStudio({ user, hasProfile, profileLoading = false, initialCreate = false }) {
     const { t, locale } = useLanguage();
     const queryClient = useQueryClient();
@@ -62,7 +52,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const [artworkPage, setArtworkPage] = useState(1);
     const [form, setForm] = useState(emptyArtwork);
     const [specificationsByType, setSpecificationsByType] = useState({});
-    const [englishFields, setEnglishFields] = useState({});
     const [imageFiles, setImageFiles] = useState([]);
     const [existingImages, setExistingImages] = useState([]);
     const [imagePreviews, setImagePreviews] = useState([]);
@@ -147,16 +136,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         setForm((current) => ({ ...current, specifications }));
         setSpecificationsByType((current) => ({ ...current, [form.artwork_type]: specifications }));
     };
-    const toggleEnglishField = (key, checked) => {
-        setEnglishFields((current) => ({ ...current, [key]: checked }));
-        if (checked) return;
-        if (key.startsWith('specifications.')) {
-            const fieldKey = key.slice('specifications.'.length);
-            updateSpecification(fieldKey + '_en', '');
-        } else {
-            setForm((current) => ({ ...current, [key + '_en']: '' }));
-        }
-    };
 
     const validateImage = async (file) => {
         if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error(t('artworks.onlyJpgPngOrWebpFilesAreAccepted'));
@@ -203,7 +182,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const resetForm = () => {
         setForm(emptyArtwork);
         setSpecificationsByType({});
-        setEnglishFields({});
         setImageFiles([]);
         setExistingImages([]);
         setEditingId(null);
@@ -224,20 +202,13 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         setSpecificationsByType({ [item.artwork_type ?? 'painting_drawing']: item.specifications ?? {} });
         setForm({
             ...emptyArtwork,
-            title: item.title ?? '', title_en: item.title_en ?? '',
-            description: item.description ?? '', description_en: item.description_en ?? '',
-            city: item.city ?? '', city_en: item.city_en ?? '',
-            medium: item.medium ?? '', medium_en: item.medium_en ?? '',
-            dimensions: item.dimensions ?? '', dimensions_en: item.dimensions_en ?? '',
+            title: item.title ?? '', description: item.description ?? '', city: item.city ?? '',
+            medium: item.medium ?? '', dimensions: item.dimensions ?? '',
             year: item.year ? String(item.year) : '', price: item.price ?? '',
             availability: item.availability ?? 'available',
             artwork_type: item.artwork_type ?? 'painting_drawing',
             specifications: item.specifications ?? {},
         });
-        setEnglishFields(Object.keys(item.specifications ?? {}).filter((key) => key.endsWith('_en')).reduce((result, key) => ({ ...result, ['specifications.' + key.slice(0, -3)]: true }), {
-            title: Boolean(item.title_en), description: Boolean(item.description_en), city: Boolean(item.city_en),
-            medium: Boolean(item.medium_en), dimensions: Boolean(item.dimensions_en),
-        }));
         setImageFiles([]);
         setExistingImages((item.images ?? (item.image_url ? [{ id: 'primary', url: item.image_url }] : [])).map((image) => image));
         setErrors({});
@@ -273,7 +244,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         const payload = new FormData();
         Object.entries(form).forEach(([key, value]) => {
             if (key === 'specifications') payload.append(key, JSON.stringify(value ?? {}));
-            else if (value !== '' || ['title_en', 'description_en', 'city', 'city_en', 'medium_en', 'dimensions_en'].includes(key)) payload.append(key, value);
+            else if (value !== '') payload.append(key, value);
         });
         imageFiles.forEach((file) => payload.append('images[]', file));
         if (editingId) payload.append('_method', 'PATCH');
@@ -393,8 +364,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                             ) : isText ? (
                                                 <>
                                                     <TextInput value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} maxLength={field.max ?? 240} className="min-h-10 px-2.5 py-1.5" />
-                                                    {field.translatable && <EnglishFieldToggle checked={Boolean(englishFields['specifications.' + key])} onChange={(checked) => toggleEnglishField('specifications.' + key, checked)} label={t('artworks.addEnglishTranslation')} />}
-                                                    {field.translatable && englishFields['specifications.' + key] && <><TextInput value={form.specifications?.[key + '_en'] ?? ''} onChange={(event) => updateSpecification(key + '_en', event.target.value)} maxLength={field.max ?? 240} dir="ltr" className="mt-2 min-h-10 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />{fieldError('specifications.' + key + '_en')}</>}
                                                 </>
                                             ) : <TextInput type="number" value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} min="0" step={field.type === 'integer' ? '1' : '0.01'} className="min-h-10 px-2.5 py-1.5" />}
                                         </FormField>;
@@ -459,10 +428,10 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 {loadError && <ErrorState title={t('artworks.couldNotLoadArtworks')} description={loadError} onRetry={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} />}
                 {loading ? <ArtworkStudioListSkeleton count={3} /> : artworks.length === 0 ? <EmptyState title={t('artworks.youHaveNotSubmittedAnyArtworksYet')} description={t('artworks.useTheFormAboveToSubmitYourFirstArtworkForRev')} /> :
                     <MediaCollection gridClassName="grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3" masonryClassName="gap-6 xl:columns-3" listClassName="gap-4" label="public.yourSubmittedArtworks">{artworks.map((item) => <article key={item.id} className="min-w-0 border-b border-border pb-6">
-                        <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden border border-border bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-0"><MediaImage src={item.image_url} alt={locale === 'en' ? (item.title_en || item.title) : item.title} className="h-full w-full" imageClassName="object-contain" loading="lazy" decoding="async" /></div>
-                        <div className="space-y-3 pt-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{locale === 'en' ? (item.title_en || item.title) : item.title}</h3><Badge variant={item.status === 'approved' ? 'success' : item.status === 'rejected' ? 'danger' : item.status === 'changes_requested' ? 'warning' : 'neutral'}>{statusLabels[item.status] ?? item.status}</Badge></div>
+                        <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden border border-border bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-0"><MediaImage src={item.image_url} alt={item.title} className="h-full w-full" imageClassName="object-contain" loading="lazy" decoding="async" /></div>
+                        <div className="space-y-3 pt-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{item.title}</h3><Badge variant={item.status === 'approved' ? 'success' : item.status === 'rejected' ? 'danger' : item.status === 'changes_requested' ? 'warning' : 'neutral'}>{statusLabels[item.status] ?? item.status}</Badge></div>
                             <p className="text-xs text-muted">{artworkTypeLabels[item.artwork_type] ?? t('artworks.artworkType')}</p>
-                            {(item.city || item.city_en) && <p className="text-xs text-muted">{locale === 'en' ? (item.city_en || item.city) : item.city}</p>}
+                            {item.city && <p className="text-xs text-muted">{item.city}</p>}
                             <p className="text-xs leading-6 text-muted">{statusGuidance[item.status] ?? t('artworks.statusGuidance.default')}</p>
                             {item.rejection_note && <div className="border-s-2 border-danger bg-surface-muted p-3 text-xs leading-6 text-danger"><p className="mb-1 font-bold">{t('artworks.administratorFeedback')}</p>{item.rejection_note}</div>}
                             <Button variant="outline" size="sm" onClick={() => editArtwork(item)}>{t('public.editArtwork')}</Button>
