@@ -2002,11 +2002,6 @@ Object.assign(messages.en.buyer ??= {}, {
 });
 
 
-// Compatibility alias used by shared controls.
-Object.assign(messages.fa.common ??= {}, { cancel: 'لغو' });
-Object.assign(messages.en.common ??= {}, { cancel: 'Cancel' });
-
-
 // Explicit theme and breadcrumb labels used by route metadata.
 Object.assign(messages.fa.navigation ??= {}, {
     themeDark: 'تیره',
