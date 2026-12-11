@@ -2180,3 +2180,115 @@ Object.assign(messages.en, {
     },
     validation: { ...messages.en.validation, invalid: 'Enter a valid value.' },
 });
+
+// Stable keys returned by the API; keep server responses locale-independent.
+Object.assign(messages.fa.admin ??= {}, {
+        commentReportReviewed: "گزارش دیدگاه بررسی شد.",
+        artworkNotInReviewQueue: "این اثر در صف بررسی نیست و امکان تصمیم‌گیری درباره آن وجود ندارد.",
+        artworkAlreadyReviewed: "این اثر هم‌زمان توسط مدیر دیگری بررسی شده است.",
+        artworkApproved: "اثر تأیید و در کاتالوگ عمومی منتشر شد.",
+        artworkRejected: "اثر رد شد.",
+        artworkChangesRequested: "درخواست اصلاح برای هنرمند ثبت شد.",
+        collectionCreated: "مجموعه ایجاد شد.",
+        collectionUpdated: "مجموعه به‌روزرسانی شد.",
+        collectionPublished: "مجموعه منتشر شد.",
+        collectionUnpublished: "انتشار مجموعه متوقف شد.",
+        collectionOrderSaved: "ترتیب مجموعه‌ها ثبت شد.",
+        featuredArtistsSaved: "انتخاب هنرمندان ویژه ذخیره شد.",
+        messageReportReviewed: "گزارش بررسی شد.",
+        cannotRemoveOwnAdminRole: "نمی‌توانید نقش مدیر حساب خود را حذف کنید.",
+        userRoleUpdated: "نقش کاربر به‌روزرسانی شد.",
+});
+Object.assign(messages.fa.artworks ??= {}, {
+        submittedForReview: "اثر برای بررسی مدیر ثبت شد.",
+        updatedAndResubmitted: "اثر ویرایش شد و دوباره در صف بررسی قرار گرفت.",
+        commentRequired: "متن دیدگاه نمی‌تواند خالی باشد.",
+        replyMustTargetTopLevelComment: "پاسخ باید به یک دیدگاه اصلی از همین اثر متصل باشد.",
+        invalidParentComment: "دیدگاه والد معتبر نیست.",
+        commentPosted: "دیدگاه ثبت شد.",
+        commentDeleted: "دیدگاه حذف شد.",
+        reportSubmitted: "گزارش شما ثبت شد.",
+});
+Object.assign(messages.fa.auth ??= {}, {
+        accountCreated: "حساب کاربری با موفقیت ایجاد شد.",
+        invalidCredentials: "ایمیل یا گذرواژه صحیح نیست.",
+        signedIn: "با موفقیت وارد شدید.",
+        signedOut: "از حساب کاربری خارج شدید.",
+});
+Object.assign(messages.fa.messaging ??= {}, {
+        artworkReferencesUnavailable: "ارجاع اثر تا زمان به‌روزرسانی پایگاه داده در دسترس نیست.",
+        artworkNotOwnedByArtist: "این اثر متعلق به هنرمند این گفتگو نیست.",
+        messageDeleted: "پیام حذف شد.",
+        readStatusUpdated: "وضعیت خواندن گفتگو به‌روزرسانی شد.",
+        attachmentSaveFailed: "ذخیره فایل پیوست انجام نشد. دوباره تلاش کنید.",
+        userBlocked: "این کاربر مسدود شد.",
+        userUnblocked: "مسدودسازی برداشته شد.",
+});
+Object.assign(messages.fa.artist ??= {}, {
+        profileSaved: "پروفایل هنرمند ذخیره شد.",
+        profileUpdated: "پروفایل هنرمند به‌روزرسانی شد.",
+});
+Object.assign(messages.fa.notifications ??= {}, {
+        markedAsRead: "اعلان خوانده شد.",
+        preferenceRequired: "حداقل یک تنظیم اعلان باید ارسال شود.",
+        noPreferencesToUpdate: "تنظیمی برای به‌روزرسانی ارسال نشده است.",
+});
+Object.assign(messages.fa.validation ??= {}, {
+        invalidAttachment: "فایل پیوست معتبر نیست.",
+        invalidAttachmentDimensions: "ابعاد تصویر پیوست معتبر نیست.",
+});
+Object.assign(messages.en.admin ??= {}, {
+        commentReportReviewed: "Comment report reviewed.",
+        artworkNotInReviewQueue: "This artwork is no longer in the review queue.",
+        artworkAlreadyReviewed: "This artwork was reviewed by another administrator.",
+        artworkApproved: "Artwork approved and published in the public catalogue.",
+        artworkRejected: "Artwork rejected.",
+        artworkChangesRequested: "A revision request was sent to the artist.",
+        collectionCreated: "Collection created.",
+        collectionUpdated: "Collection updated.",
+        collectionPublished: "Collection published.",
+        collectionUnpublished: "Collection unpublished.",
+        collectionOrderSaved: "Collection order saved.",
+        featuredArtistsSaved: "Featured artists saved.",
+        messageReportReviewed: "Message report reviewed.",
+        cannotRemoveOwnAdminRole: "You cannot remove the administrator role from your own account.",
+        userRoleUpdated: "User role updated.",
+});
+Object.assign(messages.en.artworks ??= {}, {
+        submittedForReview: "Artwork submitted for review.",
+        updatedAndResubmitted: "Artwork updated and resubmitted for review.",
+        commentRequired: "Comment text is required.",
+        replyMustTargetTopLevelComment: "A reply must belong to a top-level comment on this artwork.",
+        invalidParentComment: "The parent comment is invalid.",
+        commentPosted: "Comment posted.",
+        commentDeleted: "Comment deleted.",
+        reportSubmitted: "Your report has been submitted.",
+});
+Object.assign(messages.en.auth ??= {}, {
+        accountCreated: "Account created successfully.",
+        invalidCredentials: "The email or password is incorrect.",
+        signedIn: "Signed in successfully.",
+        signedOut: "Signed out successfully.",
+});
+Object.assign(messages.en.messaging ??= {}, {
+        artworkReferencesUnavailable: "Artwork references are unavailable until the database is updated.",
+        artworkNotOwnedByArtist: "This artwork does not belong to the artist in this conversation.",
+        messageDeleted: "Message deleted.",
+        readStatusUpdated: "Conversation read status updated.",
+        attachmentSaveFailed: "Could not save the attachment. Please try again.",
+        userBlocked: "User blocked.",
+        userUnblocked: "User unblocked.",
+});
+Object.assign(messages.en.artist ??= {}, {
+        profileSaved: "Artist profile saved.",
+        profileUpdated: "Artist profile updated.",
+});
+Object.assign(messages.en.notifications ??= {}, {
+        markedAsRead: "Notification marked as read.",
+        preferenceRequired: "At least one notification preference is required.",
+        noPreferencesToUpdate: "No notification preferences were submitted for update.",
+});
+Object.assign(messages.en.validation ??= {}, {
+        invalidAttachment: "The attachment is invalid.",
+        invalidAttachmentDimensions: "The attachment image dimensions are invalid.",
+});
