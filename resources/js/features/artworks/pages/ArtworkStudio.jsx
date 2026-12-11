@@ -406,10 +406,10 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 
                             <div className="border-t border-border" />
 
-<div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+{!inDialog && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
                                 {message && <p role="alert" className="text-sm text-danger">{message}</p>}
                                 <Button type="submit" disabled={busy || Boolean(imageError)} loading={busy}>{editingId ? t('artworks.saveAndResubmitForReview') : t('artworks.submitArtworkForReview')}</Button>
-                            </div>
+                            </div>}
                         </form>
                     </>
                 )}
