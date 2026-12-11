@@ -137,11 +137,9 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         setForm((current) => ({ ...current, [name]: value }));
     };
     const updateSpecification = (key, value) => {
-        setForm((current) => {
-            const specifications = { ...current.specifications, [key]: value };
-            setSpecificationsByType((byType) => ({ ...byType, [current.artwork_type]: specifications }));
-            return { ...current, specifications };
-        });
+        const specifications = { ...form.specifications, [key]: value };
+        setForm((current) => ({ ...current, specifications }));
+        setSpecificationsByType((current) => ({ ...current, [form.artwork_type]: specifications }));
     };
     const toggleEnglishField = (key, checked) => {
         setEnglishFields((current) => ({ ...current, [key]: checked }));
