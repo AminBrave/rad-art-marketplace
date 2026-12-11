@@ -23,8 +23,10 @@ class UpdateArtwork
     {
         /** @var array<int, UploadedFile> $images */
         $images = $attributes['images'] ?? [];
-        unset($attributes['images']);
+        $replacePrimaryImage = (bool) ($attributes['replace_primary_image'] ?? false);
+        unset($attributes['images'], $attributes['image'], $attributes['replace_primary_image']);
         $storedPaths = [];
+        $oldPrimaryPath = $artwork->image_path;
 
         try {
             foreach ($images as $image) {
@@ -33,13 +35,16 @@ class UpdateArtwork
                 $storedPaths[] = $path;
             }
 
-            DB::transaction(function () use ($artwork, $attributes, $storedPaths): void {
+            $newPrimaryPath = $replacePrimaryImage && $storedPaths !== [] ? array_shift($storedPaths) : null;
+
+            DB::transaction(function () use ($artwork, $attributes, $storedPaths, $newPrimaryPath): void {
                 $saved = $artwork->update([
                     ...$attributes,
                     'status' => Artwork::STATUS_PENDING_REVIEW,
                     'rejection_note' => null,
                     'reviewed_by' => null,
                     'reviewed_at' => null,
+                    ...($newPrimaryPath !== null ? ['image_path' => $newPrimaryPath] : []),
                 ]);
                 if (! $saved) throw new RuntimeException('The artwork update was not persisted.');
 
@@ -49,14 +54,22 @@ class UpdateArtwork
                 }
             });
         } catch (Throwable $exception) {
-            foreach ($storedPaths as $path) {
+            foreach (array_filter([$newPrimaryPath ?? null, ...$storedPaths]) as $path) {
                 $this->imageVariants->deleteForOriginal($path);
                 Storage::disk('local')->delete($path);
             }
             throw $exception;
         }
 
+        if ($newPrimaryPath !== null) {
+            $this->imageVariants->generate($newPrimaryPath);
+            if ($oldPrimaryPath !== null) {
+                $this->imageVariants->deleteForOriginal($oldPrimaryPath);
+                Storage::disk('local')->delete($oldPrimaryPath);
+            }
+        }
         foreach ($storedPaths as $path) $this->imageVariants->generate($path);
+
         return $artwork->refresh()->load('media');
     }
 }
