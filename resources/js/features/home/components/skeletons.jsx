@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../shared/i18n';
 import { Skeleton, Container } from '../../../shared/ui';
 import { ArtworkCardSkeleton } from '../../artworks';
-import { ArtistCardSkeleton } from '../../artists/components/skeletons';
+import { ArtistCardSkeleton } from '../../artists';
 export function HomePageSkeleton() {
     const { t } = useLanguage();return (
         <div role="status" aria-live="polite" aria-busy="true" aria-label={t('home.preparingPage')} className="w-full overflow-hidden">
