@@ -425,15 +425,15 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     </>
                 )}
             </section>
-            </section>
     );
 
     return <div className="w-full">
-        <PageHeader title={t('artworks.artworkManagement')} description={t('artworks.newAndEditedArtworksAreResubmittedForAdministrat')} />
+        <PageHeader title={initialCreate ? t('artworks.createArtwork') : t('navigation.myArtworks')} description={t('artworks.newAndEditedArtworksAreResubmittedForAdministrat')} />
         <Container as="section" width="wide" className="space-y-6">
             {initialCreate && editorPanel}
 
             {!initialCreate && <section id="submitted-artworks" className="scroll-mt-24 space-y-4">
+                {message && <p role="status" className="border-s-2 border-success bg-surface-muted px-3 py-2 text-sm text-success">{message}</p>}
                 <SectionHeader title={t('artworks.yourSubmittedArtworks')} actions={<Button variant="outline" size="sm" onClick={() => artworksQuery.refetch()} disabled={loading}>{t('artworks.refresh')}</Button>} />
                 {loadError && <ErrorState title={t('artworks.couldNotLoadArtworks')} description={loadError} onRetry={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} />}
                 {loading ? <ArtworkStudioListSkeleton count={3} /> : artworks.length === 0 ? <EmptyState title={t('artworks.youHaveNotSubmittedAnyArtworksYet')} description={t('artworks.useTheFormAboveToSubmitYourFirstArtworkForRev')} /> :
