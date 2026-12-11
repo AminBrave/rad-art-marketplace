@@ -242,7 +242,7 @@ console.log('  ' + path.relative(root, textReportPath));
 console.log('  ' + path.relative(root, jsonReportPath));
 if (process.argv.includes('--all')) console.log('\n' + summary);
 if (process.argv.includes('--json')) console.log('\n' + jsonReport);
- + '{') || value.startsWith('{') || value.length < 2 || /^[a-z][\w-]*:$/.test(value) || (value.includes(' ') && value.split(/\s+/).every((token) => utilityClassToken.test(token)))) continue;
+                if (!value || value.includes('$' + '{') || value.startsWith('{') || value.startsWith('+') || value.includes('=>') || /[{}]/.test(value) || value.length < 2 || /^[a-z][\w-]*:$/.test(value) || (value.includes(' ') && value.split(/\s+/).every((token) => utilityClassToken.test(token)))) continue;
                 if (persian.test(value)) {
                     counts.rawPersianUiStrings += 1;
                     add('raw-persian-ui-object', file, lineNumber, line, value);
