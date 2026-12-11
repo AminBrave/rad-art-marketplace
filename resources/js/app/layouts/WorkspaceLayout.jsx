@@ -116,7 +116,11 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                     description={t('common.discoverArtArtistsAndYourWorkspace')}
                     sections={[
                         { label: t('common.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
-                        { label: workspaceSectionLabel, items: workspaceLinks.map((item) => ({ ...item, label: translateNavigationKey(item.shortLabel ?? workspaceNavigationLabels[item.to] ?? item.label, t) })) .concat([{ action: 'logout', label: t('common.signOut'), Icon: LogOut }]) },
+                        { label: workspaceSectionLabel, items: workspaceLinks.map((item) => ({
+                            ...item,
+                            label: translateNavigationKey(item.label ?? workspaceNavigationLabels[item.to], t),
+                            ...(item.shortLabel ? { shortLabel: translateNavigationKey(item.shortLabel, t) } : {}),
+                        })).concat([{ action: 'logout', label: t('common.signOut'), Icon: LogOut }]) },
                         { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
                     ]}
                     onNavigate={() => setMobileMenuOpen(false)}
