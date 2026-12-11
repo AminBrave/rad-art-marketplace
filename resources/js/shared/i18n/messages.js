@@ -160,7 +160,7 @@ Object.assign(messages.fa.artists ??= {}, {
     "artistProfile": "پروفایل هنرمند",
     "artistProfileImage": "تصویر نمایه هنرمند",
     "yourProfile": "پروفایل شما",
-    "artwork": "اثر"
+    "artwork": "اثر",
     "followers": "دنبال‌کننده",
     "following": "دنبال می‌کنید",
     "follow": "دنبال کردن",
@@ -202,7 +202,7 @@ Object.assign(messages.en.artists ??= {}, {
     "artistProfile": "Artist profile",
     "artistProfileImage": "Artist profile image",
     "yourProfile": "Your profile",
-    "artwork": "artwork"
+    "artwork": "artwork",
     "followers": "Followers",
     "following": "Following",
     "follow": "Follow",
@@ -274,7 +274,7 @@ Object.assign(messages.fa.artworks ??= {}, {
     "signInToSendADirectMessage": "برای ارسال پیام مستقیم وارد شوید",
     "directMessagesAreAvailableFromBuyerAccounts": "ارسال پیام مستقیم از حساب خریدار امکان‌پذیر است.",
     "continueExploring": "ادامه مسیر کشف",
-    "relatedArtworks": "آثار مرتبط"
+    "relatedArtworks": "آثار مرتبط",
     "moreFromThisCategoryOrArtist": "آثاری از همین دسته یا همین هنرمند",
     "viewAllArtworks": "مشاهده همه آثار",
     "backToRademan": "بازگشت به ردّمن",
@@ -385,7 +385,7 @@ Object.assign(messages.en.artworks ??= {}, {
     "signInToSendADirectMessage": "Sign in to send a direct message",
     "directMessagesAreAvailableFromBuyerAccounts": "Direct messages are available from buyer accounts.",
     "continueExploring": "Continue exploring",
-    "relatedArtworks": "Related artworks"
+    "relatedArtworks": "Related artworks",
     "moreFromThisCategoryOrArtist": "More from this category or artist",
     "viewAllArtworks": "View all artworks",
     "backToRademan": "Back to Rademan",
@@ -1253,8 +1253,11 @@ Object.assign(messages.fa.navigation ??= {}, {
     "notificationPages": "صفحه‌بندی اعلان‌ها",
     "newer": "جدیدتر",
     "older": "قدیمی‌تر",
-    "home": "خانه"
-    "discover": "کشف', about: 'درباره ما', help: 'راهنما', contact: 'تماس",
+    "home": "خانه",
+    "discover": "کشف",
+    "about": "درباره ما",
+    "help": "راهنما",
+    "contact": "تماس",
     "artists": "هنرمندان",
     "collections": "مجموعه‌ها",
     "explore": "ناوبری بخش‌های عمومی",
@@ -1290,8 +1293,11 @@ Object.assign(messages.en.navigation ??= {}, {
     "notificationPages": "Notification pages",
     "newer": "Newer",
     "older": "Older",
-    "home": "Home"
-    "discover": "Discover', about: 'About', help: 'Help', contact: 'Contact",
+    "home": "Home",
+    "discover": "Discover",
+    "about": "About",
+    "help": "Help",
+    "contact": "Contact",
     "artists": "Artists",
     "collections": "Collections",
     "explore": "Explore",
