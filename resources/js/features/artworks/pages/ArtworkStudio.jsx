@@ -353,8 +353,8 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                             <SectionHeader title={editingId ? t('artworks.editArtwork') : t('artworks.createArtwork')} description={t('artworks.requiredFieldsAreMarkedWith')} className="min-w-0 flex-1 border-0 pb-0" />
                             {editingId && <Button variant="outline" size="sm" onClick={resetForm}>{t('artworks.cancelEditing')}</Button>}
                         </div>
-                        <form ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-8">
-                            <section aria-labelledby="artwork-type-heading" className="space-y-4">
+                        <form ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-6">
+                            <section aria-labelledby="artwork-type-heading" className="space-y-3">
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepOne')}</p><h3 id="artwork-type-heading" className="mt-1 text-lg font-black">{t('artworks.chooseArtworkType')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.typeControlsVisibleFields')}</p></div>
                                 <FormField label="artworks.artworkType" required error={errors.artwork_type?.[0]} className="gap-1.5 max-w-xl">
                                     <SelectField translateOptions={false} name="artwork_type" value={form.artwork_type} onChange={updateForm} required className="min-h-10 px-2.5 py-1.5">
@@ -375,17 +375,17 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                             </section>
 
                             <div className="border-t border-border" />
-                            <section aria-labelledby="artwork-specs-heading" className="space-y-5">
+                            <section aria-labelledby="artwork-specs-heading" className="space-y-3">
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepThree')}</p><h3 id="artwork-specs-heading" className="mt-1 text-lg font-black">{t('artworks.artisticSpecifications')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.specificationsChangeWithArtworkType')}</p></div>
-                                <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                                     {bilingualField({ name: 'medium', label: 'artworks.mediumMaterials', maxLength: 120 })}
                                     {bilingualField({ name: 'dimensions', label: 'artworks.dimensions', maxLength: 120 })}
-                                    <FormField label="artworks.yearCreated" error={errors.year?.[0]}><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} className="min-h-10 px-2.5 py-1.5" /></FormField>
+                                    <FormField label="artworks.yearCreated" error={errors.year?.[0]} className="gap-1.5"><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} className="min-h-10 px-2.5 py-1.5" /></FormField>
                                     {selectedArtworkType?.fields?.map((field) => {
                                         const label = fieldLabels[field.key] ?? field.label ?? field.key;
                                         const key = field.key;
                                         const isText = field.type === 'text';
-                                        return <FormField key={key} label={label} error={errors['specifications.' + key]?.[0]}>
+                                        return <FormField key={key} label={label} error={errors['specifications.' + key]?.[0]} className="gap-1.5">
                                             {field.type === 'boolean' ? (
                                                 <SelectField translateOptions={false} value={String(form.specifications?.[key] ?? '')} onChange={(event) => updateSpecification(key, event.target.value === '' ? '' : event.target.value === 'true')} className="min-h-10 px-2.5 py-1.5">
                                                     <option value="">{t('artworks.statusNotSpecified')}</option><option value="true">{t('artworks.yes')}</option><option value="false">{t('artworks.no')}</option>
@@ -403,17 +403,17 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                             </section>
 
                             <div className="border-t border-border" />
-                            <section aria-labelledby="artwork-context-heading" className="space-y-5">
+                            <section aria-labelledby="artwork-context-heading" className="space-y-3">
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepFour')}</p><h3 id="artwork-context-heading" className="mt-1 text-lg font-black">{t('artworks.contextAndAvailability')}</h3></div>
-                                <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                                     {bilingualField({ name: 'city', label: 'artworks.artworkCity', maxLength: 120 })}
-                                    <FormField label="artworks.priceIrr" error={errors.price?.[0]}><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" /></FormField>
-                                    <FormField label="artworks.availability" required error={errors.availability?.[0]}><SelectField translateOptions={false} name="availability" value={form.availability} onChange={updateForm} className="min-h-10 px-2.5 py-1.5"><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
+                                    <FormField label="artworks.priceIrr" error={errors.price?.[0]} className="gap-1.5"><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" className="min-h-10 px-2.5 py-1.5" /></FormField>
+                                    <FormField label="artworks.availability" required error={errors.availability?.[0]} className="gap-1.5"><SelectField translateOptions={false} name="availability" value={form.availability} onChange={updateForm} className="min-h-10 px-2.5 py-1.5"><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
                                 </div>
                             </section>
 
                             <div className="border-t border-border" />
-                            <section aria-labelledby="artwork-images-heading" className="space-y-5">
+                            <section aria-labelledby="artwork-images-heading" className="space-y-3">
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepFive')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
                                 <div className="space-y-3">
                                     <label htmlFor="artwork-images" className="block text-sm font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</label>
