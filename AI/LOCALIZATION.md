@@ -26,7 +26,7 @@ formatCurrency(1250, 'EUR');
 - Use `tp(key, count, values)` or a plural resource with `count` for count-sensitive copy.
 - Use `formatNumber`, `formatDate`, and `formatCurrency` for locale-aware display.
 - Do not use Persian sentences as keys, concatenate translated fragments, or translate arbitrary user-generated content.
-- Brand spelling is explicit: `Rademan` in English and `ردّمن` in Persian. Do not normalize brand text with runtime string replacement.
+- Brand spelling is explicit in semantic resources: `Rademan` in English and `ردّمن` in Persian. Do not add runtime brand-replacement logic to the provider or new resources. The legacy compatibility dictionary retains a one-time normalization pass solely for its historical Persian entries.
 
 ## Locale and direction
 
