@@ -16,17 +16,16 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         textile_fiber: t('artworks.types.textileFiber'), installation_mixed_media: t('artworks.types.installationMixedMedia'),
     };
     const specificationFieldLabels = {
-        technique: t('artworks.specificationFields.technique'), support: t('artworks.specificationFields.support'),
-        materials: t('artworks.specificationFields.materials'), width_cm: t('artworks.specificationFields.widthCm'),
-        height_cm: t('artworks.specificationFields.heightCm'), depth_cm: t('artworks.specificationFields.depthCm'),
-        weight_kg: t('artworks.specificationFields.weightKg'), framed: t('artworks.specificationFields.framed'),
-        process: t('artworks.specificationFields.process'), print_size: t('artworks.specificationFields.printSize'),
-        edition_size: t('artworks.specificationFields.editionSize'), edition_number: t('artworks.specificationFields.editionNumber'),
-        software: t('artworks.specificationFields.software'), file_format: t('artworks.specificationFields.fileFormat'),
-        width_px: t('artworks.specificationFields.widthPx'), height_px: t('artworks.specificationFields.heightPx'),
-        fibers: t('artworks.specificationFields.fibers'), site_requirements: t('artworks.specificationFields.siteRequirements'),
-    };
-    const statusLabels = {
+        technique: 'artworks.specificationFields.technique', support: 'artworks.specificationFields.support',
+        materials: 'artworks.specificationFields.materials', width_cm: 'artworks.specificationFields.widthCm',
+        height_cm: 'artworks.specificationFields.heightCm', depth_cm: 'artworks.specificationFields.depthCm',
+        weight_kg: 'artworks.specificationFields.weightKg', framed: 'artworks.specificationFields.framed',
+        process: 'artworks.specificationFields.process', print_size: 'artworks.specificationFields.printSize',
+        edition_size: 'artworks.specificationFields.editionSize', edition_number: 'artworks.specificationFields.editionNumber',
+        software: 'artworks.specificationFields.software', file_format: 'artworks.specificationFields.fileFormat',
+        width_px: 'artworks.specificationFields.widthPx', height_px: 'artworks.specificationFields.heightPx',
+        fibers: 'artworks.specificationFields.fibers', site_requirements: 'artworks.specificationFields.siteRequirements',
+    };    const statusLabels = {
         pending_review: t('admin.status.pendingReview'),
         approved: t('admin.status.approved'),
         rejected: t('admin.status.rejected'),
@@ -233,7 +232,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         <section id="artwork-editor" className="border-y border-border bg-transparent py-6 sm:py-8">
             <div className="mb-6 flex flex-wrap items-start justify-between gap-3"><SectionHeader title={editingId ? t('artworks.editArtwork') : t("artworks.createArtwork")} description={t("artworks.requiredFieldsAreMarkedWith")} className="min-w-0 flex-1 border-0 pb-0" />{editingId && <Button variant="outline" size="sm" onClick={resetForm}>{t('artworks.cancelEditing')}</Button>}</div>
             <form ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-7">
-                <ol className="grid grid-cols-3 gap-2" aria-label={t('artworks.artworkManagement')}>
+                <ol className="grid grid-cols-3 gap-2" aria-label="artworks.artworkManagement">
                     {[t('artworks.wizard.identity'), t('artworks.wizard.specifications'), t('artworks.wizard.presentation')].map((label, index) => (
                         <li key={label}>
                             <button type="button" onClick={() => index < formStep && setFormStep(index)} aria-current={formStep === index ? 'step' : undefined} className={`w-full border-b-2 px-2 py-3 text-start text-xs font-bold transition-colors ${formStep === index ? 'border-terracotta text-ink' : index < formStep ? 'border-olive text-muted' : 'border-border text-muted'}`}>
@@ -244,20 +243,20 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 </ol>
                 <p className="text-xs text-muted">{t('artworks.wizard.stepOf', { current: formStep + 1, total: 3 })}</p>
                 {formStep === 0 && <div data-wizard-step="0" className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
-                    <FormField label={t('artworks.artworkTitle')} required error={t(errors.title?.[0])}><TextInput name="title" value={form.title} onChange={updateForm} required maxLength={160} /></FormField>
-                    <FormField label={t('artworks.artworkTitleEnglish')} error={t(errors.title_en?.[0])}><TextInput name="title_en" value={form.title_en} onChange={updateForm} maxLength={160} dir="ltr" className="text-start" /></FormField>
-                    <FormField label={t('artworks.label')} required error={t(errors.category_id?.[0])}><SelectField name="category_id" value={form.category_id} onChange={updateForm} required><option value="">{t('artworks.chooseACategory')}</option>{categories.map((category) => <option key={category.id} value={category.id}>{locale === 'en' ? (category.name_en || category.name) : category.name}</option>)}</SelectField></FormField>
-                    <FormField label={t('artworks.wizard.chooseArtworkType')} required error={t(errors.artwork_type?.[0])}><SelectField name="artwork_type" value={form.artwork_type} onChange={updateForm} required><option value="">{t('artworks.wizard.chooseArtworkType')}</option>{artworkTypes.map((type) => <option key={type.value} value={type.value}>{artworkTypeLabels[type.value] ?? type.value}</option>)}</SelectField></FormField>
-                    <FormField label={t('artworks.artworkDescription')} error={t(errors.description?.[0])} className="sm:col-span-2"><TextareaField name="description" value={form.description} onChange={updateForm} rows={4} maxLength={3000} /></FormField>
-                    <FormField label={t('artworks.artworkDescriptionEnglish')} error={t(errors.description_en?.[0])} className="sm:col-span-2"><TextareaField name="description_en" value={form.description_en} onChange={updateForm} rows={4} maxLength={3000} dir="ltr" className="text-start" /></FormField>
+                    <FormField label="artworks.artworkTitle" required error={errors.title?.[0]}><TextInput name="title" value={form.title} onChange={updateForm} required maxLength={160} /></FormField>
+                    <FormField label="artworks.artworkTitleEnglish" error={errors.title_en?.[0]}><TextInput name="title_en" value={form.title_en} onChange={updateForm} maxLength={160} dir="ltr" className="text-start" /></FormField>
+                    <FormField label="artworks.label" required error={errors.category_id?.[0]}><SelectField name="category_id" value={form.category_id} onChange={updateForm} required><option value="">{t('artworks.chooseACategory')}</option>{categories.map((category) => <option key={category.id} value={category.id}>{locale === 'en' ? (category.name_en || category.name) : category.name}</option>)}</SelectField></FormField>
+                    <FormField label="artworks.wizard.chooseArtworkType" required error={errors.artwork_type?.[0]}><SelectField name="artwork_type" value={form.artwork_type} onChange={updateForm} required><option value="">{t('artworks.wizard.chooseArtworkType')}</option>{artworkTypes.map((type) => <option key={type.value} value={type.value}>{artworkTypeLabels[type.value] ?? type.value}</option>)}</SelectField></FormField>
+                    <FormField label="artworks.artworkDescription" error={errors.description?.[0]} className="sm:col-span-2"><TextareaField name="description" value={form.description} onChange={updateForm} rows={4} maxLength={3000} /></FormField>
+                    <FormField label="artworks.artworkDescriptionEnglish" error={errors.description_en?.[0]} className="sm:col-span-2"><TextareaField name="description_en" value={form.description_en} onChange={updateForm} rows={4} maxLength={3000} dir="ltr" className="text-start" /></FormField>
                 </div>}
                 {formStep === 1 && <div data-wizard-step="1" className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
                     <p className="text-sm leading-7 text-muted sm:col-span-2">{selectedArtworkType ? artworkTypeLabels[selectedArtworkType.value] : ''}</p>
-                    <FormField label={t('artworks.mediumMaterials')} error={t(errors.medium?.[0])}><TextInput name="medium" value={form.medium} onChange={updateForm} maxLength={120} placeholder={t('artworks.eGOilPaintWatercolour')} /></FormField>
-                    <FormField label={t('artworks.dimensions')} error={t(errors.dimensions?.[0])}><TextInput name="dimensions" value={form.dimensions} onChange={updateForm} maxLength={120} placeholder={t('artworks.eG5070Cm')} /></FormField>
-                    <FormField label={t('artworks.yearCreated')} error={t(errors.year?.[0])}><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} /></FormField>
+                    <FormField label="artworks.mediumMaterials" error={errors.medium?.[0]}><TextInput name="medium" value={form.medium} onChange={updateForm} maxLength={120} placeholder={t('artworks.eGOilPaintWatercolour')} /></FormField>
+                    <FormField label="artworks.dimensions" error={errors.dimensions?.[0]}><TextInput name="dimensions" value={form.dimensions} onChange={updateForm} maxLength={120} placeholder={t('artworks.eG5070Cm')} /></FormField>
+                    <FormField label="artworks.yearCreated" error={errors.year?.[0]}><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} /></FormField>
                     {selectedArtworkType?.fields?.map((field) => (
-                        <FormField key={field.key} label={specificationFieldLabels[field.key] ?? field.key} error={t(errors['specifications.' + field.key]?.[0])}>
+                        <FormField key={field.key} label={specificationFieldLabels[field.key] ?? field.key} error={errors['specifications.' + field.key]?.[0]}>
                             {field.type === 'boolean' ? (
                                 <SelectField value={String(form.specifications?.[field.key] ?? '')} onChange={(event) => updateSpecification(field.key, event.target.value === '' ? '' : event.target.value === 'true')}>
                                     <option value="">{t('artworks.statusNotSpecified')}</option><option value="true">{t('artworks.wizard.yes')}</option><option value="false">{t('artworks.wizard.no')}</option>
@@ -269,10 +268,10 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     ))}
                 </div>}
                 {formStep === 2 && <div data-wizard-step="2" className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
-                    <FormField label={t('artworks.artworkCity')} error={t(errors.city?.[0])}><TextInput name="city" value={form.city} onChange={updateForm} maxLength={120} /></FormField>
-                    <FormField label={t('artworks.artworkCityEnglish')} error={t(errors.city_en?.[0])}><TextInput name="city_en" value={form.city_en} onChange={updateForm} maxLength={120} dir="ltr" className="text-start" /></FormField>
-                    <FormField label={t('artworks.priceIrr')} error={t(errors.price?.[0])}><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" /></FormField>
-                    <FormField label={t('artworks.availability')} required><SelectField name="availability" value={form.availability} onChange={updateForm}><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
+                    <FormField label="artworks.artworkCity" error={errors.city?.[0]}><TextInput name="city" value={form.city} onChange={updateForm} maxLength={120} /></FormField>
+                    <FormField label="artworks.artworkCityEnglish" error={errors.city_en?.[0]}><TextInput name="city_en" value={form.city_en} onChange={updateForm} maxLength={120} dir="ltr" className="text-start" /></FormField>
+                    <FormField label="artworks.priceIrr" error={errors.price?.[0]}><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" /></FormField>
+                    <FormField label="artworks.availability" required><SelectField name="availability" value={form.availability} onChange={updateForm}><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
                     <div className="sm:col-span-2">
                         <label htmlFor="artwork-image" className="block text-sm font-semibold text-ink">{t('artworks.artworkImage')} {editingId ? t('artworks.optionalToReplaceTheImage') : '*'}</label>
                         <FileInput id="artwork-image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId} onChange={chooseImage} aria-describedby="artwork-image-help" className="mt-2 bg-canvas px-3 py-3 file:ms-3" />
@@ -296,7 +295,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             <SectionHeader title={t("artworks.yourSubmittedArtworks")} actions={<Button variant="outline" size="sm" onClick={() => artworksQuery.refetch()} disabled={loading}>{t("artworks.refresh")}</Button>} />
             {loadError && <ErrorState title={t("artworks.couldNotLoadArtworks")} description={t(loadError)} onRetry={() => { artworksQuery.refetch(); categoriesQuery.refetch(); }} />}
             {loading ? <ArtworkStudioListSkeleton count={3} /> : artworks.length === 0 ? <EmptyState title={t("artworks.youHaveNotSubmittedAnyArtworksYet")} description={t("artworks.useTheFormAboveToSubmitYourFirstArtworkForRev")} /> :
-                <MediaCollection gridClassName="grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3" masonryClassName="gap-6 xl:columns-3" listClassName="gap-4" label={t('public.yourSubmittedArtworks')}>{artworks.map((item) => <article key={item.id} className="min-w-0 border-b border-border pb-6">
+                <MediaCollection gridClassName="grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3" masonryClassName="gap-6 xl:columns-3" listClassName="gap-4" label="public.yourSubmittedArtworks">{artworks.map((item) => <article key={item.id} className="min-w-0 border-b border-border pb-6">
                     <div className="relative flex aspect-artwork items-center justify-center overflow-hidden border border-border bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-0"><MediaImage src={item.image_url} alt={locale === 'en' ? (item.title_en || item.title) : item.title} className="h-full w-full" imageClassName="object-cover" loading="lazy" decoding="async" /></div>
                     <div className="space-y-3 pt-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{locale === 'en' ? (item.title_en || item.title) : item.title}</h3><Badge variant={item.status === 'approved' ? 'success' : item.status === 'rejected' ? 'danger' : item.status === 'changes_requested' ? 'warning' : 'neutral'}>{statusLabels[item.status] ?? item.status}</Badge></div>
                         <p className="text-xs text-muted">{locale === 'en' ? (item.category?.name_en || item.category?.name) : item.category?.name}</p>
