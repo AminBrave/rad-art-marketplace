@@ -29,6 +29,8 @@ class Artwork extends Model
         'city_en',
         'medium',
         'dimensions',
+        'artwork_type',
+        'specifications',
         'year',
         'price',
         'availability',
@@ -43,6 +45,7 @@ class Artwork extends Model
     {
         return [
             'year' => 'integer',
+            'specifications' => 'array',
             'price' => 'decimal:2',
             'reviewed_at' => 'datetime',
         ];

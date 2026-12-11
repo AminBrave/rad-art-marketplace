@@ -20,6 +20,11 @@ class PublicArtworkController extends Controller
 {
     private const PUBLIC_SORTS = ['newest', 'oldest', 'title_asc', 'title_desc', 'year_desc', 'year_asc', 'price_asc', 'price_desc'];
 
+    public function types(): JsonResponse
+    {
+        return response()->json(['data' => collect(config('artwork_types', []))->map(fn (array $type, string $key): array => ['value' => $key, ...$type])->values()]);
+    }
+
     public function categories(): JsonResponse
     {
         return response()->json([

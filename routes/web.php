@@ -89,6 +89,7 @@ Route::prefix('api/v1')->name('api.v1.')->group(function (): void {
     Route::get('/featured-artists', [PublicEditorialController::class, 'featuredArtists'])->name('featured-artists.index');
 
     Route::get('/categories', [PublicArtworkController::class, 'categories'])->name('categories.index');
+    Route::get('/artwork-types', [PublicArtworkController::class, 'types'])->name('artworks.types');
     Route::get('/artwork-filters', [PublicArtworkController::class, 'filters'])->name('artworks.filters');
     Route::get('/artworks', [PublicArtworkController::class, 'index'])->name('artworks.index');
     Route::get('/artworks/{artwork:slug}/image', [PublicArtworkController::class, 'image'])->name('artworks.image');
