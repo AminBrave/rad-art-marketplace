@@ -28,8 +28,5 @@ return new class extends Migration
     {
         Schema::dropIfExists('artwork_media');
 
-        Schema::table('artworks', function (Blueprint $table): void {
-            $table->foreignId('category_id')->nullable(false)->change();
-        });
     }
 };
