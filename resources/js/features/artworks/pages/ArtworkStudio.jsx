@@ -303,16 +303,16 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     };
     const fieldError = (name) => errors[name]?.map((item) => <span key={item} className="mt-1 block text-xs font-normal text-danger">{t(item)}</span>);
     const bilingualField = ({ name, label, multiline = false, maxLength = 160, rows = 4, required = false, placeholder = '', className = '' }) => (
-        <FormField label={label} required={required} error={errors[name]?.[0]} className={`gap-1.5 ${className}`}>
+        <FormField id={name} label={label} required={required} error={errors[name]?.[0]} className={`gap-1.5 ${className}`}>
             {multiline
-                ? <TextareaField name={name} value={form[name] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} placeholder={placeholder} className="min-h-20 px-2.5 py-1.5" />
-                : <TextInput name={name} value={form[name] ?? ''} onChange={updateForm} maxLength={maxLength} placeholder={placeholder} className="min-h-10 px-2.5 py-1.5" />}
+                ? <TextareaField id={name} name={name} aria-invalid={Boolean(errors[name]?.length)} value={form[name] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} placeholder={placeholder} className="min-h-20 px-2.5 py-1.5" />
+                : <TextInput id={name} name={name} aria-invalid={Boolean(errors[name]?.length)} value={form[name] ?? ''} onChange={updateForm} maxLength={maxLength} placeholder={placeholder} className="min-h-10 px-2.5 py-1.5" />}
             <EnglishFieldToggle checked={Boolean(englishFields[name])} onChange={(checked) => toggleEnglishField(name, checked)} label={t('artworks.addEnglishTranslation')} />
             {englishFields[name] && (
                 <div className="mt-2 border-s-2 border-border ps-3">
                     {multiline
-                        ? <TextareaField name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} dir="ltr" className="min-h-20 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />
-                        : <TextInput name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} maxLength={maxLength} dir="ltr" className="min-h-10 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />}
+                        ? <TextareaField id={name + '_en'} name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} dir="ltr" className="min-h-20 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />
+                        : <TextInput id={name + '_en'} name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} maxLength={maxLength} dir="ltr" className="min-h-10 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />}
                     {fieldError(name + '_en')}
                 </div>
             )}
