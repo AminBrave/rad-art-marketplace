@@ -67,7 +67,7 @@ class AdminEditorialController extends Controller
             return $collection;
         });
 
-        return response()->json(['message' => 'مجموعه ایجاد شد.', 'data' => $this->adminCollectionPayload($collection->load('artworks'))], 201);
+        return response()->json(['message' => 'admin.collectionCreated', 'data' => $this->adminCollectionPayload($collection->load('artworks'))], 201);
     }
 
     public function updateCollection(Request $request, CuratedCollection $collection): JsonResponse
@@ -94,7 +94,7 @@ class AdminEditorialController extends Controller
             $this->audit($request, 'collection.updated', $collection, ['fields' => array_keys($validated)]);
         });
 
-        return response()->json(['message' => 'مجموعه به‌روزرسانی شد.', 'data' => $this->adminCollectionPayload($collection->fresh()->load('artworks'))]);
+        return response()->json(['message' => 'admin.collectionUpdated', 'data' => $this->adminCollectionPayload($collection->fresh()->load('artworks'))]);
     }
 
     public function setCollectionPublication(Request $request, CuratedCollection $collection): JsonResponse
@@ -108,7 +108,7 @@ class AdminEditorialController extends Controller
         ]);
         $this->audit($request, $publish ? 'collection.published' : 'collection.unpublished', $collection);
 
-        return response()->json(['message' => $publish ? 'مجموعه منتشر شد.' : 'انتشار مجموعه متوقف شد.', 'data' => $this->adminCollectionPayload($collection->fresh()->load('artworks'))]);
+        return response()->json(['message' => $publish ? 'admin.collectionPublished' : 'admin.collectionUnpublished', 'data' => $this->adminCollectionPayload($collection->fresh()->load('artworks'))]);
     }
 
     public function reorderCollections(Request $request): JsonResponse
@@ -124,7 +124,7 @@ class AdminEditorialController extends Controller
             }
         });
 
-        return response()->json(['message' => 'ترتیب مجموعه‌ها ثبت شد.']);
+        return response()->json(['message' => 'admin.collectionOrderSaved']);
     }
 
     public function adminFeaturedArtists(): JsonResponse
@@ -168,7 +168,7 @@ class AdminEditorialController extends Controller
             }
         });
 
-        return response()->json(['message' => 'انتخاب هنرمندان ویژه ذخیره شد.']);
+        return response()->json(['message' => 'admin.featuredArtistsSaved']);
     }
 
     private function assertPublicArtworks(array $ids): void
