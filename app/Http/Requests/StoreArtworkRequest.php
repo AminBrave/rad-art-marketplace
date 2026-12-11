@@ -17,6 +17,9 @@ class StoreArtworkRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        if ($this->hasFile('image') && ! $this->hasFile('images')) {
+            $this->files->set('images', [$this->file('image')]);
+        }
         $this->merge(['artwork_type' => $this->input('artwork_type') ?: 'painting_drawing']);
         $specifications = $this->input('specifications');
         if (is_string($specifications)) {
