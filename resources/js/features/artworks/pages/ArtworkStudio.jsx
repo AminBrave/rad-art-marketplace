@@ -38,6 +38,11 @@ const fieldLabels = {
     setup_time: 'artworks.specificationFields.setupTime', duration: 'artworks.specificationFields.duration',
     audience_interaction: 'artworks.specificationFields.audienceInteraction', sound: 'artworks.specificationFields.sound',
     lighting: 'artworks.specificationFields.lighting', transport: 'artworks.specificationFields.transport',
+    script_style: 'artworks.specificationFields.scriptStyle', script_language: 'artworks.specificationFields.scriptLanguage',
+    calligraphy_tool: 'artworks.specificationFields.calligraphyTool', ink_type: 'artworks.specificationFields.inkType',
+    composition: 'artworks.specificationFields.composition', line_count: 'artworks.specificationFields.lineCount',
+    seal_signature: 'artworks.specificationFields.sealSignature', discipline: 'artworks.specificationFields.discipline',
+    interaction: 'artworks.specificationFields.interaction', installation_requirements: 'artworks.specificationFields.installationRequirements',
 };
 
 function EnglishFieldToggle({ checked, onChange, label }) {
