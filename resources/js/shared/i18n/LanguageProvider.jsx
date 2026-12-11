@@ -5,7 +5,6 @@ const STORAGE_KEY = 'rademan-locale';
 const LOCALES = ['fa', 'en'];
 const DEFAULT_LOCALE = 'fa';
 const LANGUAGE_CONTEXT = createContext(null);
-let englishLegacyPromise;
 
 function readLocale() {
     if (typeof window === 'undefined') return DEFAULT_LOCALE;
@@ -15,18 +14,6 @@ function readLocale() {
     } catch {
         return DEFAULT_LOCALE;
     }
-}
-
-function loadEnglishLegacy() {
-    if (!englishLegacyPromise) {
-        englishLegacyPromise = import('./dictionaries')
-            .then(({ english }) => english)
-            .catch((error) => {
-                englishLegacyPromise = undefined;
-                throw error;
-            });
-    }
-    return englishLegacyPromise;
 }
 
 function resolvePath(resource, key) {
@@ -43,30 +30,16 @@ function interpolate(message, values = {}) {
     });
 }
 
-function isTranslationKey(value) {
-    return /^[a-z][A-Za-z0-9_-]*(?:\.[A-Za-z][A-Za-z0-9_-]*)+$/.test(value);
-}
-
-function containsPersian(value) {
-    return /[\u0600-\u06FF]/.test(value);
-}
-
 function getDirection(locale) {
     return locale === 'fa' ? 'rtl' : 'ltr';
 }
 
 export function LanguageProvider({ children }) {
     const [locale, setLocaleState] = useState(readLocale);
-    const [legacyEnglish, setLegacyEnglish] = useState(null);
 
-    const setLocale = useCallback(async (nextLocale) => {
-        if (!LOCALES.includes(nextLocale)) return;
-        if (nextLocale === 'en' && !legacyEnglish) {
-            const dictionary = await loadEnglishLegacy();
-            setLegacyEnglish(dictionary);
-        }
-        setLocaleState(nextLocale);
-    }, [legacyEnglish]);
+    const setLocale = useCallback((nextLocale) => {
+        if (LOCALES.includes(nextLocale)) setLocaleState(nextLocale);
+    }, []);
 
     const formatNumber = useCallback((value, options = {}) => (
         new Intl.NumberFormat(locale === 'fa' ? 'fa-IR' : 'en', options).format(value)
@@ -99,42 +72,13 @@ export function LanguageProvider({ children }) {
                 return interpolate(pluralMessage, { ...values, count: formatNumber(values.count) });
             }
         }
-
-        // Compatibility path for legacy Persian source strings while screens migrate to semantic keys.
-        if (locale === 'en' && legacyEnglish?.[key]) {
-            return interpolate(legacyEnglish[key], values);
-        }
-
-        // A missing semantic key is actionable; already-authored display text is not a key.
-        // This prevents sentences and labels passed through shared presentation components
-        // from generating misleading "missing translation" warnings.
-        if (isTranslationKey(key)) {
-            if (import.meta.env?.DEV) console.warn(`[i18n] Missing translation: ${locale}.${key}`);
-            return values.defaultValue ?? key;
-        }
-
-        if (locale === 'en' && containsPersian(key)) {
-            if (import.meta.env?.DEV) console.warn(`[i18n] Missing legacy English translation: ${key}`);
-            return values.defaultValue ?? key;
-        }
-
-        return interpolate(key, values);
-    }, [locale, legacyEnglish, formatNumber]);
+        if (import.meta.env?.DEV) console.warn(`[i18n] Missing translation: ${locale}.${key}`);
+        return key;
+    }, [locale, formatNumber]);
 
     const tp = useCallback((key, count, values = {}) => (
         t(key, { ...values, count })
     ), [t]);
-
-    useEffect(() => {
-        if (locale === 'en' && !legacyEnglish) {
-            let active = true;
-            loadEnglishLegacy().then((dictionary) => {
-                if (active) setLegacyEnglish(dictionary);
-            });
-            return () => { active = false; };
-        }
-        return undefined;
-    }, [locale, legacyEnglish]);
 
     useEffect(() => {
         const root = document.documentElement;
@@ -149,7 +93,7 @@ export function LanguageProvider({ children }) {
 
     useEffect(() => {
         const syncLocale = (event) => {
-            if (LOCALES.includes(event.newValue)) void setLocale(event.newValue);
+            if (LOCALES.includes(event.newValue)) setLocale(event.newValue);
         };
         window.addEventListener('storage', syncLocale);
         return () => window.removeEventListener('storage', syncLocale);
