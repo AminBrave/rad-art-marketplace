@@ -1704,10 +1704,12 @@ Object.assign(messages.en.buyer ??= {}, { preparingWorkspace: 'Preparing buyer w
 Object.assign(messages.fa.home ??= {}, { preparingPage: 'در حال آماده‌سازی صفحه اصلی' });
 Object.assign(messages.en.home ??= {}, { preparingPage: 'Preparing homepage' });
 Object.assign(messages.fa.messaging ??= {}, {
+    conversationCount: '{{count}} گفتگو',
     loadingConversations: 'در حال دریافت گفتگوها', loadingMessages: 'در حال دریافت پیام‌ها',
     loadingNotifications: 'در حال دریافت اعلان‌ها',
 });
 Object.assign(messages.en.messaging ??= {}, {
+    conversationCount: '{{count}} conversations',
     loadingConversations: 'Loading conversations', loadingMessages: 'Loading messages',
     loadingNotifications: 'Loading notifications',
 });
