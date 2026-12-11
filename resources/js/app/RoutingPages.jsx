@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../shared/i18n';
-import axios from 'axios';
+import axios from '../shared/api/httpClient';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useOutletContext } from 'react-router-dom';
 import { useAuth } from '../shared/auth';
