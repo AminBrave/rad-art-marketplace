@@ -7,6 +7,7 @@ namespace App\Actions\Artworks;
 use App\Models\Artwork;
 use App\Services\ArtworkImageVariants;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Throwable;
@@ -47,3 +48,15 @@ class UpdateArtwork
                     $artwork->media()->create(['path' => $path, 'sort_order' => $nextOrder + $index]);
                 }
             });
+        } catch (Throwable $exception) {
+            foreach ($storedPaths as $path) {
+                $this->imageVariants->deleteForOriginal($path);
+                Storage::disk('local')->delete($path);
+            }
+            throw $exception;
+        }
+
+        foreach ($storedPaths as $path) $this->imageVariants->generate($path);
+        return $artwork->refresh()->load('media');
+    }
+}
