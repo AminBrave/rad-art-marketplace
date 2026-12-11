@@ -17,56 +17,44 @@ class UpdateArtwork
     {
     }
 
-    /**
-     * @param  array<string, mixed>  $attributes  Validated UpdateArtworkRequest data.
-     */
+    /** @param array<string, mixed> $attributes */
     public function handle(Artwork $artwork, array $attributes): Artwork
     {
-        $oldImagePath = $artwork->image_path;
-        $newImagePath = null;
-
-        if (isset($attributes['image'])) {
-            /** @var UploadedFile $image */
-            $image = $attributes['image'];
-            $newImagePath = $image->store('artworks', 'local');
-
-            if (! is_string($newImagePath) || $newImagePath === '') {
-                throw new RuntimeException('The replacement artwork image could not be stored.');
-            }
-            unset($attributes['image']);
-        }
+        /** @var array<int, UploadedFile> $images */
+        $images = $attributes['images'] ?? [];
+        unset($attributes['images']);
+        $storedPaths = [];
 
         try {
+            foreach ($images as $image) {
+                $path = $image->store('artworks', 'local');
+                if (! is_string($path) || $path === '') throw new RuntimeException('An artwork image could not be stored.');
+                $storedPaths[] = $path;
+            }
+
             $saved = $artwork->update([
                 ...$attributes,
                 'status' => Artwork::STATUS_PENDING_REVIEW,
                 'rejection_note' => null,
                 'reviewed_by' => null,
                 'reviewed_at' => null,
-                ...($newImagePath ? ['image_path' => $newImagePath] : []),
             ]);
+            if (! $saved) throw new RuntimeException('The artwork update was not persisted.');
 
-            if (! $saved) {
-                throw new RuntimeException('The artwork update was not persisted.');
+            $nextOrder = (int) $artwork->media()->max('sort_order') + 1;
+            foreach ($storedPaths as $index => $path) {
+                $artwork->media()->create(['path' => $path, 'sort_order' => $nextOrder + $index]);
             }
         } catch (Throwable $exception) {
-            if ($newImagePath !== null) {
-                $this->imageVariants->deleteForOriginal($newImagePath);
-                Storage::disk('local')->delete($newImagePath);
+            foreach ($storedPaths as $path) {
+                $this->imageVariants->deleteForOriginal($path);
+                Storage::disk('local')->delete($path);
             }
-
             throw $exception;
         }
 
-        if ($newImagePath !== null) {
-            $this->imageVariants->generate($newImagePath);
+        foreach ($storedPaths as $path) $this->imageVariants->generate($path);
 
-            if ($oldImagePath !== null) {
-                $this->imageVariants->deleteForOriginal($oldImagePath);
-                Storage::disk('local')->delete($oldImagePath);
-            }
-        }
-
-        return $artwork->refresh();
+        return $artwork->refresh()->load('media');
     }
 }
