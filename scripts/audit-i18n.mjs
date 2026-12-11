@@ -95,7 +95,11 @@ for (const relativeRoot of scanRoots) {
             if (isJsxSource) {
                 for (const match of line.matchAll(jsxText)) {
                     const value = match[1].trim();
-                    if (value.length < 2 || !/[A-Za-z\u0600-\u06FF]/.test(value)) continue;
+                    // The line-based JSX matcher can cross an expression boundary
+                    // in compact ternaries and JavaScript comparisons. Those are
+                    // code fragments, not rendered text nodes.
+                    if (value.length < 2 || !/[A-Za-z\u0600-\u06FF]/.test(value) ||
+                        /[?=<>]|&&|\|\||\b(?:true|false|null|undefined)\b/.test(value)) continue;
                     if (persian.test(value)) {
                         counts.rawPersianUiStrings += 1;
                         add('raw-persian-jsx-text', file, lineNumber, line, value);
