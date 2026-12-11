@@ -214,6 +214,7 @@ class ArtistProfileController extends Controller
             'price' => $artwork->price,
             'availability' => $artwork->availability,
             'image_url' => route('api.v1.artworks.image', $artwork->slug),
+            'category' => $artwork->category ? ['id' => $artwork->category->id, 'name' => $artwork->category->name, 'slug' => $artwork->category->slug] : null,
         ];
 
         if ($includeEngagement) {
