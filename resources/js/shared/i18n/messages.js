@@ -2556,3 +2556,13 @@ Object.assign(messages.en.artworks ??= {}, {
         installationRequirements: 'Installation requirements',
     },
 });
+
+
+Object.assign(messages.fa.artworks ??= {}, {
+    fieldRequired: 'تکمیل این فیلد الزامی است.',
+    imageRequired: 'برای ثبت اثر، دست‌کم یک تصویر بارگذاری کنید.',
+});
+Object.assign(messages.en.artworks ??= {}, {
+    fieldRequired: 'This field is required.',
+    imageRequired: 'Upload at least one image to submit the artwork.',
+});
