@@ -23,7 +23,6 @@ class Artwork extends Model
         'slug',
         'title',
         'description',
-        'city',
         'medium',
         'dimensions',
         'artwork_type',
