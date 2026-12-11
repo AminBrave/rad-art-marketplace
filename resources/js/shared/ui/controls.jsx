@@ -146,7 +146,7 @@ function hasEmptySelectOption(children) {
 
 export const SelectField = forwardRef(function SelectField({
     className = '', children, value, defaultValue, onChange, name,
-    required = false, disabled = false, placeholder, id,
+    required = false, disabled = false, placeholder, id, translateOptions = true,
     'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy,
     'aria-invalid': ariaInvalid, ...props
 }, ref) {
@@ -157,7 +157,7 @@ export const SelectField = forwardRef(function SelectField({
     const initialSelectedKey = defaultValue === undefined ? undefined : defaultValue === null ? '' : String(defaultValue);
     const translatedOptions = options.map((option) => {
         const optionValue = String(option.props.value ?? getOptionText(option.props.children));
-        const label = translateSelectLabel(option.props.children, t);
+        const label = translateOptions ? translateSelectLabel(option.props.children, t) : option.props.children;
         return {
             key: optionValue,
             label,
@@ -168,7 +168,7 @@ export const SelectField = forwardRef(function SelectField({
 
     // Preserve native select behavior for optgroups or custom option structures.
     if (hasUnsupportedOptionGroups) {
-        const translatedChildren = translateSelectChildren(children, t);
+        const translatedChildren = translateOptions ? translateSelectChildren(children, t) : children;
         const hasEmptyOption = hasEmptySelectOption(children);
         return (
             <div className="relative w-full">
