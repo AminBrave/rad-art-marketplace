@@ -5,7 +5,12 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const scanRoots = ['resources/js', 'resources/views', 'app', 'lang'];
 const extensions = /\.(?:jsx?|tsx?|php|vue|svelte)$/i;
-const excluded = new Set(['resources/js/shared/i18n/messages.js']);
+// Resource definitions and the explicitly development-only design-system specimen are not UI call sites.
+const excluded = new Set([
+    'resources/js/shared/i18n/messages.js',
+    'resources/js/app/ComponentShowcase.jsx',
+    'resources/js/app/DesignFoundation.jsx',
+]);
 const findings = [];
 const counts = { filesScanned: 0, unnamespacedTranslationCalls: 0, nonCanonicalTranslationKeys: 0, rawPersianUiStrings: 0, rawEnglishUiStrings: 0, backendMessages: 0 };
 
