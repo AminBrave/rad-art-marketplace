@@ -8,17 +8,26 @@ use App\Models\Artwork;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * @mixin Artwork
- */
+/** @mixin Artwork */
 class ArtworkResource extends JsonResource
 {
-    /**
-     * @return array<string, mixed>
-     */
+    /** @return array<string, mixed> */
     public function toArray(Request $request): array
     {
-        $this->resource->loadMissing(['category', 'artistProfile']);
+        $this->resource->loadMissing(['category', 'artistProfile', 'media']);
+        $primaryImage = route('api.v1.artworks.image', $this->slug);
+        $images = [[
+            'id' => 'primary',
+            'url' => $primaryImage,
+            'sort_order' => 0,
+        ]];
+        foreach ($this->media as $media) {
+            $images[] = [
+                'id' => $media->id,
+                'url' => $primaryImage.'?media_id='.$media->id,
+                'sort_order' => $media->sort_order,
+            ];
+        }
 
         return [
             'id' => $this->id,
@@ -30,21 +39,24 @@ class ArtworkResource extends JsonResource
             'city' => $this->city,
             'city_en' => $this->city_en,
             'medium' => $this->medium,
+            'medium_en' => $this->medium_en,
             'artwork_type' => $this->artwork_type,
             'specifications' => $this->specifications ?? [],
             'dimensions' => $this->dimensions,
+            'dimensions_en' => $this->dimensions_en,
             'year' => $this->year,
             'price' => $this->price,
             'availability' => $this->availability,
             'status' => $this->status,
             'rejection_note' => $this->rejection_note,
-            'image_url' => route('api.v1.artworks.image', $this->slug),
-            'category' => [
+            'image_url' => $primaryImage,
+            'images' => $images,
+            'category' => $this->category ? [
                 'id' => $this->category->id,
                 'name' => $this->category->name,
                 'name_en' => $this->category->name_en,
                 'slug' => $this->category->slug,
-            ],
+            ] : null,
             'artist' => [
                 'display_name' => $this->artistProfile->display_name,
                 'display_name_en' => $this->artistProfile->display_name_en,
