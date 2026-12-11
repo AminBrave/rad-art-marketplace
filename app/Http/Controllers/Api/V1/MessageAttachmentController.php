@@ -38,6 +38,9 @@ class MessageAttachmentController extends Controller
                 'mimes:jpg,jpeg,png,webp,pdf',
                 'mimetypes:image/jpeg,image/png,image/webp,application/pdf',
             ],
+        ], [
+            'file.mimes' => 'validation.invalidAttachment',
+            'file.mimetypes' => 'validation.invalidAttachment',
         ]);
 
         $file = $request->file('file');
