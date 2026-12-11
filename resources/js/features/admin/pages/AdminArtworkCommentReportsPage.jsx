@@ -56,7 +56,7 @@ export function AdminArtworkCommentReportsPage() {
                 action,
                 note: (notes[report.id] ?? '').trim() || null,
             });
-            setMessage(data.message ?? t("admin.decisionSaved"));
+            setMessage(data.message ? t(data.message) : t("admin.decisionSaved"));
             setConfirmRemovalId(null);
             setNotes((current) => {
                 const next = { ...current };
@@ -65,7 +65,7 @@ export function AdminArtworkCommentReportsPage() {
             });
             await queryClient.invalidateQueries({ queryKey: ['admin', 'artwork-comment-reports', user?.id] });
         } catch (e) {
-            setActionError(t(e.response?.data?.message ?? "ثبت تصمیم انجام نشد."));
+            setActionError(t(e.response?.data?.message ?? 'errors.request'));
         }
     };
 
