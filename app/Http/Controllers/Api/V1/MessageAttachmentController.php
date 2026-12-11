@@ -28,7 +28,7 @@ class MessageAttachmentController extends Controller
         abort_unless((int) $message->sender_user_id === (int) $user->id, 403);
         abort_if($message->trashed(), 404);
 
-        abort_if($message->attachments()->count() >= 5, 422, 'برای هر پیام حداکثر پنج پیوست مجاز است.');
+        abort_if($message->attachments()->count() >= 5, 422, 'validation.attachmentLimit');
 
         $request->validate([
             'file' => [
