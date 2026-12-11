@@ -121,7 +121,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         if (input) input.value = '';
     };
     const resetForm = () => {
-        setForm(emptyArtwork); setImage(null); setEditingId(null); setErrors({}); setImageError(''); setUploadProgress(0); clearImageInput();
+        setForm(emptyArtwork); setImage(null); setEditingId(null); setFormStep(0); setErrors({}); setImageError(''); setUploadProgress(0); clearImageInput();
     };
     const editArtwork = (item) => {
         setEditingId(item.id);
@@ -129,6 +129,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             title: item.title ?? '', title_en: item.title_en ?? '', description: item.description ?? '', description_en: item.description_en ?? '', city: item.city ?? '', city_en: item.city_en ?? '', category_id: String(item.category?.id ?? ''),
             medium: item.medium ?? '', dimensions: item.dimensions ?? '', year: item.year ? String(item.year) : '',
             price: item.price ?? '', availability: item.availability ?? 'available',
+            artwork_type: item.artwork_type ?? 'painting_drawing', specifications: item.specifications ?? {},
         });
         setImage(null); setFormStep(0); clearImageInput(); setErrors({}); setImageError(''); setMessage('');
         document.getElementById('artwork-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -170,7 +171,11 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         setErrors({}); setMessage(''); setUploadProgress(0);
         const payload = new FormData();
         Object.entries(form).forEach(([key, value]) => {
-            if (value !== '' || ['title_en', 'description_en', 'city', 'city_en'].includes(key)) payload.append(key, value);
+            if (key === 'specifications') {
+                payload.append(key, JSON.stringify(value ?? {}));
+            } else if (value !== '' || ['title_en', 'description_en', 'city', 'city_en'].includes(key)) {
+                payload.append(key, value);
+            }
         });
         if (image) payload.append('image', image);
         if (editingId) payload.append('_method', 'PATCH');
