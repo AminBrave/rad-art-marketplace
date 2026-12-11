@@ -455,9 +455,9 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             </section>}
             {!initialCreate && <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
                 <DialogContent className="w-[min(96vw,72rem)] max-w-5xl max-h-[92dvh] overflow-y-auto p-4 sm:p-6">
-                    <div className="mb-4 flex items-start justify-between gap-4 border-b border-border pb-4">
-                        <div><DialogTitle>{t("artworks.editArtwork")}</DialogTitle><DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription></div>
-                        <Button size="sm" variant="outline" onClick={resetForm}>{t("artworks.cancelEditing")}</Button>
+                    <div className="shrink-0 border-b border-border px-5 py-4 sm:px-7">
+                        <DialogTitle>{t("artworks.editArtwork")}</DialogTitle>
+                        <DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription>
                     </div>
                     {editorPanel}
                 </DialogContent>
