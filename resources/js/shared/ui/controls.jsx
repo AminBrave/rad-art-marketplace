@@ -201,6 +201,7 @@ export const SelectField = forwardRef(function SelectField({
             <AriaSelectButton
                 ref={ref}
                 id={id}
+                aria-invalid={ariaInvalid}
                 className={cn(controlClass, 'inline-flex appearance-none items-center justify-between gap-3 text-start', className)}
             >
                 <AriaSelectValue placeholder={typeof placeholder === 'string' ? t(placeholder) : placeholder} className="min-w-0 flex-1 truncate" />
