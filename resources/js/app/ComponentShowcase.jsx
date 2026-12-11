@@ -58,7 +58,7 @@ import {
 import {
     ArtworkCard,
 } from '../features/artworks';
-import { ArtistCard } from '../features/artists/components/ArtistCard';
+import { ArtistCard } from '../features/artists';
 
 const sampleArtwork = {
     slug: 'sample-work',
