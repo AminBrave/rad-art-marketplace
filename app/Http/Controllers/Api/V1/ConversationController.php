@@ -106,13 +106,13 @@ class ConversationController extends Controller
         ]);
 
         if (! $supportsArtworkReferences && ! empty($validated['artwork_id'])) {
-            abort(503, 'ارجاع اثر تا زمان به‌روزرسانی پایگاه داده در دسترس نیست.');
+            abort(503, 'messaging.artworkReferencesUnavailable');
         }
 
         if (! empty($validated['artwork_id'])) {
             abort_unless((int) $request->user()->id === (int) $conversation->buyer_user_id, 403);
             $artwork = Artwork::query()->with('artistProfile')->findOrFail($validated['artwork_id']);
-            abort_unless((int) $artwork->artistProfile?->user_id === (int) $conversation->artist_user_id, 422, 'این اثر متعلق به هنرمند این گفتگو نیست.');
+            abort_unless((int) $artwork->artistProfile?->user_id === (int) $conversation->artist_user_id, 422, 'messaging.artworkNotOwnedByArtist');
             abort_unless($artwork->status === Artwork::STATUS_APPROVED, 404);
         }
 
@@ -162,7 +162,7 @@ class ConversationController extends Controller
         });
 
         return response()->json([
-            'message' => 'پیام حذف شد.',
+            'message' => 'messaging.messageDeleted',
             'data' => $this->messagePayload($message->load($this->messageRelations()), $request->user()),
         ]);
     }
@@ -238,7 +238,7 @@ class ConversationController extends Controller
             ->update(['read_at' => now(), 'updated_at' => now()]);
 
         return response()->json([
-            'message' => 'وضعیت خواندن گفتگو به‌روزرسانی شد.',
+            'message' => 'messaging.readStatusUpdated',
             'data' => ['updated_messages' => $updated],
         ]);
     }
