@@ -58,6 +58,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const [form, setForm] = useState(emptyArtwork);
     const [englishFields, setEnglishFields] = useState({});
     const [imageFiles, setImageFiles] = useState([]);
+    const [existingImages, setExistingImages] = useState([]);
     const [imagePreviews, setImagePreviews] = useState([]);
     const [editingId, setEditingId] = useState(null);
     const [uploadProgress, setUploadProgress] = useState(0);
@@ -135,7 +136,16 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const updateSpecification = (key, value) => setForm((current) => ({
         ...current, specifications: { ...current.specifications, [key]: value },
     }));
-    const toggleEnglishField = (key, checked) => setEnglishFields((current) => ({ ...current, [key]: checked }));
+    const toggleEnglishField = (key, checked) => {
+        setEnglishFields((current) => ({ ...current, [key]: checked }));
+        if (checked) return;
+        if (key.startsWith('specifications.')) {
+            const fieldKey = key.slice('specifications.'.length);
+            updateSpecification(fieldKey + '_en', '');
+        } else {
+            setForm((current) => ({ ...current, [key + '_en']: '' }));
+        }
+    };
 
     const validateImage = async (file) => {
         if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error(t('artworks.onlyJpgPngOrWebpFilesAreAccepted'));
@@ -153,7 +163,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         const selected = Array.from(event.currentTarget.files ?? []);
         setImageError('');
         setErrors((current) => ({ ...current, images: undefined, image: undefined }));
-        if (selected.length + imageFiles.length > 5) {
+        if (selected.length + imageFiles.length + existingImages.length > 5) {
             setImageError(t('artworks.maximumFiveImages'));
             event.currentTarget.value = '';
             return;
@@ -168,8 +178,10 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         }
     };
     const removeImage = (index) => {
-        setImageFiles((current) => current.filter((_, fileIndex) => fileIndex !== index));
-        setActivePreview((current) => Math.max(0, Math.min(current, imageFiles.length - 2)));
+        if (index < existingImages.length) return;
+        const fileIndex = index - existingImages.length;
+        setImageFiles((current) => current.filter((_, currentIndex) => currentIndex !== fileIndex));
+        setActivePreview((current) => Math.max(0, Math.min(current, previewItems.length - 2)));
         const input = document.getElementById('artwork-images');
         if (input) input.value = '';
     };
@@ -181,6 +193,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         setForm(emptyArtwork);
         setEnglishFields({});
         setImageFiles([]);
+        setExistingImages([]);
         setEditingId(null);
         setErrors({});
         setImageError('');
@@ -213,6 +226,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             medium: Boolean(item.medium_en), dimensions: Boolean(item.dimensions_en),
         }));
         setImageFiles([]);
+        setExistingImages((item.images ?? (item.image_url ? [{ id: 'primary', url: item.image_url }] : [])).map((image) => image));
         setErrors({});
         setMessage('');
         setImageError('');
@@ -282,7 +296,10 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     if (!hasProfile) return <EmptyState title={t('artworks.completeYourArtistProfileFirst')} description={t('artworks.saveYourProfileDisplayNameBeforeSubmittingAndMa')} action={<Link to="/dashboard/artist/profile" className="text-sm font-bold text-terracotta-strong underline">{t('artworks.completeProfile')}</Link>} />;
 
     const typeLabel = artworkTypeLabels[form.artwork_type] ?? '';
-    const previewItems = imagePreviews.map((src, index) => ({ src, name: imageFiles[index]?.name ?? '' }));
+    const previewItems = [
+        ...existingImages.map((image) => ({ src: image.url, name: '', existing: true })),
+        ...imagePreviews.map((src, index) => ({ src, name: imageFiles[index]?.name ?? '', existing: false })),
+    ];
 
     return <div className="w-full">
         <PageHeader title={t('artworks.artworkManagement')} description={t('artworks.newAndEditedArtworksAreResubmittedForAdministrat')} />
@@ -349,7 +366,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                                 <>
                                                     <TextInput value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} maxLength={field.max ?? 240} />
                                                     {field.translatable && <EnglishFieldToggle checked={Boolean(englishFields['specifications.' + key])} onChange={(checked) => toggleEnglishField('specifications.' + key, checked)} label={t('artworks.addEnglishTranslation')} />}
-                                                    {field.translatable && englishFields['specifications.' + key] && <TextInput value={form.specifications?.[key + '_en'] ?? ''} onChange={(event) => updateSpecification(key + '_en', event.target.value)} maxLength={field.max ?? 240} dir="ltr" className="mt-2 text-start" placeholder={t('artworks.englishTranslationOptional')} />}
+                                                    {field.translatable && englishFields['specifications.' + key] && <><TextInput value={form.specifications?.[key + '_en'] ?? ''} onChange={(event) => updateSpecification(key + '_en', event.target.value)} maxLength={field.max ?? 240} dir="ltr" className="mt-2 text-start" placeholder={t('artworks.englishTranslationOptional')} />{fieldError('specifications.' + key + '_en')}</>}
                                                 </>
                                             ) : <TextInput type="number" value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} min="0" step={field.type === 'integer' ? '1' : '0.01'} />}
                                         </FormField>;
@@ -372,7 +389,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepFive')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
                                 <div className="space-y-3">
                                     <label htmlFor="artwork-images" className="block text-sm font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</label>
-                                    <FileInput id="artwork-images" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="bg-canvas px-3 py-3 file:ms-3" />
+                                    <FileInput id="artwork-images" multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="bg-canvas px-3 py-3 file:ms-3" />
                                     <p id="artwork-images-help" className="text-xs leading-6 text-muted">{t('artworks.imageGalleryUploadHelp')}</p>
                                     {fieldError('images')}{fieldError('image')}{imageError && <p role="alert" className="text-xs text-danger">{imageError}</p>}
                                     {previewItems.length > 0 && (
@@ -392,7 +409,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                                     <button type="button" onClick={() => setActivePreview(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activePreview === index} className={`block w-full overflow-hidden border-2 ${activePreview === index ? 'border-terracotta' : 'border-border'}`}>
                                                         <MediaImage src={item.src} alt="" className="aspect-square w-full" imageClassName="object-cover" />
                                                     </button>
-                                                    <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute -end-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs text-inverse">×</button>
+                                                    {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute -end-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs text-inverse">×</button>}
                                                 </div>)}
                                             </div>
                                         </div>
