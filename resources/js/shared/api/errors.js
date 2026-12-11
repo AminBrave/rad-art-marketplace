@@ -4,7 +4,7 @@ function isRecord(value) {
 
 /**
  * Normalize transport failures without exposing backend prose to the UI.
- * The original AxiosError remains intact for callers that need diagnostics.
+ * Transport metadata remains available on the original AxiosError.
  */
 export function normalizeApiError(error) {
     const response = error?.response;
