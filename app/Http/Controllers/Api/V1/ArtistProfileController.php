@@ -182,11 +182,8 @@ class ArtistProfileController extends Controller
             'id' => $profile->id,
             'slug' => $profile->slug,
             'display_name' => $profile->display_name,
-            'display_name_en' => $profile->display_name_en,
             'bio' => $profile->bio,
-            'bio_en' => $profile->bio_en,
             'city' => $profile->city,
-            'city_en' => $profile->city_en,
             'website_url' => $profile->website_url,
             'instagram_handle' => $profile->instagram_handle,
             'is_public' => $profile->is_public,
@@ -211,14 +208,12 @@ class ArtistProfileController extends Controller
             'title' => $artwork->title,
             'description' => $artwork->description,
             'city' => $artwork->city,
-            'city_en' => $artwork->city_en,
             'medium' => $artwork->medium,
             'dimensions' => $artwork->dimensions,
             'year' => $artwork->year,
             'price' => $artwork->price,
             'availability' => $artwork->availability,
             'image_url' => route('api.v1.artworks.image', $artwork->slug),
-            'category' => ['id' => $artwork->category->id, 'name' => $artwork->category->name, 'name_en' => $artwork->category->name_en, 'slug' => $artwork->category->slug],
         ];
 
         if ($includeEngagement) {
