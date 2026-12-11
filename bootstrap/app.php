@@ -39,7 +39,13 @@ return Application::configure(basePath: dirname(__DIR__))
             return response()->json([
                 'message' => 'errors.validation',
                 'errors' => collect($exception->errors())
-                    ->map(fn (array $messages): array => array_fill(0, count($messages), 'validation.invalid'))
+                    ->map(fn (array $messages): array => array_map(
+                        fn (mixed $message): string => is_string($message)
+                            && preg_match('/^[a-z][a-zA-Z0-9]*(?:[._-][a-zA-Z0-9]+)+$/', $message)
+                                ? $message
+                                : 'validation.invalid',
+                        $messages,
+                    ))
                     ->all(),
             ], 422);
         });
