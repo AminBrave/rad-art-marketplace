@@ -1,7 +1,7 @@
 const workspaceLinks = {
     artist: [
         { to: '/dashboard/artist', label: 'navigation.dashboard', end: true, shortLabel: 'navigation.dashboard', mobilePrimary: true },
-        { to: '/dashboard/artist/artworks', label: 'navigation.myArtworks', shortLabel: 'navigation.myArtworks', mobilePrimary: true, end: true },
+        { to: '/dashboard/artist/artworks', label: 'navigation.artworks', shortLabel: 'navigation.artworks', mobilePrimary: true, end: true },
         { to: '/dashboard/artist/artworks/new', label: 'navigation.create', shortLabel: 'navigation.create', mobilePrimary: true, end: true },
         { to: '/dashboard/artist/messages', label: 'navigation.messages', shortLabel: 'navigation.messages', mobilePrimary: true },
         { to: '/dashboard/artist/profile', label: 'navigation.profile', shortLabel: 'navigation.profile', mobilePrimary: true },
