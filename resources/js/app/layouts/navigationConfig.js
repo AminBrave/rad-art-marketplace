@@ -69,7 +69,7 @@ export const workspaceNavigationIcons = {
 export const workspaceNavigationLabels = {
     '/dashboard/artist': 'navigation.dashboard',
     '/dashboard/artist/profile': 'navigation.profile',
-    '/dashboard/artist/artworks': 'navigation.content',
+    '/dashboard/artist/artworks': 'navigation.myArtworks',
     '/dashboard/artist/artworks/new': 'navigation.create',
     '/dashboard/artist/messages': 'navigation.messages',
     '/dashboard/artist/settings': 'navigation.settings',
