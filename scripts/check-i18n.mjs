@@ -121,17 +121,20 @@ for (const [index, line] of resourceSource.split('\n').entries()) {
         activeResourceIndent = null;
     }
     if (!activeResourceBlock) continue;
-    const property = line.match(/^(\s+)(?:"([^"]+)"|([A-Za-z_$][\w$]*))\s*:\s*(['"])(.*?)\4/);
+    const property = line.match(/^(\s+)(?:"([^"]+)"|([A-Za-z_$][\w$]*))\s*:\s*/);
     if (property) {
         if (activeResourceIndent === null) activeResourceIndent = property[1].length;
         if (property[1].length === activeResourceIndent) {
-            const key = activeResourceBlock.locale + '.' + activeResourceBlock.namespace + '.' + (property[2] ?? property[3]);
-            const value = property[5];
-            const previous = assignmentValues.get(key);
-            if (previous && previous.value !== value) {
-                errors.push('Conflicting translation resource assignments: ' + key + ' (lines ' + previous.line + ' and ' + (index + 1) + ')');
-            } else if (!previous) {
-                assignmentValues.set(key, { value, line: index + 1 });
+            const valueMatch = line.match(/:\s*(['"])(.*?)\1/);
+            if (valueMatch) {
+                const key = activeResourceBlock.locale + '.' + activeResourceBlock.namespace + '.' + (property[2] ?? property[3]);
+                const value = valueMatch[2];
+                const previous = assignmentValues.get(key);
+                if (previous && previous.value !== value) {
+                    errors.push('Conflicting translation resource assignments: ' + key + ' (lines ' + previous.line + ' and ' + (index + 1) + ')');
+                } else if (!previous) {
+                    assignmentValues.set(key, { value, line: index + 1 });
+                }
             }
         }
     }
