@@ -1,13 +1,15 @@
+import { useLanguage } from '../../../shared/i18n';
 import { Skeleton, Container, Section } from '../../../shared/ui';
 export { ArtworkStudioListSkeleton } from '../../artworks';
 
 export function ArtistRecentWorkSkeleton({ announce = true }) {
+    const { t } = useLanguage();
     return (
         <div
             role={announce ? 'status' : undefined}
             aria-live={announce ? 'polite' : undefined}
             aria-busy={announce ? 'true' : undefined}
-            aria-label={announce ? 'در حال دریافت آثار اخیر' : undefined}
+            aria-label={announce ? t('artist.loadingRecentWorks') : undefined}
             aria-hidden={announce ? undefined : 'true'}
         >
             <ul aria-hidden="true" className="divide-y divide-border">
@@ -23,12 +25,13 @@ export function ArtistRecentWorkSkeleton({ announce = true }) {
 }
 
 export function WorkspaceIdentitySkeleton({ announce = true }) {
+    const { t } = useLanguage();
     return (
         <section
             role={announce ? 'status' : undefined}
             aria-live={announce ? 'polite' : undefined}
             aria-busy={announce ? 'true' : undefined}
-            aria-label={announce ? 'در حال دریافت اطلاعات پروفایل هنرمند' : undefined}
+            aria-label={announce ? t('artist.loadingProfileDetails') : undefined}
             aria-hidden={announce ? undefined : 'true'}
             className="grid gap-5 border-y border-divider-section bg-transparent py-6 sm:py-7 lg:grid-cols-[1fr_15rem] lg:items-center"
         >
@@ -47,8 +50,8 @@ export function WorkspaceIdentitySkeleton({ announce = true }) {
 }
 
 export function ArtistWorkspaceOverviewSkeleton() {
-    return (
-        <div role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی فضای هنرمند" className="w-full grid gap-8">
+    const { t } = useLanguage();return (
+        <div role="status" aria-live="polite" aria-busy="true" aria-label={t('artist.preparingWorkspace')} className="w-full grid gap-8">
             <Section as="header" bleed className="overflow-hidden border-y border-divider-section bg-ink"><Container width="wide" className="grid gap-4 py-6 sm:py-8">
                 <Skeleton className="h-3 w-36 " />
                 <Skeleton className="h-9 w-2/3 max-w-xl  sm:h-11" />

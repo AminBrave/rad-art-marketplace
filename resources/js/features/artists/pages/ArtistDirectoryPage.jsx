@@ -46,38 +46,38 @@ export default function ArtistDirectoryPage() {
     return (
         <div className="w-full min-w-0 min-h-[65vh] ">
             <PageHeader
-                title={t("هنرمند را کشف کنید.")}
-                description={t("با هنرمندان مستقل آشنا شوید؛ از نگاه و مسیر هنری آن‌ها بخوانید و مجموعه آثار تأییدشده‌شان را ببینید.")}
+                title={t("artists.discoverAnArtist")}
+                description={t("artists.meetIndependentArtistsExploreTheirPerspectivesAnd")}
             />
             <Container as="section" width="wide">
                 <div className="max-w-2xl">
-                    <SearchField value={input} onChange={(event) => setInput(event.target.value)} onSearch={submitSearch} label={t("جست‌وجوی هنرمند")} placeholder={t("نام هنرمند یا شهر…")} />
+                    <SearchField value={input} onChange={(event) => setInput(event.target.value)} onSearch={submitSearch} label={t("artists.searchArtists")} placeholder={t("artists.artistNameOrCity")} />
                 </div>
             </Container>
 
             <Container as="section" width="wide" aria-labelledby="artist-directory-heading">
                 <SectionHeader
                     id="artist-directory-heading"
-                    title={query ? t('نتایج جست‌وجو') : t('چهره‌های خلاق')}
-                    actions={<p className="text-xs text-muted" aria-live="polite">{loading ? t('در حال دریافت هنرمندان…') : meta.total.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('هنرمند')}{artistsQuery.isFetching && !loading ? ' · ' + t('به‌روزرسانی…') : ''}</p>}
+                    title={query ? t('artists.searchResults') : t('artists.creativeVoices')}
+                    actions={<p className="text-xs text-muted" aria-live="polite">{loading ? t('artists.loadingArtists') : meta.total.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') + ' ' + t('artists.artist')}{artistsQuery.isFetching && !loading ? ' · ' + t('artists.updating') : ''}</p>}
                 />
 
                 {loading ? (
                     <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2, 3, 4, 5].map((item) => <ArtistCardSkeleton key={item} />)}</div>
                 ) : error ? (
-                    <ErrorState className="mt-8" title={t("دریافت فهرست هنرمندان ممکن نشد")} description={t("لطفاً دوباره تلاش کنید.")} onRetry={() => artistsQuery.refetch()} />
+                    <ErrorState className="mt-8" title={t("artists.couldNotLoadArtists")} description={t("artists.pleaseTryAgain")} onRetry={() => artistsQuery.refetch()} />
                 ) : artists.length ? (
-                    <MediaCollection className="mt-6" gridClassName="grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-4 lg:columns-3" listClassName="gap-3" label={t('فهرست هنرمندان')}>{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</MediaCollection>
+                    <MediaCollection className="mt-6" gridClassName="grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" masonryClassName="gap-4 lg:columns-3" listClassName="gap-3" label={t('artists.directoryTitle')}>{artists.map((artist) => <ArtistCard key={artist.id} artist={artist} />)}</MediaCollection>
                 ) : (
-                    <EmptyState className="mt-8" title={t("هنرمندی پیدا نشد")} description={t("نام یا شهر دیگری را جست‌وجو کنید.")} />
+                    <EmptyState className="mt-8" title={t("artists.noArtistsFound")} description={t("artists.tryAnotherNameOrCity")} />
                 )}
             </Container>
 
             {!loading && !error && meta.last_page > 1 && (
-                <Container as="nav" width="wide" className="rd-section flex items-center justify-center gap-4" aria-label={t("صفحه‌بندی هنرمندان")}>
-                    <Button variant="outline" type="button" disabled={page <= 1} onClick={() => updatePage(page - 1)} className="min-h-11 border border-border px-5 py-2 text-sm font-semibold transition-colors hover:border-terracotta disabled:cursor-not-allowed disabled:opacity-40">{t("قبلی")}</Button>
+                <Container as="nav" width="wide" className="rd-section flex items-center justify-center gap-4" aria-label={t("artists.artistPagination")}>
+                    <Button variant="outline" type="button" disabled={page <= 1} onClick={() => updatePage(page - 1)} className="min-h-11 border border-border px-5 py-2 text-sm font-semibold transition-colors hover:border-terracotta disabled:cursor-not-allowed disabled:opacity-40">{t("artists.previous")}</Button>
                     <span className="text-sm text-muted">{locale === 'fa' ? `صفحه ${meta.current_page.toLocaleString('fa-IR')} از ${meta.last_page.toLocaleString('fa-IR')}` : `Page ${meta.current_page.toLocaleString('en-US')} of ${meta.last_page.toLocaleString('en-US')}`}</span>
-                    <Button variant="outline" type="button" disabled={page >= meta.last_page} onClick={() => updatePage(page + 1)} className="min-h-11 border border-border px-5 py-2 text-sm font-semibold transition-colors hover:border-terracotta disabled:cursor-not-allowed disabled:opacity-40">{t("بعدی")}</Button>
+                    <Button variant="outline" type="button" disabled={page >= meta.last_page} onClick={() => updatePage(page + 1)} className="min-h-11 border border-border px-5 py-2 text-sm font-semibold transition-colors hover:border-terracotta disabled:cursor-not-allowed disabled:opacity-40">{t("artists.next")}</Button>
                 </Container>
             )}
         </div>

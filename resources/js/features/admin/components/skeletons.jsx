@@ -1,7 +1,9 @@
+import { useLanguage } from '../../../shared/i18n';
 import { Skeleton, Container, Section, DashboardMetricSkeleton } from '../../../shared/ui';
 export function AdminRecordListSkeleton({ count = 5, columns = 3, className = '' }) {
+    const { t } = useLanguage();
     return (
-        <div role="status" aria-live="polite" aria-busy="true" aria-label="در حال دریافت فهرست مدیریت" className={`overflow-hidden border-y border-border bg-transparent ${className}`}>
+        <div role="status" aria-live="polite" aria-busy="true" aria-label={t('admin.loadingRecordList')} className={`overflow-hidden border-y border-border bg-transparent ${className}`}>
             <div className="flex items-center justify-between gap-4 border-b border-border p-5"><Skeleton className="h-6 w-40 " /><Skeleton className="h-9 w-28 " /></div>
             <div className="grid gap-0 px-5">
                 {Array.from({ length: count }, (_, index) => <div key={index} className="grid items-center gap-3 border-b border-border py-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: columns }, (_, cell) => <Skeleton key={cell} className={cell === 0 ? 'h-5 w-4/5 ' : 'h-4 w-3/4 '} />)}</div>)}
@@ -11,8 +13,8 @@ export function AdminRecordListSkeleton({ count = 5, columns = 3, className = ''
 }
 
 export function AdminDashboardSkeleton() {
-    return (
-        <div role="status" aria-live="polite" aria-busy="true" aria-label="در حال دریافت پنل مدیریت" className="w-full grid gap-8">
+    const { t } = useLanguage();return (
+        <div role="status" aria-live="polite" aria-busy="true" aria-label={t('admin.loadingDashboard')} className="w-full grid gap-8">
             <Section as="header" bleed className="overflow-hidden border-y border-divider-section bg-ink"><Container width="wide" className="grid gap-4 py-6 sm:py-8">
                 <Skeleton className="h-3 w-28 " />
                 <Skeleton className="h-9 w-2/3 max-w-xl  sm:h-11" />
@@ -51,8 +53,9 @@ export function AdminDashboardSkeleton() {
 }
 
 export function ArtworkModerationSkeleton({ count = 4, announce = true }) {
+    const { t } = useLanguage();
     return (
-        <div role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined} aria-busy={announce ? 'true' : undefined} aria-label={announce ? 'در حال دریافت آثار برای بررسی' : undefined} aria-hidden={announce ? undefined : 'true'} className="grid gap-4 xl:grid-cols-2">
+        <div role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined} aria-busy={announce ? 'true' : undefined} aria-label={announce ? t('admin.loadingArtworkQueue') : undefined} aria-hidden={announce ? undefined : 'true'} className="grid gap-4 xl:grid-cols-2">
             {Array.from({ length: count }, (_, index) => <article key={index} className="overflow-hidden border border-border bg-paper">
                 <div className="grid sm:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)]">
                     <Skeleton className="h-56 w-full  sm:h-full sm:min-h-64" />
@@ -65,12 +68,13 @@ export function ArtworkModerationSkeleton({ count = 4, announce = true }) {
 }
 
 export function MessageReportsSkeleton({ count = 3, announce = true }) {
+    const { t } = useLanguage();
     return (
         <div
             role={announce ? 'status' : undefined}
             aria-live={announce ? 'polite' : undefined}
             aria-busy={announce ? 'true' : undefined}
-            aria-label={announce ? 'در حال دریافت گزارش‌های پیام' : undefined}
+            aria-label={announce ? t('admin.loadingMessageReports') : undefined}
             aria-hidden={announce ? undefined : 'true'}
             className="grid gap-4"
         >
@@ -93,16 +97,18 @@ export function MessageReportsSkeleton({ count = 3, announce = true }) {
 }
 
 export function AdminUserCardsSkeleton({ count = 4, announce = true }) {
+    const { t } = useLanguage();
     return (
-        <div role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined} aria-busy={announce ? 'true' : undefined} aria-label={announce ? 'در حال دریافت کاربران' : undefined} aria-hidden={announce ? undefined : 'true'} className="grid gap-3 xl:grid-cols-2">
+        <div role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined} aria-busy={announce ? 'true' : undefined} aria-label={announce ? t('admin.loadingUsers') : undefined} aria-hidden={announce ? undefined : 'true'} className="grid gap-3 xl:grid-cols-2">
             {Array.from({ length: count }, (_, index) => <article key={index} className="grid gap-4 border-y border-border bg-transparent py-5"><div className="flex items-start justify-between gap-3"><div className="grid min-w-0 flex-1 gap-2"><Skeleton className="h-5 w-2/3 " /><Skeleton className="h-3 w-4/5 " /></div><Skeleton className="h-6 w-20 " /></div><div className="grid gap-2 border-t border-border pt-4"><Skeleton className="h-4 w-28 " /><Skeleton className="h-11 w-full " /><Skeleton className="h-3 w-3/4 " /><div className="flex gap-2"><Skeleton className="h-9 w-24 " /><Skeleton className="h-9 w-24 " /></div></div></article>)}
         </div>
     );
 }
 
 export function AdminEditorialSkeleton({ announce = true }) {
+    const { t } = useLanguage();
     return (
-        <div role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined} aria-busy={announce ? 'true' : undefined} aria-label={announce ? 'در حال دریافت محتوای سردبیری' : undefined} aria-hidden={announce ? undefined : 'true'} className="grid gap-8">
+        <div role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined} aria-busy={announce ? 'true' : undefined} aria-label={announce ? t('admin.loadingEditorial') : undefined} aria-hidden={announce ? undefined : 'true'} className="grid gap-8">
             <section className="grid gap-4 border-y border-divider-section bg-transparent py-5 sm:py-7">
                 <Skeleton className="h-7 w-44 " />
                 <div className="grid gap-2"><Skeleton className="h-4 w-28 " /><Skeleton className="h-11 w-full " /></div>

@@ -47,7 +47,7 @@ Feature consumers should use each feature's public `index.js` entry point. Cross
 - `resources/js/shared/i18n/` — locale dictionaries, provider/hook and document language/direction synchronization.
 - `resources/js/shared/theme/` — theme context/provider/hook and theme preference handling.
 - `resources/js/shared/api/` — configured Axios transport and normalized transport-error helpers.
-- `resources/js/shared/ui/` — domain-independent controls, forms, compositions, layout, navigation, dialogs, feedback and generic loading components. Public entry point: `index.js`.
+- `resources/js/shared/ui/` — domain-independent shadcn-style controls, forms, compositions, layout, navigation, modal/alert dialogs, tooltips, feedback and generic loading components. Public entry point: `index.js`. React Aria Components provides accessible interaction primitives for buttons, tabs, selects, menus, dialogs, alert dialogs and tooltips; simple text/file/checkbox fields and semantic layout/content elements remain native HTML. Rademan wrappers own the public API, styling and design tokens.
 - `resources/js/shared/hooks/` — public, domain-independent React hooks for shared browser behavior, including global-header offsets, scroll-direction sticky visibility and horizontal/vertical overflow detection. Import through `shared/hooks/index.js`.
 - `resources/js/lib/` — query client, class-name merger and color-accessibility audit utilities.
 - `resources/js/utils/` — shared non-React helpers, including localized-content, artwork-price and header-aware scroll utilities (`utils/scroll.js`).
@@ -85,7 +85,7 @@ npm run production
 npm run quality:frontend
 ```
 
-`quality:frontend` runs architecture boundaries, ESLint and the production build in sequence. The workflow `.github/workflows/frontend-quality.yml` runs it for the configured frontend changes. The architecture checker is static; it is not a full module resolver or proof of runtime, browser or accessibility correctness.
+`quality:frontend` runs architecture boundaries, the Base UI/Radix primitive-boundary audit, ESLint and the production build in sequence. The workflow `.github/workflows/frontend-quality.yml` runs it for the configured frontend changes. The architecture checker is static; it is not a full module resolver or proof of runtime, browser or accessibility correctness.
 
 ## Keeping this map current
 

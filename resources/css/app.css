@@ -77,7 +77,7 @@
 html {
     min-width: 320px;
     overflow-x: clip;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: var(--rd-header-height);
     background: var(--rd-canvas);
 }
@@ -119,12 +119,17 @@ a {
     outline-offset: var(--rd-focus-ring-offset);
 }
 
+/* Pointer focus should not leave a ring; keyboard focus remains visible. */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
 ::selection {
     background: color-mix(in srgb, var(--rd-action) 20%, transparent);
     color: var(--rd-text-primary);
 }
 
-[dir='ltr'] {
+html[dir='ltr'] {
     font-family: var(--rd-font-latin), sans-serif;
 }
 

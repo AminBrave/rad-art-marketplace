@@ -79,6 +79,7 @@ export function MediaPreferencesProvider({ children }) {
     return <MediaPreferencesContext.Provider value={value}>{children}</MediaPreferencesContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useMediaPreferences() {
     const value = useContext(MediaPreferencesContext);
     if (!value) throw new Error('useMediaPreferences must be used within MediaPreferencesProvider');

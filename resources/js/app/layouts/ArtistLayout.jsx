@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../AuthContext';
+import { useLanguage } from '../LanguageContext';
 import { WorkspaceLayout } from './WorkspaceLayout';
 import { getWorkspacePrimaryLinks } from '../workspaceNavigation';
 
@@ -10,6 +11,7 @@ const emptyProfile = {
 };
 
 export function ArtistWorkspaceLayout() {
+    const { t } = useLanguage();
     const { user } = useAuth();
     const queryClient = useQueryClient();
     const profileKey = ['artist-profile', 'me', user?.id];
@@ -27,15 +29,15 @@ export function ArtistWorkspaceLayout() {
     const hasProfile = Boolean(profile?.display_name?.trim());
     const profileError = profileQuery.isError
         ? (profileQuery.error?.response?.status === 403
-            ? 'حساب فعلی اجازه مدیریت این پروفایل را ندارد.'
-            : 'دریافت پروفایل هنرمند انجام نشد. می‌توانید دوباره تلاش کنید.')
+            ? 'artist.profileAccessDenied'
+            : 'artist.profileLoadFailed')
         : '';
     const setProfile = (nextProfile) => queryClient.setQueryData(profileKey, nextProfile);
     const links = getWorkspacePrimaryLinks('artist');
 
     return (
         <WorkspaceLayout
-            title="فضای هنرمند"
+            title={t('navigation.artistWorkspace')}
             links={links}
             outletContext={{ user, profile, setProfile, profileLoading, profileError, hasProfile }}
         />

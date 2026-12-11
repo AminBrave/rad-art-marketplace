@@ -409,6 +409,7 @@ function usage() {
         'dev:check             Validate local configuration without starting services',
         'dev                   Validate local configuration, then start Laravel + Vite + Caddy',
         'production            Build and verify standard production assets',
+        'analyze:bundle         Build production assets and print chunk/module composition',
         'a11y:build            Build Vite CSS in an isolated folder and audit compiled design tokens',
         'build:cpanel          Build and verify cPanel production assets',
         'db:sqlite:init        Create the local SQLite database file if absent',
@@ -440,6 +441,7 @@ try {
         case 'dev:check': runDevelopmentPreflight({ root, processValues: process.env }); break;
         case 'dev': await startDevelopment(); break;
         case 'production': await buildProduction(false); break;
+        case 'analyze:bundle': process.env.RADEMAN_BUNDLE_REPORT = '1'; await buildProduction(false); break;
         case 'a11y:build': await auditBuiltColorAccessibility(); break;
         case 'build:cpanel': await buildProduction(true); break;
         case 'test:backend': await runBackendTests(); break;

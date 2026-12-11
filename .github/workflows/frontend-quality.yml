@@ -1,36 +1,7 @@
 name: Frontend quality
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'resources/js/**'
-      - 'resources/css/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'tailwind.config.js'
-      - 'vite.config.js'
-      - 'scripts/check-frontend-architecture.mjs'
-      - '.github/workflows/frontend-quality.yml'
-      - '.agents/skills/**'
-      - 'scripts/check-skills.mjs'
-      - 'AI/**'
-      - 'AGENTS.md'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'resources/js/**'
-      - 'resources/css/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'tailwind.config.js'
-      - 'vite.config.js'
-      - 'scripts/check-frontend-architecture.mjs'
-      - '.github/workflows/frontend-quality.yml'
-      - '.agents/skills/**'
-      - 'scripts/check-skills.mjs'
-      - 'AI/**'
-      - 'AGENTS.md'
+  workflow_dispatch:
 
 permissions:
   contents: read

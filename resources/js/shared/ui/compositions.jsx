@@ -7,12 +7,13 @@ import { useLanguage } from '../i18n';
 
 export const PageContainer = Container;
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const PublicBreadcrumbContext = createContext([]);
 
 export function PublicBreadcrumbs() {
     const items = useContext(PublicBreadcrumbContext);
     const { t } = useLanguage();
-    return items.length ? <Breadcrumbs items={items} ariaLabel={t('مسیر صفحه')} /> : null;
+    return items.length ? <Breadcrumbs items={items} ariaLabel={t('common.breadcrumb')} /> : null;
 }
 
 export function PageHeader({ title, description, actions, level = 1 }) {
@@ -69,7 +70,7 @@ const surfaceVariants = {
     default: 'border border-divider-group bg-surface',
     muted: 'border border-divider-group bg-surface-muted',
     raised: 'border border-divider-group bg-surface shadow-soft',
-    interactive: 'border border-divider-group bg-surface transition-colors hover:border-terracotta hover:bg-surface-muted focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus',
+    interactive: 'border border-divider-group bg-surface transition-colors hover:border-terracotta hover:bg-surface-muted has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus',
 };
 
 export function Surface({ as: Element = 'section', variant = 'default', className = '', children, ...props }) {

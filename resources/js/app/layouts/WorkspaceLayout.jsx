@@ -13,7 +13,7 @@ import {
     AuthenticatedBottomNavigation, LanguageControl, NotificationBell, SidebarNavigation, ThemeControl,
     useBottomNavigationHeight,
 } from './layoutNavigation';
-import { publicDiscoveryLinks, publicInfoLinks, workspaceNavigationLabels } from './navigationConfig';
+import { publicDiscoveryLinks, publicInfoLinks, workspaceNavigationLabels, translateNavigationKey } from './navigationConfig';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
 import { getRouteBreadcrumbItems } from './routeBreadcrumbs';
 
@@ -39,25 +39,27 @@ export function WorkspaceLayout({ title, links, outletContext }) {
     });
     const unreadConversationCount = unreadInboxQuery.data ?? 0;
     const breadcrumbItems = getRouteBreadcrumbItems(pathname, t);
+    const workspaceSectionLabel = user?.role === 'artist' ? t('navigation.artistWorkspace')
+        : user?.role === 'admin' ? t('navigation.adminWorkspace') : t('navigation.buyerWorkspace');
     const wasMessagingRoute = useRef(isMessagingRoute);
     const baseWorkspaceLinks = user?.role === 'artist'
         ? links.map((item) => item.to === '/dashboard/artist/profile'
             ? (outletContext?.profile?.slug
-                ? { ...item, to: '/artists/' + outletContext.profile.slug, label: 'پیش‌نمایش پروفایل', shortLabel: 'پیش‌نمایش' }
-                : { ...item, label: 'تکمیل پروفایل', shortLabel: 'تکمیل' })
+                ? { ...item, to: '/artists/' + outletContext.profile.slug, label: 'navigation.profilePreview', shortLabel: 'navigation.profilePreviewShort' }
+                : { ...item, label: 'navigation.completeProfile', shortLabel: 'navigation.completeProfileShort' })
             : item)
         : links;
-    const workspaceLinks = baseWorkspaceLinks.map((item) => ({ ...item, label: t(item.label), shortLabel: item.shortLabel ? t(item.shortLabel) : undefined }));
+    const workspaceLinks = baseWorkspaceLinks;
     const mobileWorkspaceLinks = workspaceLinks.filter((item) => item.mobilePrimary !== false);
-    const [logoutError, setLogoutError] = useState('');
+    const [logoutFailed, setLogoutFailed] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const handleLogout = async () => {
         setMobileMenuOpen(false);
-        setLogoutError('');
+        setLogoutFailed(false);
         try {
             await logout();
         } catch {
-            setLogoutError('خروج انجام نشد. اتصال را بررسی کنید.');
+            setLogoutFailed(true);
         }
     };
 
@@ -73,20 +75,20 @@ export function WorkspaceLayout({ title, links, outletContext }) {
     return (
         <Dialog open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <div data-experience={user?.role ?? 'workspace'} className={isMessagingRoute ? "flex h-dvh flex-col overflow-hidden bg-canvas text-ink" : "min-h-screen bg-canvas text-ink"}>
-            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-canvas)_96%,transparent)] backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-canvas)_90%,transparent)]">
+            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-canvas">
                 <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5">
-                    <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('ردّمن، صفحه اصلی')}><BrandLogo /></Link>
+                    <Link to="/" className="group flex shrink-0 items-center text-ink no-underline" aria-label={t('common.brand.homeLink')}><BrandLogo /></Link>
 
                     <div className="flex shrink-0 items-center">
                         <DialogTrigger asChild>
-                            <Button variant="ghost" type="button" aria-label={t('باز کردن منوی حساب کاربری')}
+                            <Button variant="ghost" type="button" aria-label={t('common.openAccountMenu')}
                                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border-strong bg-paper text-ink transition-colors hover:border-terracotta hover:bg-surface-muted hover:text-terracotta-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
                                 <Menu size={21} aria-hidden="true" />
                             </Button>
                         </DialogTrigger>
                     </div>
                 </Container>
-                {logoutError && <Container width="wide" className="pb-3"><p role="alert" className="text-xs text-danger">{logoutError}</p></Container>}
+                {logoutFailed && <Container width="wide" className="pb-3"><p role="alert" className="text-xs text-danger">{t('common.signOutFailed')}</p></Container>}
             </header>
 
             <DialogContent
@@ -95,13 +97,13 @@ export function WorkspaceLayout({ title, links, outletContext }) {
             >
                 <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-5">
                     <div className="min-w-0">
-                        <DialogTitle className="text-sm font-extrabold text-ink">{t(title)}</DialogTitle>
+                        <DialogTitle className="text-sm font-extrabold text-ink">{title}</DialogTitle>
                         <DialogDescription className="mt-1 max-w-48 truncate text-xs text-muted">{user?.name}</DialogDescription>
                     </div>
                     <DialogClose asChild>
                         <Button variant="ghost"
                             type="button"
-                            aria-label={t('بستن منو')}
+                            aria-label={t('common.closeMenu')}
                             className="min-h-0 p-0 grid h-10 w-10 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
                         >
                             <X size={19} aria-hidden="true" />
@@ -111,11 +113,15 @@ export function WorkspaceLayout({ title, links, outletContext }) {
 
                 <div className="flex shrink-0 items-center gap-2 border-b border-border px-4 py-3"><LanguageControl /><ThemeControl />{user?.role !== "admin" && <NotificationBell user={user} onNavigate={() => setMobileMenuOpen(false)} />}</div>
                 <SidebarNavigation
-                    description={t('کشف هنر، هنرمندان و فضای کاربری')}
+                    description={t('common.discoverArtArtistsAndYourWorkspace')}
                     sections={[
-                        { label: t('کشف'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: t(item.label) })) },
-                        { label: t(user?.role === 'artist' ? 'فضای هنرمند' : user?.role === 'admin' ? 'مدیریت' : 'فضای خریدار'), items: workspaceLinks.map((item) => ({ ...item, label: item.shortLabel ?? (workspaceNavigationLabels[item.to] ? t(workspaceNavigationLabels[item.to]) : item.label) })) .concat([{ action: 'logout', label: t('خروج از حساب'), Icon: LogOut }]) },
-                        { label: t('ردّمن'), items: publicInfoLinks.map((item) => ({ ...item, label: t(item.label) })) },
+                        { label: t('common.discover'), items: publicDiscoveryLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
+                        { label: workspaceSectionLabel, items: workspaceLinks.map((item) => ({
+                            ...item,
+                            label: translateNavigationKey(item.label ?? workspaceNavigationLabels[item.to], t),
+                            ...(item.shortLabel ? { shortLabel: translateNavigationKey(item.shortLabel, t) } : {}),
+                        })).concat([{ action: 'logout', label: t('common.signOut'), Icon: LogOut }]) },
+                        { label: t('common.brand.name'), items: publicInfoLinks.map((item) => ({ ...item, label: translateNavigationKey(item.label, t) })) },
                     ]}
                     onNavigate={() => setMobileMenuOpen(false)}
                         onLogout={handleLogout}
@@ -133,7 +139,7 @@ export function WorkspaceLayout({ title, links, outletContext }) {
                         : <div className="rd-page-frame rd-page-frame--workspace">
                             <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
                                 <Container width="wide" className="py-3">
-                                    <Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} />
+                                    <Breadcrumbs items={breadcrumbItems} ariaLabel={t('common.breadcrumb')} />
                                 </Container>
                                 <Outlet context={outletContext} />
                             </PublicBreadcrumbContext.Provider>

@@ -58,3 +58,6 @@ Thumbs.db
 # Local tooling
 .phpactor.json
 .phpstorm.meta.php
+
+# Generated localization audit reports
+/reports/i18n-audit/

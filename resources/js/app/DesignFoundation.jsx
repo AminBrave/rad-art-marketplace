@@ -60,12 +60,12 @@ export default function DesignFoundation() {
             <Container width="wide">
             <div className="w-full">
                 <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
-                    <a href="/" className="text-xl font-extrabold text-ink no-underline">راد<span className="text-terracotta">آرت</span></a>
+                    <a href="/" className="text-xl font-extrabold text-ink no-underline">ردّمن</a>
                     <span className="text-xs font-semibold tracking-[0.16em] text-muted" dir="ltr">DESIGN SYSTEM / 01</span>
                 </header>
                 <section className="grid gap-10 py-16 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
                     <div>
-                        <p className="mb-4 text-sm font-bold text-terracotta-strong">بنیان‌های بصری راد آرت</p>
+                        <p className="mb-4 text-sm font-bold text-terracotta-strong">بنیان‌های بصری ردّمن</p>
                         <h1 className="max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">هنر، با فضای کافی برای دیده‌شدن.</h1>
                         <p className="mt-6 max-w-2xl text-lg leading-loose text-muted">زبان بصری معاصر و تحریریه‌ای؛ آرام، دقیق و متکی بر آثار هنری. این صفحه نمونه‌ای از رنگ، تایپوگرافی، فرم‌ها و سطوح پایه است.</p>
                     </div>
@@ -125,7 +125,7 @@ export default function DesignFoundation() {
                 </section>
                 <ColorAccessibilityPanel />
                 <ComponentShowcase />
-                <footer className="border-t border-border pt-6 text-xs text-muted">Rad Art · Contemporary Art Editorial · MVP 2</footer>
+                <footer className="border-t border-border pt-6 text-xs text-muted">Rademan · Contemporary Art Editorial · MVP 2</footer>
             </div>
             </Container>
         </main>

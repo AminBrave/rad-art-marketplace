@@ -42,7 +42,7 @@ export default function MessagingCenter({ role }) {
     const hasMoreThreads = Boolean(inboxQuery.hasNextPage);
     const loadingMoreThreads = inboxQuery.isFetchingNextPage;
     const messagesLoading = messagesQuery.isLoading;
-    const messagesError = messagesQuery.isError && messages.length === 0 ? t("دریافت پیام‌ها انجام نشد. دوباره تلاش کنید.") : '';
+    const messagesError = messagesQuery.isError && messages.length === 0 ? t("messaging.couldNotLoadMessagesPleaseTryAgain") : '';
     const [draft, setDraft] = useState('');
     const [selectedFile, setSelectedFile] = useState(null);
     const [filePreview, setFilePreview] = useState('');
@@ -116,7 +116,7 @@ export default function MessagingCenter({ role }) {
             }
             await loadThreads();
         } catch {
-            setError(t("به‌روزرسانی وضعیت گفتگو انجام نشد."));
+            setError(t("messaging.couldNotUpdateConversationSettings"));
         }
     };
 
@@ -238,10 +238,10 @@ export default function MessagingCenter({ role }) {
                     directStartKeyRef.current = null;
                     setDirectStartError(
                         requestError.response?.status === 403
-                            ? t("شروع گفتگو به‌دلیل محدودیت دسترسی یا تنظیمات ایمنی ممکن نیست.")
+                            ? t("messaging.aConversationCannotBeStartedBecauseOfAccessRest")
                             : requestError.response?.status === 404
-                                ? t("این هنرمند یا اثر دیگر برای نمایش عمومی در دسترس نیست.")
-                                : t("شروع گفتگوی مستقیم انجام نشد. اتصال را بررسی کنید و دوباره تلاش کنید."),
+                                ? t("messaging.thisArtistOrArtworkIsNoLongerPubliclyAvailable")
+                                : t("messaging.couldNotStartADirectConversationCheckYourConnec"),
                     );
                 }
             } finally {
@@ -313,7 +313,7 @@ export default function MessagingCenter({ role }) {
 
     useEffect(() => {
         setSafetyLoading(Boolean(active) && safetyQuery.isLoading);
-        if (active && safetyQuery.isError) setError(t("وضعیت ایمنی گفتگو دریافت نشد."));
+        if (active && safetyQuery.isError) setError(t("messaging.couldNotLoadConversationSafetyStatus"));
     }, [active, safetyQuery.isLoading, safetyQuery.isError, t]);
 
     useEffect(() => {
@@ -384,7 +384,7 @@ export default function MessagingCenter({ role }) {
             hasOlderMessagesRef.current = Number(data.current_page ?? 1) < Number(data.last_page ?? 1);
             setMessagesMeta({ hasOlder: hasOlderMessagesRef.current });
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setOlderMessagesError(t("دریافت پیام‌های قدیمی‌تر انجام نشد. دوباره تلاش کنید."));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setOlderMessagesError(t("messaging.couldNotLoadOlderMessagesPleaseTryAgain"));
         } finally {
             if (Number(activeConversationRef.current) === Number(conversationId)) {
                 historyLoadingRef.current = false;
@@ -415,7 +415,7 @@ export default function MessagingCenter({ role }) {
         setUploadProgress(0);
         try {
             const { data } = await request({ method: 'post', url: '/api/v1/conversations/' + conversationId + '/messages', data: {
-                body: body || t("فایل پیوست"),
+                body: body || t("messaging.attachment"),
                 reply_to_id: replyTo?.id ?? null,
                 artwork_id: pendingArtwork?.id ?? null,
                 client_message_id: messageClientId,
@@ -468,10 +468,10 @@ export default function MessagingCenter({ role }) {
             loadThreads();
         } catch (requestError) {
             const sendError = requestError.response?.status === 503 && pendingArtwork
-                ? t("برای ارسال کارت اثر، پایگاه داده هنوز به‌روزرسانی نشده است. کارت اثر را حذف کنید تا پیام عادی ارسال شود؛ سپس مدیر فنی باید مهاجرت پایگاه داده را اجرا کند.")
+                ? t("messaging.theDatabaseHasNotYetBeenUpdatedToSupportArtwor")
                 : messageCreated && selectedFile
-                    ? t("پیام ذخیره شد، اما بارگذاری پیوست انجام نشد. فایل همچنان انتخاب‌شده است؛ برای تلاش دوباره ارسال را بزنید.")
-                    : t("ارسال پیام یا پیوست انجام نشد. وضعیت اتصال و پاسخ سرور را بررسی و دوباره تلاش کنید.");
+                    ? t("messaging.theMessageWasSavedButTheAttachmentFailedToUplo")
+                    : t("messaging.couldNotSendTheMessageOrAttachmentCheckYourCon");
             sendErrorsByConversationRef.current.set(Number(conversationId), sendError);
             if (Number(activeConversationRef.current) === Number(conversationId)) setError(sendError);
         } finally {
@@ -498,7 +498,7 @@ export default function MessagingCenter({ role }) {
                 setEditDraft('');
             }
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("ویرایش پیام انجام نشد. دوباره تلاش کنید."));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotEditTheMessagePleaseTryAgain"));
         } finally {
             if (Number(activeConversationRef.current) === Number(conversationId)) setActionId(null);
         }
@@ -506,7 +506,7 @@ export default function MessagingCenter({ role }) {
 
     const deleteMessage = async (message) => {
         const conversationId = active;
-        if (actionId || !window.confirm(t("این پیام برای هر دو طرف حذف شود؟"))) return;
+        if (actionId || !window.confirm(t("messaging.deleteThisMessageForBothParticipants"))) return;
         setActionId(message.id);
         try {
             const { data } = await request({ method: 'delete', url: '/api/v1/conversations/' + conversationId + '/messages/' + message.id });
@@ -515,7 +515,7 @@ export default function MessagingCenter({ role }) {
                 loadThreads();
             }
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("حذف پیام انجام نشد. دوباره تلاش کنید."));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotDeleteTheMessagePleaseTryAgain"));
         } finally {
             if (Number(activeConversationRef.current) === Number(conversationId)) setActionId(null);
         }
@@ -523,25 +523,25 @@ export default function MessagingCenter({ role }) {
 
     const reportMessage = async (message) => {
         const conversationId = active;
-        const details = window.prompt(t("دلیل گزارش این پیام را کوتاه توضیح دهید:"));
+        const details = window.prompt(t("messaging.brieflyExplainWhyYouAreReportingThisMessage"));
         if (details === null) return;
         try {
             await request({ method: 'post', url: '/api/v1/conversations/' + conversationId + '/messages/' + message.id + '/report', data: { reason: 'other', details } });
-            if (Number(activeConversationRef.current) === Number(conversationId)) setNotice(t("گزارش شما برای بررسی ثبت شد."));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setNotice(t("messaging.yourReportHasBeenSubmittedForReview"));
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("ثبت گزارش انجام نشد. دوباره تلاش کنید."));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotSubmitTheReportPleaseTryAgain"));
         }
     };
 
     const reportConversation = async () => {
         const conversationId = active;
-        const details = window.prompt(t("دلیل گزارش این گفتگو را کوتاه توضیح دهید:"));
+        const details = window.prompt(t("messaging.brieflyExplainWhyYouAreReportingThisConversation"));
         if (details === null) return;
         try {
             await request({ method: 'post', url: '/api/v1/conversations/' + conversationId + '/report', data: { reason: 'other', details } });
-            if (Number(activeConversationRef.current) === Number(conversationId)) setNotice(t("گزارش گفتگو برای بررسی ثبت شد."));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setNotice(t("messaging.conversationReportSubmittedForReview"));
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("ثبت گزارش گفتگو انجام نشد."));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotSubmitTheConversationReport"));
         }
     };
 
@@ -552,17 +552,17 @@ export default function MessagingCenter({ role }) {
                 await request({ method: 'delete', url: '/api/v1/conversations/' + conversationId + '/block' });
                 if (Number(activeConversationRef.current) === Number(conversationId)) {
                     setSafety((current) => ({ ...current, blocked_by_me: false }));
-                    setNotice(t("مسدودسازی برداشته شد."));
+                    setNotice(t("messaging.userUnblocked"));
                 }
-            } else if (window.confirm(t("با مسدودسازی این کاربر، ارسال پیام در این گفتگو برای هر دو طرف متوقف می‌شود. ادامه می‌دهید؟"))) {
+            } else if (window.confirm(t("messaging.blockingThisUserWillStopBothParticipantsFromSen"))) {
                 await request({ method: 'post', url: '/api/v1/conversations/' + conversationId + '/block' });
                 if (Number(activeConversationRef.current) === Number(conversationId)) {
                     setSafety((current) => ({ ...current, blocked_by_me: true }));
-                    setNotice(t("کاربر مسدود شد."));
+                    setNotice(t("messaging.userBlocked"));
                 }
             }
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("به‌روزرسانی وضعیت مسدودسازی انجام نشد."));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotUpdateTheBlockStatus"));
         }
     };
 
@@ -578,7 +578,7 @@ export default function MessagingCenter({ role }) {
             } });
             if (Number(activeConversationRef.current) === Number(conversationId)) replaceMessage(data.data);
         } catch {
-            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("ثبت واکنش انجام نشد. دوباره تلاش کنید."));
+            if (Number(activeConversationRef.current) === Number(conversationId)) setError(t("messaging.couldNotAddTheReactionPleaseTryAgain"));
         } finally { setActionId(null); }
     };
 
@@ -595,7 +595,7 @@ export default function MessagingCenter({ role }) {
             <div className="shrink-0 py-2">
                 <PublicBreadcrumbs />
             </div>
-        <section aria-label="مرکز پیام‌ها" className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans">
+        <section aria-label={t('messaging.messagingCenter')} className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans">
             <MessagingStatusBanners
                 notice={notice}
                 error={error}
@@ -637,7 +637,7 @@ export default function MessagingCenter({ role }) {
                     updateThreadSetting={updateThreadSetting}
                 />
                 <div className={active ? 'flex h-full min-h-0 min-w-0 flex-col bg-canvas' : 'hidden h-full min-h-0 min-w-0 flex-col bg-canvas lg:flex'}>
-                    {!active ? <div className="m-auto p-8 text-center text-sm text-muted">{t("برای مشاهده پیام‌ها یک گفتگو را انتخاب کنید.")}</div> : (
+                    {!active ? <div className="m-auto p-8 text-center text-sm text-muted">{t("messaging.selectAConversationToViewMessages")}</div> : (
                         <>
                             <ConversationHeader
                                 avatarInitial={avatarInitial}
@@ -714,7 +714,7 @@ export default function MessagingCenter({ role }) {
                                 openPopover={openPopover}
                                 userId={user?.id}
                             />
-                            {safetyLoading ? <p role="status" className="rounded-editorial border-t border-border bg-surface-muted p-4 text-sm text-muted">{t("در حال بررسی وضعیت ایمنی گفتگو…")}</p> : safety.blocked_by_me || safety.blocked_by_other ? <p role="status" className="border-t border-border bg-surface-muted p-4 text-sm text-muted">{safety.blocked_by_me ? 'این کاربر را مسدود کرده‌اید؛ برای ادامه گفتگو ابتدا مسدودسازی را بردارید.' : 'این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد.'}</p> : <MessageComposer
+                            {safetyLoading ? <p role="status" className="rounded-editorial border-t border-border bg-surface-muted p-4 text-sm text-muted">{t("messaging.checkingConversationSafety")}</p> : safety.blocked_by_me || safety.blocked_by_other ? <p role="status" className="border-t border-border bg-surface-muted p-4 text-sm text-muted">{safety.blocked_by_me ? t('messaging.blockedByYou') : t('messaging.blockedYou')}</p> : <MessageComposer
                                 draft={draft}
                                 draftRef={draftRef}
                                 fileInputRef={fileInputRef}
@@ -724,7 +724,7 @@ export default function MessagingCenter({ role }) {
                                 onFileChange={(event) => {
                                     const file = event.target.files?.[0] ?? null;
                                     if (file && file.size > 10 * 1024 * 1024) {
-                                        setError(t("حجم فایل نباید بیشتر از ۱۰ مگابایت باشد."));
+                                        setError(t("messaging.fileSizeMustNotExceed10Mb"));
                                         event.target.value = '';
                                         return;
                                     }

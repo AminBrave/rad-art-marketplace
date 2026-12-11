@@ -4,8 +4,8 @@ import { useLanguage } from '../i18n';
 
 /**
  * RAD's semantic/layout catalogue.
- * These are intentionally project-owned HTML components: Radix Primitives
- * provide interaction behavior, not a replacement for static HTML elements.
+ * These are project-owned HTML components built on native semantic elements.
+ * Interactive behavior belongs in the dedicated shared controls.
  */
 
 export const Box = forwardRef(function Box({ as: Element = 'div', className = '', ...props }, ref) {
@@ -134,7 +134,7 @@ export const Progress = forwardRef(function Progress({ value = 0, max = 100, lab
     return <progress ref={ref} value={safeValue} max={safeMax} aria-label={label} className={cn('block h-2 w-full overflow-hidden  accent-terracotta', className)} {...props} />;
 });
 
-export function Spinner({ label = 'در حال بارگذاری', className = '' }) {
+export function Spinner({ label = 'common.loading', className = '' }) {
     const { t } = useLanguage();
     return <span role="status" aria-label={t(label)} className={cn('inline-block h-5 w-5 animate-spin  border-2 border-current border-e-transparent text-terracotta motion-reduce:animate-none', className)} />;
 }

@@ -27,8 +27,12 @@
     "lint:fix": "eslint resources/js --fix",
     "build:cpanel": "node scripts/package-cpanel.js",
     "a11y:build": "node scripts/project.mjs a11y:build",
-    "quality:frontend": "npm run architecture:frontend && npm run lint && npm run production",
-    "skills:check": "node scripts/check-skills.mjs"
+    "quality:frontend": "npm run architecture:frontend && npm run ui:primitives:check && npm run lint && npm run production",
+    "skills:check": "node scripts/check-skills.mjs",
+    "ui:primitives:check": "node scripts/check-ui-primitives.mjs",
+    "analyze:bundle": "node scripts/project.mjs analyze:bundle",
+    "i18n:check": "node scripts/check-i18n.mjs",
+    "i18n:audit": "node scripts/audit-i18n.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.107.1",
@@ -36,10 +40,10 @@
     "clsx": "^2.1.1",
     "lucide-react": "^1.71.0",
     "react": "^18.3.1",
+    "react-aria-components": "^1.23.0",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.5",
-    "tailwind-merge": "^2.6.0",
-    "@base-ui/react": "^1.9.0"
+    "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

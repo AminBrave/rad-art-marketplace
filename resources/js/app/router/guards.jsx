@@ -5,14 +5,14 @@ import {
     Breadcrumbs, Button, Container, FormFieldSkeleton, PublicBreadcrumbs, Section, Skeleton,
 } from '../../shared/ui';
 import { ArtworkCardSkeleton, ArtworkDetailSkeleton } from '../../features/artworks';
-import { ArtistCardSkeleton, ArtistProfileSkeleton } from '../../features/artists';
+import { ArtistCardSkeleton, ArtistProfileSkeleton } from '../../features/artists/components/skeletons';
 import {
     AdminDashboardSkeleton, ArtworkModerationSkeleton, AdminUserCardsSkeleton,
     MessageReportsSkeleton, AdminEditorialSkeleton,
-} from '../../features/admin';
-import { ArtistWorkspaceOverviewSkeleton, ArtworkStudioListSkeleton } from '../../features/artist';
-import { BuyerDashboardSkeleton } from '../../features/buyer';
-import { ConversationInboxSkeleton, MessageHistorySkeleton } from '../../features/messaging';
+} from '../../features/admin/components/skeletons';
+import { ArtistWorkspaceOverviewSkeleton, ArtworkStudioListSkeleton } from '../../features/artist/components/skeletons';
+import { BuyerDashboardSkeleton } from '../../features/buyer/components/skeletons';
+import { ConversationInboxSkeleton, MessageHistorySkeleton } from '../../features/messaging/components/skeletons';
 import { CollectionCardSkeleton, CollectionDetailSkeleton } from '../../features/collections';
 import { HomePageSkeleton } from '../../features/home';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
@@ -31,7 +31,7 @@ function WorkspaceAuthLoading({ children }) {
             className={isMessagingRoute ? 'flex h-dvh flex-col overflow-hidden bg-canvas text-ink' : 'min-h-screen bg-canvas text-ink'}
             aria-busy="true"
         >
-            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-[color:color-mix(in_srgb,var(--color-canvas)_96%,transparent)] backdrop-blur supports-[backdrop-filter]:bg-[color:color-mix(in_srgb,var(--color-canvas)_90%,transparent)]">
+            <header data-site-header className="sticky top-0 z-40 shrink-0 border-b border-divider-section bg-canvas">
                 <Container as="div" width="wide" className="flex min-h-[var(--header-height)] items-center justify-between gap-2 sm:gap-5" aria-hidden="true">
                     <div className="flex min-w-0 items-center gap-2">
                         <Skeleton className="h-10 w-10 shrink-0 sm:h-11 sm:w-11" />
@@ -46,7 +46,7 @@ function WorkspaceAuthLoading({ children }) {
                 : 'w-full min-w-0 pb-[calc(var(--workspace-bottom-nav-height)+env(safe-area-inset-bottom)+1rem)] sm:pb-[calc(var(--workspace-bottom-nav-height)+2rem)]'}>
                 <main className={isMessagingRoute ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden' : 'min-w-0'}>
                     <PublicBreadcrumbContext.Provider value={breadcrumbItems}>
-                        {!isMessagingRoute && <Container width="wide" className="py-3"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} /></Container>}
+                        {!isMessagingRoute && <Container width="wide" className="py-3"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('navigation.breadcrumb')} /></Container>}
                         {children}
                     </PublicBreadcrumbContext.Provider>
                 </main>
@@ -66,7 +66,7 @@ function WorkspaceAuthLoading({ children }) {
     );
 }
 
-export function RouteLoading({ label = 'در حال آماده‌سازی صفحه…' }) {
+export function RouteLoading({ label = 'common.loadingPage' }) {
     const { t } = useLanguage();
     const { pathname, search } = useLocation();
     const isWorkspace = pathname === '/dashboard' || pathname.startsWith('/dashboard/') || pathname.startsWith('/admin');
@@ -89,7 +89,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
     if (pathname === '/login' || pathname === '/register') {
         const registering = pathname === '/register';
         return (
-            <Container as="div" width="reading" role="status" aria-live="polite" aria-busy="true" aria-label="در حال آماده‌سازی فرم حساب کاربری">
+            <Container as="div" width="reading" role="status" aria-live="polite" aria-busy="true" aria-label={t("auth.preparingForm")}>
                 <section className="border-y border-ink bg-paper p-6 sm:p-9">
                     <Skeleton className="h-4 w-32 rounded-sm" />
                     <Skeleton className="mt-5 h-8 w-2/3 rounded-sm" />
@@ -130,7 +130,7 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
                 <div className="shrink-0 py-2">
                     <PublicBreadcrumbs />
                 </div>
-            <section className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
+            <section className="flex min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden font-sans" role="status" aria-live="polite" aria-busy="true" aria-label={t(label)}>
                 <div className="grid h-full min-h-0 w-full min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] overflow-hidden border-y border-border bg-surface lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1fr)]">
                     <aside className={hasRequestedConversation ? 'hidden h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e lg:flex' : 'flex h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e'}>
                         <div className="shrink-0 border-b border-border bg-paper px-4 py-4 sm:px-5">
@@ -157,8 +157,8 @@ export function RouteLoading({ label = 'در حال آماده‌سازی صفح
     }
 
     return (
-        <Container as="div" width="full" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={label}>
-            <span className="sr-only">{label}</span>
+        <Container as="div" width="full" className="min-h-[65vh]" role="status" aria-live="polite" aria-busy="true" aria-label={t(label)}>
+            <span className="sr-only">{t(label)}</span>
             <div className="mb-8 flex items-center justify-between gap-5 border-b border-border pb-6">
                 <div className="grid min-w-0 flex-1 gap-3">
                     <Skeleton className="h-3 w-24 rounded-sm" />
@@ -247,10 +247,10 @@ function AuthUnavailable() {
     const breadcrumbItems = getRouteBreadcrumbItems(pathname, t);
     return (
         <Container width="reading" className="text-center">
-            <div className="mb-4 text-start"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('مسیر صفحه')} /></div>
-            <h1 className="text-2xl font-black">{t('ارتباط با حساب کاربری برقرار نشد')}</h1>
+            <div className="mb-4 text-start"><Breadcrumbs items={breadcrumbItems} ariaLabel={t('navigation.breadcrumb')} /></div>
+            <h1 className="text-2xl font-black">{t('navigation.couldNotConnectToYourAccount')}</h1>
             <p className="mt-3 text-sm leading-7 text-muted">{t(authError)}</p>
-            <Button variant="ghost" type="button" onClick={refreshUser} className="mt-6 rounded-full bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('تلاش دوباره')}</Button>
+            <Button variant="ghost" type="button" onClick={refreshUser} className="mt-6 rounded-full bg-ink px-5 py-3 text-sm font-bold text-inverse">{t('navigation.tryAgain')}</Button>
         </Container>
     );
 }
@@ -259,7 +259,7 @@ export function RequireAuth({ children }) {
     const { user, status } = useAuth();
     const location = useLocation();
 
-    if (status === 'loading') return <WorkspaceAuthLoading><RouteLoading label="در حال بررسی نشست کاربری…" /></WorkspaceAuthLoading>;
+    if (status === 'loading') return <WorkspaceAuthLoading><RouteLoading label="auth.checkingSession" /></WorkspaceAuthLoading>;
     if (status === 'error') return <AuthUnavailable />;
     if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
     return children ?? <Outlet />;
@@ -269,7 +269,7 @@ export function RequireRole({ roles, children }) {
     const { user, status } = useAuth();
     const location = useLocation();
 
-    if (status === 'loading') return <WorkspaceAuthLoading><RouteLoading label="در حال بررسی سطح دسترسی…" /></WorkspaceAuthLoading>;
+    if (status === 'loading') return <WorkspaceAuthLoading><RouteLoading label="auth.checkingPermissions" /></WorkspaceAuthLoading>;
     if (status === 'error') return <AuthUnavailable />;
     if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
     if (!roles.includes(user.role)) return <Navigate to="/unauthorized" replace />;
@@ -288,9 +288,9 @@ export function UnauthorizedPage() {
     return (
         <Container as="div" width="reading" className="text-center">
             <p className="text-sm font-bold text-terracotta-strong">۴۰۳</p>
-            <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('دسترسی به این بخش مجاز نیست')}</h1>
-            <p className="mt-4 leading-8 text-muted">{t('نقش این حساب اجازه ورود به این فضای کاربری را ندارد. مجوزهای واقعی همچنان در سمت سرور بررسی می‌شوند.')}</p>
-            <Link to={user ? (user.role === 'admin' ? '/admin' : user.role === 'buyer' ? '/dashboard/buyer' : '/dashboard/artist') : '/'} className="mt-8 inline-flex min-h-12 items-center border border-ink bg-ink px-6 py-3 font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('بازگشت')}</Link>
+            <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('navigation.accessToThisSectionIsNotPermitted')}</h1>
+            <p className="mt-4 leading-8 text-muted">{t('navigation.thisAccountRoleCannotAccessThisWorkspacePermissi')}</p>
+            <Link to={user ? (user.role === 'admin' ? '/admin' : user.role === 'buyer' ? '/dashboard/buyer' : '/dashboard/artist') : '/'} className="mt-8 inline-flex min-h-12 items-center border border-ink bg-ink px-6 py-3 font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('navigation.goBack')}</Link>
         </Container>
     );
 }
@@ -300,9 +300,9 @@ export function NotFoundPage() {
     return (
         <Container as="div" width="reading" className="text-center">
             <p className="text-sm font-bold text-terracotta-strong">۴۰۴</p>
-            <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('این صفحه پیدا نشد')}</h1>
-            <p className="mt-4 leading-8 text-muted">{t('نشانی واردشده معتبر نیست یا صفحه جابه‌جا شده است.')}</p>
-            <Link to="/" className="mt-8 inline-flex min-h-12 items-center border border-ink bg-ink px-6 py-3 font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('بازگشت به صفحه اصلی')}</Link>
+            <h1 className="mt-3 text-4xl font-black tracking-tight" >{t('navigation.pageNotFound')}</h1>
+            <p className="mt-4 leading-8 text-muted">{t('navigation.theAddressIsInvalidOrThePageMayHaveMoved')}</p>
+            <Link to="/" className="mt-8 inline-flex min-h-12 items-center border border-ink bg-ink px-6 py-3 font-bold text-inverse transition-colors hover:border-terracotta hover:bg-terracotta">{t('navigation.backToHomepage')}</Link>
         </Container>
     );
 }
