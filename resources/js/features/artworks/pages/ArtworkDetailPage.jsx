@@ -17,7 +17,7 @@ function ArtworkImage({ artwork }) {
     const images = artwork.images?.length ? artwork.images : [{ id: 'primary', url: artwork.image_url }];
     const [activeIndex, setActiveIndex] = useState(0);
     const activeImage = images[Math.min(activeIndex, images.length - 1)];
-    const title = localizedValue(artwork, 'title', locale);
+    const title = artwork.title;
     return (
         <div className="space-y-3">
             <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden border border-ink bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-3 sm:p-6 lg:p-8">
@@ -102,7 +102,7 @@ export default function ArtworkDetailPage() {
         const descriptionTag = document.querySelector('meta[name="description"]');
         const previousDescription = descriptionTag?.getAttribute('content');
         document.title = localizedValue(artwork, 'title', locale) + (locale === 'en' ? ' | Rad Art' : ' | راد آرت');
-        if (descriptionTag) descriptionTag.setAttribute('content', localizedValue(artwork, 'description', locale) || (locale === 'en' ? localizedValue(artwork, 'title', locale) + ' by ' + localizedValue(artwork.artist, 'display_name', locale) : 'اثر ' + artwork.title + ' از ' + (artwork.artist?.display_name || 'هنرمندان راد آرت') + '؛ جزئیات اثر و راه ارتباط با هنرمند.'));
+        if (descriptionTag) descriptionTag.setAttribute('content', artwork.description || (locale === 'en' ? localizedValue(artwork, 'title', locale) + ' by ' + artwork.artist?.display_name : 'اثر ' + artwork.title + ' از ' + (artwork.artist?.display_name || 'هنرمندان راد آرت') + '؛ جزئیات اثر و راه ارتباط با هنرمند.'));
         return () => {
             document.title = previousTitle;
             if (descriptionTag) {
@@ -139,13 +139,13 @@ export default function ArtworkDetailPage() {
                             <Link to={'/artists/' + artwork.artist.slug} className="mt-3 inline-block text-sm font-semibold text-terracotta-strong underline">{localizedValue(artwork.artist, 'display_name', locale)}</Link>
                             {localizedValue(artwork, 'description', locale) && <p className="mt-7 whitespace-pre-line text-sm leading-9 text-muted">{localizedValue(artwork, 'description', locale)}</p>}
                             <dl className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 border-y border-border py-7 text-sm">
-                                {localizedValue(artwork, 'city', locale) && <div><dt className="text-xs text-muted">{t("artworks.artworkCity")}</dt><dd className="mt-1 font-semibold">{localizedValue(artwork, 'city', locale)}</dd></div>}
-                                {(artwork.medium || artwork.medium_en) && <div><dt className="text-xs text-muted">{t('artworks.mediumMaterials')}</dt><dd className="mt-1 font-semibold">{locale === 'en' ? (artwork.medium_en || artwork.medium) : artwork.medium}</dd></div>}
+                                {artwork.city && <div><dt className="text-xs text-muted">{t("artworks.artworkCity")}</dt><dd className="mt-1 font-semibold">{localizedValue(artwork, 'city', locale)}</dd></div>}
+                                {artwork.medium && <div><dt className="text-xs text-muted">{t('artworks.mediumMaterials')}</dt><dd className="mt-1 font-semibold">{artwork.medium}</dd></div>}
                                 {artwork.artwork_type && <div><dt className="text-xs text-muted">{t('artworks.artworkType')}</dt><dd className="mt-1 font-semibold">{artworkTypeLabels[artwork.artwork_type] ?? artworkTypeLabels.painting_drawing}</dd></div>}
-                                {(artwork.dimensions || artwork.dimensions_en) && <div><dt className="text-xs text-muted">{t('artworks.dimensions')}</dt><dd className="mt-1 font-semibold">{locale === 'en' ? (artwork.dimensions_en || artwork.dimensions) : artwork.dimensions}</dd></div>}
+                                {artwork.dimensions && <div><dt className="text-xs text-muted">{t('artworks.dimensions')}</dt><dd className="mt-1 font-semibold">{artwork.dimensions}</dd></div>}
                                 {artwork.year && <div><dt className="text-xs text-muted">{t("artworks.yearCreated")}</dt><dd className="mt-1 font-semibold">{artwork.year.toLocaleString(locale === "fa" ? "fa-IR" : "en-US")}</dd></div>}
-                                {Object.entries(artwork.specifications ?? {}).filter(([key, value]) => !key.endsWith('_en') && value !== null && value !== '').map(([key, value]) => {
-                                    const localized = locale === 'en' ? (artwork.specifications?.[key + '_en'] || value) : value;
+                                {Object.entries(artwork.specifications ?? {}).filter(([key, value]) => value !== null && value !== '').map(([key, value]) => {
+                                    const localized = value;
                                     return <div key={key}><dt className="text-xs text-muted">{specificationFieldLabels[key] ?? key}</dt><dd className="mt-1 font-semibold">{typeof localized === 'boolean' ? t(localized ? 'artworks.yes' : 'artworks.no') : localized}</dd></div>;
                                 })}
                                 <div><dt className="text-xs text-muted">{t("artworks.price")}</dt><dd className="mt-1 font-semibold">{formatArtworkPrice(artwork.price, locale)}</dd></div>
