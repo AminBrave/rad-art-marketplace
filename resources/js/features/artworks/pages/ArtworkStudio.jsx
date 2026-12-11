@@ -370,7 +370,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepTwo')}</p><h3 id="artwork-story-heading" className="mt-1 text-lg font-black">{t('artworks.artworkStory')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.describeTheWorkClearly')}</p></div>
                                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                                     {bilingualField({ name: 'title', label: 'artworks.artworkTitle', required: true })}
-                                    {bilingualField({ name: 'description', label: 'artworks.artworkDescription', multiline: true, rows: 5, maxLength: 3000, className: 'col-span-2 sm:col-span-3 xl:col-span-4' })}
+                                    {bilingualField({ name: 'description', label: 'artworks.artworkDescription', multiline: true, rows: 3, maxLength: 3000, className: 'col-span-2 sm:col-span-3 xl:col-span-4' })}
                                 </div>
                             </section>
 
