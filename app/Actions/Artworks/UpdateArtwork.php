@@ -32,29 +32,18 @@ class UpdateArtwork
                 $storedPaths[] = $path;
             }
 
-            $saved = $artwork->update([
-                ...$attributes,
-                'status' => Artwork::STATUS_PENDING_REVIEW,
-                'rejection_note' => null,
-                'reviewed_by' => null,
-                'reviewed_at' => null,
-            ]);
-            if (! $saved) throw new RuntimeException('The artwork update was not persisted.');
+            DB::transaction(function () use ($artwork, $attributes, $storedPaths): void {
+                $saved = $artwork->update([
+                    ...$attributes,
+                    'status' => Artwork::STATUS_PENDING_REVIEW,
+                    'rejection_note' => null,
+                    'reviewed_by' => null,
+                    'reviewed_at' => null,
+                ]);
+                if (! $saved) throw new RuntimeException('The artwork update was not persisted.');
 
-            $nextOrder = (int) $artwork->media()->max('sort_order') + 1;
-            foreach ($storedPaths as $index => $path) {
-                $artwork->media()->create(['path' => $path, 'sort_order' => $nextOrder + $index]);
-            }
-        } catch (Throwable $exception) {
-            foreach ($storedPaths as $path) {
-                $this->imageVariants->deleteForOriginal($path);
-                Storage::disk('local')->delete($path);
-            }
-            throw $exception;
-        }
-
-        foreach ($storedPaths as $path) $this->imageVariants->generate($path);
-
-        return $artwork->refresh()->load('media');
-    }
-}
+                $nextOrder = (int) $artwork->media()->max('sort_order') + 1;
+                foreach ($storedPaths as $index => $path) {
+                    $artwork->media()->create(['path' => $path, 'sort_order' => $nextOrder + $index]);
+                }
+            });
