@@ -63,6 +63,7 @@ class StoreArtworkRequest extends FormRequest
             'medium' => ['nullable', 'string', 'max:120'],
             'medium_en' => ['nullable', 'string', 'max:120'],
             'artwork_type' => ['required', 'string', Rule::in(array_keys($types))],
+            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('is_active', true)],
             'specifications' => ['nullable', 'array:'.implode(',', $allowedSpecificationKeys)],
             'dimensions' => ['nullable', 'string', 'max:120'],
             'dimensions_en' => ['nullable', 'string', 'max:120'],
