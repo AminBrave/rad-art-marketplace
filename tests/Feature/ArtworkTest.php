@@ -38,7 +38,8 @@ class ArtworkTest extends TestCase
         ]);
 
         $response->assertCreated()
-            ->assertJsonPath('data.status', Artwork::STATUS_PENDING_REVIEW)
+            ->assertJsonPath('data.artwork_type', 'painting_drawing')
+            ->assertJsonPath('data.status', Artwork::STATUS_PENDING_REVIEW')
             ->assertJsonPath('data.title', 'اثر آزمایشی')
             ->assertJsonPath('data.title_en', 'Sample artwork')
             ->assertJsonPath('data.description_en', 'An English description.')

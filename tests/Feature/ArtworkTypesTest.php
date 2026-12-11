@@ -18,8 +18,8 @@ class ArtworkTypesTest extends TestCase
 
         $types = collect($response->json('data'))->keyBy('value');
 
-        $this->assertArrayHasKey('width_cm', collect($types['sculpture_3d']['fields'])->pluck('key')->all());
-        $this->assertArrayHasKey('edition_size', collect($types['photography']['fields'])->pluck('key')->all());
-        $this->assertArrayHasKey('software', collect($types['digital_art']['fields'])->pluck('key')->all());
+        $this->assertContains('width_cm', collect($types['sculpture_3d']['fields'])->pluck('key')->all());
+        $this->assertContains('edition_size', collect($types['photography']['fields'])->pluck('key')->all());
+        $this->assertContains('software', collect($types['digital_art']['fields'])->pluck('key')->all());
     }
 }

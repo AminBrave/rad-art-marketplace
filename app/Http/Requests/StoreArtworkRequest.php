@@ -23,6 +23,7 @@ class StoreArtworkRequest extends FormRequest
         if (is_string($specifications)) {
             $decoded = json_decode($specifications, true);
             if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                $decoded = array_map(static fn ($value) => $value === '' ? null : $value, $decoded);
                 $this->merge(['specifications' => $decoded]);
             }
         }
@@ -32,7 +33,7 @@ class StoreArtworkRequest extends FormRequest
     {
         $types = config('artwork_types', []);
         $type = $this->input('artwork_type', 'painting_drawing');
-        $fields = $types[$type]['fields'] ?? [];
+        $fields = is_string($type) ? ($types[$type]['fields'] ?? []) : [];
         $specificationRules = [];
         foreach ($fields as $field) {
             $key = 'specifications.'.$field['key'];
