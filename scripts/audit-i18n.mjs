@@ -172,7 +172,78 @@ console.log('  ' + path.relative(root, textReportPath));
 console.log('  ' + path.relative(root, jsonReportPath));
 if (process.argv.includes('--all')) console.log('\n' + summary);
 if (process.argv.includes('--json')) console.log('\n' + jsonReport);
- + '{') || value.startsWith('{') || value.length < 2 || /^[a-z][\\w-]*:$/.test(value) || (value.includes(' ') && value.split(/\\s+/).every((token) => utilityClassToken.test(token)))) continue;
+                if (!value || value.includes('
+                if (persian.test(value)) {
+                    counts.rawPersianUiStrings += 1;
+                    add('raw-persian-ui-object', file, lineNumber, line, value);
+                } else if (latinWords.test(value) && (/\s/.test(value) || /^(?:Save|Cancel|Close|Search|Loading|Submit|Delete|Edit|Next|Previous|Retry|Back|Home|Menu|Settings|Continue|Confirm)$/i.test(value))) {
+                    counts.rawEnglishUiStrings += 1;
+                    add('raw-english-ui-object', file, lineNumber, line, value);
+                }
+            }
+
+            if (relative.startsWith('app/') && backendMessage.test(line)) {
+                const match = backendMessage.exec(line);
+                const candidate = match?.[2] ?? match?.[4] ?? '';
+                if (candidate && !semanticKey.test(candidate)) {
+                    counts.backendMessages += 1;
+                    add('backend-user-message', file, lineNumber, line, 'Potential server response or validation text');
+                }
+            }
+            backendMessage.lastIndex = 0;
+        }
+    }
+}
+
+const grouped = {};
+for (const finding of findings) grouped[finding.category] = (grouped[finding.category] || 0) + 1;
+
+const reportDirectory = path.join(root, 'reports', 'i18n-audit');
+const timestamp = new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-');
+const textReportPath = path.join(reportDirectory, 'i18n-audit-' + timestamp + '.txt');
+const jsonReportPath = path.join(reportDirectory, 'i18n-audit-' + timestamp + '.json');
+
+const summary = [
+    'Rademan localization audit',
+    'Generated: ' + new Date().toISOString(),
+    'Files scanned: ' + counts.filesScanned,
+    'Unnamespaced translation calls: ' + counts.unnamespacedTranslationCalls,
+    'Non-canonical translation-key references: ' + counts.nonCanonicalTranslationKeys,
+    'Hardcoded Persian UI candidates: ' + counts.rawPersianUiStrings,
+    'Hardcoded English UI candidates: ' + counts.rawEnglishUiStrings,
+    'Backend message candidates: ' + counts.backendMessages,
+    '',
+    'Findings by category:',
+    ...Object.entries(grouped).sort().map(([category, count]) => '  ' + category + ': ' + count),
+    '',
+    'All findings (' + findings.length + '):',
+    ...findings.flatMap((finding) => [
+        finding.file + ':' + finding.line + ' [' + finding.category + '] ' + finding.detail,
+        '  ' + finding.source,
+    ]),
+].join('\n');
+
+const jsonReport = JSON.stringify({ generatedAt: new Date().toISOString(), counts, grouped, findings }, null, 2);
+await mkdir(reportDirectory, { recursive: true });
+await Promise.all([
+    writeFile(textReportPath, summary + '\n', 'utf8'),
+    writeFile(jsonReportPath, jsonReport + '\n', 'utf8'),
+]);
+
+console.log('Rademan localization audit completed.');
+console.log('Files scanned: ' + counts.filesScanned);
+console.log('Total findings: ' + findings.length);
+console.log('  Unnamespaced translation calls: ' + counts.unnamespacedTranslationCalls);
+console.log('  Non-canonical translation-key references: ' + counts.nonCanonicalTranslationKeys);
+console.log('  Hardcoded Persian UI candidates: ' + counts.rawPersianUiStrings);
+console.log('  Hardcoded English UI candidates: ' + counts.rawEnglishUiStrings);
+console.log('  Backend message candidates: ' + counts.backendMessages);
+console.log('Reports saved:');
+console.log('  ' + path.relative(root, textReportPath));
+console.log('  ' + path.relative(root, jsonReportPath));
+if (process.argv.includes('--all')) console.log('\n' + summary);
+if (process.argv.includes('--json')) console.log('\n' + jsonReport);
+ + '{') || value.startsWith('{') || value.length < 2 || /^[a-z][\w-]*:$/.test(value) || (value.includes(' ') && value.split(/\s+/).every((token) => utilityClassToken.test(token)))) continue;
                 if (persian.test(value)) {
                     counts.rawPersianUiStrings += 1;
                     add('raw-persian-ui-object', file, lineNumber, line, value);
