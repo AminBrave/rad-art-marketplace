@@ -7,7 +7,6 @@ namespace App\Http\Requests;
 use App\Models\Artwork;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
 
 class StoreArtworkRequest extends FormRequest
 {

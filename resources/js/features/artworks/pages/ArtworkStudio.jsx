@@ -58,14 +58,14 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     });
     const categories = categoriesQuery.data ?? [];
     const artworkTypes = artworkTypesQuery.data ?? [];
-    const selectedArtworkType = artworkTypes.find((type) => type.value === form.artwork_type) ?? artworkTypes[0];
     const artworks = artworksQuery.data?.data ?? [];
     const hasMoreArtworks = Boolean(artworksQuery.data?.next_page_url);
     const loading = artworksQuery.isPending;
     const loadError = artworksQuery.isError
         ? (artworksQuery.error.response?.status === 403 ? t("artworks.thisAccountCannotManageArtworks") : t('artworks.couldNotLoadArtworksTryAgain'))
-        : categoriesQuery.isError ? t("artworks.couldNotLoadCategories") : '';
+        : categoriesQuery.isError ? t("artworks.couldNotLoadCategories") : artworkTypesQuery.isError ? t('artworks.couldNotLoadArtworkTypes') : '';
     const [form, setForm] = useState(emptyArtwork);
+    const selectedArtworkType = artworkTypes.find((type) => type.value === form.artwork_type) ?? artworkTypes[0];
     const [image, setImage] = useState(null);
     const [editingId, setEditingId] = useState(null);
     const [uploadProgress, setUploadProgress] = useState(0);

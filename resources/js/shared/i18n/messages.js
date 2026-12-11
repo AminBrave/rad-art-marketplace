@@ -2360,3 +2360,12 @@ Object.assign(messages.en.artworks ??= {}, {
         chooseArtworkType: 'Choose an artwork type',
     },
 });
+
+Object.assign(messages.fa.artworks ??= {}, {
+    artworkType: 'گونه هنری',
+    couldNotLoadArtworkTypes: 'دریافت گونه‌های هنری انجام نشد. دوباره تلاش کنید.',
+});
+Object.assign(messages.en.artworks ??= {}, {
+    artworkType: 'Artwork type',
+    couldNotLoadArtworkTypes: 'Could not load artwork types. Please try again.',
+});
