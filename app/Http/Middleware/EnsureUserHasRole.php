@@ -15,7 +15,7 @@ class EnsureUserHasRole
         $user = $request->user();
 
         if (! $user || ! in_array($user->role, $roles, true)) {
-            return response()->json(['message' => 'دسترسی به این بخش مجاز نیست.'], 403);
+            return response()->json(['message' => 'errors.forbidden'], 403);
         }
 
         return $next($request);
