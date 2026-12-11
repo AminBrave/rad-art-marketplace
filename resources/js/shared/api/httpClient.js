@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { normalizeApiError } from './errors';
 
-// Keep the shared Axios singleton and window.axios aligned on the same Laravel session,
-// CSRF and request-header defaults.
+// Configure the single Axios client used by application API modules.
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
 if (apiBaseUrl) {
     axios.defaults.baseURL = apiBaseUrl;
