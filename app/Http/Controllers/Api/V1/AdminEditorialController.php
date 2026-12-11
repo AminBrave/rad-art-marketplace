@@ -188,7 +188,6 @@ class AdminEditorialController extends Controller
     {
         return [
             'id' => $collection->id, 'slug' => $collection->slug, 'title' => $collection->title,
-            'title_en' => $collection->title_en, 'intro' => $collection->intro, 'status' => $collection->status, 'position' => $collection->position,
             'published_at' => $collection->published_at?->toISOString(),
             'artwork_ids' => $collection->artworks->pluck('id')->all(),
             'artwork_count' => $collection->artworks->count(),
