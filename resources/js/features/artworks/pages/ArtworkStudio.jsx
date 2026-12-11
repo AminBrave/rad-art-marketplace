@@ -361,6 +361,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                             {artworkTypes.map((type) => <option key={type.value} value={type.value}>{artworkTypeLabels[type.value] ?? type.value}</option>)}
                                         </SelectField>
                                     </FormField>
+                                    {selectedArtworkType && <p className="col-span-2 text-xs leading-5 text-muted sm:col-span-3">{typeLabel} — {t('artworks.typeSpecificFieldsHint')}</p>}
                                     {bilingualField({ name: 'title', label: 'artworks.artworkTitle', required: true })}
                                     {bilingualField({ name: 'description', label: 'artworks.artworkDescription', multiline: true, rows: 3, maxLength: 3000, className: 'col-span-2 sm:col-span-3 xl:col-span-4' })}
                                 </div>
@@ -416,11 +417,11 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     );
 
     return <div className="w-full">
-        <PageHeader title={initialCreate ? t('artworks.createArtwork') : t('navigation.myArtworks')} description={t('artworks.newAndEditedArtworksAreResubmittedForAdministrat')} />
+        <PageHeader title={initialCreate ? t('artworks.createArtwork') : t('navigation.artworks')} description={t('artworks.newAndEditedArtworksAreResubmittedForAdministrat')} />
         <Container as="section" width="wide" className="space-y-6">
             {initialCreate && editorPanel()}
 
-            {!initialCreate && <section id="submitted-artworks" className="scroll-mt-24 space-y-4">
+            {!initialCreate && <section id="submitted-artworks" className="space-y-4">
                 {message && <p role="status" className="border-s-2 border-success bg-surface-muted px-3 py-2 text-sm text-success">{message}</p>}
                 <SectionHeader title={t('navigation.myArtworks')} actions={<Button variant="outline" size="sm" onClick={() => artworksQuery.refetch()} disabled={loading}>{t('artworks.refresh')}</Button>} />
                 {loadError && <ErrorState title={t('artworks.couldNotLoadArtworks')} description={loadError} onRetry={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} />}
@@ -446,7 +447,11 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <DialogTitle>{t("artworks.editArtwork")}</DialogTitle>
                         <DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription>
                     </div>
-                    {editorPanel}
+                    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-7">{editorPanel(true)}</div>
+                    <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-paper px-5 py-4 sm:px-7">
+                        {message && <p role="alert" className="min-w-0 flex-1 text-sm text-danger">{message}</p>}
+                        <div className="ms-auto flex items-center gap-2"><Button variant="outline" onClick={resetForm}>{t('artworks.cancelEditing')}</Button><Button type="submit" form="artwork-edit-form" disabled={busy || Boolean(imageError)} loading={busy}>{t('artworks.saveAndResubmitForReview')}</Button></div>
+                    </div>
                 </DialogContent>
             </Dialog>}
         </Container>
