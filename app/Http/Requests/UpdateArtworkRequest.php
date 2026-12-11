@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Models\Artwork;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -16,6 +17,10 @@ class UpdateArtworkRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        $artwork = $this->route('artwork');
+        $defaultType = $artwork instanceof Artwork ? $artwork->artwork_type : 'painting_drawing';
+        $this->merge(['artwork_type' => $this->input('artwork_type') ?: ($defaultType ?: 'painting_drawing')]);
+
         $specifications = $this->input('specifications');
         if (is_string($specifications)) {
             $decoded = json_decode($specifications, true);
