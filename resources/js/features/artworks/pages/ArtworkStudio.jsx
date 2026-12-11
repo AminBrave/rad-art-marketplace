@@ -7,7 +7,7 @@ import { Badge, Button, EmptyState, ErrorState, FormField, TextInput, TextareaFi
 import { ArtworkStudioListSkeleton } from '../components/skeletons';
 import { MediaCollection } from '../../../shared/ui';
 
-const emptyArtwork = { title: '', title_en: '', description: '', description_en: '', city: '', city_en: '', category_id: '', medium: '', dimensions: '', year: '', price: '', availability: 'available' };
+const emptyArtwork = { title: '', title_en: '', description: '', description_en: '', city: '', city_en: '', category_id: '', medium: '', dimensions: '', year: '', price: '', availability: 'available', artwork_type: 'painting_drawing', specifications: {} };
 export default function ArtworkStudio({ user, hasProfile, profileLoading = false, initialCreate = false }) {
     const { t, locale } = useLanguage();
     const statusLabels = {
@@ -28,6 +28,8 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         document.getElementById('submitted-artworks')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, [hash]);
     const [artworkPage, setArtworkPage] = useState(1);
+    const [formStep, setFormStep] = useState(0);
+    const formRef = useRef(null);
     const queryClient = useQueryClient();
     const categoriesQuery = useQuery({
         queryKey: ['categories'],
@@ -36,6 +38,15 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             return data.data ?? [];
         },
         enabled: user?.role === 'artist' && Boolean(hasProfile),
+    });
+    const artworkTypesQuery = useQuery({
+        queryKey: ['artwork-types'],
+        queryFn: async ({ signal }) => {
+            const { data } = await axios.get('/api/v1/artwork-types', { signal });
+            return data.data ?? [];
+        },
+        enabled: user?.role === 'artist' && Boolean(hasProfile),
+        staleTime: 5 * 60 * 1000,
     });
     const artworksQuery = useQuery({
         queryKey: ['artist', 'artworks', user?.id, artworkPage],
@@ -46,6 +57,8 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         enabled: user?.role === 'artist' && Boolean(hasProfile) && Boolean(user?.id),
     });
     const categories = categoriesQuery.data ?? [];
+    const artworkTypes = artworkTypesQuery.data ?? [];
+    const selectedArtworkType = artworkTypes.find((type) => type.value === form.artwork_type) ?? artworkTypes[0];
     const artworks = artworksQuery.data?.data ?? [];
     const hasMoreArtworks = Boolean(artworksQuery.data?.next_page_url);
     const loading = artworksQuery.isPending;
@@ -87,7 +100,22 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     if (profileLoading) return <ArtworkStudioListSkeleton count={3} />;
     if (!hasProfile) return <EmptyState title={t("artworks.completeYourArtistProfileFirst")} description={t("artworks.saveYourProfileDisplayNameBeforeSubmittingAndMa")} action={<Link to="/dashboard/artist/profile" className="text-sm font-bold text-terracotta-strong underline">{t("artworks.completeProfile")}</Link>} />;
 
-    const updateForm = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+    const updateForm = (event) => {
+        const { name, value } = event.target;
+        setForm((current) => name === 'artwork_type'
+            ? { ...current, artwork_type: value, specifications: {} }
+            : { ...current, [name]: value });
+    };
+    const updateSpecification = (key, value) => setForm((current) => ({
+        ...current,
+        specifications: { ...current.specifications, [key]: value },
+    }));
+    const nextFormStep = () => {
+        const activeStep = formRef.current?.querySelector('[data-wizard-step="' + formStep + '"]');
+        const invalidField = activeStep?.querySelector(':invalid');
+        if (invalidField) { invalidField.reportValidity(); return; }
+        setFormStep((current) => Math.min(2, current + 1));
+    };
     const clearImageInput = () => {
         const input = document.getElementById('artwork-image');
         if (input) input.value = '';
@@ -102,7 +130,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             medium: item.medium ?? '', dimensions: item.dimensions ?? '', year: item.year ? String(item.year) : '',
             price: item.price ?? '', availability: item.availability ?? 'available',
         });
-        setImage(null); clearImageInput(); setErrors({}); setImageError(''); setMessage('');
+        setImage(null); setFormStep(0); clearImageInput(); setErrors({}); setImageError(''); setMessage('');
         document.getElementById('artwork-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     const chooseImage = async (event) => {
@@ -177,28 +205,64 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         <Container as="section" width="wide" className="space-y-7">
         <section id="artwork-editor" className="border-y border-border bg-transparent py-6 sm:py-8">
             <div className="mb-6 flex flex-wrap items-start justify-between gap-3"><SectionHeader title={editingId ? t('artworks.editArtwork') : t("artworks.createArtwork")} description={t("artworks.requiredFieldsAreMarkedWith")} className="min-w-0 flex-1 border-0 pb-0" />{editingId && <Button variant="outline" size="sm" onClick={resetForm}>{t('artworks.cancelEditing')}</Button>}</div>
-            <form onSubmit={saveArtwork} className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
-                <FormField label={t("artworks.artworkTitle")} required error={t(errors.title?.[0])}><TextInput name="title" value={form.title} onChange={updateForm} required maxLength={160} /></FormField>
-                <FormField label={t("artworks.artworkTitleEnglish")} error={t(errors.title_en?.[0])}><TextInput name="title_en" value={form.title_en} onChange={updateForm} maxLength={160} dir="ltr" className="text-start" /></FormField>
-                <FormField label={t("artworks.label")} required error={t(errors.category_id?.[0])}><SelectField name="category_id" value={form.category_id} onChange={updateForm} required><option value="">{t("artworks.chooseACategory")}</option>{categories.map((category) => <option key={category.id} value={category.id}>{locale === 'en' ? (category.name_en || category.name) : category.name}</option>)}</SelectField></FormField>
-                <FormField label={t("artworks.mediumMaterials")} error={t(errors.medium?.[0])}><TextInput name="medium" value={form.medium} onChange={updateForm} maxLength={120} placeholder={t("artworks.eGOilPaintWatercolour")} /></FormField>
-                <FormField label={t("artworks.dimensions")} error={t(errors.dimensions?.[0])}><TextInput name="dimensions" value={form.dimensions} onChange={updateForm} maxLength={120} placeholder={t("artworks.eG5070Cm")} /></FormField>
-                <FormField label={t("artworks.yearCreated")} error={t(errors.year?.[0])}><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} /></FormField>
-                <FormField label={t("artworks.priceIrr")} error={t(errors.price?.[0])}><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" /></FormField>
-                <FormField label={t("artworks.availability")} required><SelectField name="availability" value={form.availability} onChange={updateForm}><option value="available">{t("artworks.available")}</option><option value="sold">{t("artworks.sold")}</option><option value="not_for_sale">{t("artworks.notForSale")}</option></SelectField></FormField>
-                <FormField label={t("artworks.artworkDescription")} error={t(errors.description?.[0])} className="sm:col-span-2"><TextareaField name="description" value={form.description} onChange={updateForm} rows={4} maxLength={3000} /></FormField>
-                <FormField label={t("artworks.artworkDescriptionEnglish")} error={t(errors.description_en?.[0])} className="sm:col-span-2"><TextareaField name="description_en" value={form.description_en} onChange={updateForm} rows={4} maxLength={3000} dir="ltr" className="text-start" /></FormField>
-                <FormField label={t("artworks.artworkCity")} error={t(errors.city?.[0])}><TextInput name="city" value={form.city} onChange={updateForm} maxLength={120} /></FormField>
-                <FormField label={t("artworks.artworkCityEnglish")} error={t(errors.city_en?.[0])}><TextInput name="city_en" value={form.city_en} onChange={updateForm} maxLength={120} dir="ltr" className="text-start" /></FormField>
-                <div className="sm:col-span-2">
-                    <label htmlFor="artwork-image" className="block text-sm font-semibold text-ink">{t("artworks.artworkImage")} {editingId ? t("artworks.optionalToReplaceTheImage") : '*'}</label>
-                    <FileInput id="artwork-image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId} onChange={chooseImage} aria-describedby="artwork-image-help" className="mt-2 bg-canvas px-3 py-3 file:ms-3" />
-                    <p id="artwork-image-help" className="mt-2 text-xs leading-6 text-muted">{t("artworks.jpgJpegPngOrWebpUpTo5MbAnd60006000PixelsIm")}</p>
-                    {fieldError('image')}{imageError && <p role="alert" className="mt-1 text-xs text-danger">{imageError}</p>}
-                    {imagePreview && <div className="mt-4 max-w-sm border-y border-border bg-paper p-2"><MediaImage src={imagePreview} alt={t("artworks.selectedImagePreview")} className="aspect-artwork max-h-64 w-full" imageClassName="object-cover" loading="eager" /></div>}
-                    <UploadFeedback fileName={image?.name} status={busy ? 'uploading' : uploadProgress === 100 ? 'success' : 'idle'} progress={uploadProgress} />
+            <form ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-7">
+                <ol className="grid grid-cols-3 gap-2" aria-label={t('artworks.artworkManagement')}>
+                    {[t('artworks.wizard.identity'), t('artworks.wizard.specifications'), t('artworks.wizard.presentation')].map((label, index) => (
+                        <li key={label}>
+                            <button type="button" onClick={() => index < formStep && setFormStep(index)} aria-current={formStep === index ? 'step' : undefined} className={`w-full border-b-2 px-2 py-3 text-start text-xs font-bold transition-colors ${formStep === index ? 'border-terracotta text-ink' : index < formStep ? 'border-olive text-muted' : 'border-border text-muted'}`}>
+                                <span className="me-2">{String(index + 1).padStart(2, '0')}</span>{label}
+                            </button>
+                        </li>
+                    ))}
+                </ol>
+                <p className="text-xs text-muted">{t('artworks.wizard.stepOf', { current: formStep + 1, total: 3 })}</p>
+                {formStep === 0 && <div data-wizard-step="0" className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+                    <FormField label={t('artworks.artworkTitle')} required error={t(errors.title?.[0])}><TextInput name="title" value={form.title} onChange={updateForm} required maxLength={160} /></FormField>
+                    <FormField label={t('artworks.artworkTitleEnglish')} error={t(errors.title_en?.[0])}><TextInput name="title_en" value={form.title_en} onChange={updateForm} maxLength={160} dir="ltr" className="text-start" /></FormField>
+                    <FormField label={t('artworks.label')} required error={t(errors.category_id?.[0])}><SelectField name="category_id" value={form.category_id} onChange={updateForm} required><option value="">{t('artworks.chooseACategory')}</option>{categories.map((category) => <option key={category.id} value={category.id}>{locale === 'en' ? (category.name_en || category.name) : category.name}</option>)}</SelectField></FormField>
+                    <FormField label={t('artworks.wizard.chooseArtworkType')} required error={t(errors.artwork_type?.[0])}><SelectField name="artwork_type" value={form.artwork_type} onChange={updateForm} required><option value="">{t('artworks.wizard.chooseArtworkType')}</option>{artworkTypes.map((type) => <option key={type.value} value={type.value}>{t(type.label)}</option>)}</SelectField></FormField>
+                    <FormField label={t('artworks.artworkDescription')} error={t(errors.description?.[0])} className="sm:col-span-2"><TextareaField name="description" value={form.description} onChange={updateForm} rows={4} maxLength={3000} /></FormField>
+                    <FormField label={t('artworks.artworkDescriptionEnglish')} error={t(errors.description_en?.[0])} className="sm:col-span-2"><TextareaField name="description_en" value={form.description_en} onChange={updateForm} rows={4} maxLength={3000} dir="ltr" className="text-start" /></FormField>
+                </div>}
+                {formStep === 1 && <div data-wizard-step="1" className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+                    <p className="text-sm leading-7 text-muted sm:col-span-2">{selectedArtworkType ? t(selectedArtworkType.label) : ''}</p>
+                    <FormField label={t('artworks.mediumMaterials')} error={t(errors.medium?.[0])}><TextInput name="medium" value={form.medium} onChange={updateForm} maxLength={120} placeholder={t('artworks.eGOilPaintWatercolour')} /></FormField>
+                    <FormField label={t('artworks.dimensions')} error={t(errors.dimensions?.[0])}><TextInput name="dimensions" value={form.dimensions} onChange={updateForm} maxLength={120} placeholder={t('artworks.eG5070Cm')} /></FormField>
+                    <FormField label={t('artworks.yearCreated')} error={t(errors.year?.[0])}><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} /></FormField>
+                    {selectedArtworkType?.fields?.map((field) => (
+                        <FormField key={field.key} label={t(field.label)} error={t(errors['specifications.' + field.key]?.[0])}>
+                            {field.type === 'boolean' ? (
+                                <SelectField value={String(form.specifications?.[field.key] ?? '')} onChange={(event) => updateSpecification(field.key, event.target.value === '' ? '' : event.target.value === 'true')}>
+                                    <option value="">{t('artworks.statusNotSpecified')}</option><option value="true">{t('artworks.wizard.yes')}</option><option value="false">{t('artworks.wizard.no')}</option>
+                                </SelectField>
+                            ) : (
+                                <TextInput type={field.type === 'number' || field.type === 'integer' ? 'number' : 'text'} value={form.specifications?.[field.key] ?? ''} onChange={(event) => updateSpecification(field.key, event.target.value)} min={field.type === 'number' || field.type === 'integer' ? '0' : undefined} step={field.type === 'integer' ? '1' : field.type === 'number' ? '0.01' : undefined} maxLength={field.max} />
+                            )}
+                        </FormField>
+                    ))}
+                </div>}
+                {formStep === 2 && <div data-wizard-step="2" className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+                    <FormField label={t('artworks.artworkCity')} error={t(errors.city?.[0])}><TextInput name="city" value={form.city} onChange={updateForm} maxLength={120} /></FormField>
+                    <FormField label={t('artworks.artworkCityEnglish')} error={t(errors.city_en?.[0])}><TextInput name="city_en" value={form.city_en} onChange={updateForm} maxLength={120} dir="ltr" className="text-start" /></FormField>
+                    <FormField label={t('artworks.priceIrr')} error={t(errors.price?.[0])}><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" /></FormField>
+                    <FormField label={t('artworks.availability')} required><SelectField name="availability" value={form.availability} onChange={updateForm}><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
+                    <div className="sm:col-span-2">
+                        <label htmlFor="artwork-image" className="block text-sm font-semibold text-ink">{t('artworks.artworkImage')} {editingId ? t('artworks.optionalToReplaceTheImage') : '*'}</label>
+                        <FileInput id="artwork-image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId} onChange={chooseImage} aria-describedby="artwork-image-help" className="mt-2 bg-canvas px-3 py-3 file:ms-3" />
+                        <p id="artwork-image-help" className="mt-2 text-xs leading-6 text-muted">{t('artworks.jpgJpegPngOrWebpUpTo5MbAnd60006000PixelsIm')}</p>
+                        {fieldError('image')}{imageError && <p role="alert" className="mt-1 text-xs text-danger">{imageError}</p>}
+                        {imagePreview && <div className="mt-4 max-w-sm border-y border-border bg-paper p-2"><MediaImage src={imagePreview} alt={t('artworks.selectedImagePreview')} className="aspect-artwork max-h-64 w-full" imageClassName="object-cover" loading="eager" /></div>}
+                        <UploadFeedback fileName={image?.name} status={busy ? 'uploading' : uploadProgress === 100 ? 'success' : 'idle'} progress={uploadProgress} />
+                    </div>
+                </div>}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+                    <div className="flex gap-2">
+                        {formStep > 0 && <Button type="button" variant="outline" onClick={() => setFormStep((current) => current - 1)}>{t('artworks.wizard.previousStep')}</Button>}
+                        {formStep < 2 && <Button type="button" onClick={nextFormStep}>{t('artworks.wizard.nextStep')}</Button>}
+                        {formStep === 2 && <Button type="submit" disabled={busy || Boolean(imageError)} loading={busy}>{editingId ? t('artworks.saveAndResubmitForReview') : t('artworks.submitArtworkForReview')}</Button>}
+                    </div>
+                    {message && <p role="status" className="text-sm text-muted">{message}</p>}
                 </div>
-                <div className="flex flex-wrap items-center gap-3 sm:col-span-2"><Button type="submit" disabled={busy || Boolean(imageError)} loading={busy}>{editingId ? t("artworks.saveAndResubmitForReview") : t("artworks.submitArtworkForReview")}</Button>{message && <p role="status" className="text-sm text-muted">{message}</p>}</div>
             </form>
         </section>
         <section id="submitted-artworks" className="scroll-mt-24 space-y-4">
