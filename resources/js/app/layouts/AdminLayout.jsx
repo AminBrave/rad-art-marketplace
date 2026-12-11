@@ -1,4 +1,4 @@
-import { useLanguage } from '../LanguageContext';
+import { useLanguage } from '../../shared/i18n';
 import { WorkspaceLayout } from './WorkspaceLayout';
 import { getWorkspacePrimaryLinks } from '../workspaceNavigation';
 
