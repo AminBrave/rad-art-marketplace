@@ -215,6 +215,8 @@ class AuthenticationTest extends TestCase
             'email' => 'missing@example.com',
             'password' => 'wrong-password',
         ])->assertUnprocessable()
-            ->assertJsonValidationErrors(['email']);
+            ->assertJsonValidationErrors(['email'])
+            ->assertJsonPath('errors.email.0', 'auth.invalidCredentials')
+            ->assertJsonPath('message', 'errors.validation');
     }
 }
