@@ -4,7 +4,7 @@ import axios from 'axios';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useOutletContext } from 'react-router-dom';
 import { useAuth } from '../shared/auth';
-import { useTheme } from './useTheme';
+import { useTheme } from '../shared/theme';
 import { Button, Checkbox, Container, PageHeader, SectionHeader } from '../shared/ui';
 
 export function ArtistDashboardHome() {
