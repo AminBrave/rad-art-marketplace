@@ -36,7 +36,7 @@ class ArtistArtworkController extends Controller
         $artwork = $createArtwork->handle($profile, $request->validated());
 
         return response()->json([
-            'message' => 'اثر برای بررسی مدیر ثبت شد.',
+            'message' => 'artworks.submittedForReview',
             'data' => (new ArtworkJsonResource($artwork->load('category')))->resolve(),
         ], 201);
     }
@@ -46,7 +46,7 @@ class ArtistArtworkController extends Controller
         $artwork = $updateArtwork->handle($artwork, $request->validated());
 
         return response()->json([
-            'message' => 'اثر ویرایش شد و دوباره در صف بررسی قرار گرفت.',
+            'message' => 'artworks.updatedAndResubmitted',
             'data' => (new ArtworkJsonResource($artwork->load('category')))->resolve(),
         ]);
     }
