@@ -32,7 +32,7 @@ export default function MessagingInboxPanel({
     return (
                 <aside aria-label={t("messaging.conversationList")} className={active ? 'hidden h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e lg:flex' : 'flex h-full min-h-0 flex-col border-e-0 border-border bg-paper md:border-e'}>
                     <div className="shrink-0 border-b border-border bg-paper px-4 py-4 sm:px-5">
-                        <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h2 className="text-sm font-extrabold leading-6 text-ink">{t("messaging.messages")}</h2><p className="mt-0.5 text-[10px] leading-4 text-muted">{t("messaging.aSafeSpaceForBuyersAndArtistsToConnect")}</p></div><span className="mt-1 shrink-0 border-s border-border ps-3 text-[10px] font-bold leading-none text-muted">{threads.length} گفتگو</span></div>
+                        <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h2 className="text-sm font-extrabold leading-6 text-ink">{t("messaging.messages")}</h2><p className="mt-0.5 text-[10px] leading-4 text-muted">{t("messaging.aSafeSpaceForBuyersAndArtistsToConnect")}</p></div><span className="mt-1 shrink-0 border-s border-border ps-3 text-[10px] font-bold leading-none text-muted">{t('messaging.conversationCount', { count: Number(threads.length).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') })}</span></div>
                     </div>
                     <Tabs value={threadFilter} onValueChange={setThreadFilter} className="flex min-h-0 flex-1 flex-col">
                         <div className="shrink-0 space-y-3 border-b border-border bg-paper px-3 py-3 sm:px-4">
