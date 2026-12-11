@@ -56,6 +56,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const savingArtworkRef = useRef(false);
     const [artworkPage, setArtworkPage] = useState(1);
     const [form, setForm] = useState(emptyArtwork);
+    const [specificationsByType, setSpecificationsByType] = useState({});
     const [englishFields, setEnglishFields] = useState({});
     const [imageFiles, setImageFiles] = useState([]);
     const [existingImages, setExistingImages] = useState([]);
@@ -128,14 +129,20 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 
     const updateForm = (event) => {
         const { name, value } = event.target;
-        setForm((current) => name === 'artwork_type'
-            ? { ...current, artwork_type: value, specifications: {} }
-            : { ...current, [name]: value });
-        if (name === 'artwork_type') setEnglishFields({});
+        if (name === 'artwork_type') {
+            setSpecificationsByType((current) => ({ ...current, [form.artwork_type]: form.specifications }));
+            setForm((current) => ({ ...current, artwork_type: value, specifications: specificationsByType[value] ?? {} }));
+            return;
+        }
+        setForm((current) => ({ ...current, [name]: value }));
     };
-    const updateSpecification = (key, value) => setForm((current) => ({
-        ...current, specifications: { ...current.specifications, [key]: value },
-    }));
+    const updateSpecification = (key, value) => {
+        setForm((current) => {
+            const specifications = { ...current.specifications, [key]: value };
+            setSpecificationsByType((byType) => ({ ...byType, [current.artwork_type]: specifications }));
+            return { ...current, specifications };
+        });
+    };
     const toggleEnglishField = (key, checked) => {
         setEnglishFields((current) => ({ ...current, [key]: checked }));
         if (checked) return;
@@ -191,6 +198,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     };
     const resetForm = () => {
         setForm(emptyArtwork);
+        setSpecificationsByType({});
         setEnglishFields({});
         setImageFiles([]);
         setExistingImages([]);
@@ -209,6 +217,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     };
     const editArtwork = (item) => {
         setEditingId(item.id);
+        setSpecificationsByType({ [item.artwork_type ?? 'painting_drawing']: item.specifications ?? {} });
         setForm({
             ...emptyArtwork,
             title: item.title ?? '', title_en: item.title_en ?? '',
