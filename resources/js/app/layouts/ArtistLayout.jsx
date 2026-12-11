@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../shared/api/httpClient';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../../shared/auth';
 import { useLanguage } from '../../shared/i18n';
