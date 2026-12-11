@@ -2514,3 +2514,45 @@ Object.assign(messages.en.artworks ??= {}, {
         transport: 'Transportation requirements',
     },
 });
+
+
+Object.assign(messages.fa.artworks ??= {}, {
+    types: {
+        ...messages.fa.artworks?.types,
+        calligraphy: 'خوشنویسی',
+        other: 'سایر و میان‌رشته‌ای',
+    },
+    specificationFields: {
+        ...messages.fa.artworks?.specificationFields,
+        scriptStyle: 'سبک یا شیوه خط',
+        scriptLanguage: 'زبان و خط',
+        calligraphyTool: 'ابزار خوشنویسی',
+        inkType: 'نوع مرکب یا جوهر',
+        composition: 'ساختار و ترکیب‌بندی',
+        lineCount: 'تعداد سطرها',
+        sealSignature: 'مهر یا امضای هنرمند',
+        discipline: 'رشته یا حوزه هنری',
+        interaction: 'تعامل مخاطب با اثر',
+        installationRequirements: 'نیازهای اجرا و نصب',
+    },
+});
+Object.assign(messages.en.artworks ??= {}, {
+    types: {
+        ...messages.en.artworks?.types,
+        calligraphy: 'Calligraphy',
+        other: 'Other / multidisciplinary',
+    },
+    specificationFields: {
+        ...messages.en.artworks?.specificationFields,
+        scriptStyle: 'Script style',
+        scriptLanguage: 'Language and script',
+        calligraphyTool: 'Calligraphy tool',
+        inkType: 'Ink type',
+        composition: 'Composition',
+        lineCount: 'Line count',
+        sealSignature: 'Seal or artist signature',
+        discipline: 'Artistic discipline',
+        interaction: 'Audience interaction',
+        installationRequirements: 'Installation requirements',
+    },
+});
