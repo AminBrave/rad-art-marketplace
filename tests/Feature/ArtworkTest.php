@@ -76,7 +76,7 @@ class ArtworkTest extends TestCase
         $response->assertCreated()
             ->assertJsonPath('data.artwork_type', 'sculpture_3d')
             ->assertJsonPath('data.specifications.materials', 'Bronze')
-            ->assertJsonPath('data.specifications.height_cm', '24.5');
+            ->assertJsonPath('data.specifications.height_cm', 24.5);
 
         $this->assertSame([
             'materials' => 'Bronze',
