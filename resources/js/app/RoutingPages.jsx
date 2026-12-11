@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 import axios from 'axios';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useOutletContext } from 'react-router-dom';
