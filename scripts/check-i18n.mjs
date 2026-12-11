@@ -85,7 +85,7 @@ async function walk(directory) {
 }
 
 const literalPattern = /\b(?:t|tp)\(\s*(['"])([^'"]+)\1/g;
-const dynamicPattern = /\b(?:t|tp)\(\s*([A-Za-z_$][\w$]*)/g;
+const dynamicPattern = /\b(?:t|tp)\(\s*(?!['"`])([^,\n)]+)/g;
 
 for (const file of await walk(sourceRoot)) {
     const source = await readFile(file, 'utf8');
