@@ -45,6 +45,7 @@ const userFacingAttribute = /\b(?:aria-label|aria-description|placeholder|title|
 const userFacingObject = /\b(?:label|title|description|placeholder|message|error|success|empty|hint|helperText|retryLabel|buttonLabel|confirmLabel|cancelLabel)\s*:\s*(['"])(.*?)\1/gu;
 const backendMessage = /(?:'message'|"message"|'detail'|"detail"|'body\.required'|"body\.string"|'email'|"email")\s*=>\s*(['"])(.*?)\1|(?:abort(?:_if|_unless)?|withMessages)\s*\([^;\n]*?(['"])([\u0600-\u06FF][^'"]*)\3/gu;
 const persian = /[\u0600-\u06FF]/;
+const jsxExpressionFragment = /^(?:[:=]\s|.*(?:&&|\|\||=>)\s*[A-Za-z_$])/;
 const latinWords = /[A-Za-z]{2,}/;
 
 for (const relativeRoot of scanRoots) {
@@ -73,7 +74,7 @@ for (const relativeRoot of scanRoots) {
             if (isJsxSource) {
                 for (const match of line.matchAll(jsxText)) {
                     const value = match[1].trim();
-                    if (value.length < 2 || !/[A-Za-z\u0600-\u06FF]/.test(value)) continue;
+                    if (value.length < 2 || !/[A-Za-z\u0600-\u06FF]/.test(value) || jsxExpressionFragment.test(value)) continue;
                     if (persian.test(value)) {
                         counts.rawPersianUiStrings += 1;
                         add('raw-persian-jsx-text', file, lineNumber, line, value);
@@ -109,8 +110,12 @@ for (const relativeRoot of scanRoots) {
             }
 
             if (relative.startsWith('app/') && backendMessage.test(line)) {
-                counts.backendMessages += 1;
-                add('backend-user-message', file, lineNumber, line, 'Potential server response or validation text');
+                const match = line.match(backendMessage);
+                const candidate = match?.[2] ?? match?.[4] ?? '';
+                if (candidate && !semanticKey.test(candidate)) {
+                    counts.backendMessages += 1;
+                    add('backend-user-message', file, lineNumber, line, 'Potential server response or validation text');
+                }
             }
             backendMessage.lastIndex = 0;
         }
