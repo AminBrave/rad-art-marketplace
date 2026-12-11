@@ -73,6 +73,6 @@ class AdminMessageReportController extends Controller
             ]);
         });
 
-        return response()->json(['message' => 'گزارش بررسی شد.']);
+        return response()->json(['message' => 'admin.messageReportReviewed']);
     }
 }
