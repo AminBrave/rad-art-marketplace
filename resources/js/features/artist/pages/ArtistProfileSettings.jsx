@@ -6,7 +6,7 @@ import { Link, useOutletContext } from 'react-router-dom';
 import { WorkspaceIdentitySkeleton } from '../components/skeletons';
 import { Button, Checkbox, FileInput, FormField, MediaImage, PageHeader, TextInput, TextareaField, Container } from '../../../shared/ui';
 
-const emptyProfile = { display_name: '', display_name_en: '', bio: '', bio_en: '', city: '', city_en: '', website_url: '', instagram_handle: '', is_public: true };
+const emptyProfile = { display_name: '', bio: '', city: '', website_url: '', instagram_handle: '', is_public: true };
 
 export function ArtistProfileSettings() {
     const { t, locale } = useLanguage();
@@ -92,11 +92,8 @@ export function ArtistProfileSettings() {
                     <div className="min-w-0 flex-1"><label htmlFor="artist-avatar" className="mb-2 block text-sm font-semibold text-ink">{t("artist.artistProfileImage")}</label><FileInput id="artist-avatar" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onChange={chooseAvatar} className="bg-canvas px-3 py-3 file:ms-3" aria-describedby="artist-avatar-help" /><p id="artist-avatar-help" className="mt-2 text-xs leading-6 text-muted">{t("artist.jpgPngOrWebpUpTo2MbThisImageAppearsOnYourP")}</p>{avatarError && <p role="alert" className="mt-1 text-xs text-danger">{avatarError}</p>}</div>
                 </div>
                 <FormField label={t("artist.displayName")} required error={errors.display_name?.map(t).join(' ')}><TextInput name="display_name" value={form.display_name ?? ''} onChange={update} required maxLength="120" /></FormField>
-                <FormField label={t("artist.artistNameEnglish")} error={errors.display_name_en?.map(t).join(' ')}><TextInput name="display_name_en" value={form.display_name_en ?? ''} onChange={update} maxLength="120" dir="ltr" className="text-start" /></FormField>
                 <FormField label={t("artist.aboutTheArtist")} error={errors.bio?.map(t).join(' ')} className="sm:col-span-2"><TextareaField name="bio" value={form.bio ?? ''} onChange={update} rows={4} maxLength="2000" /></FormField>
-                <FormField label={t("artist.artistBioEnglish")} error={errors.bio_en?.map(t).join(' ')} className="sm:col-span-2"><TextareaField name="bio_en" value={form.bio_en ?? ''} onChange={update} rows={4} maxLength="2000" dir="ltr" className="text-start" /></FormField>
                 <FormField label={t("artist.city")} error={errors.city?.map(t).join(' ')}><TextInput name="city" value={form.city ?? ''} onChange={update} maxLength="120" /></FormField>
-                <FormField label={t("artist.cityEnglish")} error={errors.city_en?.map(t).join(' ')}><TextInput name="city_en" value={form.city_en ?? ''} onChange={update} maxLength="120" dir="ltr" className="text-start" /></FormField>
                 <FormField label={t("artist.instagramHandle")} error={errors.instagram_handle?.map(t).join(' ')}><TextInput name="instagram_handle" value={form.instagram_handle ?? ''} onChange={update} maxLength="30" dir="ltr" className="text-start" /></FormField>
                 <FormField label={t("artist.website")} error={errors.website_url?.map(t).join(' ')} className="sm:col-span-2"><TextInput name="website_url" type="url" value={form.website_url ?? ''} onChange={update} dir="ltr" className="text-start" placeholder="https://example.com" /></FormField>
                 <Checkbox name="is_public" checked={Boolean(form.is_public)} onChange={update} className="flex min-h-11 items-center gap-3 text-sm font-semibold sm:col-span-2">{t("artist.makeProfilePublic")}</Checkbox>
