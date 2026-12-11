@@ -31,8 +31,8 @@ export function AdminEditorialPage() {
     const options = editorialQuery.data?.options ?? { artworks: [], artists: [] };
     const [collectionOrder, setCollectionOrder] = useState([]);
     const [editing, setEditing] = useState(null);
-    const [title, setTitle] = useState(''), [titleEn, setTitleEn] = useState(''), [intro, setIntro] = useState(''), [introEn, setIntroEn] = useState(''), [artworkIds, setArtworkIds] = useState([]);
-    const [featuredIds, setFeaturedIds] = useState([]), [featuredIntros, setFeaturedIntros] = useState({}), [featuredIntrosEn, setFeaturedIntrosEn] = useState({});
+    const [title, setTitle] = useState(''), [intro, setIntro] = useState(''), [artworkIds, setArtworkIds] = useState([]);
+    const [featuredIds, setFeaturedIds] = useState([]), [featuredIntros, setFeaturedIntros] = useState({});
     const [confirmUnpublishId, setConfirmUnpublishId] = useState(null);
     const [actionError, setActionError] = useState(''), [message, setMessage] = useState('');
     const loading = editorialQuery.isPending;
@@ -79,16 +79,15 @@ export function AdminEditorialPage() {
         setCollectionOrder(editorialQuery.data.collections.map((item) => item.id));
         setFeaturedIds(editorialQuery.data.featuredArtists.filter((item) => item.is_published).map((item) => item.artist_profile_id));
         setFeaturedIntros(Object.fromEntries(editorialQuery.data.featuredArtists.map((item) => [item.artist_profile_id, item.editorial_intro || ''])));
-        setFeaturedIntrosEn(Object.fromEntries(editorialQuery.data.featuredArtists.map((item) => [item.artist_profile_id, item.editorial_intro_en || ''])));
     }, [editorialQuery.data]);
 
-    const reset = () => { setEditing(null); setTitle(''); setTitleEn(''); setIntro(''); setIntroEn(''); setArtworkIds([]); };
-    const edit = (collection) => { setEditing(collection.id); setTitle(collection.title); setTitleEn(collection.title_en || ''); setIntro(collection.intro || ''); setIntroEn(collection.intro_en || ''); setArtworkIds(collection.artwork_ids || []); };
+    const reset = () => { setEditing(null); setTitle(''); setIntro(''); setArtworkIds([]); };
+    const edit = (collection) => { setEditing(collection.id); setTitle(collection.title); setIntro(collection.intro || ''); setArtworkIds(collection.artwork_ids || []); };
     const saveCollection = async (publish = false) => {
         if (!title.trim()) { setActionError(t('admin.collectionTitleIsRequired')); return; }
         setActionError(''); setMessage('');
         try {
-            const payload = { title, title_en: titleEn, intro, intro_en: introEn, artwork_ids: artworkIds };
+            const payload = { title, intro, artwork_ids: artworkIds };
             const response = await saveCollectionMutation.mutateAsync({ editing, payload, publish });
             setMessage(t(response.data.message || 'admin.collectionUpdated')); reset(); await refreshEditorialQueries();
         } catch (e) { setActionError(t(e.response?.data?.message || e.response?.data?.errors?.title?.[0] || 'errors.request')); }
@@ -113,7 +112,7 @@ export function AdminEditorialPage() {
     const saveFeatured = async () => {
         setActionError(''); setMessage('');
         try {
-            const selections = featuredIds.map((id) => ({ artist_profile_id: id, editorial_intro: featuredIntros[id] || '', editorial_intro_en: featuredIntrosEn[id] || '' }));
+            const selections = featuredIds.map((id) => ({ artist_profile_id: id, editorial_intro: featuredIntros[id] || '' }));
             const { data } = await saveFeaturedMutation.mutateAsync(selections);
             setMessage(t(data.message)); await refreshEditorialQueries();
         } catch (e) { setActionError(t(e.response?.data?.message || 'errors.request')); }
@@ -126,10 +125,8 @@ export function AdminEditorialPage() {
             <section className="space-y-5 border-y border-border bg-transparent py-6 sm:py-8">
                 <SectionHeader title={editing ? t('admin.editCollection') : t('admin.createCollection')} className="border-0 pb-0" />
                 <FormField label={t("admin.collectionTitle")}><TextInput value={title} maxLength={160} onChange={(e) => setTitle(e.target.value)} /></FormField>
-                <FormField label={t("admin.collectionTitleEnglish")}><TextInput value={titleEn} maxLength={160} dir="ltr" className="text-start" onChange={(e) => setTitleEn(e.target.value)} /></FormField>
                 <FormField label={t("admin.editorSIntroduction")} hint={t("admin.optionalMaximum2000Characters")}><TextareaField value={intro} onChange={(e) => setIntro(e.target.value)} rows={4} maxLength={2000} /></FormField>
-                <FormField label={t("admin.editorialIntroductionEnglish")}><TextareaField value={introEn} onChange={(e) => setIntroEn(e.target.value)} rows={4} maxLength={2000} dir="ltr" className="text-start" /></FormField>
-                <div><p className="mb-2 text-sm font-bold">{t("admin.collectionArtworksUpTo30")}</p><div className="max-h-72 space-y-2 overflow-y-auto border border-border p-3">{options.artworks.map((work) => <Checkbox key={work.id} checked={artworkIds.includes(work.id)} disabled={!artworkIds.includes(work.id) && artworkIds.length >= 30} onChange={(e) => setArtworkIds((current) => e.target.checked ? [...current, work.id] : current.filter((id) => id !== work.id))} className="flex w-full items-start gap-3 py-1 text-sm"><span>{locale === 'en' ? (work.title_en || work.title) : work.title}<span className="block text-xs text-muted">{locale === 'en' ? (work.artist_en || work.artist) : work.artist}</span></span></Checkbox>)}</div><p className="mt-2 text-xs text-muted">{t('admin.theSelectionOrderDeterminesTheArtworkOrderInThe')}</p></div>
+                <div><p className="mb-2 text-sm font-bold">{t("admin.collectionArtworksUpTo30")}</p><div className="max-h-72 space-y-2 overflow-y-auto border border-border p-3">{options.artworks.map((work) => <Checkbox key={work.id} checked={artworkIds.includes(work.id)} disabled={!artworkIds.includes(work.id) && artworkIds.length >= 30} onChange={(e) => setArtworkIds((current) => e.target.checked ? [...current, work.id] : current.filter((id) => id !== work.id))} className="flex w-full items-start gap-3 py-1 text-sm"><span>{locale === 'en' ? work.title : work.title}<span className="block text-xs text-muted">{locale === 'en' ? work.artist : work.artist}</span></span></Checkbox>)}</div><p className="mt-2 text-xs text-muted">{t('admin.theSelectionOrderDeterminesTheArtworkOrderInThe')}</p></div>
                 <div className="flex flex-wrap gap-2"><Button onClick={() => saveCollection(false)} loading={busy}>{editing ? t('admin.saveChanges') : t('admin.saveDraft')}</Button>{!editing && <Button variant="outline" disabled={busy} onClick={() => saveCollection(true)}>{t('admin.saveAndPublish')}</Button>}{editing && <Button variant="outline" disabled={busy} onClick={reset}>{t('admin.cancelEditing')}</Button>}</div>
             </section>
             <section className="space-y-4"><SectionHeader title={t("admin.savedCollections")} actions={<><Button variant="outline" size="sm" onClick={saveCollectionOrder} disabled={busy || collections.length < 2}>{t('admin.saveOrder')}</Button><Button variant="outline" size="sm" onClick={load} loading={loading}>{t('admin.refresh')}</Button></>} />
@@ -173,7 +170,7 @@ export function AdminEditorialPage() {
                 <SectionHeader title={t("admin.featuredArtists")} description={t('admin.selectionsAppearOnTheHomepageInTheOrderYouChoo')} className="border-0 pb-0" />
                 <div className="grid gap-3 sm:grid-cols-2">
                     {options.artists.map((artist) => {
-                        const artistName = locale === 'en' ? (artist.display_name_en || artist.display_name) : artist.display_name;
+                        const artistName = locale === 'en' ? artist.display_name : artist.display_name;
                         return (
                             <div key={artist.id} className="border-t border-border py-3 first:border-t-0">
                                 <Checkbox checked={featuredIds.includes(artist.id)} onChange={(e) => setFeaturedIds((current) => e.target.checked ? [...current, artist.id] : current.filter((id) => id !== artist.id))} className="flex min-h-11 items-center gap-3 text-sm">{artistName}</Checkbox>
