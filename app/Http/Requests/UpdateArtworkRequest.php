@@ -65,26 +65,17 @@ class UpdateArtworkRequest extends FormRequest
                 'boolean' => ['nullable', 'boolean'],
                 default => ['nullable', 'string', 'max:'.($field['max'] ?? 240)],
             };
-            if (($field['translatable'] ?? false) === true) {
-                $allowedSpecificationKeys[] = $field['key'].'_en';
-                $specificationRules[$key.'_en'] = ['nullable', 'string', 'max:'.($field['max'] ?? 240)];
-            }
         }
 
         return [
             'title' => ['required', 'string', 'max:160'],
-            'title_en' => ['nullable', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:3000'],
-            'description_en' => ['nullable', 'string', 'max:3000'],
             'city' => ['nullable', 'string', 'max:120'],
-            'city_en' => ['nullable', 'string', 'max:120'],
             'medium' => ['nullable', 'string', 'max:120'],
-            'medium_en' => ['nullable', 'string', 'max:120'],
             'artwork_type' => ['sometimes', 'required', 'string', Rule::in(array_keys($types))],
             'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->where('is_active', true)],
             'specifications' => ['sometimes', 'nullable', 'array:'.implode(',', $allowedSpecificationKeys)],
             'dimensions' => ['nullable', 'string', 'max:120'],
-            'dimensions_en' => ['nullable', 'string', 'max:120'],
             'year' => ['nullable', 'integer', 'min:1000', 'max:'.(now()->year + 1)],
             'price' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
             'availability' => ['required', Rule::in(['available', 'sold', 'not_for_sale'])],
