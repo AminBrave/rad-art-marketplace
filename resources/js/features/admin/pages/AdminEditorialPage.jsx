@@ -179,7 +179,6 @@ export function AdminEditorialPage() {
                                         <FormField label={t('admin.shortIntroduction') + artistName} className="mt-3">
                                             <TextInput placeholder={t('admin.shortEditorialIntroduction')} value={featuredIntros[artist.id] || ''} maxLength={500} onChange={(e) => setFeaturedIntros((current) => ({ ...current, [artist.id]: e.target.value }))} />
                                         </FormField>
-                                        </FormField>
                                     </>
                                 )}
                             </div>
