@@ -209,7 +209,13 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             setArtworkPage(1);
         } catch (error) {
             if (error.response?.status === 422) {
-                setErrors(error.response.data.errors ?? {}); setMessage(t("artworks.pleaseCorrectTheHighlightedErrors"));
+                const validationErrors = error.response.data.errors ?? {};
+                const invalidFields = Object.keys(validationErrors);
+                setErrors(validationErrors);
+                setFormStep(invalidFields.some((key) => key === 'specifications' || key.startsWith('specifications.') || ['medium', 'dimensions', 'year'].includes(key))
+                    ? 1
+                    : invalidFields.some((key) => ['title', 'title_en', 'category_id', 'artwork_type', 'description', 'description_en'].includes(key)) ? 0 : 2);
+                setMessage(t("artworks.pleaseCorrectTheHighlightedErrors"));
             } else if (error.response?.status === 403) setMessage(t("artworks.theServerDidNotAuthorizeThisAction"));
             else setMessage(t("artworks.couldNotSaveTheArtworkYourFormDataHasBeenPres"));
         } finally {
