@@ -84,7 +84,7 @@ class PublicArtworkController extends Controller
         $query = Artwork::query()
             ->where('status', Artwork::STATUS_APPROVED)
             ->whereHas('artistProfile', fn ($artist) => $artist->where('is_public', true))
-            ->with(['category', 'artistProfile'])
+            ->with(['category', 'artistProfile', 'media'])
             ->withCount(['likes', 'comments'])
             ->when($request->user(), fn ($query) => $query->withExists(['likes as liked_by_me' => fn ($likes) => $likes->where('user_id', $request->user()->id)]))
             ->when(! empty($validated['q']), function ($query) use ($validated): void {
@@ -135,7 +135,7 @@ class PublicArtworkController extends Controller
     public function show(Request $request, Artwork $artwork): JsonResponse
     {
         $this->authorize('view', $artwork);
-        $artwork->load(['category', 'artistProfile'])->loadCount(['likes', 'comments']);
+        $artwork->load(['category', 'artistProfile', 'media'])->loadCount(['likes', 'comments']);
         $artwork->setAttribute('liked_by_me', $request->user()
             ? $artwork->likes()->where('user_id', $request->user()->id)->exists()
             : false);
@@ -176,7 +176,7 @@ class PublicArtworkController extends Controller
         $variantPath = $variants->pathFor((string) $artwork->image_path, (string) $request->query('variant', ''));
         $imagePath = $variantPath !== null && $disk->exists($variantPath)
             ? $variantPath
-            : $artwork->image_path;
+            : $imagePath;
 
         return $disk->response($imagePath, null, [
             'Cache-Control' => 'private, max-age=60',
