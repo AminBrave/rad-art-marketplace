@@ -22,7 +22,7 @@ class ArtistArtworkController extends Controller
 
         return response()->json(
             $profile->artworks()
-                ->with(['category', 'artistProfile'])
+                ->with(['category', 'artistProfile', 'media'])
                 ->latest()
                 ->orderByDesc('id')
                 ->paginate(12)
