@@ -90,6 +90,6 @@ class AdminArtworkCommentReportController extends Controller
             ]);
         });
 
-        return response()->json(['message' => 'گزارش دیدگاه بررسی شد.']);
+        return response()->json(['message' => 'admin.commentReportReviewed']);
     }
 }

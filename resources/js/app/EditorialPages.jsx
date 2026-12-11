@@ -1,6 +1,6 @@
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+import axios from '../shared/api/httpClient';
 import { Link, useParams } from 'react-router-dom';
 import { ArtworkCard } from '../features/artworks';
 import { EmptyState, ErrorState, PageHeader, Container, MediaCollection } from '../shared/ui';

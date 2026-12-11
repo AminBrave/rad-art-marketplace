@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import axios from 'axios';
+import axios from '../shared/api/httpClient';
 import { ArrowLeft, ArrowUpLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 import { EmptyState, ErrorState, MediaImage, Skeleton, Container, Card, MediaCollection } from '../shared/ui';
 import { ArtworkCard } from '../features/artworks';
 import { ArtistCard } from '../features/artists/components/ArtistCard';

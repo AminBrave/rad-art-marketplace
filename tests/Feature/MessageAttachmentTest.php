@@ -98,7 +98,8 @@ class MessageAttachmentTest extends TestCase
                 'file' => UploadedFile::fake()->createWithContent('payload.exe', 'MZ executable content'),
             ])
             ->assertUnprocessable()
-            ->assertJsonValidationErrors('file');
+            ->assertJsonValidationErrors('file')
+            ->assertJsonPath('errors.file.0', 'validation.invalidAttachment');
     }
 
     public function test_guests_cannot_upload_or_download_private_attachments(): void

@@ -28,7 +28,7 @@ class EnsureConversationNotBlocked
                 $query->where('blocker_user_id', $otherId)->where('blocked_user_id', $user->id);
             })->exists();
 
-            abort_if($blocked, 403, 'ارسال پیام در این گفتگو امکان‌پذیر نیست.');
+            abort_if($blocked, 403, 'messaging.conversationBlocked');
         }
 
         return $next($request);

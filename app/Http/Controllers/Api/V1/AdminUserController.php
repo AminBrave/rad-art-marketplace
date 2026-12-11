@@ -32,14 +32,14 @@ class AdminUserController extends Controller
 
         if ($request->user()->is($user) && $validated['role'] !== User::ROLE_ADMIN) {
             return response()->json([
-                'message' => 'نمی‌توانید نقش مدیر حساب خود را حذف کنید.',
+                'message' => 'admin.cannotRemoveOwnAdminRole',
             ], 422);
         }
 
         $user->update(['role' => $validated['role']]);
 
         return response()->json([
-            'message' => 'نقش کاربر به‌روزرسانی شد.',
+            'message' => 'admin.userRoleUpdated',
             'data' => [
                 'id' => $user->id,
                 'name' => $user->name,

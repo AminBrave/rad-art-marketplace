@@ -92,7 +92,7 @@ class ArtistProfileController extends Controller
             $profile = $user->artistProfile()->create([...$validated, 'slug' => $baseSlug.'-'.$user->id]);
         }
 
-        return response()->json(['message' => 'پروفایل هنرمند ذخیره شد.', 'data' => $this->payload($profile->refresh())]);
+        return response()->json(['message' => 'artist.profileSaved', 'data' => $this->payload($profile->refresh())]);
     }
 
     public function publicShow(Request $request, ArtistProfile $artistProfile): JsonResponse
@@ -165,7 +165,7 @@ class ArtistProfileController extends Controller
             Storage::disk('public')->delete($oldAvatarPath);
         }
 
-        return response()->json(['message' => 'پروفایل هنرمند به‌روزرسانی شد.', 'data' => $this->payload($artistProfile->refresh())]);
+        return response()->json(['message' => 'artist.profileUpdated', 'data' => $this->payload($artistProfile->refresh())]);
     }
 
     private function validatedProfile(Request $request): array

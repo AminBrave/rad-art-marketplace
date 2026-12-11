@@ -67,7 +67,7 @@ class AdminEditorialController extends Controller
             return $collection;
         });
 
-        return response()->json(['message' => 'مجموعه ایجاد شد.', 'data' => $this->adminCollectionPayload($collection->load('artworks'))], 201);
+        return response()->json(['message' => 'admin.collectionCreated', 'data' => $this->adminCollectionPayload($collection->load('artworks'))], 201);
     }
 
     public function updateCollection(Request $request, CuratedCollection $collection): JsonResponse
@@ -94,7 +94,7 @@ class AdminEditorialController extends Controller
             $this->audit($request, 'collection.updated', $collection, ['fields' => array_keys($validated)]);
         });
 
-        return response()->json(['message' => 'مجموعه به‌روزرسانی شد.', 'data' => $this->adminCollectionPayload($collection->fresh()->load('artworks'))]);
+        return response()->json(['message' => 'admin.collectionUpdated', 'data' => $this->adminCollectionPayload($collection->fresh()->load('artworks'))]);
     }
 
     public function setCollectionPublication(Request $request, CuratedCollection $collection): JsonResponse
@@ -108,7 +108,7 @@ class AdminEditorialController extends Controller
         ]);
         $this->audit($request, $publish ? 'collection.published' : 'collection.unpublished', $collection);
 
-        return response()->json(['message' => $publish ? 'مجموعه منتشر شد.' : 'انتشار مجموعه متوقف شد.', 'data' => $this->adminCollectionPayload($collection->fresh()->load('artworks'))]);
+        return response()->json(['message' => $publish ? 'admin.collectionPublished' : 'admin.collectionUnpublished', 'data' => $this->adminCollectionPayload($collection->fresh()->load('artworks'))]);
     }
 
     public function reorderCollections(Request $request): JsonResponse
@@ -124,7 +124,7 @@ class AdminEditorialController extends Controller
             }
         });
 
-        return response()->json(['message' => 'ترتیب مجموعه‌ها ثبت شد.']);
+        return response()->json(['message' => 'admin.collectionOrderSaved']);
     }
 
     public function adminFeaturedArtists(): JsonResponse
@@ -155,7 +155,7 @@ class AdminEditorialController extends Controller
             'selections.*.ends_at' => ['nullable', 'date', 'after_or_equal:selections.*.starts_at'],
         ]);
         $ids = collect($validated['selections'])->pluck('artist_profile_id')->all();
-        abort_if(ArtistProfile::query()->whereIn('id', $ids)->where('is_public', true)->count() !== count($ids), 422, 'فقط پروفایل‌های عمومی قابل انتخاب‌اند.');
+        abort_if(ArtistProfile::query()->whereIn('id', $ids)->where('is_public', true)->count() !== count($ids), 422, 'admin.onlyPublicProfilesCanBeSelected');
 
         DB::transaction(function () use ($validated, $request): void {
             FeaturedArtistSelection::query()->delete();
@@ -168,7 +168,7 @@ class AdminEditorialController extends Controller
             }
         });
 
-        return response()->json(['message' => 'انتخاب هنرمندان ویژه ذخیره شد.']);
+        return response()->json(['message' => 'admin.featuredArtistsSaved']);
     }
 
     private function assertPublicArtworks(array $ids): void
@@ -178,7 +178,7 @@ class AdminEditorialController extends Controller
         }
         $count = Artwork::query()->whereIn('id', $ids)->where('status', Artwork::STATUS_APPROVED)
             ->whereHas('artistProfile', fn ($artist) => $artist->where('is_public', true))->count();
-        abort_if($count !== count($ids), 422, 'مجموعه فقط می‌تواند شامل آثار تأییدشده از هنرمندان عمومی باشد.');
+        abort_if($count !== count($ids), 422, 'admin.collectionsRequireApprovedPublicArtworks');
     }
 
     private function syncCollectionItems(CuratedCollection $collection, array $ids): void

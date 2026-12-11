@@ -44,7 +44,7 @@ class AdminArtworkModerationController extends Controller
 
         if ($artwork->status !== Artwork::STATUS_PENDING_REVIEW) {
             return response()->json([
-                'message' => 'فقط آثاری که در صف بررسی هستند قابل تصمیم‌گیری‌اند.',
+                'message' => 'admin.artworkNotInReviewQueue',
             ], 422);
         }
 
@@ -66,15 +66,15 @@ class AdminArtworkModerationController extends Controller
 
         if ($updated !== 1) {
             return response()->json([
-                'message' => 'این اثر هم‌زمان توسط مدیر دیگری بررسی شده است.',
+                'message' => 'admin.artworkAlreadyReviewed',
             ], 422);
         }
 
         return response()->json([
             'message' => match ($validated['action']) {
-                'approve' => 'اثر تأیید و در کاتالوگ عمومی منتشر شد.',
-                'reject' => 'اثر رد شد.',
-                'request_changes' => 'درخواست اصلاح برای هنرمند ثبت شد.',
+                'approve' => 'admin.artworkApproved',
+                'reject' => 'admin.artworkRejected',
+                'request_changes' => 'admin.artworkChangesRequested',
             },
             'data' => $this->payload($artwork->refresh()->load(['category', 'artistProfile'])),
         ]);

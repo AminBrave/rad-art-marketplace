@@ -44,7 +44,7 @@ class NotificationController extends Controller
             ->firstOrFail();
         $item->markAsRead();
 
-        return response()->json(['message' => 'اعلان خوانده شد.']);
+        return response()->json(['message' => 'notifications.markedAsRead']);
     }
 
     public function markAllRead(Request $request): JsonResponse
@@ -82,8 +82,8 @@ class NotificationController extends Controller
         $validated = $request->validate($rules);
         if ($validated === []) {
             return response()->json([
-                'message' => 'حداقل یک تنظیم اعلان باید ارسال شود.',
-                'errors' => ['preferences' => ['تنظیمی برای به‌روزرسانی ارسال نشده است.']],
+                'message' => 'notifications.preferenceRequired',
+                'errors' => ['preferences' => ['notifications.noPreferencesToUpdate']],
             ], 422);
         }
 

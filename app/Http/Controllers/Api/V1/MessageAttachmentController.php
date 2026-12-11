@@ -28,7 +28,7 @@ class MessageAttachmentController extends Controller
         abort_unless((int) $message->sender_user_id === (int) $user->id, 403);
         abort_if($message->trashed(), 404);
 
-        abort_if($message->attachments()->count() >= 5, 422, 'برای هر پیام حداکثر پنج پیوست مجاز است.');
+        abort_if($message->attachments()->count() >= 5, 422, 'validation.attachmentLimit');
 
         $request->validate([
             'file' => [
@@ -38,17 +38,20 @@ class MessageAttachmentController extends Controller
                 'mimes:jpg,jpeg,png,webp,pdf',
                 'mimetypes:image/jpeg,image/png,image/webp,application/pdf',
             ],
+        ], [
+            'file.mimes' => 'validation.invalidAttachment',
+            'file.mimetypes' => 'validation.invalidAttachment',
         ]);
 
         $file = $request->file('file');
         if (! $file || ! $file->isValid()) {
-            throw ValidationException::withMessages(['file' => 'بارگذاری فایل معتبر نیست.']);
+            throw ValidationException::withMessages(['file' => 'validation.invalidAttachment']);
         }
 
         if (str_starts_with((string) $file->getMimeType(), 'image/')) {
             $dimensions = getimagesize($file->getRealPath());
             if (! $dimensions || $dimensions[0] < 1 || $dimensions[1] < 1 || $dimensions[0] > 6000 || $dimensions[1] > 6000) {
-                throw ValidationException::withMessages(['file' => 'ابعاد تصویر پیوست معتبر نیست.']);
+                throw ValidationException::withMessages(['file' => 'validation.invalidAttachmentDimensions']);
             }
         }
 
@@ -60,7 +63,7 @@ class MessageAttachmentController extends Controller
         $originalName = $originalName !== '' ? $originalName : 'attachment';
         $path = $file->store('message-attachments/'.$conversation->id, 'local');
         if (! is_string($path) || $path === '') {
-            throw ValidationException::withMessages(['file' => 'ذخیره فایل پیوست انجام نشد. دوباره تلاش کنید.']);
+            throw ValidationException::withMessages(['file' => 'messaging.attachmentSaveFailed']);
         }
 
         try {

@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useLanguage } from './LanguageContext';
-import axios from 'axios';
+import { useLanguage } from '../shared/i18n';
+import axios from '../shared/api/httpClient';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useOutletContext } from 'react-router-dom';
-import { useAuth } from './AuthContext';
-import { useTheme } from './useTheme';
+import { useAuth } from '../shared/auth';
+import { useTheme } from '../shared/theme';
 import { Button, Checkbox, Container, PageHeader, SectionHeader } from '../shared/ui';
 
 export function ArtistDashboardHome() {

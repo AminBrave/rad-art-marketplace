@@ -34,7 +34,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return response()->json([
-            'message' => 'حساب کاربری با موفقیت ایجاد شد.',
+            'message' => 'auth.accountCreated',
             'data' => $this->userPayload($user),
         ], 201);
     }
@@ -51,14 +51,14 @@ class AuthController extends Controller
             'password' => $credentials['password'],
         ], $request->boolean('remember'))) {
             throw ValidationException::withMessages([
-                'email' => ['ایمیل یا گذرواژه صحیح نیست.'],
+                'email' => ['auth.invalidCredentials'],
             ]);
         }
 
         $request->session()->regenerate();
 
         return response()->json([
-            'message' => 'با موفقیت وارد شدید.',
+            'message' => 'auth.signedIn',
             'data' => $this->userPayload($request->user()),
         ]);
     }
@@ -78,7 +78,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return response()->json(['message' => 'از حساب کاربری خارج شدید.']);
+        return response()->json(['message' => 'auth.signedOut']);
     }
 
     /**

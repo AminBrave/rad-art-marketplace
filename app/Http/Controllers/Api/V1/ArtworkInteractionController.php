@@ -129,14 +129,14 @@ class ArtworkInteractionController extends Controller
             'body' => ['required', 'string', 'max:2000'],
             'parent_id' => ['nullable', 'integer'],
         ], [
-            'body.required' => 'متن دیدگاه نمی‌تواند خالی باشد.',
+            'body.required' => 'artworks.commentRequired',
         ]);
 
         $body = trim($validated['body']);
         if ($body === '') {
             return response()->json([
-                'message' => 'متن دیدگاه نمی‌تواند خالی باشد.',
-                'errors' => ['body' => ['متن دیدگاه نمی‌تواند خالی باشد.']],
+                'message' => 'artworks.commentRequired',
+                'errors' => ['body' => ['artworks.commentRequired']],
             ], 422);
         }
 
@@ -149,8 +149,8 @@ class ArtworkInteractionController extends Controller
 
             if (! $parent) {
                 return response()->json([
-                    'message' => 'پاسخ باید به یک دیدگاه اصلی از همین اثر متصل باشد.',
-                    'errors' => ['parent_id' => ['دیدگاه والد معتبر نیست.']],
+                    'message' => 'artworks.replyMustTargetTopLevelComment',
+                    'errors' => ['parent_id' => ['artworks.invalidParentComment']],
                 ], 422);
             }
         }
@@ -170,7 +170,7 @@ class ArtworkInteractionController extends Controller
         });
 
         return response()->json([
-            'message' => 'دیدگاه ثبت شد.',
+            'message' => 'artworks.commentPosted',
             'data' => $this->commentPayload($comment, $request->user()),
         ], 201);
     }
@@ -184,7 +184,7 @@ class ArtworkInteractionController extends Controller
             $comment->delete();
         }
 
-        return response()->json(['message' => 'دیدگاه حذف شد.']);
+        return response()->json(['message' => 'artworks.commentDeleted']);
     }
 
     public function reportComment(Request $request, Artwork $artwork, ArtworkComment $comment): JsonResponse
@@ -213,7 +213,7 @@ class ArtworkInteractionController extends Controller
         );
 
         return response()->json([
-            'message' => 'گزارش شما ثبت شد.',
+            'message' => 'artworks.reportSubmitted',
             'data' => ['id' => $report->id, 'status' => $report->status],
         ], 201);
     }

@@ -1,13 +1,13 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import axios from 'axios';
+import axios from '../../shared/api/httpClient';
 import {
     Bell, Bookmark, CheckCheck, Compass, Flag, Heart, House, Languages,
     LayoutDashboard, MessageCircle, Monitor, Moon, Sun, UserRound, Users, X,
 } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useTheme } from '../useTheme';
-import { useLanguage } from '../LanguageContext';
+import { useTheme } from '../../shared/theme';
+import { useLanguage } from '../../shared/i18n';
 import {
     Badge, Button, Container, Dialog, DialogClose, DialogContent, DialogDescription,
     DialogTitle, DialogTrigger, BrandLogo,

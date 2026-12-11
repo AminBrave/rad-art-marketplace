@@ -1,5 +1,5 @@
-import { useAuth } from '../AuthContext';
-import { useLanguage } from '../LanguageContext';
+import { useAuth } from '../../shared/auth';
+import { useLanguage } from '../../shared/i18n';
 import { WorkspaceLayout } from './WorkspaceLayout';
 import { getWorkspacePrimaryLinks } from '../workspaceNavigation';
 

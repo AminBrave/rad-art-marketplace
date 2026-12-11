@@ -271,11 +271,12 @@ final class ArtworkInteractionTest extends TestCase
         $this->actingAs($buyer)
             ->postJson('/api/v1/artworks/'.$artwork->slug.'/comments', ['body' => '   '])
             ->assertUnprocessable()
-            ->assertJsonPath('errors.body.0', 'متن دیدگاه نمی‌تواند خالی باشد.');
+            ->assertJsonPath('errors.body.0', 'artworks.commentRequired');
 
         $this->postJson('/api/v1/artworks/'.$artwork->slug.'/comments', ['body' => str_repeat('x', 2001)])
             ->assertUnprocessable()
-            ->assertJsonValidationErrors(['body']);
+            ->assertJsonValidationErrors(['body'])
+            ->assertJsonPath('errors.body.0', 'validation.invalid');
 
         $this->actingAs($admin)
             ->postJson('/api/v1/artworks/'.$artwork->slug.'/comments', ['body' => 'نظر مدیر'])

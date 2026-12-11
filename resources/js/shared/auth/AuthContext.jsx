@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import axios from 'axios';
+import axios from '../api/httpClient';
 import { useMutation } from '@tanstack/react-query';
 import { queryClient } from '../../lib/queryClient';
 

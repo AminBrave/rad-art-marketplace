@@ -1,5 +1,5 @@
-import { useLanguage } from '../LanguageContext';
-import { useAuth } from '../AuthContext';
+import { useLanguage } from '../../shared/i18n';
+import { useAuth } from '../../shared/auth';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import {
     Breadcrumbs, Button, Container, FormFieldSkeleton, PublicBreadcrumbs, Section, Skeleton,

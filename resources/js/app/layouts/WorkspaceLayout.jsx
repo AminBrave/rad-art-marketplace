@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import axios from 'axios';
+import axios from '../../shared/api/httpClient';
 import { LogOut, Menu, X } from 'lucide-react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../AuthContext';
-import { useLanguage } from '../LanguageContext';
+import { useAuth } from '../../shared/auth';
+import { useLanguage } from '../../shared/i18n';
 import {
     Button, Container, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle,
     DialogTrigger, BrandLogo, Breadcrumbs,

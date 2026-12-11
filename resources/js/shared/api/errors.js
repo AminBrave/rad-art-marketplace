@@ -3,22 +3,34 @@ function isRecord(value) {
 }
 
 /**
- * Normalize Laravel/Axios failures for consistent UI handling.
- * The original AxiosError is retained and rejected by the shared client.
+ * Normalize transport failures without exposing backend prose to the UI.
+ * Transport metadata remains available on the original AxiosError.
  */
 export function normalizeApiError(error) {
     const response = error?.response;
     const payload = response?.data;
-    const code = error?.code ?? null;
-    const isCanceled = code === 'ERR_CANCELED';
+    const transportCode = error?.code ?? null;
+    const isCanceled = transportCode === 'ERR_CANCELED';
+    const status = response?.status ?? null;
+    const apiMessage = typeof payload?.message_key === 'string' ? payload.message_key : payload?.message;
+    const messageKey = typeof apiMessage === 'string' && /^[a-z][a-zA-Z0-9]*(?:[._-][a-zA-Z0-9]+)+$/.test(apiMessage)
+        ? apiMessage
+        : (status === 401 ? 'errors.unauthorized'
+            : status === 403 ? 'errors.forbidden'
+                : status === 404 ? 'errors.notFound'
+                    : status === 422 ? 'errors.validation'
+                        : status === 429 ? 'errors.rateLimited'
+                            : status >= 500 ? 'errors.server'
+                                : !response && !isCanceled ? 'errors.network' : 'errors.request');
 
     return {
-        status: response?.status ?? null,
-        code,
-        message: typeof payload?.message === 'string'
-            ? payload.message
-            : (typeof error?.message === 'string' ? error.message : 'Request failed'),
-        errors: isRecord(payload?.errors) ? payload.errors : {},
+        status,
+        code: typeof payload?.code === 'string' ? payload.code : transportCode,
+        message: messageKey,
+        messageKey,
+        errors: isRecord(payload?.errors)
+            ? Object.fromEntries(Object.entries(payload.errors).map(([field, messages]) => [field, (Array.isArray(messages) ? messages : [messages]).map((item) => typeof item === 'string' && /^[a-z][a-zA-Z0-9]*(?:[._-][a-zA-Z0-9]+)+$/.test(item) ? item : 'validation.invalid')]))
+            : {},
         isCanceled,
         isNetworkError: !response && !isCanceled,
     };
