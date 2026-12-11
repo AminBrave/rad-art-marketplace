@@ -27,6 +27,7 @@ class UpdateArtwork
         unset($attributes['images'], $attributes['image'], $attributes['replace_primary_image']);
         $storedPaths = [];
         $oldPrimaryPath = $artwork->image_path;
+        $newPrimaryPath = null;
 
         try {
             foreach ($images as $image) {
