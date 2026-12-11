@@ -8,6 +8,7 @@ use App\Models\ArtistProfile;
 use App\Models\Artwork;
 use App\Services\ArtworkImageVariants;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -35,20 +36,24 @@ class CreateArtwork
                 $storedPaths[] = $path;
             }
 
-            $baseSlug = Str::slug($attributes['title']) ?: 'artwork';
-            $artwork = $profile->artworks()->create([
-                ...$attributes,
-                'slug' => $baseSlug.'-'.Str::lower(Str::random(10)),
-                'image_path' => $storedPaths[0],
-                'status' => Artwork::STATUS_PENDING_REVIEW,
-            ]);
+            $artwork = DB::transaction(function () use ($profile, $attributes, $storedPaths): Artwork {
+                $baseSlug = Str::slug($attributes['title']) ?: 'artwork';
+                $artwork = $profile->artworks()->create([
+                    ...$attributes,
+                    'slug' => $baseSlug.'-'.Str::lower(Str::random(10)),
+                    'image_path' => $storedPaths[0],
+                    'status' => Artwork::STATUS_PENDING_REVIEW,
+                ]);
 
-            foreach (array_slice($storedPaths, 1) as $index => $path) {
-                $artwork->media()->create(['path' => $path, 'sort_order' => $index + 1]);
-            }
+                foreach (array_slice($storedPaths, 1) as $index => $path) {
+                    $artwork->media()->create(['path' => $path, 'sort_order' => $index + 1]);
+                }
+
+                return $artwork->load('media');
+            });
+
             foreach ($storedPaths as $path) $this->imageVariants->generate($path);
-
-            return $artwork->load('media');
+            return $artwork;
         } catch (Throwable $exception) {
             foreach ($storedPaths as $path) {
                 $this->imageVariants->deleteForOriginal($path);
