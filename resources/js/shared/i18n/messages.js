@@ -2151,3 +2151,32 @@ Object.assign(messages.en.admin ??= {}, {
     userRoleUpdated: 'User role updated.',
     userRoleUpdateFailed: 'Could not update the user role.',
 });
+
+
+// API failures are represented by semantic keys; server prose is never UI copy.
+Object.assign(messages.fa, {
+    errors: {
+        unauthorized: 'برای ادامه وارد حساب کاربری شوید.',
+        forbidden: 'اجازه انجام این عملیات را ندارید.',
+        notFound: 'مورد درخواستی پیدا نشد.',
+        validation: 'اطلاعات واردشده معتبر نیست.',
+        rateLimited: 'تعداد درخواست‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.',
+        server: 'خطایی در سرور رخ داد. دوباره تلاش کنید.',
+        network: 'ارتباط با سرور برقرار نشد.',
+        request: 'انجام درخواست ممکن نشد.',
+    },
+    validation: { ...messages.fa.validation, invalid: 'مقدار واردشده معتبر نیست.' },
+});
+Object.assign(messages.en, {
+    errors: {
+        unauthorized: 'Sign in to continue.',
+        forbidden: 'You are not allowed to perform this action.',
+        notFound: 'The requested item could not be found.',
+        validation: 'The submitted information is invalid.',
+        rateLimited: 'Too many requests. Please try again later.',
+        server: 'A server error occurred. Please try again.',
+        network: 'Could not connect to the server.',
+        request: 'The request could not be completed.',
+    },
+    validation: { ...messages.en.validation, invalid: 'Enter a valid value.' },
+});
