@@ -5,14 +5,14 @@ import {
     Breadcrumbs, Button, Container, FormFieldSkeleton, PublicBreadcrumbs, Section, Skeleton,
 } from '../../shared/ui';
 import { ArtworkCardSkeleton, ArtworkDetailSkeleton } from '../../features/artworks';
-import { ArtistCardSkeleton, ArtistProfileSkeleton } from '../../features/artists/components/skeletons';
+import { ArtistCardSkeleton, ArtistProfileSkeleton } from '../../features/artists';
 import {
     AdminDashboardSkeleton, ArtworkModerationSkeleton, AdminUserCardsSkeleton,
     MessageReportsSkeleton, AdminEditorialSkeleton,
-} from '../../features/admin/components/skeletons';
-import { ArtistWorkspaceOverviewSkeleton, ArtworkStudioListSkeleton } from '../../features/artist/components/skeletons';
-import { BuyerDashboardSkeleton } from '../../features/buyer/components/skeletons';
-import { ConversationInboxSkeleton, MessageHistorySkeleton } from '../../features/messaging/components/skeletons';
+} from '../../features/admin';
+import { ArtistWorkspaceOverviewSkeleton, ArtworkStudioListSkeleton } from '../../features/artist';
+import { BuyerDashboardSkeleton } from '../../features/buyer';
+import { ConversationInboxSkeleton, MessageHistorySkeleton } from '../../features/messaging';
 import { CollectionCardSkeleton, CollectionDetailSkeleton } from '../../features/collections';
 import { HomePageSkeleton } from '../../features/home';
 import { PublicBreadcrumbContext } from '../../shared/ui/compositions';
