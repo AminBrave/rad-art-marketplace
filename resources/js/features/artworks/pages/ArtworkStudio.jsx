@@ -134,6 +134,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 
     const updateForm = (event) => {
         const { name, value } = event.target;
+        setErrors((current) => ({ ...current, [name]: undefined }));
         if (name === 'artwork_type') {
             setSpecificationsByType((current) => ({ ...current, [form.artwork_type]: form.specifications }));
             setForm((current) => ({ ...current, artwork_type: value, specifications: specificationsByType[value] ?? {} }));
@@ -250,6 +251,21 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const saveArtwork = async (event) => {
         event.preventDefault();
         if (savingArtworkRef.current) return;
+        const clientErrors = {};
+        if (!form.artwork_type) clientErrors.artwork_type = ['artworks.fieldRequired'];
+        if (!form.title.trim()) clientErrors.title = ['artworks.fieldRequired'];
+        if (!form.availability) clientErrors.availability = ['artworks.fieldRequired'];
+        if (!editingId && imageFiles.length === 0) clientErrors.images = ['artworks.imageRequired'];
+        if (Object.keys(clientErrors).length > 0) {
+            setErrors(clientErrors);
+            setMessage(t('artworks.pleaseCorrectTheHighlightedErrors'));
+            requestAnimationFrame(() => {
+                const firstInvalid = formRef.current?.querySelector('[aria-invalid="true"]');
+                firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstInvalid?.focus?.({ preventScroll: true });
+            });
+            return;
+        }
         savingArtworkRef.current = true;
         setErrors({});
         setMessage('');
@@ -287,16 +303,16 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     };
     const fieldError = (name) => errors[name]?.map((item) => <span key={item} className="mt-1 block text-xs font-normal text-danger">{t(item)}</span>);
     const bilingualField = ({ name, label, multiline = false, maxLength = 160, rows = 4, required = false, placeholder = '', className = '' }) => (
-        <FormField label={label} required={required} error={errors[name]?.[0]} className={className}>
+        <FormField label={label} required={required} error={errors[name]?.[0]} className={`gap-1.5 ${className}`}>
             {multiline
-                ? <TextareaField name={name} value={form[name] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} placeholder={placeholder} />
-                : <TextInput name={name} value={form[name] ?? ''} onChange={updateForm} maxLength={maxLength} placeholder={placeholder} />}
+                ? <TextareaField name={name} value={form[name] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} placeholder={placeholder} className="min-h-20 px-2.5 py-1.5" />
+                : <TextInput name={name} value={form[name] ?? ''} onChange={updateForm} maxLength={maxLength} placeholder={placeholder} className="min-h-10 px-2.5 py-1.5" />}
             <EnglishFieldToggle checked={Boolean(englishFields[name])} onChange={(checked) => toggleEnglishField(name, checked)} label={t('artworks.addEnglishTranslation')} />
             {englishFields[name] && (
                 <div className="mt-2 border-s-2 border-border ps-3">
                     {multiline
-                        ? <TextareaField name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} dir="ltr" className="text-start" placeholder={t('artworks.englishTranslationOptional')} />
-                        : <TextInput name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} maxLength={maxLength} dir="ltr" className="text-start" placeholder={t('artworks.englishTranslationOptional')} />}
+                        ? <TextareaField name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} dir="ltr" className="min-h-20 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />
+                        : <TextInput name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} maxLength={maxLength} dir="ltr" className="min-h-10 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />}
                     {fieldError(name + '_en')}
                 </div>
             )}
@@ -315,7 +331,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 
     return <div className="w-full">
         <PageHeader title={t('artworks.artworkManagement')} description={t('artworks.newAndEditedArtworksAreResubmittedForAdministrat')} />
-        <Container as="section" width="wide" className="space-y-8">
+        <Container as="section" width="wide" className="space-y-6">
             <section id="artwork-editor" className="border-y border-border py-6 sm:py-8">
                 {successInfo ? (
                     <div className="mx-auto max-w-2xl py-10 text-center" role="status" aria-live="polite">
@@ -340,8 +356,8 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <form ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-8">
                             <section aria-labelledby="artwork-type-heading" className="space-y-4">
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepOne')}</p><h3 id="artwork-type-heading" className="mt-1 text-lg font-black">{t('artworks.chooseArtworkType')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.typeControlsVisibleFields')}</p></div>
-                                <FormField label="artworks.artworkType" required error={errors.artwork_type?.[0]}>
-                                    <SelectField translateOptions={false} name="artwork_type" value={form.artwork_type} onChange={updateForm} required>
+                                <FormField label="artworks.artworkType" required error={errors.artwork_type?.[0]} className="gap-1.5 max-w-xl">
+                                    <SelectField translateOptions={false} name="artwork_type" value={form.artwork_type} onChange={updateForm} required className="min-h-10 px-2.5 py-1.5">
                                         <option value="">{t('artworks.chooseArtworkType')}</option>
                                         {artworkTypes.map((type) => <option key={type.value} value={type.value}>{artworkTypeLabels[type.value] ?? type.value}</option>)}
                                     </SelectField>
@@ -350,11 +366,11 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                             </section>
 
                             <div className="border-t border-border" />
-                            <section aria-labelledby="artwork-story-heading" className="space-y-5">
+                            <section aria-labelledby="artwork-story-heading" className="space-y-3">
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepTwo')}</p><h3 id="artwork-story-heading" className="mt-1 text-lg font-black">{t('artworks.artworkStory')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.describeTheWorkClearly')}</p></div>
-                                <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                                     {bilingualField({ name: 'title', label: 'artworks.artworkTitle', required: true })}
-                                    {bilingualField({ name: 'description', label: 'artworks.artworkDescription', multiline: true, rows: 5, maxLength: 3000, className: 'sm:col-span-2' })}
+                                    {bilingualField({ name: 'description', label: 'artworks.artworkDescription', multiline: true, rows: 5, maxLength: 3000, className: 'col-span-2 sm:col-span-3 xl:col-span-4' })}
                                 </div>
                             </section>
 
@@ -364,23 +380,23 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
                                     {bilingualField({ name: 'medium', label: 'artworks.mediumMaterials', maxLength: 120 })}
                                     {bilingualField({ name: 'dimensions', label: 'artworks.dimensions', maxLength: 120 })}
-                                    <FormField label="artworks.yearCreated" error={errors.year?.[0]}><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} /></FormField>
+                                    <FormField label="artworks.yearCreated" error={errors.year?.[0]}><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} className="min-h-10 px-2.5 py-1.5" /></FormField>
                                     {selectedArtworkType?.fields?.map((field) => {
                                         const label = fieldLabels[field.key] ?? field.label ?? field.key;
                                         const key = field.key;
                                         const isText = field.type === 'text';
                                         return <FormField key={key} label={label} error={errors['specifications.' + key]?.[0]}>
                                             {field.type === 'boolean' ? (
-                                                <SelectField translateOptions={false} value={String(form.specifications?.[key] ?? '')} onChange={(event) => updateSpecification(key, event.target.value === '' ? '' : event.target.value === 'true')}>
+                                                <SelectField translateOptions={false} value={String(form.specifications?.[key] ?? '')} onChange={(event) => updateSpecification(key, event.target.value === '' ? '' : event.target.value === 'true')} className="min-h-10 px-2.5 py-1.5">
                                                     <option value="">{t('artworks.statusNotSpecified')}</option><option value="true">{t('artworks.yes')}</option><option value="false">{t('artworks.no')}</option>
                                                 </SelectField>
                                             ) : isText ? (
                                                 <>
-                                                    <TextInput value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} maxLength={field.max ?? 240} />
+                                                    <TextInput value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} maxLength={field.max ?? 240} className="min-h-10 px-2.5 py-1.5" />
                                                     {field.translatable && <EnglishFieldToggle checked={Boolean(englishFields['specifications.' + key])} onChange={(checked) => toggleEnglishField('specifications.' + key, checked)} label={t('artworks.addEnglishTranslation')} />}
-                                                    {field.translatable && englishFields['specifications.' + key] && <><TextInput value={form.specifications?.[key + '_en'] ?? ''} onChange={(event) => updateSpecification(key + '_en', event.target.value)} maxLength={field.max ?? 240} dir="ltr" className="mt-2 text-start" placeholder={t('artworks.englishTranslationOptional')} />{fieldError('specifications.' + key + '_en')}</>}
+                                                    {field.translatable && englishFields['specifications.' + key] && <><TextInput value={form.specifications?.[key + '_en'] ?? ''} onChange={(event) => updateSpecification(key + '_en', event.target.value)} maxLength={field.max ?? 240} dir="ltr" className="mt-2 min-h-10 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />{fieldError('specifications.' + key + '_en')}</>}
                                                 </>
-                                            ) : <TextInput type="number" value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} min="0" step={field.type === 'integer' ? '1' : '0.01'} />}
+                                            ) : <TextInput type="number" value={form.specifications?.[key] ?? ''} onChange={(event) => updateSpecification(key, event.target.value)} min="0" step={field.type === 'integer' ? '1' : '0.01'} className="min-h-10 px-2.5 py-1.5" />}
                                         </FormField>;
                                     })}
                                 </div>
@@ -392,7 +408,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
                                     {bilingualField({ name: 'city', label: 'artworks.artworkCity', maxLength: 120 })}
                                     <FormField label="artworks.priceIrr" error={errors.price?.[0]}><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" /></FormField>
-                                    <FormField label="artworks.availability" required error={errors.availability?.[0]}><SelectField translateOptions={false} name="availability" value={form.availability} onChange={updateForm}><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
+                                    <FormField label="artworks.availability" required error={errors.availability?.[0]}><SelectField translateOptions={false} name="availability" value={form.availability} onChange={updateForm} className="min-h-10 px-2.5 py-1.5"><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
                                 </div>
                             </section>
 
@@ -401,14 +417,14 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepFive')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
                                 <div className="space-y-3">
                                     <label htmlFor="artwork-images" className="block text-sm font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</label>
-                                    <FileInput id="artwork-images" multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="bg-canvas px-3 py-3 file:ms-3" />
+                                    <FileInput id="artwork-images" aria-invalid={Boolean(errors.images || errors.image)} multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="bg-canvas px-3 py-3 file:ms-3" />
                                     <p id="artwork-images-help" className="text-xs leading-6 text-muted">{t('artworks.imageGalleryUploadHelp')}</p>
                                     {fieldError('images')}{fieldError('image')}{imageError && <p role="alert" className="text-xs text-danger">{imageError}</p>}
                                     {previewItems.length > 0 && (
                                         <div className="space-y-3">
                                             <div className="relative overflow-hidden border border-border bg-surface-muted">
                                                 <div className="overflow-hidden" aria-label={t('artworks.imagePreviewGallery')}>
-                                                    <MediaImage src={previewItems[Math.min(activePreview, previewItems.length - 1)]?.src} alt={previewItems[Math.min(activePreview, previewItems.length - 1)]?.name || t('artworks.selectedImagePreview')} className="aspect-[4/3] w-full" imageClassName="object-contain" loading="eager" />
+                                                    <MediaImage src={previewItems[Math.min(activePreview, previewItems.length - 1)]?.src} alt={previewItems[Math.min(activePreview, previewItems.length - 1)]?.name || t('artworks.selectedImagePreview')} className="aspect-[3/4] w-full" imageClassName="object-contain" loading="eager" />
                                                 </div>
                                                 <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
                                                     <Button size="sm" variant="outline" disabled={activePreview <= 0} onClick={() => setActivePreview((value) => Math.max(0, value - 1))}>{t('artworks.previousImage')}</Button>
@@ -431,7 +447,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                             </section>
                             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
                                 {message && <p role="alert" className="text-sm text-danger">{message}</p>}
-                                <Button type="submit" disabled={busy || Boolean(imageError) || (!editingId && imageFiles.length === 0)} loading={busy}>{editingId ? t('artworks.saveAndResubmitForReview') : t('artworks.submitArtworkForReview')}</Button>
+                                <Button type="submit" disabled={busy || Boolean(imageError)} loading={busy}>{editingId ? t('artworks.saveAndResubmitForReview') : t('artworks.submitArtworkForReview')}</Button>
                             </div>
                         </form>
                     </>
