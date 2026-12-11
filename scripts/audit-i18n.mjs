@@ -7,7 +7,7 @@ const scanRoots = ['resources/js', 'resources/views', 'app', 'lang'];
 const extensions = /\.(?:jsx?|tsx?|php|vue|svelte)$/i;
 const excluded = new Set(['resources/js/shared/i18n/messages.js']);
 const findings = [];
-const counts = { filesScanned: 0, legacyTranslationCalls: 0, nonCanonicalTranslationKeys: 0, rawPersianUiStrings: 0, rawEnglishUiStrings: 0, backendMessages: 0 };
+const counts = { filesScanned: 0, unnamespacedTranslationCalls: 0, nonCanonicalTranslationKeys: 0, rawPersianUiStrings: 0, rawEnglishUiStrings: 0, backendMessages: 0 };
 
 async function walk(directory) {
     let entries;
@@ -55,8 +55,8 @@ for (const relativeRoot of scanRoots) {
 
             for (const match of line.matchAll(translationCall)) {
                 if (!semanticKey.test(match[2])) {
-                    counts.legacyTranslationCalls += 1;
-                    add('legacy-translation-call', file, lineNumber, line, match[2]);
+                    counts.unnamespacedTranslationCalls += 1;
+                    add('unnamespaced-translation-call', file, lineNumber, line, match[2]);
                 } else if (!canonicalKey.test(match[2])) {
                     counts.nonCanonicalTranslationKeys += 1;
                     add('non-canonical-translation-key', file, lineNumber, line, match[2]);
@@ -124,7 +124,7 @@ const summary = [
     'Rademan localization audit',
     'Generated: ' + new Date().toISOString(),
     'Files scanned: ' + counts.filesScanned,
-    'Legacy translation calls: ' + counts.legacyTranslationCalls,
+    'Unnamespaced translation calls: ' + counts.unnamespacedTranslationCalls,
     'Non-canonical translation-key references: ' + counts.nonCanonicalTranslationKeys,
     'Hardcoded Persian UI candidates: ' + counts.rawPersianUiStrings,
     'Hardcoded English UI candidates: ' + counts.rawEnglishUiStrings,
@@ -150,7 +150,7 @@ await Promise.all([
 console.log('Rademan localization audit completed.');
 console.log('Files scanned: ' + counts.filesScanned);
 console.log('Total findings: ' + findings.length);
-console.log('  Legacy translation calls: ' + counts.legacyTranslationCalls);
+console.log('  Unnamespaced translation calls: ' + counts.unnamespacedTranslationCalls);
 console.log('  Non-canonical translation-key references: ' + counts.nonCanonicalTranslationKeys);
 console.log('  Hardcoded Persian UI candidates: ' + counts.rawPersianUiStrings);
 console.log('  Hardcoded English UI candidates: ' + counts.rawEnglishUiStrings);
