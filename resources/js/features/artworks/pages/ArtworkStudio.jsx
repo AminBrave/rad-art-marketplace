@@ -10,6 +10,22 @@ import { MediaCollection } from '../../../shared/ui';
 const emptyArtwork = { title: '', title_en: '', description: '', description_en: '', city: '', city_en: '', category_id: '', medium: '', dimensions: '', year: '', price: '', availability: 'available', artwork_type: 'painting_drawing', specifications: {} };
 export default function ArtworkStudio({ user, hasProfile, profileLoading = false, initialCreate = false }) {
     const { t, locale } = useLanguage();
+    const artworkTypeLabels = {
+        painting_drawing: t('artworks.types.paintingDrawing'), sculpture_3d: t('artworks.types.sculpture3d'),
+        photography: t('artworks.types.photography'), digital_art: t('artworks.types.digitalArt'),
+        textile_fiber: t('artworks.types.textileFiber'), installation_mixed_media: t('artworks.types.installationMixedMedia'),
+    };
+    const specificationFieldLabels = {
+        technique: t('artworks.specificationFields.technique'), support: t('artworks.specificationFields.support'),
+        materials: t('artworks.specificationFields.materials'), width_cm: t('artworks.specificationFields.widthCm'),
+        height_cm: t('artworks.specificationFields.heightCm'), depth_cm: t('artworks.specificationFields.depthCm'),
+        weight_kg: t('artworks.specificationFields.weightKg'), framed: t('artworks.specificationFields.framed'),
+        process: t('artworks.specificationFields.process'), print_size: t('artworks.specificationFields.printSize'),
+        edition_size: t('artworks.specificationFields.editionSize'), edition_number: t('artworks.specificationFields.editionNumber'),
+        software: t('artworks.specificationFields.software'), file_format: t('artworks.specificationFields.fileFormat'),
+        width_px: t('artworks.specificationFields.widthPx'), height_px: t('artworks.specificationFields.heightPx'),
+        fibers: t('artworks.specificationFields.fibers'), site_requirements: t('artworks.specificationFields.siteRequirements'),
+    };
     const statusLabels = {
         pending_review: t('admin.status.pendingReview'),
         approved: t('admin.status.approved'),
@@ -225,17 +241,17 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     <FormField label={t('artworks.artworkTitle')} required error={t(errors.title?.[0])}><TextInput name="title" value={form.title} onChange={updateForm} required maxLength={160} /></FormField>
                     <FormField label={t('artworks.artworkTitleEnglish')} error={t(errors.title_en?.[0])}><TextInput name="title_en" value={form.title_en} onChange={updateForm} maxLength={160} dir="ltr" className="text-start" /></FormField>
                     <FormField label={t('artworks.label')} required error={t(errors.category_id?.[0])}><SelectField name="category_id" value={form.category_id} onChange={updateForm} required><option value="">{t('artworks.chooseACategory')}</option>{categories.map((category) => <option key={category.id} value={category.id}>{locale === 'en' ? (category.name_en || category.name) : category.name}</option>)}</SelectField></FormField>
-                    <FormField label={t('artworks.wizard.chooseArtworkType')} required error={t(errors.artwork_type?.[0])}><SelectField name="artwork_type" value={form.artwork_type} onChange={updateForm} required><option value="">{t('artworks.wizard.chooseArtworkType')}</option>{artworkTypes.map((type) => <option key={type.value} value={type.value}>{t(type.label)}</option>)}</SelectField></FormField>
+                    <FormField label={t('artworks.wizard.chooseArtworkType')} required error={t(errors.artwork_type?.[0])}><SelectField name="artwork_type" value={form.artwork_type} onChange={updateForm} required><option value="">{t('artworks.wizard.chooseArtworkType')}</option>{artworkTypes.map((type) => <option key={type.value} value={type.value}>{artworkTypeLabels[type.value] ?? type.value}</option>)}</SelectField></FormField>
                     <FormField label={t('artworks.artworkDescription')} error={t(errors.description?.[0])} className="sm:col-span-2"><TextareaField name="description" value={form.description} onChange={updateForm} rows={4} maxLength={3000} /></FormField>
                     <FormField label={t('artworks.artworkDescriptionEnglish')} error={t(errors.description_en?.[0])} className="sm:col-span-2"><TextareaField name="description_en" value={form.description_en} onChange={updateForm} rows={4} maxLength={3000} dir="ltr" className="text-start" /></FormField>
                 </div>}
                 {formStep === 1 && <div data-wizard-step="1" className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
-                    <p className="text-sm leading-7 text-muted sm:col-span-2">{selectedArtworkType ? t(selectedArtworkType.label) : ''}</p>
+                    <p className="text-sm leading-7 text-muted sm:col-span-2">{selectedArtworkType ? artworkTypeLabels[selectedArtworkType.value] : ''}</p>
                     <FormField label={t('artworks.mediumMaterials')} error={t(errors.medium?.[0])}><TextInput name="medium" value={form.medium} onChange={updateForm} maxLength={120} placeholder={t('artworks.eGOilPaintWatercolour')} /></FormField>
                     <FormField label={t('artworks.dimensions')} error={t(errors.dimensions?.[0])}><TextInput name="dimensions" value={form.dimensions} onChange={updateForm} maxLength={120} placeholder={t('artworks.eG5070Cm')} /></FormField>
                     <FormField label={t('artworks.yearCreated')} error={t(errors.year?.[0])}><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} /></FormField>
                     {selectedArtworkType?.fields?.map((field) => (
-                        <FormField key={field.key} label={t(field.label)} error={t(errors['specifications.' + field.key]?.[0])}>
+                        <FormField key={field.key} label={specificationFieldLabels[field.key] ?? field.key} error={t(errors['specifications.' + field.key]?.[0])}>
                             {field.type === 'boolean' ? (
                                 <SelectField value={String(form.specifications?.[field.key] ?? '')} onChange={(event) => updateSpecification(field.key, event.target.value === '' ? '' : event.target.value === 'true')}>
                                     <option value="">{t('artworks.statusNotSpecified')}</option><option value="true">{t('artworks.wizard.yes')}</option><option value="false">{t('artworks.wizard.no')}</option>

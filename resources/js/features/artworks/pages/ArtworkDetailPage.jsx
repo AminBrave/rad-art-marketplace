@@ -42,6 +42,22 @@ export default function ArtworkDetailPage() {
     const { slug } = useParams();
     const { user } = useAuth();
     const { t, locale } = useLanguage();
+    const artworkTypeLabels = {
+        painting_drawing: t('artworks.types.paintingDrawing'), sculpture_3d: t('artworks.types.sculpture3d'),
+        photography: t('artworks.types.photography'), digital_art: t('artworks.types.digitalArt'),
+        textile_fiber: t('artworks.types.textileFiber'), installation_mixed_media: t('artworks.types.installationMixedMedia'),
+    };
+    const specificationFieldLabels = {
+        technique: t('artworks.specificationFields.technique'), support: t('artworks.specificationFields.support'),
+        materials: t('artworks.specificationFields.materials'), width_cm: t('artworks.specificationFields.widthCm'),
+        height_cm: t('artworks.specificationFields.heightCm'), depth_cm: t('artworks.specificationFields.depthCm'),
+        weight_kg: t('artworks.specificationFields.weightKg'), framed: t('artworks.specificationFields.framed'),
+        process: t('artworks.specificationFields.process'), print_size: t('artworks.specificationFields.printSize'),
+        edition_size: t('artworks.specificationFields.editionSize'), edition_number: t('artworks.specificationFields.editionNumber'),
+        software: t('artworks.specificationFields.software'), file_format: t('artworks.specificationFields.fileFormat'),
+        width_px: t('artworks.specificationFields.widthPx'), height_px: t('artworks.specificationFields.heightPx'),
+        fibers: t('artworks.specificationFields.fibers'), site_requirements: t('artworks.specificationFields.siteRequirements'),
+    };
     const artworkQuery = useQuery({
         queryKey: artworkKeys.detail(slug, user?.id),
         queryFn: ({ signal }) => fetchArtworkBySlug({ slug, signal }),
@@ -97,10 +113,10 @@ export default function ArtworkDetailPage() {
                             <dl className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 border-y border-border py-7 text-sm">
                                 {localizedValue(artwork, 'city', locale) && <div><dt className="text-xs text-muted">{t("artworks.artworkCity")}</dt><dd className="mt-1 font-semibold">{localizedValue(artwork, 'city', locale)}</dd></div>}
                                 {artwork.medium && <div><dt className="text-xs text-muted">{t("artworks.mediumMaterials")}</dt><dd className="mt-1 font-semibold">{artwork.medium}</dd></div>}
-                                {artwork.artwork_type && <div><dt className="text-xs text-muted">{t('artworks.artworkType')}</dt><dd className="mt-1 font-semibold">{t('artworks.types.' + ({ painting_drawing: 'paintingDrawing', sculpture_3d: 'sculpture3d', photography: 'photography', digital_art: 'digitalArt', textile_fiber: 'textileFiber', installation_mixed_media: 'installationMixedMedia' }[artwork.artwork_type] || 'paintingDrawing'))}</dd></div>}
+                                {artwork.artwork_type && <div><dt className="text-xs text-muted">{t('artworks.artworkType')}</dt><dd className="mt-1 font-semibold">{artworkTypeLabels[artwork.artwork_type] ?? artworkTypeLabels.painting_drawing}</dd></div>}
                                 {artwork.dimensions && <div><dt className="text-xs text-muted">{t("artworks.dimensions")}</dt><dd className="mt-1 font-semibold">{artwork.dimensions}</dd></div>}
                                 {artwork.year && <div><dt className="text-xs text-muted">{t("artworks.yearCreated")}</dt><dd className="mt-1 font-semibold">{artwork.year.toLocaleString(locale === "fa" ? "fa-IR" : "en-US")}</dd></div>}
-                                {Object.entries(artwork.specifications ?? {}).filter(([, value]) => value !== null && value !== '').map(([key, value]) => <div key={key}><dt className="text-xs text-muted">{t('artworks.specificationFields.' + ({ width_cm: 'widthCm', height_cm: 'heightCm', depth_cm: 'depthCm', weight_kg: 'weightKg', print_size: 'printSize', edition_size: 'editionSize', edition_number: 'editionNumber', file_format: 'fileFormat', width_px: 'widthPx', height_px: 'heightPx', site_requirements: 'siteRequirements' }[key] || key))}</dt><dd className="mt-1 font-semibold">{typeof value === 'boolean' ? t(value ? 'artworks.wizard.yes' : 'artworks.wizard.no') : value}</dd></div>)}
+                                {Object.entries(artwork.specifications ?? {}).filter(([, value]) => value !== null && value !== '').map(([key, value]) => <div key={key}><dt className="text-xs text-muted">{specificationFieldLabels[key] ?? key}</dt><dd className="mt-1 font-semibold">{typeof value === 'boolean' ? t(value ? 'artworks.wizard.yes' : 'artworks.wizard.no') : value}</dd></div>)}
                                 <div><dt className="text-xs text-muted">{t("artworks.price")}</dt><dd className="mt-1 font-semibold">{formatArtworkPrice(artwork.price, locale)}</dd></div>
                             </dl>
                             <p className="mt-5 inline-flex items-center gap-2 text-sm text-muted"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-olive" />{t('artworks.status')}: {availabilityLabel(artwork.availability, t)}</p>
