@@ -20,7 +20,12 @@ axios.interceptors.response.use(
     (error) => {
         if (error && typeof error === 'object') {
             try {
-                error.apiError = normalizeApiError(error);
+                const apiError = normalizeApiError(error);
+                error.apiError = apiError;
+                if (error.response?.data && typeof error.response.data === 'object') {
+                    error.response.data.message = apiError.message;
+                    error.response.data.errors = apiError.errors;
+                }
             } catch {
                 // Never replace the original transport error if it is immutable.
             }
