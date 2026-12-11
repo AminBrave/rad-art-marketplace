@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link } from 'react-router-dom';
@@ -282,7 +282,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     if (!hasProfile) return <EmptyState title={t('artworks.completeYourArtistProfileFirst')} description={t('artworks.saveYourProfileDisplayNameBeforeSubmittingAndMa')} action={<Link to="/dashboard/artist/profile" className="text-sm font-bold text-terracotta-strong underline">{t('artworks.completeProfile')}</Link>} />;
 
     const typeLabel = artworkTypeLabels[form.artwork_type] ?? '';
-    const previewItems = useMemo(() => imagePreviews.map((src, index) => ({ src, name: imageFiles[index]?.name ?? '' })), [imagePreviews, imageFiles]);
+    const previewItems = imagePreviews.map((src, index) => ({ src, name: imageFiles[index]?.name ?? '' }));
 
     return <div className="w-full">
         <PageHeader title={t('artworks.artworkManagement')} description={t('artworks.newAndEditedArtworksAreResubmittedForAdministrat')} />
@@ -378,10 +378,8 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                     {previewItems.length > 0 && (
                                         <div className="space-y-3">
                                             <div className="relative overflow-hidden border border-border bg-surface-muted">
-                                                <div className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth" aria-label={t('artworks.imagePreviewGallery')}>
-                                                    {previewItems.map((item, index) => <div key={item.src} className="min-w-full snap-center">
-                                                        <MediaImage src={item.src} alt={item.name || t('artworks.selectedImagePreview')} className="aspect-[4/3] w-full" imageClassName="object-contain" loading="eager" />
-                                                    </div>)}
+                                                <div className="overflow-hidden" aria-label={t('artworks.imagePreviewGallery')}>
+                                                    <MediaImage src={previewItems[Math.min(activePreview, previewItems.length - 1)]?.src} alt={previewItems[Math.min(activePreview, previewItems.length - 1)]?.name || t('artworks.selectedImagePreview')} className="aspect-[4/3] w-full" imageClassName="object-contain" loading="eager" />
                                                 </div>
                                                 <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
                                                     <Button size="sm" variant="outline" disabled={activePreview <= 0} onClick={() => setActivePreview((value) => Math.max(0, value - 1))}>{t('artworks.previousImage')}</Button>
