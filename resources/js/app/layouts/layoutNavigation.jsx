@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import axios from 'axios';
+import axios from '../../shared/api/httpClient';
 import {
     Bell, Bookmark, CheckCheck, Compass, Flag, Heart, House, Languages,
     LayoutDashboard, MessageCircle, Monitor, Moon, Sun, UserRound, Users, X,
