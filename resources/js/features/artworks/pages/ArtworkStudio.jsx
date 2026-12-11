@@ -221,7 +221,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             artwork_type: item.artwork_type ?? 'painting_drawing',
             specifications: item.specifications ?? {},
         });
-        setEnglishFields(Object.keys(item.specifications ?? {}).filter((key) => key.endsWith('_en')).reduce((result, key) => ({ ...result, [key.slice(0, -3)]: true }), {
+        setEnglishFields(Object.keys(item.specifications ?? {}).filter((key) => key.endsWith('_en')).reduce((result, key) => ({ ...result, ['specifications.' + key.slice(0, -3)]: true }), {
             title: Boolean(item.title_en), description: Boolean(item.description_en), city: Boolean(item.city_en),
             medium: Boolean(item.medium_en), dimensions: Boolean(item.dimensions_en),
         }));
