@@ -902,7 +902,6 @@ fa["ردّمن، صفحه اصلی"] = "ردّمن، صفحه اصلی";
 fa["راد آرت — گالری هنر مستقل معاصر"] = "ردّمن — گالری هنر مستقل معاصر";
 english["ردّمن"] = "Rademan";
 for (const key of Object.keys(fa)) fa[key] = fa[key].replaceAll("راد آرت", "ردّمن");
-for (const key of Object.keys(english)) english[key] = english[key].replaceAll("Rademan", "Rademan");
 english["راد آرت"] = "Rademan";
 english["ردّمن، صفحه اصلی"] = "Rademan home";
 
@@ -943,9 +942,6 @@ Object.assign(fa, {
     "این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد.": "این گفتگو به‌دلیل تنظیمات ایمنی امکان ارسال پیام ندارد."
 });
 for (const key of Object.keys(fa)) fa[key] = fa[key].replaceAll("راد آرت", "ردّمن");
-for (const key of Object.keys(english)) {
-    english[key] = english[key].replaceAll("Rademan", "Rademan").replaceAll("RADEMAN", "RADEMAN");
-}
 
 
 Object.assign(english, {
@@ -961,9 +957,6 @@ Object.assign(fa, {
     "انتخابی از آثار تأییدشده راد آرت": "انتخابی از آثار تأییدشده ردّمن"
 });
 for (const key of Object.keys(fa)) fa[key] = fa[key].replaceAll("راد آرت", "ردّمن");
-for (const key of Object.keys(english)) {
-    english[key] = english[key].replaceAll("Rademan", "Rademan").replaceAll("RADEMAN", "RADEMAN");
-}
 
 
 Object.assign(english, { "پیام": "Message" });
