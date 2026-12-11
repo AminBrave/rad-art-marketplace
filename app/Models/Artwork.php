@@ -28,7 +28,9 @@ class Artwork extends Model
         'city',
         'city_en',
         'medium',
+        'medium_en',
         'dimensions',
+        'dimensions_en',
         'artwork_type',
         'specifications',
         'year',
@@ -59,6 +61,11 @@ class Artwork extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function media(): HasMany
+    {
+        return $this->hasMany(ArtworkMedia::class)->orderBy('sort_order')->orderBy('id');
     }
 
     public function likes(): HasMany
