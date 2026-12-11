@@ -12,8 +12,9 @@ export function normalizeApiError(error) {
     const transportCode = error?.code ?? null;
     const isCanceled = transportCode === 'ERR_CANCELED';
     const status = response?.status ?? null;
-    const messageKey = typeof payload?.message_key === 'string'
-        ? payload.message_key
+    const apiMessage = typeof payload?.message_key === 'string' ? payload.message_key : payload?.message;
+    const messageKey = typeof apiMessage === 'string' && /^[a-z][a-zA-Z0-9]*(?:[._-][a-zA-Z0-9]+)+$/.test(apiMessage)
+        ? apiMessage
         : (status === 401 ? 'errors.unauthorized'
             : status === 403 ? 'errors.forbidden'
                 : status === 404 ? 'errors.notFound'
