@@ -20,6 +20,7 @@ class UpdateArtworkRequest extends FormRequest
     {
         if ($this->hasFile('image') && ! $this->hasFile('images')) {
             $this->files->set('images', [$this->file('image')]);
+            $this->merge(['replace_primary_image' => true]);
         }
         $artwork = $this->route('artwork');
         $type = $this->input('artwork_type', $artwork instanceof Artwork ? $artwork->artwork_type : null);
@@ -40,7 +41,7 @@ class UpdateArtworkRequest extends FormRequest
             $artwork = $this->route('artwork');
             if (! $artwork instanceof Artwork) return;
             $incoming = count($this->file('images', []));
-            $existing = 1 + $artwork->media()->count();
+            $existing = 1 + $artwork->media()->count() - ($this->boolean('replace_primary_image') ? 1 : 0);
             if ($existing + $incoming > 5) {
                 $validator->errors()->add('images', 'artworks.maximumFiveImages');
             }
@@ -87,6 +88,8 @@ class UpdateArtworkRequest extends FormRequest
             'year' => ['nullable', 'integer', 'min:1000', 'max:'.(now()->year + 1)],
             'price' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
             'availability' => ['required', Rule::in(['available', 'sold', 'not_for_sale'])],
+            'image' => ['sometimes', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:max_width=6000,max_height=6000', 'max:5120'],
+            'replace_primary_image' => ['sometimes', 'boolean'],
             'images' => ['sometimes', 'array', 'max:5'],
             'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:max_width=6000,max_height=6000', 'max:5120'],
         ] + $specificationRules;
