@@ -8,7 +8,7 @@ import { ArtworkStudioListSkeleton } from '../components/skeletons';
 import { MediaCollection } from '../../../shared/ui';
 
 const emptyArtwork = {
-    title: '', description: '', city: '', medium: '', dimensions: '', year: '', price: '',
+    title: '', description: '', medium: '', dimensions: '', year: '', price: '',
     availability: 'available', artwork_type: 'painting_drawing', specifications: {},
 };
 const fieldLabels = {
@@ -119,10 +119,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         return () => urls.forEach((url) => window.URL.revokeObjectURL(url));
     }, [imageFiles]);
 
-    useEffect(() => {
-        if (initialCreate && hasProfile) document.getElementById('artwork-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, [initialCreate, hasProfile]);
-
     const updateForm = (event) => {
         const { name, value } = event.target;
         setErrors((current) => ({ ...current, [name]: undefined }));
@@ -198,14 +194,13 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const startNewArtwork = () => {
         setSuccessInfo(null);
         resetForm();
-        document.getElementById('artwork-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     const editArtwork = (item) => {
         setEditingId(item.id);
         setSpecificationsByType({ [item.artwork_type ?? 'painting_drawing']: item.specifications ?? {} });
         setForm({
             ...emptyArtwork,
-            title: item.title ?? '', description: item.description ?? '', city: item.city ?? '',
+            title: item.title ?? '', description: item.description ?? '',
             medium: item.medium ?? '', dimensions: item.dimensions ?? '',
             year: item.year ? String(item.year) : '', price: item.price ?? '',
             availability: item.availability ?? 'available',
@@ -409,7 +404,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 <section aria-labelledby="artwork-context-heading" className="space-y-3">
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepFive')}</p><h3 id="artwork-context-heading" className="mt-1 text-lg font-black">{t('artworks.contextAndAvailability')}</h3></div>
                                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-                                    {bilingualField({ name: 'city', label: 'artworks.artworkCity', maxLength: 120 })}
                                     <FormField label="artworks.priceIrr" error={errors.price?.[0]} className="gap-1.5"><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" className="min-h-10 px-2.5 py-1.5" /></FormField>
                                     <FormField label="artworks.availability" required error={errors.availability?.[0]} className="gap-1.5"><SelectField translateOptions={false} name="availability" value={form.availability} onChange={updateForm} className="min-h-10 px-2.5 py-1.5"><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
                                 </div>
@@ -441,7 +435,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden border border-border bg-[linear-gradient(145deg,var(--color-surface-muted),var(--color-paper))] p-0"><MediaImage src={item.image_url} alt={item.title} className="h-full w-full" imageClassName="object-contain" loading="lazy" decoding="async" /></div>
                         <div className="space-y-3 pt-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold">{item.title}</h3><Badge variant={item.status === 'approved' ? 'success' : item.status === 'rejected' ? 'danger' : item.status === 'changes_requested' ? 'warning' : 'neutral'}>{statusLabels[item.status] ?? item.status}</Badge></div>
                             <p className="text-xs text-muted">{artworkTypeLabels[item.artwork_type] ?? t('artworks.artworkType')}</p>
-                            {item.city && <p className="text-xs text-muted">{item.city}</p>}
                             <p className="text-xs leading-6 text-muted">{statusGuidance[item.status] ?? t('artworks.statusGuidance.default')}</p>
                             {item.rejection_note && <div className="border-s-2 border-danger bg-surface-muted p-3 text-xs leading-6 text-danger"><p className="mb-1 font-bold">{t('artworks.administratorFeedback')}</p>{item.rejection_note}</div>}
                             <Button variant="outline" size="sm" onClick={() => editArtwork(item)}>{t('public.editArtwork')}</Button>
