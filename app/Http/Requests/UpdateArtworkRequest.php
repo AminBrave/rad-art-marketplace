@@ -7,6 +7,7 @@ namespace App\Http\Requests;
 use App\Models\Artwork;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class UpdateArtworkRequest extends FormRequest
 {
@@ -28,6 +29,19 @@ class UpdateArtworkRequest extends FormRequest
                 $this->merge(['specifications' => $decoded]);
             }
         }
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(function (Validator $validator): void {
+            $artwork = $this->route('artwork');
+            if (! $artwork instanceof Artwork) return;
+            $incoming = count($this->file('images', []));
+            $existing = 1 + $artwork->media()->count();
+            if ($existing + $incoming > 5) {
+                $validator->errors()->add('images', 'artworks.maximumFiveImages');
+            }
+        });
     }
 
     public function rules(): array
