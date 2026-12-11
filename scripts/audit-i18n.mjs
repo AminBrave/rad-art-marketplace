@@ -110,7 +110,7 @@ for (const relativeRoot of scanRoots) {
             }
 
             if (relative.startsWith('app/') && backendMessage.test(line)) {
-                const match = line.match(backendMessage);
+                const match = backendMessage.exec(line);
                 const candidate = match?.[2] ?? match?.[4] ?? '';
                 if (candidate && !semanticKey.test(candidate)) {
                     counts.backendMessages += 1;
