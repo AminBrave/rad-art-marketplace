@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Container, PageHeader } from '../shared/ui';
-import { useLanguage } from './LanguageContext';
+import { useLanguage } from '../shared/i18n';
 
 const pages = {
     about: {
