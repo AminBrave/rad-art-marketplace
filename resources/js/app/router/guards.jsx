@@ -1,4 +1,4 @@
-import { useLanguage } from '../LanguageContext';
+import { useLanguage } from '../../shared/i18n';
 import { useAuth } from '../AuthContext';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import {
