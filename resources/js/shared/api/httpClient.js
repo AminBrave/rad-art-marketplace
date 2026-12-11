@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { normalizeApiError } from './errors';
 
-// Keep the existing Axios singleton so legacy direct imports and window.axios
-// continue to share the same Laravel session, CSRF and request-header defaults.
+// Keep the shared Axios singleton and window.axios aligned on the same Laravel session,
+// CSRF and request-header defaults.
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
 if (apiBaseUrl) {
     axios.defaults.baseURL = apiBaseUrl;
