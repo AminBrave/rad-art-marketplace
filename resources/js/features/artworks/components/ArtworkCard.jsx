@@ -6,13 +6,21 @@ import { MediaImage } from '../../../shared/ui';
 import { cn } from '../../../lib/utils';
 
 export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid', mediaDetails = {}, mediaDesign = 'classic' }) {
-    const { locale } = useLanguage();
+    const { locale, t } = useLanguage();
     if (!artwork) return null;
     const title = localizedValue(artwork, 'title', locale) || (locale === 'en' ? 'Artwork' : 'اثر هنری');
     const artistName = localizedValue(artwork.artist, 'display_name', locale) || artwork.artist?.name || '';
     const price = formatArtworkPrice(artwork.price, locale);
+    const artworkTypeLabels = {
+        painting_drawing: t('artworks.types.paintingDrawing'),
+        sculpture_3d: t('artworks.types.sculpture3d'),
+        photography: t('artworks.types.photography'),
+        digital_art: t('artworks.types.digitalArt'),
+        textile_fiber: t('artworks.types.textileFiber'),
+        installation_mixed_media: t('artworks.types.installationMixedMedia'),
+    };
     const show = (key) => mediaDetails[key] !== false;
-    const showCategory = show('artworkCategory') && Boolean(localizedValue(artwork.category, 'name', locale));
+    const showCategory = show('artworkCategory') && Boolean(artwork.artwork_type);
     const showTitle = show('artworkTitle');
     const showArtist = show('artworkArtist') && Boolean(artistName);
     const showPrice = show('artworkPrice');
@@ -31,7 +39,7 @@ export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid', med
                 </div>
                 {showInformation && <div className={cn("grid min-w-0 gap-1.5 transition-colors group-hover:border-terracotta/60", mediaLayout === "list" ? "flex-1 py-2" : mediaDesign === "editorial" ? "flex min-h-0 flex-1 flex-col px-2 pb-3 pt-4" : mediaDesign === "minimal" ? "flex min-h-0 flex-1 flex-col px-0.5 pb-3 pt-3" : "flex min-h-0 flex-1 flex-col border-b border-border px-0.5 pb-4 pt-4")}>
                     {(showCategory || showEntryIcon) && <div className="flex min-h-5 items-center justify-between gap-3">
-                        {showCategory ? <span className="text-[11px] font-semibold text-terracotta-strong">{localizedValue(artwork.category, 'name', locale)}</span> : <span />}
+                        {showCategory ? <span className="text-[11px] font-semibold text-terracotta-strong">{artworkTypeLabels[artwork.artwork_type] ?? t('artworks.artworkType')}</span> : <span />}
                         {showEntryIcon && <span className="text-[11px] text-subtle transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span>}
                     </div>}
                     {showTitle && <h3 className="line-clamp-2 text-base font-extrabold leading-7 text-ink transition-colors group-hover:text-terracotta-strong">{title}</h3>}
