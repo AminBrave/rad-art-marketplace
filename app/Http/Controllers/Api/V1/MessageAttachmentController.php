@@ -42,13 +42,13 @@ class MessageAttachmentController extends Controller
 
         $file = $request->file('file');
         if (! $file || ! $file->isValid()) {
-            throw ValidationException::withMessages(['file' => 'بارگذاری فایل معتبر نیست.']);
+            throw ValidationException::withMessages(['file' => 'validation.invalidAttachment']);
         }
 
         if (str_starts_with((string) $file->getMimeType(), 'image/')) {
             $dimensions = getimagesize($file->getRealPath());
             if (! $dimensions || $dimensions[0] < 1 || $dimensions[1] < 1 || $dimensions[0] > 6000 || $dimensions[1] > 6000) {
-                throw ValidationException::withMessages(['file' => 'ابعاد تصویر پیوست معتبر نیست.']);
+                throw ValidationException::withMessages(['file' => 'validation.invalidAttachmentDimensions']);
             }
         }
 
@@ -60,7 +60,7 @@ class MessageAttachmentController extends Controller
         $originalName = $originalName !== '' ? $originalName : 'attachment';
         $path = $file->store('message-attachments/'.$conversation->id, 'local');
         if (! is_string($path) || $path === '') {
-            throw ValidationException::withMessages(['file' => 'ذخیره فایل پیوست انجام نشد. دوباره تلاش کنید.']);
+            throw ValidationException::withMessages(['file' => 'messaging.attachmentSaveFailed']);
         }
 
         try {
