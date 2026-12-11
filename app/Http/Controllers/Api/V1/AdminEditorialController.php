@@ -155,7 +155,7 @@ class AdminEditorialController extends Controller
             'selections.*.ends_at' => ['nullable', 'date', 'after_or_equal:selections.*.starts_at'],
         ]);
         $ids = collect($validated['selections'])->pluck('artist_profile_id')->all();
-        abort_if(ArtistProfile::query()->whereIn('id', $ids)->where('is_public', true)->count() !== count($ids), 422, 'فقط پروفایل‌های عمومی قابل انتخاب‌اند.');
+        abort_if(ArtistProfile::query()->whereIn('id', $ids)->where('is_public', true)->count() !== count($ids), 422, 'admin.onlyPublicProfilesCanBeSelected');
 
         DB::transaction(function () use ($validated, $request): void {
             FeaturedArtistSelection::query()->delete();
@@ -178,7 +178,7 @@ class AdminEditorialController extends Controller
         }
         $count = Artwork::query()->whereIn('id', $ids)->where('status', Artwork::STATUS_APPROVED)
             ->whereHas('artistProfile', fn ($artist) => $artist->where('is_public', true))->count();
-        abort_if($count !== count($ids), 422, 'مجموعه فقط می‌تواند شامل آثار تأییدشده از هنرمندان عمومی باشد.');
+        abort_if($count !== count($ids), 422, 'admin.collectionsRequireApprovedPublicArtworks');
     }
 
     private function syncCollectionItems(CuratedCollection $collection, array $ids): void
