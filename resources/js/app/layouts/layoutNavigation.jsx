@@ -6,7 +6,7 @@ import {
     LayoutDashboard, MessageCircle, Monitor, Moon, Sun, UserRound, Users, X,
 } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useTheme } from '../useTheme';
+import { useTheme } from '../../shared/theme';
 import { useLanguage } from '../../shared/i18n';
 import {
     Badge, Button, Container, Dialog, DialogClose, DialogContent, DialogDescription,
