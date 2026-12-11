@@ -278,15 +278,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             {multiline
                 ? <TextareaField id={name} name={name} aria-invalid={Boolean(errors[name]?.length)} value={form[name] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} placeholder={placeholder} className="min-h-20 px-2.5 py-1.5" />
                 : <TextInput id={name} name={name} aria-invalid={Boolean(errors[name]?.length)} value={form[name] ?? ''} onChange={updateForm} maxLength={maxLength} placeholder={placeholder} className="min-h-10 px-2.5 py-1.5" />}
-            <EnglishFieldToggle checked={Boolean(englishFields[name])} onChange={(checked) => toggleEnglishField(name, checked)} label={t('artworks.addEnglishTranslation')} />
-            {englishFields[name] && (
-                <div className="mt-2 border-s-2 border-border ps-3">
-                    {multiline
-                        ? <TextareaField id={name + '_en'} name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} rows={rows} maxLength={maxLength} dir="ltr" className="min-h-20 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />
-                        : <TextInput id={name + '_en'} name={name + '_en'} value={form[name + '_en'] ?? ''} onChange={updateForm} maxLength={maxLength} dir="ltr" className="min-h-10 px-2.5 py-1.5 text-start" placeholder={t('artworks.englishTranslationOptional')} />}
-                    {fieldError(name + '_en')}
-                </div>
-            )}
         </FormField>
     );
 
