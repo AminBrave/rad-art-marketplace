@@ -70,6 +70,7 @@ class StoreArtworkRequest extends FormRequest
             'year' => ['nullable', 'integer', 'min:1000', 'max:'.(now()->year + 1)],
             'price' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
             'availability' => ['required', Rule::in(['available', 'sold', 'not_for_sale'])],
+            'image' => ['sometimes', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:max_width=6000,max_height=6000', 'max:5120'],
             'images' => ['required', 'array', 'min:1', 'max:5'],
             'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:max_width=6000,max_height=6000', 'max:5120'],
         ] + $specificationRules;
