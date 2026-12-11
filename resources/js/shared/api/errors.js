@@ -3,22 +3,33 @@ function isRecord(value) {
 }
 
 /**
- * Normalize Laravel/Axios failures for consistent UI handling.
- * The original AxiosError is retained and rejected by the shared client.
+ * Normalize transport failures without exposing backend prose to the UI.
+ * The original AxiosError remains intact for callers that need diagnostics.
  */
 export function normalizeApiError(error) {
     const response = error?.response;
     const payload = response?.data;
-    const code = error?.code ?? null;
-    const isCanceled = code === 'ERR_CANCELED';
+    const transportCode = error?.code ?? null;
+    const isCanceled = transportCode === 'ERR_CANCELED';
+    const status = response?.status ?? null;
+    const messageKey = typeof payload?.message_key === 'string'
+        ? payload.message_key
+        : (status === 401 ? 'errors.unauthorized'
+            : status === 403 ? 'errors.forbidden'
+                : status === 404 ? 'errors.notFound'
+                    : status === 422 ? 'errors.validation'
+                        : status === 429 ? 'errors.rateLimited'
+                            : status >= 500 ? 'errors.server'
+                                : !response && !isCanceled ? 'errors.network' : 'errors.request');
 
     return {
-        status: response?.status ?? null,
-        code,
-        message: typeof payload?.message === 'string'
-            ? payload.message
-            : (typeof error?.message === 'string' ? error.message : 'Request failed'),
-        errors: isRecord(payload?.errors) ? payload.errors : {},
+        status,
+        code: typeof payload?.code === 'string' ? payload.code : transportCode,
+        message: messageKey,
+        messageKey,
+        errors: isRecord(payload?.errors)
+            ? Object.fromEntries(Object.keys(payload.errors).map((field) => [field, ['validation.invalid']]))
+            : {},
         isCanceled,
         isNetworkError: !response && !isCanceled,
     };
