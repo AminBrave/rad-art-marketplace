@@ -22,6 +22,50 @@ class ArtworkTest extends TestCase
         Storage::fake('local');
     }
 
+    public function test_artist_can_submit_a_five_image_gallery_and_api_returns_all_images(): void
+    {
+        [$artist] = $this->artistWithProfile();
+        $images = array_map(
+            fn (int $index) => UploadedFile::fake()->image('gallery-'.$index.'.jpg', 900, 700),
+            range(1, 5),
+        );
+
+        $response = $this->actingAs($artist)->post('/api/v1/artist/artworks', [
+            ...$this->validArtwork(),
+            'images' => $images,
+        ]);
+
+        $response->assertCreated()->assertJsonCount(5, 'data.images');
+        $this->assertDatabaseCount('artwork_media', 4);
+        $this->actingAs($artist)->getJson('/api/v1/artist/artworks')
+            ->assertOk()
+            ->assertJsonCount(5, 'data.0.images');
+    }
+
+    public function test_artist_can_append_gallery_images_when_editing_an_artwork(): void
+    {
+        [$artist, $profile] = $this->artistWithProfile('gallery-edit@example.com');
+        $artwork = $profile->artworks()->create([
+            ...$this->validArtwork(),
+            'slug' => 'gallery-edit-work',
+            'image_path' => 'artworks/gallery-edit-original.jpg',
+            'status' => Artwork::STATUS_APPROVED,
+        ]);
+        Storage::disk('local')->put($artwork->image_path, 'original');
+
+        $this->actingAs($artist)->post('/api/v1/artist/artworks/'.$artwork->id, [
+            '_method' => 'PATCH',
+            ...$this->validArtwork(),
+            'images' => [
+                UploadedFile::fake()->image('detail-one.jpg', 900, 700),
+                UploadedFile::fake()->image('detail-two.jpg', 900, 700),
+            ],
+        ])->assertOk()->assertJsonCount(3, 'data.images');
+
+        $this->assertDatabaseCount('artwork_media', 2);
+        $this->assertSame(Artwork::STATUS_PENDING_REVIEW, $artwork->fresh()->status);
+    }
+
     public function test_artist_can_submit_artwork_and_image_is_stored_privately(): void
     {
         [$artist, $profile] = $this->artistWithProfile();
