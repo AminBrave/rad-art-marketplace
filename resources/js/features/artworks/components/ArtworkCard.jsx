@@ -17,7 +17,7 @@ export function ArtworkCard({ artwork, className = '', mediaLayout = 'grid', med
         photography: t('artworks.types.photography'),
         digital_art: t('artworks.types.digitalArt'),
         textile_fiber: t('artworks.types.textileFiber'),
-        installation_mixed_media: t('artworks.types.installationMixedMedia'),
+        installation_mixed_media: t('artworks.types.installationMixedMedia'), calligraphy: t('artworks.types.calligraphy'), other: t('artworks.types.other'), calligraphy: t('artworks.types.calligraphy'), other: t('artworks.types.other'),
     };
     const show = (key) => mediaDetails[key] !== false;
     const showCategory = show('artworkCategory') && Boolean(artwork.artwork_type);
