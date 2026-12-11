@@ -11,7 +11,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('artworks', function (Blueprint $table): void {
-            $table->string('artwork_type', 40)->default('painting_drawing')->after('medium')->index();
+            $table->string('artwork_type', 40)->nullable()->after('medium')->index();
             $table->json('specifications')->nullable()->after('artwork_type');
         });
     }

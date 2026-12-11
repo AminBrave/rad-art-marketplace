@@ -30,7 +30,7 @@ class ArtworkResource extends JsonResource
             'city' => $this->city,
             'city_en' => $this->city_en,
             'medium' => $this->medium,
-            'artwork_type' => $this->artwork_type ?? 'painting_drawing',
+            'artwork_type' => $this->artwork_type,
             'specifications' => $this->specifications ?? [],
             'dimensions' => $this->dimensions,
             'year' => $this->year,

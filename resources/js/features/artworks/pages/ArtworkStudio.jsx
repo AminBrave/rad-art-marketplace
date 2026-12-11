@@ -145,7 +145,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             title: item.title ?? '', title_en: item.title_en ?? '', description: item.description ?? '', description_en: item.description_en ?? '', city: item.city ?? '', city_en: item.city_en ?? '', category_id: String(item.category?.id ?? ''),
             medium: item.medium ?? '', dimensions: item.dimensions ?? '', year: item.year ? String(item.year) : '',
             price: item.price ?? '', availability: item.availability ?? 'available',
-            artwork_type: item.artwork_type ?? 'painting_drawing', specifications: item.specifications ?? {},
+            artwork_type: item.artwork_type ?? '', specifications: item.specifications ?? {},
         });
         setImage(null); setFormStep(0); clearImageInput(); setErrors({}); setImageError(''); setMessage('');
         document.getElementById('artwork-editor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

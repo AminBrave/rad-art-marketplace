@@ -18,8 +18,10 @@ class UpdateArtworkRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $artwork = $this->route('artwork');
-        $defaultType = $artwork instanceof Artwork ? $artwork->artwork_type : 'painting_drawing';
-        $this->merge(['artwork_type' => $this->input('artwork_type') ?: ($defaultType ?: 'painting_drawing')]);
+        $type = $this->input('artwork_type', $artwork instanceof Artwork ? $artwork->artwork_type : null);
+        if ($type !== null) {
+            $this->merge(['artwork_type' => $type]);
+        }
 
         $specifications = $this->input('specifications');
         if (is_string($specifications)) {
@@ -34,7 +36,8 @@ class UpdateArtworkRequest extends FormRequest
     public function rules(): array
     {
         $types = config('artwork_types', []);
-        $type = $this->input('artwork_type', 'painting_drawing');
+        $artwork = $this->route('artwork');
+        $type = $this->input('artwork_type', $artwork instanceof Artwork ? $artwork->artwork_type : null);
         $fields = is_string($type) ? ($types[$type]['fields'] ?? []) : [];
         $specificationRules = [];
         foreach ($fields as $field) {
@@ -56,8 +59,8 @@ class UpdateArtworkRequest extends FormRequest
             'city_en' => ['nullable', 'string', 'max:120'],
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('is_active', true)],
             'medium' => ['nullable', 'string', 'max:120'],
-            'artwork_type' => ['required', 'string', Rule::in(array_keys($types))],
-            'specifications' => ['nullable', 'array:'.implode(',', array_column($fields, 'key'))],
+            'artwork_type' => ['sometimes', 'required', 'string', Rule::in(array_keys($types))],
+            'specifications' => ['sometimes', 'nullable', 'array:'.implode(',', array_column($fields, 'key'))],
             'dimensions' => ['nullable', 'string', 'max:120'],
             'year' => ['nullable', 'integer', 'min:1000', 'max:'.(now()->year + 1)],
             'price' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
