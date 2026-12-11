@@ -64,7 +64,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 default => 500,
             };
 
-            $message = match ($status) {
+            $exceptionMessage = $exception->getMessage();
+            $message = is_string($exceptionMessage)
+                && preg_match('/^[a-z][a-zA-Z0-9]*(?:[._-][a-zA-Z0-9]+)+$/', $exceptionMessage)
+                    ? $exceptionMessage
+                    : match ($status) {
                 401 => 'errors.unauthorized',
                 403 => 'errors.forbidden',
                 404 => 'errors.notFound',
