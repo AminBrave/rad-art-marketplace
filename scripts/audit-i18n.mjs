@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const scanRoots = ['resources/js', 'resources/views', 'app', 'lang'];
 const extensions = /\.(?:jsx?|tsx?|php|vue|svelte)$/i;
-const excluded = new Set(['resources/js/shared/i18n/messages.js', 'resources/js/shared/i18n/dictionaries.js']);
+const excluded = new Set(['resources/js/shared/i18n/messages.js']);
 const findings = [];
 const counts = { filesScanned: 0, legacyTranslationCalls: 0, nonCanonicalTranslationKeys: 0, rawPersianUiStrings: 0, rawEnglishUiStrings: 0, backendMessages: 0 };
 
