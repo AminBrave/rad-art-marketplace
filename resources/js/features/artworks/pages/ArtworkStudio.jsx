@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link, useNavigate } from 'react-router-dom';
@@ -360,11 +360,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 <section aria-labelledby="artwork-images-heading" className={`space-y-3 ${inDialog ? "md:col-start-1 md:row-start-1" : ""}`}>
     <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepOne')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
     <div className="space-y-3">
-        <label htmlFor="artwork-images" className="block text-sm font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</label>
-        <FileInput id="artwork-images" aria-invalid={Boolean(errors.images || errors.image)} multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="bg-canvas px-3 py-3 file:ms-3" />
-        <p id="artwork-images-help" className="text-xs leading-6 text-muted">{t('artworks.imageGalleryUploadHelp')}</p>
         <p className="text-xs leading-5 text-muted">{t('artworks.galleryOrderingHint')}</p>
-        {fieldError('images')}{fieldError('image')}{imageError && <p role="alert" className="text-xs text-danger">{imageError}</p>}
         {previewItems.length > 0 && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.45fr)_minmax(10rem,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(12rem,1fr)] md:items-start">
                 <div className="min-w-0">
@@ -385,9 +381,9 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         </button>
                         <div className="mt-1.5 flex items-center justify-between gap-1">
                             <span className="text-[11px] font-semibold tabular-nums text-muted">{index + 1}/{previewItems.length}</span>
-                            <div className="flex items-center gap-0.5">
-                                <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-9 w-9 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowUp size={15} aria-hidden="true" /></button>
-                                <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-9 w-9 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowDown size={15} aria-hidden="true" /></button>
+                            <div className="flex items-center gap-0.5" dir="ltr">
+                                <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-9 w-9 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowLeft size={15} aria-hidden="true" /></button>
+                                <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-9 w-9 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowRight size={15} aria-hidden="true" /></button>
                             </div>
                         </div>
                         {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-sm text-inverse shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">×</button>}
@@ -395,6 +391,12 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 </div>
             </div>
         )}
+        <div className="space-y-2 border-t border-border pt-3">
+            <label htmlFor="artwork-images" className="block text-sm font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</label>
+            <FileInput id="artwork-images" aria-invalid={Boolean(errors.images || errors.image)} multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="bg-canvas px-3 py-3 file:ms-3" />
+            <p id="artwork-images-help" className="text-xs leading-6 text-muted">{t('artworks.imageGalleryUploadHelp')}</p>
+            {fieldError('images')}{fieldError('image')}{imageError && <p role="alert" className="text-xs text-danger">{imageError}</p>}
+        </div>
         <UploadFeedback fileName={imageFiles.map((file) => file.name).join(', ')} status={busy ? 'uploading' : uploadProgress === 100 ? 'success' : 'idle'} progress={uploadProgress} />
     </div>
 </section>
