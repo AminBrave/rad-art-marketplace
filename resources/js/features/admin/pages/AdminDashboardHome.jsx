@@ -87,7 +87,7 @@ export function AdminDashboardHome() {
                             </div>
                         </div>
                     ) : (
-                        <p className="mt-5 text-sm leading-7 text-muted">{summary.pending === 0 ? t('admin.emptyReviewQueue') : t('admin.reviewQueueSampleUnavailable')}</p>
+                        <p className="mt-5 text-sm leading-7 text-muted">{summary.pending === null ? null : summary.pending === 0 ? t('admin.emptyReviewQueue') : t('admin.reviewQueueSampleUnavailable')}</p>
                     )}
                 </div>
 
