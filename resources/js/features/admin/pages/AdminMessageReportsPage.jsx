@@ -36,7 +36,7 @@ export function AdminMessageReportsPage() {
     const loading = reportsQuery.isPending;
     const load = () => { setActionError(''); return reportsQuery.refetch(); };
     const error = actionError || (reportsQuery.isError
-        ? (reportsQuery.error.response?.status === 403 ? '"admin.youDoNotHavePermissionToAccessMessageReports"' : '"admin.couldNotLoadReports"')
+        ? (reportsQuery.error.response?.status === 403 ? 'admin.youDoNotHavePermissionToAccessMessageReports' : 'admin.couldNotLoadReports')
         : '');
     const review = async (report, action) => {
         if (action === 'remove_message' && confirmRemovalId !== report.id) {
