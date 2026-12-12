@@ -302,7 +302,6 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 queryClient.invalidateQueries({ queryKey: ['artworks'] }),
             ]);
             setArtworkPage(1);
-            if (!wasEditing) navigate('/dashboard/artist/artworks', { replace: true });
         } catch (error) {
             if (error.response?.status === 422) {
                 const validationErrors = error.response.data.errors ?? {};
@@ -466,9 +465,9 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
 
     return <div className="w-full">
         <PageHeader
-            title={initialCreate ? "artworks.createArtwork" : "artworks.artworkManagement"}
-            description={initialCreate ? "artworks.requiredFieldsAreMarkedWith" : "artworks.newAndEditedArtworksAreResubmittedForAdministrat"}
-            actions={!initialCreate ? <Button variant="outline" size="sm" onClick={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} loading={loading}>{t("common.refresh")}</Button> : undefined}
+            title={t(initialCreate ? "artworks.createArtwork" : "artworks.artworkManagement")}
+            description={t(initialCreate ? "artworks.requiredFieldsAreMarkedWith" : "artworks.newAndEditedArtworksAreResubmittedForAdministrat")}
+            actions={!initialCreate ? <Button variant="outline" size="sm" onClick={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} loading={loading}>{t("admin.refresh")}</Button> : undefined}
         />
         <Container as="section" width="wide" className="space-y-6">
             {initialCreate && editorPanel()}
@@ -493,13 +492,13 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 </nav>}
             </section>}
             {!initialCreate && <Dialog open={editDialogOpen} onOpenChange={(open) => { setEditDialogOpen(open); if (!open) resetForm(); }}>
-                <DialogContent className="flex h-[min(88dvh,48rem)] max-h-[min(88dvh,48rem)] w-[min(22.5rem,calc(100vw-2rem))] max-w-none flex-col overflow-hidden p-0">
+                <DialogContent className="flex h-[min(88dvh,48rem)] max-h-[min(88dvh,48rem)] w-full max-w-xl flex-col overflow-hidden p-0">
                     <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section bg-paper p-5">
                         <div className="min-w-0"><DialogTitle>{t("artworks.editArtwork")}</DialogTitle><DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription></div>
                         <Button type="button" variant="ghost" size="sm" onClick={resetForm} aria-label={t("artworks.closeEditDialog")} className="h-9 w-9 shrink-0 p-0"><X size={18} aria-hidden="true" /></Button>
                     </div>
                     <div className="relative min-h-0 flex-1 overflow-hidden">
-                        <div ref={editDialogScrollRef} data-testid="artwork-edit-dialog-scroll" className="absolute inset-0 touch-pan-y overflow-x-hidden overflow-y-auto overscroll-y-contain px-5 py-5">{editorPanel(true)}</div>
+                        <div ref={editDialogScrollRef} data-testid="artwork-edit-dialog-scroll" className="absolute inset-0 touch-pan-y overflow-x-hidden overflow-y-auto overscroll-y-contain px-5 py-5"><div className="mx-auto w-full max-w-[22.5rem]">{editorPanel(true)}</div></div>
                         <span data-testid="artwork-edit-dialog-fade-top" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-30 h-8 bg-gradient-to-b from-paper via-paper/95 to-transparent transition-opacity duration-200 ${editDialogFades.start ? 'opacity-100' : 'opacity-0'}`} />
                         <span data-testid="artwork-edit-dialog-fade-bottom" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-8 bg-gradient-to-t from-paper via-paper/75 to-transparent transition-opacity duration-200 ${editDialogFades.end ? 'opacity-100' : 'opacity-0'}`} />
                     </div>
