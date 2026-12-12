@@ -30,6 +30,7 @@ class UpdateArtwork
         unset($attributes['images'], $attributes['image'], $attributes['replace_primary_image'], $attributes['image_order']);
         $storedPaths = [];
         $oldPrimaryPath = $artwork->image_path;
+        $oldGalleryPaths = [$oldPrimaryPath, ...$existingMedia->pluck('path')->all()];
         $newPrimaryPath = null;
 
         try {
@@ -45,7 +46,9 @@ class UpdateArtwork
                 $pathsByToken = ['existing:primary' => $oldPrimaryPath];
                 foreach ($existingMedia as $media) $pathsByToken['existing:'.$media->id] = $media->path;
                 foreach ($storedPaths as $index => $path) $pathsByToken['new:'.$index] = $path;
-                foreach ($imageOrder as $token) $orderedPaths[] = $pathsByToken[$token];
+                foreach ($imageOrder as $token) {
+                    if (isset($pathsByToken[$token])) $orderedPaths[] = $pathsByToken[$token];
+                }
                 $newPrimaryPath = array_shift($orderedPaths);
             }
 
@@ -88,6 +91,14 @@ class UpdateArtwork
             }
         }
         foreach ($storedPaths as $path) $this->imageVariants->generate($path);
+
+        if ($orderedGallery) {
+            $retainedPaths = array_filter([$newPrimaryPath, ...$orderedPaths]);
+            foreach (array_diff($oldGalleryPaths, $retainedPaths) as $removedPath) {
+                $this->imageVariants->deleteForOriginal($removedPath);
+                Storage::disk('local')->delete($removedPath);
+            }
+        }
 
         return $artwork->refresh()->load('media');
     }
