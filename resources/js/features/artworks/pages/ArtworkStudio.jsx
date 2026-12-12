@@ -66,6 +66,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const [message, setMessage] = useState('');
     const [imageError, setImageError] = useState('');
     const [successInfo, setSuccessInfo] = useState(null);
+    const [successDialogOpen, setSuccessDialogOpen] = useState(false);
     const [activePreview, setActivePreview] = useState(0);
     const [editDialogOpen, setEditDialogOpen] = useState(false);
     const editDialogScrollRef = useRef(null);
@@ -290,8 +291,8 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             const submittedTitle = form.title;
             resetForm();
             if (wasEditing) {
-                setSuccessInfo(null);
-                setMessage(data.message ? t(data.message) : t('artworks.submittedForReview'));
+                setSuccessInfo({ title: submittedTitle, message: data.message ? t(data.message) : t('artworks.submittedForReview') });
+                setSuccessDialogOpen(true);
             } else {
                 setSuccessInfo({ title: submittedTitle, message: data.message ? t(data.message) : t('artworks.submittedForReview') });
             }
@@ -364,7 +365,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         {previewItems.length > 0 && (
             <div className="grid grid-cols-1 gap-4">
                 <div className="min-w-0">
-                    <div className="mx-auto aspect-[3/4] w-full max-w-[30rem] overflow-hidden border border-border bg-surface-muted">
+                    <div className={`mx-auto overflow-hidden border border-border bg-surface-muted ${inDialog ? "aspect-[3/4] h-[min(34dvh,20rem)] w-auto max-w-full" : "aspect-[3/4] w-full max-w-[30rem]"}`}>
                         <MediaImage src={previewItems[Math.min(activePreview, previewItems.length - 1)]?.src} alt={previewItems[Math.min(activePreview, previewItems.length - 1)]?.name || t('artworks.selectedImagePreview')} className="h-full w-full" imageClassName="h-full w-full object-contain" loading="eager" />
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-1">
@@ -377,7 +378,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 <div role="group" aria-label={t('artworks.reorderGalleryImages')} className="flex min-w-0 gap-2 overflow-x-auto pb-2">
                     {previewItems.map((item, index) => <div key={item.key} className="relative w-28 shrink-0 rounded-sm border border-border bg-paper p-1.5 sm:w-32">
                         <button type="button" onClick={() => setActivePreview(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activePreview === index} className={`block w-full overflow-hidden rounded-sm border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 ${activePreview === index ? 'border-terracotta' : 'border-border hover:border-ink/50'}`}>
-                            <MediaImage src={item.src} alt="" className="aspect-[3/4] w-full" imageClassName="h-full w-full object-contain" loading="lazy" decoding="async" />
+                            <MediaImage src={item.src} alt="" className={inDialog ? "aspect-[3/4] h-[min(12dvh,7rem)] w-auto" : "aspect-[3/4] w-full"} imageClassName="h-full w-full object-contain" loading="lazy" decoding="async" />
                         </button>
                         <div className="mt-1.5 flex items-center justify-between gap-1">
                             <span className="text-[11px] font-semibold tabular-nums text-muted">{index + 1}/{previewItems.length}</span>
@@ -507,6 +508,23 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-divider-section bg-paper p-4 sm:px-7">
                         {message && <p role="alert" className="min-w-0 flex-1 text-sm text-danger">{message}</p>}
                         <div className="ms-auto flex items-center gap-2"><Button variant="outline" onClick={resetForm}>{t('artworks.cancelEditing')}</Button><Button type="submit" form="artwork-edit-form" disabled={busy || Boolean(imageError)} loading={busy}>{t('artworks.saveAndResubmitForReview')}</Button></div>
+                    </div>
+                </DialogContent>
+            </Dialog>}
+            {!initialCreate && <Dialog open={successDialogOpen} onOpenChange={(open) => { setSuccessDialogOpen(open); if (!open) setSuccessInfo(null); }}>
+                <DialogContent className="w-full max-w-md p-6 sm:p-8">
+                    <div className="text-center" role="status" aria-live="polite">
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-surface text-success">
+                            <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m5 12 4 4L19 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        </div>
+                        <p className="mt-5 text-xs font-extrabold tracking-[.14em] text-success">{t('artworks.submissionComplete')}</p>
+                        <DialogTitle className="mt-3 text-2xl font-black">{t('artworks.artworkSubmittedSuccessfully')}</DialogTitle>
+                        <DialogDescription className="mt-3 text-sm leading-7">{successInfo?.message ?? t('artworks.submittedForReview')}</DialogDescription>
+                        {successInfo?.title && <p className="mt-2 font-semibold">{successInfo.title}</p>}
+                        <div className="mt-7 flex flex-wrap justify-center gap-3">
+                            <Button onClick={() => { setSuccessDialogOpen(false); setSuccessInfo(null); navigate('/dashboard/artist/artworks/new'); }}>{t('artworks.registerNewArtwork')}</Button>
+                            <Button variant="outline" onClick={() => { setSuccessDialogOpen(false); setSuccessInfo(null); }}>{t('artworks.viewMyArtworks')}</Button>
+                        </div>
                     </div>
                 </DialogContent>
             </Dialog>}
