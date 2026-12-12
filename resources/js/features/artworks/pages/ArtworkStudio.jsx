@@ -485,7 +485,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             </section>}
             {!initialCreate && <Dialog open={editDialogOpen} onOpenChange={(open) => { setEditDialogOpen(open); if (!open) resetForm(); }}>
                 <DialogContent className="flex max-h-[min(88dvh,48rem)] w-full max-w-xl flex-col overflow-hidden p-0">
-                    <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
+                    <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section bg-paper p-5 sm:px-7">
                         <div className="min-w-0"><DialogTitle>{t("artworks.editArtwork")}</DialogTitle><DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription></div>
                         <Button type="button" variant="ghost" size="sm" onClick={resetForm} aria-label={t("artworks.closeEditDialog")} className="h-9 w-9 shrink-0 p-0"><X size={18} aria-hidden="true" /></Button>
                     </div>
@@ -494,7 +494,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <span data-testid="artwork-edit-dialog-fade-top" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-30 h-8 bg-gradient-to-b from-paper via-paper/95 to-transparent transition-opacity duration-200 ${editDialogFades.start ? 'opacity-100' : 'opacity-0'}`} />
                         <span data-testid="artwork-edit-dialog-fade-bottom" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-8 bg-gradient-to-t from-paper via-paper/75 to-transparent transition-opacity duration-200 ${editDialogFades.end ? 'opacity-100' : 'opacity-0'}`} />
                     </div>
-                    <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-paper px-5 py-4 sm:px-7">
+                    <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-divider-section bg-paper p-4 sm:px-7">
                         {message && <p role="alert" className="min-w-0 flex-1 text-sm text-danger">{message}</p>}
                         <div className="ms-auto flex items-center gap-2"><Button variant="outline" onClick={resetForm}>{t('artworks.cancelEditing')}</Button><Button type="submit" form="artwork-edit-form" disabled={busy || Boolean(imageError)} loading={busy}>{t('artworks.saveAndResubmitForReview')}</Button></div>
                     </div>
