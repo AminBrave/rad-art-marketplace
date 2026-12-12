@@ -493,7 +493,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 </nav>}
             </section>}
             {!initialCreate && <Dialog open={editDialogOpen} onOpenChange={(open) => { setEditDialogOpen(open); if (!open) resetForm(); }}>
-                <DialogContent className="flex h-[min(88dvh,48rem)] max-h-[min(88dvh,48rem)] w-full w-[min(22.5rem,calc(100vw-2rem))] max-w-none flex-col overflow-hidden p-0">
+                <DialogContent className="flex h-[min(88dvh,48rem)] max-h-[min(88dvh,48rem)] w-[min(22.5rem,calc(100vw-2rem))] max-w-none flex-col overflow-hidden p-0">
                     <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section bg-paper p-5">
                         <div className="min-w-0"><DialogTitle>{t("artworks.editArtwork")}</DialogTitle><DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription></div>
                         <Button type="button" variant="ghost" size="sm" onClick={resetForm} aria-label={t("artworks.closeEditDialog")} className="h-9 w-9 shrink-0 p-0"><X size={18} aria-hidden="true" /></Button>
