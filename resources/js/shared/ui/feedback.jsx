@@ -45,7 +45,7 @@ export function ErrorState({ title = 'common.errorTitle', description, onRetry, 
     return (
         <section role="alert" className={`grid justify-items-start gap-3  border border-[color:color-mix(in_srgb,var(--color-danger)_30%,transparent)] bg-surface p-5 ${className}`}>
             <h2 className="font-bold text-danger">{t(title)}</h2>
-            {description && <p className="text-sm leading-7 text-muted">{t(description)}</p>}
+            {description && <p className="text-sm leading-7 text-muted">{Array.isArray(description) ? description.map(t).join(' ') : t(description)}</p>}
             {onRetry && <Button variant="outline" size="sm" onClick={onRetry}>{t(retryLabel)}</Button>}
         </section>
     );
