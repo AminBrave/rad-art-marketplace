@@ -355,9 +355,9 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     </div>
                 ) : (
                     <>
-                                        <form id={inDialog ? 'artwork-edit-form' : undefined} ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-6">
+                                        <form id={inDialog ? 'artwork-edit-form' : undefined} ref={formRef} onSubmit={saveArtwork} noValidate className={inDialog ? "grid grid-cols-1 gap-y-6 md:grid-cols-2 md:items-start md:gap-x-8 md:gap-y-8" : "space-y-6"}>
 
-<section aria-labelledby="artwork-images-heading" className="space-y-3">
+<section aria-labelledby="artwork-images-heading" className={`space-y-3 ${inDialog ? "md:col-start-1 md:row-start-1" : ""}`}
     <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepOne')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
     <div className="space-y-3">
         <label htmlFor="artwork-images" className="block text-sm font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</label>
@@ -399,7 +399,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     </div>
 </section>
 
-<section aria-labelledby="artwork-story-heading" className="space-y-3">
+<section aria-labelledby="artwork-story-heading" className={`space-y-3 ${inDialog ? "md:col-start-2 md:row-start-1" : ""}`}
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepTwo')}</p><h3 id="artwork-story-heading" className="mt-1 text-lg font-black">{t('artworks.artworkStory')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.describeTheWorkClearly')}</p></div>
                                 <div className="grid grid-cols-2 gap-3">
                                     <FormField label="artworks.artworkType" required error={errors.artwork_type?.[0]} className="col-span-2 gap-1.5">
@@ -414,11 +414,11 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 </div>
                             </section>
 
-                            <div className="border-t border-border" />
+                            <div className={`border-t border-border ${inDialog ? "md:hidden" : ""}`} />
 
-<section aria-labelledby="artwork-specs-heading" className="space-y-3">
+<section aria-labelledby="artwork-specs-heading" className={`space-y-3 ${inDialog ? "md:col-start-1 md:row-start-2" : ""}`}
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepThree')}</p><h3 id="artwork-specs-heading" className="mt-1 text-lg font-black">{t('artworks.artisticSpecifications')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.specificationsChangeWithArtworkType')}</p></div>
-                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+                                <div className={`grid grid-cols-2 gap-3 ${inDialog ? "sm:grid-cols-2 xl:grid-cols-2" : "sm:grid-cols-3 xl:grid-cols-4"}`}>
                                     {bilingualField({ name: 'medium', label: 'artworks.mediumMaterials', maxLength: 120 })}
                                     {bilingualField({ name: 'dimensions', label: 'artworks.dimensions', maxLength: 120 })}
                                     <FormField label="artworks.yearCreated" error={errors.year?.[0]} className="gap-1.5"><TextInput name="year" type="number" value={form.year} onChange={updateForm} min="1000" max={new Date().getFullYear() + 1} className="min-h-10 px-2.5 py-1.5" /></FormField>
@@ -441,17 +441,17 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 </div>
                             </section>
 
-                            <div className="border-t border-border" />
+                            <div className={`border-t border-border ${inDialog ? "md:hidden" : ""}`} />
 
-<section aria-labelledby="artwork-context-heading" className="space-y-3">
+<section aria-labelledby="artwork-context-heading" className={`space-y-3 ${inDialog ? "md:col-start-2 md:row-start-2" : ""}`}
                                 <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepFour')}</p><h3 id="artwork-context-heading" className="mt-1 text-lg font-black">{t('artworks.contextAndAvailability')}</h3></div>
-                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+                                <div className={`grid grid-cols-2 gap-3 ${inDialog ? "sm:grid-cols-2 xl:grid-cols-2" : "sm:grid-cols-3 xl:grid-cols-4"}`}>
                                     <FormField label="artworks.priceIrr" error={errors.price?.[0]} className="gap-1.5"><TextInput name="price" type="number" value={form.price} onChange={updateForm} min="0" step="1" className="min-h-10 px-2.5 py-1.5" /></FormField>
                                     <FormField label="artworks.availability" required error={errors.availability?.[0]} className="gap-1.5"><SelectField translateOptions={false} name="availability" value={form.availability} onChange={updateForm} className="min-h-10 px-2.5 py-1.5"><option value="available">{t('artworks.available')}</option><option value="sold">{t('artworks.sold')}</option><option value="not_for_sale">{t('artworks.notForSale')}</option></SelectField></FormField>
                                 </div>
                             </section>
 
-                            <div className="border-t border-border" />
+                            <div className={`border-t border-border ${inDialog ? "md:hidden" : ""}`} />
 
 {!inDialog && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
                                 {message && <p role="alert" className="text-sm text-danger">{message}</p>}
@@ -492,7 +492,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 </nav>}
             </section>}
             {!initialCreate && <Dialog open={editDialogOpen} onOpenChange={(open) => { setEditDialogOpen(open); if (!open) resetForm(); }}>
-                <DialogContent className="flex h-[min(88dvh,48rem)] max-h-[min(88dvh,48rem)] w-full max-w-xl flex-col overflow-hidden p-0">
+                <DialogContent className="flex h-[min(88dvh,48rem)] max-h-[min(88dvh,48rem)] w-full max-w-xl flex-col overflow-hidden p-0 md:max-w-4xl xl:max-w-5xl">
                     <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section bg-paper p-5 sm:px-7">
                         <div className="min-w-0"><DialogTitle>{t("artworks.editArtwork")}</DialogTitle><DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription></div>
                         <Button type="button" variant="ghost" size="sm" onClick={resetForm} aria-label={t("artworks.closeEditDialog")} className="h-9 w-9 shrink-0 p-0"><X size={18} aria-hidden="true" /></Button>
