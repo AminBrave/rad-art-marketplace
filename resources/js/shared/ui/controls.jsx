@@ -92,7 +92,7 @@ const controlClass = 'w-full min-h-11 border border-border-strong bg-paper px-3.
 
 export const TextInput = forwardRef(function TextInput({ className = '', dir, type = 'text', ...props }, ref) {
     const { locale } = useLanguage();
-    const isLtrValue = ['email', 'number', 'tel', 'url'].includes(type);
+    const isLtrValue = ['email', 'password', 'tel', 'url'].includes(type);
     return <input ref={ref} type={type} dir={dir ?? (isLtrValue || locale !== 'fa' ? 'ltr' : 'rtl')} className={cn(controlClass, className)} {...props} />;
 });
 
