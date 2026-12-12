@@ -467,7 +467,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         <PageHeader
             title={t(initialCreate ? "artworks.createArtwork" : "artworks.artworkManagement")}
             description={t(initialCreate ? "artworks.requiredFieldsAreMarkedWith" : "artworks.newAndEditedArtworksAreResubmittedForAdministrat")}
-            actions={!initialCreate ? <Button variant="outline" size="sm" onClick={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} loading={loading}>{t("admin.refresh")}</Button> : undefined}
+            actions={!initialCreate ? <Button variant="outline" size="sm" onClick={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} loading={loading}>{t("common.refresh")}</Button> : undefined}
         />
         <Container as="section" width="wide" className="space-y-6">
             {initialCreate && editorPanel()}
