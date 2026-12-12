@@ -67,7 +67,7 @@ export function AdminArtworkModeration() {
         <Container as="section" width="wide" className="space-y-6">
         <nav className="flex flex-wrap gap-x-5 gap-y-2 border-b border-border" aria-label={t("admin.filterArtworkStatus")}>{statuses.map((item) => <Button variant="ghost" key={item.value} type="button" aria-pressed={status === item.value} onClick={() => chooseStatus(item.value)} className={"min-h-11 border-b-2 px-1 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none " + (status === item.value ? 'border-terracotta text-terracotta-strong' : 'border-transparent text-muted hover:border-border-strong hover:text-ink')}>{statusLabelByValue[item.value]}</Button>)}</nav>
         {message && <SuccessState title={message} />}{error && <ErrorState title={"admin.actionFailed"} description={error} onRetry={load} />}
-        {loading ? <ArtworkModerationSkeleton count={4} /> : !result?.data?.length ? <EmptyState title={"admin.noArtworksInThisStatus"} description={"admin.chooseAnotherStatusToReviewPreviousDecisions"} /> : <>
+        {loading ? <ArtworkModerationSkeleton count={4} /> : artworksQuery.isError ? null : !result?.data?.length ? <EmptyState title={"admin.noArtworksInThisStatus"} description={"admin.chooseAnotherStatusToReviewPreviousDecisions"} /> : <>
             <MediaCollection gridClassName="grid-cols-1 gap-x-6 gap-y-8 xl:grid-cols-2" masonryClassName="gap-6 xl:columns-2" listClassName="gap-5" label={t('admin.queueForReview')}>{result.data.map((artwork) => {
                 const actionable = artwork.status === 'pending_review';
                 return <article key={artwork.id} className="min-w-0 border-y border-ink bg-transparent py-4">
