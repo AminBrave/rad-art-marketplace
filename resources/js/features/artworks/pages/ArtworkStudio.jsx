@@ -179,7 +179,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             const currentIndex = Number(key.slice(4));
             return currentIndex > fileIndex ? `new:${currentIndex - 1}` : key;
         }));
-        setActivePreview((current) => Math.max(0, Math.min(current, previewItems.length - 2)));
+        setActivePreview((current) => current > index ? current - 1 : Math.min(current, previewItems.length - 2));
         const input = document.getElementById('artwork-images');
         if (input) input.value = '';
     };
@@ -191,7 +191,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             [next[index], next[target]] = [next[target], next[index]];
             return next;
         });
-        setActivePreview(target);
+        setActivePreview((current) => current === index ? target : current === target ? index : current);
     };
     const clearImageInput = () => {
         const input = document.getElementById('artwork-images');
@@ -329,7 +329,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     }).filter(Boolean);
 
     const editorPanel = (inDialog = false) => (
-            <section id={inDialog ? undefined : "artwork-editor"} className="border-y border-border py-6 sm:py-8">
+            <section className="border-y border-border py-6 sm:py-8">
                 {successInfo ? (
                     <div className="mx-auto max-w-2xl py-10 text-center" role="status" aria-live="polite">
                         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-surface text-success">
@@ -367,7 +367,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <Button size="sm" variant="outline" disabled={activePreview >= previewItems.length - 1} onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))}>{t('artworks.nextImage')}</Button>
                     </div>
                 </div>
-                <div className="flex min-w-0 gap-2 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-2" aria-label={t('artworks.reorderGalleryImages')}>
+                <div role="group" aria-label={t('artworks.reorderGalleryImages')} className="flex min-w-0 gap-2 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-2">
                     {previewItems.map((item, index) => <div key={item.key} className="relative w-24 shrink-0 rounded-sm border border-border bg-paper p-1.5 sm:w-28 md:w-auto md:min-w-0">
                         <button type="button" onClick={() => setActivePreview(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activePreview === index} className={`block w-full overflow-hidden rounded-sm border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 ${activePreview === index ? 'border-terracotta' : 'border-border hover:border-ink/50'}`}>
                             <MediaImage src={item.src} alt="" className="aspect-[3/4] w-full" imageClassName="h-full w-full object-contain" loading="lazy" decoding="async" />
