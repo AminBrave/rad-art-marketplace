@@ -43,7 +43,7 @@ export function AdminArtworkModeration() {
     const loading = artworksQuery.isPending;
     const load = () => { setActionError(''); return artworksQuery.refetch(); };
     const error = actionError || (artworksQuery.isError
-        ? (artworksQuery.error.response?.status === 403 ? '"admin.thisAccountCannotAccessTheArtworkReviewQueue"' : '"admin.couldNotLoadArtworksPleaseTryAgain"')
+        ? (artworksQuery.error.response?.status === 403 ? 'admin.thisAccountCannotAccessTheArtworkReviewQueue' : 'admin.couldNotLoadArtworksPleaseTryAgain')
         : '');
     const chooseStatus = (value) => { setActionError(''); setMessage(''); setParams(value === 'pending_review' ? {} : { status: value }); };
     const changePage = (next) => setParams({ ...(status !== 'pending_review' ? { status } : {}), ...(next > 1 ? { page: String(next) } : {}) });
