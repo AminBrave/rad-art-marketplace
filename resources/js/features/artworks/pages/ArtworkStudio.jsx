@@ -361,6 +361,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         <label htmlFor="artwork-images" className="block text-sm font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</label>
         <FileInput id="artwork-images" aria-invalid={Boolean(errors.images || errors.image)} multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="bg-canvas px-3 py-3 file:ms-3" />
         <p id="artwork-images-help" className="text-xs leading-6 text-muted">{t('artworks.imageGalleryUploadHelp')}</p>
+        <p className="text-xs leading-5 text-muted">{t('artworks.galleryOrderingHint')}</p>
         {fieldError('images')}{fieldError('image')}{imageError && <p role="alert" className="text-xs text-danger">{imageError}</p>}
         {previewItems.length > 0 && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.45fr)_minmax(10rem,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(12rem,1fr)] md:items-start">
