@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import { AuthProvider } from '../../shared/auth';
 import { AppRoutes } from './routes';
+import FormValidationScroll from '../../shared/ui/FormValidationScroll';
 
 function RouteScrollRestoration() {
     const { pathname, hash } = useLocation();
@@ -23,6 +24,7 @@ export default function AppRouter() {
         <AuthProvider>
             <BrowserRouter>
                 <RouteScrollRestoration />
+                <FormValidationScroll />
                 <AppRoutes />
             </BrowserRouter>
         </AuthProvider>
