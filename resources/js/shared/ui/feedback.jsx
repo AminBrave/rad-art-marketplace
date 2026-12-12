@@ -50,7 +50,7 @@ export function ErrorState({ title = 'common.errorTitle', description, onRetry, 
     const { t } = useLanguage();
     return (
         <section role="alert" className={`grid justify-items-start gap-3  border border-[color:color-mix(in_srgb,var(--color-danger)_30%,transparent)] bg-surface p-5 ${className}`}>
-            <h2 className="font-bold text-danger">{t(title)}</h2>
+            <h2 className="font-bold text-danger">{translateFeedbackValue(title, t)}</h2>
             {description && <p className="text-sm leading-7 text-muted">{Array.isArray(description) ? description.map((value) => translateFeedbackValue(value, t)).join(' ') : translateFeedbackValue(description, t)}</p>}
             {onRetry && <Button variant="outline" size="sm" onClick={onRetry}>{t(retryLabel)}</Button>}
         </section>
@@ -62,7 +62,7 @@ export function SuccessState({ title, description, className = '' }) {
     return (
         <div role="status" className={` border border-border border-s-2 border-s-success bg-surface px-4 py-3 ${className}`}>
             <p className="font-semibold text-olive">{translateFeedbackValue(title, t)}</p>
-            {description && <p className="mt-1 text-sm leading-6 text-muted">{t(description)}</p>}
+            {description && <p className="mt-1 text-sm leading-6 text-muted">{translateFeedbackValue(description, t)}</p>}
         </div>
     );
 }
@@ -71,7 +71,7 @@ export function PermissionState({ title = 'common.permissionDenied', description
     const { t } = useLanguage();
     return (
         <section role="status" className={` border border-border bg-surface-muted p-5 ${className}`}>
-            <h2 className="font-bold text-ink">{t(title)}</h2>
+            <h2 className="font-bold text-ink">{translateFeedbackValue(title, t)}</h2>
             {description && <p className="mt-2 text-sm leading-7 text-muted">{t(description)}</p>}
         </section>
     );
