@@ -78,6 +78,9 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const cropViewportRef = useRef(null);
     const cropDragRef = useRef(null);
     const [editDialogOpen, setEditDialogOpen] = useState(false);
+    const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+    const [artworkToDelete, setArtworkToDelete] = useState(null);
+    const [deleteError, setDeleteError] = useState('');
     const editDialogScrollRef = useRef(null);
     const editDialogFades = useScrollOverflow(editDialogScrollRef, {
         axis: 'vertical',
@@ -132,6 +135,22 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         }),
     });
     const busy = saveArtworkMutation.isPending;
+
+    const deleteArtworkMutation = useMutation({
+        mutationKey: ['artist', 'artworks', 'delete', user?.id],
+        mutationFn: (artworkId) => axios.delete(`/api/v1/artist/artworks/${artworkId}`),
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: ['artist', 'artworks', user?.id] });
+            setDeleteDialogOpen(false);
+            setArtworkToDelete(null);
+            setDeleteError('');
+        },
+        onError: (error) => {
+            setDeleteError(error.response?.status === 403
+                ? t('artworks.cannotDeleteThisArtwork')
+                : t('artworks.couldNotDeleteArtwork'));
+        },
+    });
 
     useEffect(() => {
         const urls = imageFiles.map((file) => window.URL.createObjectURL(file));
@@ -241,6 +260,16 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         setSuccessInfo(null);
         resetForm();
     };
+    const requestDeleteArtwork = (item) => {
+        setArtworkToDelete(item);
+        setDeleteError('');
+        setDeleteDialogOpen(true);
+    };
+    const confirmDeleteArtwork = () => {
+        if (!artworkToDelete || deleteArtworkMutation.isPending) return;
+        deleteArtworkMutation.mutate(artworkToDelete.id);
+    };
+
     const editArtwork = (item) => {
         setEditingId(item.id);
         setSpecificationsByType({ [item.artwork_type ?? 'painting_drawing']: item.specifications ?? {} });
@@ -455,13 +484,13 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 <div className="min-w-0">
                     <div className="relative mx-auto flex w-full max-w-[34rem] items-center justify-center gap-2">
                         <button type="button" onClick={() => setActivePreview((value) => Math.max(0, value - 1))} disabled={activePreview <= 0} aria-label={t('artworks.previousImage')} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border bg-paper text-ink shadow-sm transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
-                            <ArrowLeft size={18} aria-hidden="true" />
+                            {locale === 'fa' ? <ArrowRight size={18} aria-hidden="true" /> : <ArrowLeft size={18} aria-hidden="true" />}
                         </button>
                         <div className={`overflow-hidden border border-border bg-surface-muted ${inDialog ? "aspect-[3/4] h-[min(30dvh,18rem)] w-[min(22.5dvh,13.5rem)] max-w-full" : "aspect-[3/4] w-full max-w-[30rem]"}`}>
                             <MediaImage src={previewItems[Math.min(activePreview, previewItems.length - 1)]?.src} alt={previewItems[Math.min(activePreview, previewItems.length - 1)]?.name || t('artworks.selectedImagePreview')} className="h-full w-full" imageClassName="h-full w-full object-contain" loading="eager" />
                         </div>
                         <button type="button" onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))} disabled={activePreview >= previewItems.length - 1} aria-label={t('artworks.nextImage')} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border bg-paper text-ink shadow-sm transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
-                            <ArrowRight size={18} aria-hidden="true" />
+                            {locale === 'fa' ? <ArrowLeft size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
                         </button>
                     </div>
                     <div className="mt-2 flex items-center justify-center gap-3">
@@ -593,7 +622,10 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                             <p className="text-xs text-muted">{artworkTypeLabels[item.artwork_type] ?? t('artworks.artworkType')}</p>
                             <p className="text-xs leading-6 text-muted">{statusGuidance[item.status] ?? t('artworks.statusGuidance.default')}</p>
                             {item.rejection_note && <div className="border-s-2 border-danger bg-surface-muted p-3 text-xs leading-6 text-danger"><p className="mb-1 font-bold">{t('artworks.administratorFeedback')}</p>{item.rejection_note}</div>}
-                            <Button variant="outline" size="sm" onClick={() => editArtwork(item)}>{t('public.editArtwork')}</Button>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <Button variant="outline" size="sm" onClick={() => editArtwork(item)}>{t('public.editArtwork')}</Button>
+                                <Button variant="danger" size="sm" onClick={() => requestDeleteArtwork(item)}><Trash2 size={14} aria-hidden="true" />{t('artworks.deleteArtwork')}</Button>
+                            </div>
                         </div>
                     </article>)}</MediaCollection>}
                 {artworks.length > 0 && !loading && <nav aria-label={t('artworks.submittedArtworkPages')} className="flex items-center justify-center gap-3 border-t border-border pt-6">
@@ -602,6 +634,23 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     <Button variant="outline" size="sm" disabled={loading || !hasMoreArtworks} onClick={() => setArtworkPage((current) => current + 1)}>{t('artworks.next')}</Button>
                 </nav>}
             </section>}
+            {!initialCreate && <Dialog open={deleteDialogOpen} onOpenChange={(open) => {
+                if (deleteArtworkMutation.isPending) return;
+                setDeleteDialogOpen(open);
+                if (!open) { setArtworkToDelete(null); setDeleteError(''); }
+            }}>
+                <DialogContent className="w-full max-w-md p-6 sm:p-7">
+                    <div className="space-y-3">
+                        <DialogTitle>{t('artworks.confirmDeleteArtwork')}</DialogTitle>
+                        <DialogDescription>{t('artworks.deleteArtworkConfirmation', { title: artworkToDelete?.title ?? '' })}</DialogDescription>
+                        {deleteError && <p role="alert" className="text-sm text-danger">{deleteError}</p>}
+                    </div>
+                    <div className="mt-6 flex flex-wrap justify-end gap-2">
+                        <Button variant="outline" onClick={() => setDeleteDialogOpen(false)} disabled={deleteArtworkMutation.isPending}>{t('common.cancel')}</Button>
+                        <Button variant="danger" onClick={confirmDeleteArtwork} loading={deleteArtworkMutation.isPending}>{t('artworks.deleteArtwork')}</Button>
+                    </div>
+                </DialogContent>
+            </Dialog>}
             {!initialCreate && <Dialog open={editDialogOpen} onOpenChange={(open) => { setEditDialogOpen(open); if (!open) resetForm(); }}>
                 <DialogContent className="flex h-[min(88dvh,48rem)] max-h-[min(88dvh,48rem)] w-full max-w-xl flex-col overflow-hidden p-0 md:max-w-4xl xl:max-w-5xl">
                     <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section bg-paper p-5 sm:px-7">
