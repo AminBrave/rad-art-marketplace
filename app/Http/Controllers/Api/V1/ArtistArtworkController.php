@@ -54,7 +54,6 @@ class ArtistArtworkController extends Controller
         ]);
     }
 
-
     public function destroy(Artwork $artwork, ArtworkImageVariants $imageVariants): JsonResponse
     {
         $this->authorize('delete', $artwork);
