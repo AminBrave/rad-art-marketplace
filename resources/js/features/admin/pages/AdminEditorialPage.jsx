@@ -130,7 +130,7 @@ export function AdminEditorialPage() {
                 <div className="flex flex-wrap gap-2"><Button onClick={() => saveCollection(false)} loading={busy}>{editing ? t('admin.saveChanges') : t('admin.saveDraft')}</Button>{!editing && <Button variant="outline" disabled={busy} onClick={() => saveCollection(true)}>{t('admin.saveAndPublish')}</Button>}{editing && <Button variant="outline" disabled={busy} onClick={reset}>{t('admin.cancelEditing')}</Button>}</div>
             </section>
             <section className="space-y-4"><SectionHeader title={"admin.savedCollections"} actions={<><Button variant="outline" size="sm" onClick={saveCollectionOrder} disabled={busy || collections.length < 2}>{t('admin.saveOrder')}</Button><Button variant="outline" size="sm" onClick={load} loading={loading}>{t('admin.refresh')}</Button></>} />
-                {collections.length ? <div className="grid gap-3">{collections.map((collection, index) => <article key={collection.id} className="border-t border-border bg-transparent py-5 first:border-t-0 sm:px-1">
+                {!editorialQuery.isError && collections.length ? <div className="grid gap-3">{collections.map((collection, index) => <article key={collection.id} className="border-t border-border bg-transparent py-5 first:border-t-0 sm:px-1">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><h3 className="font-black">{localizedValue(collection, 'title', locale)}</h3><span className={collection.status === 'published' ? 'bg-[color:color-mix(in_srgb,var(--color-olive)_10%,transparent)] px-2 py-1 text-[10px] font-bold text-olive' : 'bg-surface-muted px-2 py-1 text-[10px] font-bold text-muted'}>{collection.status === 'published' ? t('admin.published') : t('admin.draft')}</span></div><p className="mt-2 text-xs text-muted">{(collection.artworks_count ?? 0).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US')} {t('admin.artworksInThisCollection')}</p><p dir="ltr" className="mt-1 break-all text-start text-[11px] text-muted">{collection.slug}</p></div>
                         <span className="text-xs font-bold text-muted">{t('admin.position')} {index + 1}</span>
@@ -165,7 +165,7 @@ export function AdminEditorialPage() {
                             <Button size="sm" variant="primary" disabled={busy} onClick={() => publish(collection, true)}>{t("admin.publishCollection")}</Button>
                         )}
                     </div>
-                </article>)}</div> : <EmptyState title="admin.noCollectionsYet" />}</section>
+                </article>)}</div> : !editorialQuery.isError ? <EmptyState title="admin.noCollectionsYet" /> : null}</section>
             <section className="space-y-5 border-y border-border bg-transparent py-6 sm:py-8">
                 <SectionHeader title={"admin.featuredArtists"} description={'admin.selectionsAppearOnTheHomepageInTheOrderYouChoo'} className="border-0 pb-0" />
                 <div className="grid gap-3 sm:grid-cols-2">
