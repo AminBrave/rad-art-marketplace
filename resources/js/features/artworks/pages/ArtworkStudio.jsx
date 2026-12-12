@@ -7,6 +7,7 @@ import { useLanguage } from '../../../shared/i18n';
 import { Badge, Button, EmptyState, ErrorState, FormField, TextInput, TextareaField, FileInput, UploadFeedback, MediaImage, SelectField, Container, Dialog, DialogContent, DialogTitle, DialogDescription } from '../../../shared/ui';
 import { ArtworkStudioListSkeleton } from '../components/skeletons';
 import { MediaCollection } from '../../../shared/ui';
+import { useScrollOverflow } from '../../../shared/hooks';
 
 const emptyArtwork = {
     title: '', description: '', medium: '', dimensions: '', year: '', price: '',
@@ -66,6 +67,12 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const [successInfo, setSuccessInfo] = useState(null);
     const [activePreview, setActivePreview] = useState(0);
     const [editDialogOpen, setEditDialogOpen] = useState(false);
+    const editDialogScrollRef = useRef(null);
+    const editDialogFades = useScrollOverflow(editDialogScrollRef, {
+        axis: 'vertical',
+        enabled: editDialogOpen,
+        contentKey: [editingId, existingImages.length, imageFiles.length].join('|'),
+    });
 
     const artworkTypesQuery = useQuery({
         queryKey: ['artwork-types'],
@@ -481,10 +488,10 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <div className="min-w-0"><DialogTitle>{t("artworks.editArtwork")}</DialogTitle><DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription></div>
                         <Button type="button" variant="ghost" size="sm" onClick={resetForm} aria-label={t("artworks.closeEditDialog")} className="h-9 w-9 shrink-0 p-0"><X size={18} aria-hidden="true" /></Button>
                     </div>
-                    <div className="relative min-h-0 flex-1">
-                        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-5 bg-gradient-to-b from-paper to-transparent" />
-                        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-5 bg-gradient-to-t from-paper to-transparent" />
-                        <div className="h-full overflow-y-auto overscroll-contain px-5 py-5 sm:px-7 sm:py-6">{editorPanel(true)}</div>
+                    <div className="relative min-h-0 flex-1 overflow-hidden">
+                        <div ref={editDialogScrollRef} data-testid="artwork-edit-dialog-scroll" className="absolute inset-0 touch-pan-y overflow-x-hidden overflow-y-auto overscroll-y-contain px-5 py-5 sm:px-7 sm:py-6">{editorPanel(true)}</div>
+                        <span data-testid="artwork-edit-dialog-fade-top" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 z-30 h-8 bg-gradient-to-b from-paper via-paper/95 to-transparent transition-opacity duration-200 ${editDialogFades.start ? 'opacity-100' : 'opacity-0'}`} />
+                        <span data-testid="artwork-edit-dialog-fade-bottom" aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-8 bg-gradient-to-t from-paper via-paper/75 to-transparent transition-opacity duration-200 ${editDialogFades.end ? 'opacity-100' : 'opacity-0'}`} />
                     </div>
                     <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-paper px-5 py-4 sm:px-7">
                         {message && <p role="alert" className="min-w-0 flex-1 text-sm text-danger">{message}</p>}
