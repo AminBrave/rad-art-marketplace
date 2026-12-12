@@ -22,7 +22,7 @@ class AdminArtworkCommentReportController extends Controller
                 'reporter:id,name',
                 'comment' => fn ($query) => $query->withTrashed()->with([
                     'user:id,name',
-                    'artwork:id,slug,title,title_en',
+                    'artwork:id,slug,title',
                 ]),
             ])
             ->latest()
