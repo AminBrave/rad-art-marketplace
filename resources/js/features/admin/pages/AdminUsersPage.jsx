@@ -40,7 +40,7 @@ export function AdminUsersPage() {
     const loading = usersQuery.isPending;
     const load = () => { setActionError(''); return usersQuery.refetch(); };
     const error = actionError || (usersQuery.isError
-        ? (usersQuery.error.response?.status === 403 ? '"admin.thisAccountCannotViewUsers"' : '"admin.couldNotLoadTheUserListPleaseTryAgain"')
+        ? (usersQuery.error.response?.status === 403 ? 'admin.thisAccountCannotViewUsers' : 'admin.couldNotLoadTheUserListPleaseTryAgain')
         : '');
     const changePage = (next) => setParams(next > 1 ? { page: String(next) } : {});
     const updateRole = async (item) => {
