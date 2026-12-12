@@ -72,7 +72,7 @@ export function PermissionState({ title = 'common.permissionDenied', description
     return (
         <section role="status" className={` border border-border bg-surface-muted p-5 ${className}`}>
             <h2 className="font-bold text-ink">{translateFeedbackValue(title, t)}</h2>
-            {description && <p className="mt-2 text-sm leading-7 text-muted">{t(description)}</p>}
+            {description && <p className="mt-2 text-sm leading-7 text-muted">{translateFeedbackValue(description, t)}</p>}
         </section>
     );
 }
