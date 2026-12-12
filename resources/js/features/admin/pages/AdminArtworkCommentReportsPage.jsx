@@ -88,7 +88,7 @@ export function AdminArtworkCommentReportsPage() {
         </div>
         {message && <SuccessState title={message} />}
         {error && <ErrorState title={"admin.actionFailed"} description={error} onRetry={load} />}
-        {loading ? <MessageReportsSkeleton count={3} /> : !result?.data?.length ? (
+        {loading ? <MessageReportsSkeleton count={3} /> : reportsQuery.isError ? null : !result?.data?.length ? (
             <EmptyState title={"admin.noReportsToDisplay"} description={"admin.artworkCommentReportsAppearHereAfterSubmission"} />
         ) : <>
             <div className="space-y-4">
