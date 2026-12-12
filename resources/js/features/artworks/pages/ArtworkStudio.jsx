@@ -375,19 +375,19 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <Button size="sm" variant="outline" disabled={activePreview >= previewItems.length - 1} onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))}>{t('artworks.nextImage')}</Button>
                     </div>
                 </div>
-                <div role="group" aria-label={t('artworks.reorderGalleryImages')} className="flex min-w-0 gap-2 overflow-x-auto pb-2">
+                <div role="group" aria-label={t('artworks.reorderGalleryImages')} className={`flex min-w-0 gap-2 overflow-x-auto pb-2 ${inDialog ? "w-[min(22.5dvh+1rem,14.5rem)] max-w-full" : "w-full"}`}>
                     {previewItems.map((item, index) => <div key={item.key} className={`relative shrink-0 rounded-sm border border-border bg-paper p-1.5 ${inDialog ? "w-[min(7.5dvh,4.5rem)]" : "w-28 sm:w-32"}`}>
                         <button type="button" onClick={() => setActivePreview(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activePreview === index} className={`block w-full overflow-hidden rounded-sm border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 ${activePreview === index ? 'border-terracotta' : 'border-border hover:border-ink/50'}`}>
                             <MediaImage src={item.src} alt="" className={inDialog ? "aspect-[3/4] h-[min(10dvh,6rem)] w-full" : "aspect-[3/4] w-full"} imageClassName="h-full w-full object-contain" loading="lazy" decoding="async" />
                         </button>
-                        <div className="mt-1.5 flex items-center justify-between gap-1">
+                        <div className="mt-1.5 flex flex-col items-center gap-1">
                             <span className="text-[11px] font-semibold tabular-nums text-muted">{index + 1}/{previewItems.length}</span>
-                            <div className="flex items-center gap-0.5" dir="ltr">
-                                <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-9 w-9 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowLeft size={15} aria-hidden="true" /></button>
-                                <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-9 w-9 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowRight size={15} aria-hidden="true" /></button>
+                            <div className="flex items-center justify-center gap-0.5" dir="ltr">
+                                <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowLeft size={14} aria-hidden="true" /></button>
+                                <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowRight size={14} aria-hidden="true" /></button>
                             </div>
+                            {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="grid h-6 w-6 place-items-center rounded-full bg-ink text-sm leading-none text-inverse shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">×</button>}
                         </div>
-                        {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-sm text-inverse shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">×</button>}
                     </div>)}
                 </div>
             </div>
