@@ -39,7 +39,7 @@ export function AdminArtworkCommentReportsPage() {
     const loading = reportsQuery.isPending;
     const load = () => { setActionError(''); return reportsQuery.refetch(); };
     const error = actionError || (reportsQuery.isError
-        ? (reportsQuery.error.response?.status === 403 ? '"admin.youDoNotHavePermissionToAccessCommentReports"' : '"admin.couldNotLoadReports"')
+        ? (reportsQuery.error.response?.status === 403 ? 'admin.youDoNotHavePermissionToAccessCommentReports' : 'admin.couldNotLoadReports')
         : '');
 
     const review = async (report, action) => {
