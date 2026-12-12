@@ -375,10 +375,10 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <Button size="sm" variant="outline" disabled={activePreview >= previewItems.length - 1} onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))}>{t('artworks.nextImage')}</Button>
                     </div>
                 </div>
-                <div role="group" aria-label={t('artworks.reorderGalleryImages')} className={`flex min-w-0 gap-2 overflow-x-auto pb-2 ${inDialog ? "w-[min(22.5dvh+1rem,14.5rem)] max-w-full" : "w-full"}`}>
-                    {previewItems.map((item, index) => <div key={item.key} className={`relative shrink-0 rounded-sm border border-border bg-paper p-1.5 ${inDialog ? "w-[min(7.5dvh,4.5rem)]" : "w-28 sm:w-32"}`}>
+                <div role="group" aria-label={t('artworks.reorderGalleryImages')} className="flex w-full min-w-0 gap-2 overflow-x-auto pb-2">
+                    {previewItems.map((item, index) => <div key={item.key} className={`relative shrink-0 rounded-sm border border-border bg-paper p-1.5 ${inDialog ? "w-[calc((100vw-5rem)/3.5)] md:w-[5.5rem]" : "w-28 sm:w-32"}`}>
                         <button type="button" onClick={() => setActivePreview(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activePreview === index} className={`block w-full overflow-hidden rounded-sm border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 ${activePreview === index ? 'border-terracotta' : 'border-border hover:border-ink/50'}`}>
-                            <MediaImage src={item.src} alt="" className={inDialog ? "aspect-[3/4] h-[min(10dvh,6rem)] w-full" : "aspect-[3/4] w-full"} imageClassName="h-full w-full object-contain" loading="lazy" decoding="async" />
+                            <MediaImage src={item.src} alt="" className="aspect-[3/4] w-full" imageClassName="h-full w-full object-contain" loading="lazy" decoding="async" />
                         </button>
                         <div className="mt-1.5 flex flex-col items-center gap-1">
                             <span className="text-[11px] font-semibold tabular-nums text-muted">{index + 1}/{previewItems.length}</span>
