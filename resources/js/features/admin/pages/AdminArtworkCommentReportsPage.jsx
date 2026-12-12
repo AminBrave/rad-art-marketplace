@@ -39,7 +39,7 @@ export function AdminArtworkCommentReportsPage() {
     const loading = reportsQuery.isPending;
     const load = () => { setActionError(''); return reportsQuery.refetch(); };
     const error = actionError || (reportsQuery.isError
-        ? (reportsQuery.error.response?.status === 403 ? t("admin.youDoNotHavePermissionToAccessCommentReports") : t("admin.couldNotLoadReports"))
+        ? (reportsQuery.error.response?.status === 403 ? '"admin.youDoNotHavePermissionToAccessCommentReports"' : '"admin.couldNotLoadReports"')
         : '');
 
     const review = async (report, action) => {
@@ -56,7 +56,7 @@ export function AdminArtworkCommentReportsPage() {
                 action,
                 note: (notes[report.id] ?? '').trim() || null,
             });
-            setMessage(data.message ? t(data.message) : t("admin.decisionSaved"));
+            setMessage(data.message ?? "admin.decisionSaved");
             setConfirmRemovalId(null);
             setNotes((current) => {
                 const next = { ...current };
@@ -65,14 +65,14 @@ export function AdminArtworkCommentReportsPage() {
             });
             await queryClient.invalidateQueries({ queryKey: ['admin', 'artwork-comment-reports', user?.id] });
         } catch (e) {
-            setActionError(t(e.response?.data?.message ?? 'errors.request'));
+            setActionError(e.response?.data?.message ?? 'errors.request');
         }
     };
 
     return <div className="w-full">
         <PageHeader
-            title={t("admin.artworkCommentReports")}
-            description={t("admin.reviewReportsInTheContextOfTheCommentAndArtwor")}
+            title={"admin.artworkCommentReports"}
+            description={"admin.reviewReportsInTheContextOfTheCommentAndArtwor"}
             actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("admin.refresh")}</Button>}
         />
         <Container as="section" width="wide" className="space-y-6">
@@ -87,9 +87,9 @@ export function AdminArtworkCommentReportsPage() {
             </div>
         </div>
         {message && <SuccessState title={message} />}
-        {error && <ErrorState title={t("admin.actionFailed")} description={error} onRetry={load} />}
+        {error && <ErrorState title={"admin.actionFailed"} description={error} onRetry={load} />}
         {loading ? <MessageReportsSkeleton count={3} /> : !result?.data?.length ? (
-            <EmptyState title={t("admin.noReportsToDisplay")} description={t("admin.artworkCommentReportsAppearHereAfterSubmission")} />
+            <EmptyState title={"admin.noReportsToDisplay"} description={"admin.artworkCommentReportsAppearHereAfterSubmission"} />
         ) : <>
             <div className="space-y-4">
                 {result.data.map((report) => {
