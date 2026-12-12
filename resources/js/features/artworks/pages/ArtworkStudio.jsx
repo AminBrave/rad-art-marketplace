@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../shared/i18n';
-import { Badge, Button, EmptyState, ErrorState, FormField, TextInput, TextareaField, FileInput, UploadFeedback, MediaImage, SelectField, Container, Dialog, DialogContent, DialogTitle, DialogDescription } from '../../../shared/ui';
+import { Badge, Button, EmptyState, ErrorState, FormField, TextInput, TextareaField, FileInput, UploadFeedback, MediaImage, SelectField, Container, PageHeader, Dialog, DialogContent, DialogTitle, DialogDescription } from '../../../shared/ui';
 import { ArtworkStudioListSkeleton } from '../components/skeletons';
 import { MediaCollection } from '../../../shared/ui';
 import { useScrollOverflow } from '../../../shared/hooks';
@@ -465,7 +465,11 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     );
 
     return <div className="w-full">
-        <h1 className="sr-only">{initialCreate ? t("artworks.createArtwork") : t("navigation.artworks")}</h1>
+        <PageHeader
+            title={initialCreate ? "artworks.createArtwork" : "artworks.artworkManagement"}
+            description={initialCreate ? "artworks.requiredFieldsAreMarkedWith" : "artworks.newAndEditedArtworksAreResubmittedForAdministrat"}
+            actions={!initialCreate ? <Button variant="outline" size="sm" onClick={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} loading={loading}>{t("common.refresh")}</Button> : undefined}
+        />
         <Container as="section" width="wide" className="space-y-6">
             {initialCreate && editorPanel()}
 
@@ -489,7 +493,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 </nav>}
             </section>}
             {!initialCreate && <Dialog open={editDialogOpen} onOpenChange={(open) => { setEditDialogOpen(open); if (!open) resetForm(); }}>
-                <DialogContent className="flex max-h-[min(88dvh,48rem)] w-full max-w-xl flex-col overflow-hidden p-0">
+                <DialogContent className="flex h-[min(88dvh,48rem)] max-h-[min(88dvh,48rem)] w-full max-w-xl flex-col overflow-hidden p-0">
                     <div className="flex shrink-0 items-start justify-between gap-4 border-b border-divider-section bg-paper p-5 sm:px-7">
                         <div className="min-w-0"><DialogTitle>{t("artworks.editArtwork")}</DialogTitle><DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription></div>
                         <Button type="button" variant="ghost" size="sm" onClick={resetForm} aria-label={t("artworks.closeEditDialog")} className="h-9 w-9 shrink-0 p-0"><X size={18} aria-hidden="true" /></Button>
