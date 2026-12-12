@@ -58,6 +58,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const [imageFiles, setImageFiles] = useState([]);
     const [existingImages, setExistingImages] = useState([]);
     const [galleryOrder, setGalleryOrder] = useState([]);
+    const [galleryAnnouncement, setGalleryAnnouncement] = useState('');
     const [imagePreviews, setImagePreviews] = useState([]);
     const [editingId, setEditingId] = useState(null);
     const [uploadProgress, setUploadProgress] = useState(0);
@@ -199,6 +200,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             return next;
         });
         setActivePreview((current) => current === index ? target : current === target ? index : current);
+        setGalleryAnnouncement(t('artworks.imageMovedToPosition', { number: target + 1 }));
     };
     const clearImageInput = () => {
         const input = document.getElementById('artwork-images');
@@ -210,6 +212,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         setImageFiles([]);
         setExistingImages([]);
         setGalleryOrder([]);
+        setGalleryAnnouncement('');
         setEditingId(null);
         setErrors({});
         setImageError('');
@@ -372,6 +375,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     <div className="mt-2 flex items-center justify-between gap-1">
                         <Button size="sm" variant="outline" disabled={activePreview <= 0} onClick={() => setActivePreview((value) => Math.max(0, value - 1))}>{t('artworks.previousImage')}</Button>
                         <span className="text-xs font-bold tabular-nums" aria-live="polite">{activePreview + 1} / {previewItems.length}</span>
+                        <span className="sr-only" aria-live="polite">{galleryAnnouncement}</span>
                         <Button size="sm" variant="outline" disabled={activePreview >= previewItems.length - 1} onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))}>{t('artworks.nextImage')}</Button>
                     </div>
                 </div>
