@@ -62,7 +62,7 @@ export function AdminMessageReportsPage() {
             <div className="border border-border bg-paper p-4"><p className="text-xs text-muted">{t("admin.totalReports")}</p><p className="mt-2 text-2xl font-black tabular-nums">{result?.total?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</p></div>
         </div>
         {message && <SuccessState title={message} />}{error && <ErrorState title={"admin.actionFailed"} description={error} onRetry={load} />}
-        {loading ? <MessageReportsSkeleton count={3} /> : !result?.data?.length ? <EmptyState title={"admin.noReportsToDisplay"} description={"admin.newReportsAppearHereAfterAParticipantSubmitsThe"} /> : <>
+        {loading ? <MessageReportsSkeleton count={3} /> : reportsQuery.isError ? null : !result?.data?.length ? <EmptyState title={"admin.noReportsToDisplay"} description={"admin.newReportsAppearHereAfterAParticipantSubmitsThe"} /> : <>
             <div className="space-y-4">{result.data.map((report) => {
                 const isOpen = report.status === 'open';
                 const confirmingRemoval = confirmRemovalId === report.id;
