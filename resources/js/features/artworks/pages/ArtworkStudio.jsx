@@ -463,7 +463,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         <Container as="section" width="wide" className="space-y-6">
             {initialCreate && editorPanel()}
 
-            {!initialCreate && <section id="submitted-artworks" className="space-y-4">
+            {!initialCreate && <section className="space-y-4">
                 {message && <p role="status" className="border-s-2 border-success bg-surface-muted px-3 py-2 text-sm text-success">{message}</p>}
                 {loadError && <ErrorState title={t('artworks.couldNotLoadArtworks')} description={loadError} onRetry={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} />}
                 {loading ? <ArtworkStudioListSkeleton count={3} /> : artworks.length === 0 ? <EmptyState title={t('artworks.youHaveNotSubmittedAnyArtworksYet')} description={t('artworks.useTheFormAboveToSubmitYourFirstArtworkForRev')} /> :
