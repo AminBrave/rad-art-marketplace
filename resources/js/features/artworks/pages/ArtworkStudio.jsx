@@ -180,14 +180,19 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     };
     const removeImage = (index) => {
         const item = previewItems[index];
-        if (!item || item.existing) return;
-        const fileIndex = Number(item.key.slice(4));
-        setImageFiles((current) => current.filter((_, currentIndex) => currentIndex !== fileIndex));
-        setGalleryOrder((current) => current.filter((key) => key !== item.key).map((key) => {
-            if (!key.startsWith('new:')) return key;
-            const currentIndex = Number(key.slice(4));
-            return currentIndex > fileIndex ? `new:${currentIndex - 1}` : key;
-        }));
+        if (!item || previewItems.length <= 1) return;
+        if (item.existing) {
+            setExistingImages((current) => current.filter((image) => `existing:${image.id}` !== item.key));
+            setGalleryOrder((current) => current.filter((key) => key !== item.key));
+        } else {
+            const fileIndex = Number(item.key.slice(4));
+            setImageFiles((current) => current.filter((_, currentIndex) => currentIndex !== fileIndex));
+            setGalleryOrder((current) => current.filter((key) => key !== item.key).map((key) => {
+                if (!key.startsWith('new:')) return key;
+                const currentIndex = Number(key.slice(4));
+                return currentIndex > fileIndex ? `new:${currentIndex - 1}` : key;
+            }));
+        }
         setActivePreview((current) => current > index ? current - 1 : Math.min(current, previewItems.length - 2));
         const input = document.getElementById('artwork-images');
         if (input) input.value = '';
@@ -386,7 +391,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowLeft size={14} aria-hidden="true" /></button>
                                 <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowRight size={14} aria-hidden="true" /></button>
                             </div>
-                            {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full bg-ink/90 text-inverse shadow-md transition-colors hover:bg-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={t('artworks.removeImageNumber', { number: index + 1 })}><Trash2 size={14} aria-hidden="true" /></button>}
+                            {previewItems.length > 1 && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full bg-ink/90 text-inverse shadow-md transition-colors hover:bg-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={t('artworks.removeImageNumber', { number: index + 1 })}><Trash2 size={14} aria-hidden="true" /></button>}
                         </div>
                     </div>)}
                 </div>
