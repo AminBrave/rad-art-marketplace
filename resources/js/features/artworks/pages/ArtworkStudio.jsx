@@ -141,6 +141,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         mutationFn: (artworkId) => axios.delete(`/api/v1/artist/artworks/${artworkId}`),
         onSuccess: async () => {
             await queryClient.invalidateQueries({ queryKey: ['artist', 'artworks', user?.id] });
+            setMessage(t('artworks.deletedSuccessfully'));
             setDeleteDialogOpen(false);
             setArtworkToDelete(null);
             setDeleteError('');
@@ -482,7 +483,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         {previewItems.length > 0 && (
             <div className="grid grid-cols-1 gap-4">
                 <div className="min-w-0">
-                    <div className="relative mx-auto flex w-full max-w-[34rem] items-center justify-center gap-2">
+                    <div dir={locale === 'fa' ? 'rtl' : 'ltr'} className="relative mx-auto flex w-full max-w-[34rem] items-center justify-center gap-2">
                         <button type="button" onClick={() => setActivePreview((value) => Math.max(0, value - 1))} disabled={activePreview <= 0} aria-label={t('artworks.previousImage')} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border bg-paper text-ink shadow-sm transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
                             {locale === 'fa' ? <ArrowRight size={18} aria-hidden="true" /> : <ArrowLeft size={18} aria-hidden="true" />}
                         </button>
