@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Trash2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Crop, Trash2, X } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link, useNavigate } from 'react-router-dom';
@@ -68,6 +68,14 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const [successInfo, setSuccessInfo] = useState(null);
     const [successDialogOpen, setSuccessDialogOpen] = useState(false);
     const [activePreview, setActivePreview] = useState(0);
+    const [cropDialogOpen, setCropDialogOpen] = useState(false);
+    const [cropSource, setCropSource] = useState(null);
+    const [cropNaturalSize, setCropNaturalSize] = useState({ width: 0, height: 0 });
+    const [cropZoom, setCropZoom] = useState(1);
+    const [cropPan, setCropPan] = useState({ x: 0, y: 0 });
+    const cropImageRef = useRef(null);
+    const cropViewportRef = useRef(null);
+    const cropDragRef = useRef(null);
     const [editDialogOpen, setEditDialogOpen] = useState(false);
     const editDialogScrollRef = useRef(null);
     const editDialogFades = useScrollOverflow(editDialogScrollRef, {
@@ -343,6 +351,74 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         return src ? { key, src, name: imageFiles[index]?.name ?? '', existing: false } : null;
     }).filter(Boolean);
 
+    const openCropEditor = () => {
+        const mainImage = previewItems[0];
+        if (!mainImage) return;
+        setCropSource({ key: mainImage.key, src: mainImage.src, name: mainImage.name || 'artwork-image' });
+        setCropNaturalSize({ width: 0, height: 0 });
+        setCropZoom(1);
+        setCropPan({ x: 0, y: 0 });
+        setCropDialogOpen(true);
+    };
+    const getCropGeometry = () => {
+        const image = cropImageRef.current;
+        const viewport = cropViewportRef.current;
+        if (!image?.naturalWidth || !image?.naturalHeight || !viewport) return null;
+        const width = viewport.clientWidth;
+        const height = viewport.clientHeight;
+        const baseScale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+        const renderedWidth = image.naturalWidth * baseScale * cropZoom;
+        const renderedHeight = image.naturalHeight * baseScale * cropZoom;
+        return { width, height, renderedWidth, renderedHeight,
+            left: (width - renderedWidth) / 2 + cropPan.x * Math.max(0, renderedWidth - width) / 2,
+            top: (height - renderedHeight) / 2 + cropPan.y * Math.max(0, renderedHeight - height) / 2,
+            sourceWidth: width / (baseScale * cropZoom), sourceHeight: height / (baseScale * cropZoom) };
+    };
+    const handleCropPointerDown = (event) => {
+        const geometry = getCropGeometry();
+        if (!geometry) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        cropDragRef.current = { x: event.clientX, y: event.clientY, pan: cropPan, geometry };
+    };
+    const handleCropPointerMove = (event) => {
+        const drag = cropDragRef.current;
+        if (!drag) return;
+        const overflowX = Math.max(0, drag.geometry.renderedWidth - drag.geometry.width);
+        const overflowY = Math.max(0, drag.geometry.renderedHeight - drag.geometry.height);
+        setCropPan({
+            x: Math.max(-1, Math.min(1, drag.pan.x + (overflowX ? (event.clientX - drag.x) / (overflowX / 2) : 0))),
+            y: Math.max(-1, Math.min(1, drag.pan.y + (overflowY ? (event.clientY - drag.y) / (overflowY / 2) : 0))),
+        });
+    };
+    const applyMainImageCrop = async () => {
+        const image = cropImageRef.current;
+        const geometry = getCropGeometry();
+        if (!image || !geometry || !cropSource) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = 900; canvas.height = 1200;
+        const sourceX = (image.naturalWidth - geometry.sourceWidth) / 2 - cropPan.x * Math.max(0, image.naturalWidth - geometry.sourceWidth) / 2;
+        const sourceY = (image.naturalHeight - geometry.sourceHeight) / 2 - cropPan.y * Math.max(0, image.naturalHeight - geometry.sourceHeight) / 2;
+        const context = canvas.getContext('2d');
+        if (!context) return;
+        context.drawImage(image,
+            Math.max(0, Math.min(image.naturalWidth - geometry.sourceWidth, sourceX)),
+            Math.max(0, Math.min(image.naturalHeight - geometry.sourceHeight, sourceY)),
+            geometry.sourceWidth, geometry.sourceHeight, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+        if (!blob) { setImageError(t('artworks.cropFailed')); return; }
+        const fileName = (cropSource.name || 'artwork-image').replace(/\\.[^.]+$/, '') + '-cropped.jpg';
+        const croppedFile = new File([blob], fileName, { type: 'image/jpeg', lastModified: Date.now() });
+        if (cropSource.key.startsWith('existing:')) {
+            const nextIndex = imageFiles.length;
+            setExistingImages((current) => current.filter((item) => 'existing:' + item.id !== cropSource.key));
+            setImageFiles((current) => [...current, croppedFile]);
+            setGalleryOrder((current) => current.map((key) => key === cropSource.key ? 'new:' + nextIndex : key));
+        } else {
+            const fileIndex = Number(cropSource.key.slice(4));
+            setImageFiles((current) => current.map((file, index) => index === fileIndex ? croppedFile : file));
+        }
+        setCropDialogOpen(false); setCropSource(null);
+    };
     const editorPanel = (inDialog = false) => (
             <section className="border-y border-border py-6 sm:py-8">
                 {successInfo ? (
@@ -375,6 +451,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-1">
                         <Button size="sm" variant="outline" disabled={activePreview <= 0} onClick={() => setActivePreview((value) => Math.max(0, value - 1))}>{t('artworks.previousImage')}</Button>
+                        {activePreview === 0 && <Button size="sm" variant="outline" onClick={openCropEditor}><Crop size={14} aria-hidden="true" />{t('artworks.cropMainImage')}</Button>}
                         <span className="text-xs font-bold tabular-nums" aria-live="polite">{activePreview + 1} / {previewItems.length}</span>
                         <span className="sr-only" aria-live="polite">{galleryAnnouncement}</span>
                         <Button size="sm" variant="outline" disabled={activePreview >= previewItems.length - 1} onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))}>{t('artworks.nextImage')}</Button>
@@ -391,7 +468,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowLeft size={14} aria-hidden="true" /></button>
                                 <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowRight size={14} aria-hidden="true" /></button>
                             </div>
-                            <button type="button" onClick={() => removeImage(index)} disabled={previewItems.length <= 1} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full bg-ink/90 text-inverse shadow-md transition-colors hover:bg-danger disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={t('artworks.removeImageNumber', { number: index + 1 })}><Trash2 size={14} aria-hidden="true" /></button>
+                            <button type="button" onClick={() => removeImage(index)} disabled={previewItems.length <= 1} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full bg-white text-danger shadow-md ring-1 ring-danger/30 transition-colors hover:bg-danger hover:text-white disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={t('artworks.removeImageNumber', { number: index + 1 })}><Trash2 size={14} aria-hidden="true" /></button>
                         </div>
                     </div>)}
                 </div>
@@ -513,6 +590,32 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-divider-section bg-paper p-4 sm:px-7">
                         {message && <p role="alert" className="min-w-0 flex-1 text-sm text-danger">{message}</p>}
                         <div className="ms-auto flex items-center gap-2"><Button variant="outline" onClick={resetForm}>{t('artworks.cancelEditing')}</Button><Button type="submit" form="artwork-edit-form" disabled={busy || Boolean(imageError)} loading={busy}>{t('artworks.saveAndResubmitForReview')}</Button></div>
+                    </div>
+                </DialogContent>
+            </Dialog>}
+            {!initialCreate && <Dialog open={cropDialogOpen} onOpenChange={(open) => { setCropDialogOpen(open); if (!open) { setCropSource(null); cropDragRef.current = null; } }}>
+                <DialogContent className="w-full max-w-lg p-5 sm:p-6">
+                    <div className="space-y-2"><DialogTitle>{t('artworks.cropArtworkImage')}</DialogTitle><DialogDescription>{t('artworks.cropArtworkImageHelp')}</DialogDescription></div>
+                    {cropSource && <div className="mt-4 flex flex-col items-center gap-4">
+                        <div ref={cropViewportRef} className="relative aspect-[3/4] w-full max-w-[20rem] touch-none cursor-grab overflow-hidden bg-neutral-950 active:cursor-grabbing"
+                            onPointerDown={handleCropPointerDown} onPointerMove={handleCropPointerMove}
+                            onPointerUp={() => { cropDragRef.current = null; }} onPointerCancel={() => { cropDragRef.current = null; }}>
+                            <img ref={cropImageRef} src={cropSource.src} alt={t('artworks.cropArtworkImage')} draggable="false"
+                                onLoad={(event) => setCropNaturalSize({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight })}
+                                className="pointer-events-none absolute max-w-none select-none"
+                                style={(() => { const geometry = getCropGeometry(); return geometry ? { width: geometry.renderedWidth, height: geometry.renderedHeight, left: geometry.left, top: geometry.top } : { width: '100%', height: '100%', objectFit: 'cover' }; })()} />
+                            <div className="pointer-events-none absolute inset-0 border-2 border-white/90 shadow-[inset_0_0_0_1px_rgba(0,0,0,.35)]" />
+                        </div>
+                        <div className="w-full max-w-[20rem] space-y-2">
+                            <div className="flex items-center justify-between gap-3"><label htmlFor="artwork-crop-zoom" className="text-sm font-semibold">{t('artworks.cropZoom')}</label><span className="text-xs tabular-nums text-muted">{cropZoom.toFixed(1)}×</span></div>
+                            <input id="artwork-crop-zoom" type="range" min="1" max="3" step="0.05" value={cropZoom} onChange={(event) => setCropZoom(Number(event.target.value))} className="w-full accent-current" />
+                            <p className="text-xs leading-5 text-muted">{t('artworks.cropDragAndZoomHint')}</p>
+                        </div>
+                    </div>}
+                    <div className="mt-5 flex flex-wrap justify-end gap-2">
+                        <Button type="button" variant="outline" onClick={() => { setCropZoom(1); setCropPan({ x: 0, y: 0 }); }}>{t('artworks.resetCrop')}</Button>
+                        <Button type="button" variant="outline" onClick={() => { setCropDialogOpen(false); setCropSource(null); }}>{t('common.cancel')}</Button>
+                        <Button type="button" onClick={applyMainImageCrop} disabled={!cropNaturalSize.width}>{t('artworks.applyCrop')}</Button>
                     </div>
                 </DialogContent>
             </Dialog>}
