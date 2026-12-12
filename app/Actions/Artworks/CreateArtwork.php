@@ -8,6 +8,7 @@ use App\Models\ArtistProfile;
 use App\Models\Artwork;
 use App\Services\ArtworkImageVariants;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -19,37 +20,45 @@ class CreateArtwork
     {
     }
 
-    /**
-     * @param  array<string, mixed>  $attributes  Validated StoreArtworkRequest data.
-     */
+    /** @param array<string, mixed> $attributes */
     public function handle(ArtistProfile $profile, array $attributes): Artwork
     {
-        /** @var UploadedFile $image */
-        $image = $attributes['image'];
-        unset($attributes['image']);
+        /** @var array<int, UploadedFile> $images */
+        $images = $attributes['images'] ?? [];
+        unset($attributes['images'], $attributes['image']);
+        if ($images === []) throw new RuntimeException('At least one artwork image is required.');
 
-        $imagePath = $image->store('artworks', 'local');
-
-        if (! is_string($imagePath) || $imagePath === '') {
-            throw new RuntimeException('The artwork image could not be stored.');
-        }
-
+        $storedPaths = [];
         try {
-            $baseSlug = Str::slug($attributes['title']) ?: 'artwork';
-            $artwork = $profile->artworks()->create([
-                ...$attributes,
-                'slug' => $baseSlug.'-'.Str::lower(Str::random(10)),
-                'image_path' => $imagePath,
-                'status' => Artwork::STATUS_PENDING_REVIEW,
-            ]);
+            foreach ($images as $image) {
+                $path = $image->store('artworks', 'local');
+                if (! is_string($path) || $path === '') throw new RuntimeException('An artwork image could not be stored.');
+                $storedPaths[] = $path;
+            }
 
-            $this->imageVariants->generate($imagePath);
+            $artwork = DB::transaction(function () use ($profile, $attributes, $storedPaths): Artwork {
+                $baseSlug = Str::slug($attributes['title']) ?: 'artwork';
+                $artwork = $profile->artworks()->create([
+                    ...$attributes,
+                    'slug' => $baseSlug.'-'.Str::lower(Str::random(10)),
+                    'image_path' => $storedPaths[0],
+                    'status' => Artwork::STATUS_PENDING_REVIEW,
+                ]);
 
+                foreach (array_slice($storedPaths, 1) as $index => $path) {
+                    $artwork->media()->create(['path' => $path, 'sort_order' => $index + 1]);
+                }
+
+                return $artwork->load('media');
+            });
+
+            foreach ($storedPaths as $path) $this->imageVariants->generate($path);
             return $artwork;
         } catch (Throwable $exception) {
-            $this->imageVariants->deleteForOriginal($imagePath);
-            Storage::disk('local')->delete($imagePath);
-
+            foreach ($storedPaths as $path) {
+                $this->imageVariants->deleteForOriginal($path);
+                Storage::disk('local')->delete($path);
+            }
             throw $exception;
         }
     }

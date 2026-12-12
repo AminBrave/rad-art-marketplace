@@ -4,6 +4,12 @@ import { Button } from './controls';
 import { useLanguage } from '../i18n';
 
 
+const translateFeedbackValue = (value, t) => (
+    typeof value === 'string' && /^[A-Za-z][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)+$/.test(value)
+        ? t(value)
+        : value
+);
+
 const skeletonClasses = 'block bg-[linear-gradient(100deg,var(--color-skeleton-base)_25%,var(--color-skeleton-highlight)_42%,var(--color-skeleton-base)_62%)] [background-size:200%_100%] animate-skeleton-shimmer motion-reduce:animate-none';
 
 export function Skeleton({ className = '', width, height = '1rem' }) {
@@ -33,8 +39,8 @@ export function EmptyState({ title, description, action, className = '' }) {
     return (
         <section className={`grid justify-items-center gap-3  border border-dashed border-border bg-surface px-5 py-10 text-center ${className}`}>
             <span aria-hidden="true" className="h-2 w-10  bg-sand" />
-            <h2 className="text-base font-bold text-ink">{t(title)}</h2>
-            {description && <p className="max-w-lg text-sm leading-7 text-muted">{t(description)}</p>}
+            <h2 className="text-base font-bold text-ink">{translateFeedbackValue(title, t)}</h2>
+            {description && <p className="max-w-lg text-sm leading-7 text-muted">{translateFeedbackValue(description, t)}</p>}
             {action}
         </section>
     );
@@ -44,8 +50,8 @@ export function ErrorState({ title = 'common.errorTitle', description, onRetry, 
     const { t } = useLanguage();
     return (
         <section role="alert" className={`grid justify-items-start gap-3  border border-[color:color-mix(in_srgb,var(--color-danger)_30%,transparent)] bg-surface p-5 ${className}`}>
-            <h2 className="font-bold text-danger">{t(title)}</h2>
-            {description && <p className="text-sm leading-7 text-muted">{t(description)}</p>}
+            <h2 className="font-bold text-danger">{translateFeedbackValue(title, t)}</h2>
+            {description && <p className="text-sm leading-7 text-muted">{Array.isArray(description) ? description.map((value) => translateFeedbackValue(value, t)).join(' ') : translateFeedbackValue(description, t)}</p>}
             {onRetry && <Button variant="outline" size="sm" onClick={onRetry}>{t(retryLabel)}</Button>}
         </section>
     );
@@ -55,8 +61,8 @@ export function SuccessState({ title, description, className = '' }) {
     const { t } = useLanguage();
     return (
         <div role="status" className={` border border-border border-s-2 border-s-success bg-surface px-4 py-3 ${className}`}>
-            <p className="font-semibold text-olive">{t(title)}</p>
-            {description && <p className="mt-1 text-sm leading-6 text-muted">{t(description)}</p>}
+            <p className="font-semibold text-olive">{translateFeedbackValue(title, t)}</p>
+            {description && <p className="mt-1 text-sm leading-6 text-muted">{translateFeedbackValue(description, t)}</p>}
         </div>
     );
 }
@@ -65,8 +71,8 @@ export function PermissionState({ title = 'common.permissionDenied', description
     const { t } = useLanguage();
     return (
         <section role="status" className={` border border-border bg-surface-muted p-5 ${className}`}>
-            <h2 className="font-bold text-ink">{t(title)}</h2>
-            {description && <p className="mt-2 text-sm leading-7 text-muted">{t(description)}</p>}
+            <h2 className="font-bold text-ink">{translateFeedbackValue(title, t)}</h2>
+            {description && <p className="mt-2 text-sm leading-7 text-muted">{translateFeedbackValue(description, t)}</p>}
         </section>
     );
 }

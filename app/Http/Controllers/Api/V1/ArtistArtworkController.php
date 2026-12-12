@@ -13,6 +13,9 @@ use App\Http\Resources\ArtworkResource as ArtworkJsonResource;
 use App\Models\Artwork;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use App\Services\ArtworkImageVariants;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class ArtistArtworkController extends Controller
 {
@@ -22,7 +25,7 @@ class ArtistArtworkController extends Controller
 
         return response()->json(
             $profile->artworks()
-                ->with(['category', 'artistProfile'])
+                ->with(['category', 'artistProfile', 'media'])
                 ->latest()
                 ->orderByDesc('id')
                 ->paginate(12)
@@ -48,6 +51,29 @@ class ArtistArtworkController extends Controller
         return response()->json([
             'message' => 'artworks.updatedAndResubmitted',
             'data' => (new ArtworkJsonResource($artwork->load('category')))->resolve(),
+        ]);
+    }
+
+    public function destroy(Artwork $artwork, ArtworkImageVariants $imageVariants): JsonResponse
+    {
+        $this->authorize('delete', $artwork);
+
+        $imagePaths = array_values(array_unique(array_filter([
+            $artwork->image_path,
+            ...$artwork->media()->pluck('path')->all(),
+        ])));
+
+        DB::transaction(function () use ($artwork): void {
+            $artwork->delete();
+        });
+
+        foreach ($imagePaths as $path) {
+            $imageVariants->deleteForOriginal($path);
+            Storage::disk('local')->delete($path);
+        }
+
+        return response()->json([
+            'message' => 'artworks.deletedSuccessfully',
         ]);
     }
 }
