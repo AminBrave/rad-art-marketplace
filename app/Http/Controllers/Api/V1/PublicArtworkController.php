@@ -31,7 +31,7 @@ class PublicArtworkController extends Controller
             'data' => Category::query()
                 ->where('is_active', true)
                 ->orderBy('name')
-                ->get(['id', 'name', 'name_en', 'slug']),
+                ->get(['id', 'name', 'slug']),
         ]);
     }
 
@@ -91,18 +91,13 @@ class PublicArtworkController extends Controller
                 $term = $validated['q'];
                 $query->where(function ($nested) use ($term): void {
                     PersianSearch::whereLike($nested, 'title', $term);
-                    PersianSearch::whereLike($nested, 'title_en', $term, 'or');
                     PersianSearch::whereLike($nested, 'description', $term, 'or');
-                    PersianSearch::whereLike($nested, 'description_en', $term, 'or');
-                    PersianSearch::whereLike($nested, 'city', $term, 'or');
-                    PersianSearch::whereLike($nested, 'city_en', $term, 'or');
                     PersianSearch::whereLike($nested, 'medium', $term, 'or');
                     $nested->orWhereHas(
                         'artistProfile',
                         function ($artist) use ($term): void {
                             $artist->where(function ($nestedArtist) use ($term): void {
                                 PersianSearch::whereLike($nestedArtist, 'display_name', $term);
-                                PersianSearch::whereLike($nestedArtist, 'display_name_en', $term, 'or');
                             });
                         },
                     );
