@@ -446,7 +446,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     <>
                                         <form id={inDialog ? 'artwork-edit-form' : undefined} ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-6">
 
-<section ref={artworkUploadSectionRef} aria-labelledby="artwork-images-heading" className="space-y-3">
+<section ref={artworkUploadSectionRef} aria-labelledby="artwork-images-heading" data-field-required="true" data-field-invalid={errors.images?.length || errors.image?.length ? "true" : undefined} className="space-y-3">
     <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepOne')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
     <div className="space-y-3">
         <p className="text-xs leading-5 text-muted">{t('artworks.galleryOrderingHint')}</p>
