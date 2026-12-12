@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../shared/i18n';
-import { Badge, Button, EmptyState, ErrorState, FormField, TextInput, TextareaField, FileInput, UploadFeedback, MediaImage, PageHeader, SectionHeader, SelectField, Container, Dialog, DialogContent, DialogTitle, DialogDescription } from '../../../shared/ui';
+import { Badge, Button, EmptyState, ErrorState, FormField, TextInput, TextareaField, FileInput, UploadFeedback, MediaImage, SelectField, Container, Dialog, DialogContent, DialogTitle, DialogDescription } from '../../../shared/ui';
 import { ArtworkStudioListSkeleton } from '../components/skeletons';
 import { MediaCollection } from '../../../shared/ui';
 
@@ -55,6 +56,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const [specificationsByType, setSpecificationsByType] = useState({});
     const [imageFiles, setImageFiles] = useState([]);
     const [existingImages, setExistingImages] = useState([]);
+    const [galleryOrder, setGalleryOrder] = useState([]);
     const [imagePreviews, setImagePreviews] = useState([]);
     const [editingId, setEditingId] = useState(null);
     const [uploadProgress, setUploadProgress] = useState(0);
@@ -158,7 +160,9 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         }
         try {
             for (const file of selected) await validateImage(file);
+            const firstNewIndex = imageFiles.length;
             setImageFiles((current) => [...current, ...selected]);
+            setGalleryOrder((current) => [...current, ...selected.map((_, index) => `new:${firstNewIndex + index}`)]);
             setActivePreview(0);
         } catch (error) {
             setImageError(error.message);
@@ -166,12 +170,28 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         }
     };
     const removeImage = (index) => {
-        if (index < existingImages.length) return;
-        const fileIndex = index - existingImages.length;
+        const item = previewItems[index];
+        if (!item || item.existing) return;
+        const fileIndex = Number(item.key.slice(4));
         setImageFiles((current) => current.filter((_, currentIndex) => currentIndex !== fileIndex));
+        setGalleryOrder((current) => current.filter((key) => key !== item.key).map((key) => {
+            if (!key.startsWith('new:')) return key;
+            const currentIndex = Number(key.slice(4));
+            return currentIndex > fileIndex ? `new:${currentIndex - 1}` : key;
+        }));
         setActivePreview((current) => Math.max(0, Math.min(current, previewItems.length - 2)));
         const input = document.getElementById('artwork-images');
         if (input) input.value = '';
+    };
+    const moveImage = (index, direction) => {
+        const target = index + direction;
+        if (target < 0 || target >= galleryOrder.length) return;
+        setGalleryOrder((current) => {
+            const next = [...current];
+            [next[index], next[target]] = [next[target], next[index]];
+            return next;
+        });
+        setActivePreview(target);
     };
     const clearImageInput = () => {
         const input = document.getElementById('artwork-images');
@@ -182,6 +202,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         setSpecificationsByType({});
         setImageFiles([]);
         setExistingImages([]);
+        setGalleryOrder([]);
         setEditingId(null);
         setErrors({});
         setImageError('');
@@ -208,7 +229,9 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             specifications: item.specifications ?? {},
         });
         setImageFiles([]);
-        setExistingImages((item.images ?? (item.image_url ? [{ id: 'primary', url: item.image_url }] : [])).map((image) => image));
+        const images = (item.images ?? (item.image_url ? [{ id: 'primary', url: item.image_url }] : [])).map((image) => image);
+        setExistingImages(images);
+        setGalleryOrder(images.map((image) => `existing:${image.id}`));
         setErrors({});
         setMessage('');
         setImageError('');
@@ -245,8 +268,12 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             if (key === 'specifications') payload.append(key, JSON.stringify(value ?? {}));
             else if (value !== '') payload.append(key, value);
         });
-        imageFiles.forEach((file) => payload.append('images[]', file));
-        if (editingId) payload.append('_method', 'PATCH');
+        const filesToUpload = editingId ? imageFiles : galleryOrder.filter((key) => key.startsWith('new:')).map((key) => imageFiles[Number(key.slice(4))]).filter(Boolean);
+        filesToUpload.forEach((file) => payload.append('images[]', file));
+        if (editingId) {
+            payload.append('_method', 'PATCH');
+            galleryOrder.forEach((key) => payload.append('image_order[]', key));
+        }
         try {
             const endpoint = editingId ? '/api/v1/artist/artworks/' + editingId : '/api/v1/artist/artworks';
             const { data } = await saveArtworkMutation.mutateAsync({ endpoint, payload });
@@ -265,6 +292,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 queryClient.invalidateQueries({ queryKey: ['artworks'] }),
             ]);
             setArtworkPage(1);
+            if (!wasEditing) navigate('/dashboard/artist/artworks', { replace: true, state: { artworkCreated: true } });
         } catch (error) {
             if (error.response?.status === 422) {
                 const validationErrors = error.response.data.errors ?? {};
@@ -290,13 +318,18 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     if (!hasProfile) return <EmptyState title={t('artworks.completeYourArtistProfileFirst')} description={t('artworks.saveYourProfileDisplayNameBeforeSubmittingAndMa')} action={<Link to="/dashboard/artist/profile" className="text-sm font-bold text-terracotta-strong underline">{t('artworks.completeProfile')}</Link>} />;
 
     const typeLabel = artworkTypeLabels[form.artwork_type] ?? '';
-    const previewItems = [
-        ...existingImages.map((image) => ({ src: image.url, name: '', existing: true })),
-        ...imagePreviews.map((src, index) => ({ src, name: imageFiles[index]?.name ?? '', existing: false })),
-    ];
+    const previewItems = galleryOrder.map((key) => {
+        if (key.startsWith('existing:')) {
+            const image = existingImages.find((item) => String(item.id) === key.slice(9));
+            return image ? { key, src: image.url, name: '', existing: true } : null;
+        }
+        const index = Number(key.slice(4));
+        const src = imagePreviews[index];
+        return src ? { key, src, name: imageFiles[index]?.name ?? '', existing: false } : null;
+    }).filter(Boolean);
 
     const editorPanel = (inDialog = false) => (
-            <section id="artwork-editor" className="border-y border-border py-6 sm:py-8">
+            <section id={inDialog ? undefined : "artwork-editor"} className="border-y border-border py-6 sm:py-8">
                 {successInfo ? (
                     <div className="mx-auto max-w-2xl py-10 text-center" role="status" aria-live="polite">
                         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-surface text-success">
@@ -313,11 +346,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     </div>
                 ) : (
                     <>
-                        {!inDialog && <div className="mb-7 flex flex-wrap items-start justify-between gap-3">
-                            <SectionHeader title={editingId ? t('artworks.editArtwork') : t('artworks.createArtwork')} description={t('artworks.requiredFieldsAreMarkedWith')} className="min-w-0 flex-1 border-0 pb-0" />
-                            {editingId && <Button variant="outline" size="sm" onClick={resetForm}>{t('artworks.cancelEditing')}</Button>}
-                        </div>}
-                        <form id={inDialog ? 'artwork-edit-form' : undefined} ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-6">
+                                        <form id={inDialog ? 'artwork-edit-form' : undefined} ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-6">
 
 <section aria-labelledby="artwork-images-heading" className="space-y-3">
     <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepOne')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
@@ -338,12 +367,19 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <Button size="sm" variant="outline" disabled={activePreview >= previewItems.length - 1} onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))}>{t('artworks.nextImage')}</Button>
                     </div>
                 </div>
-                <div className="flex min-w-0 gap-2 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-2">
-                    {previewItems.map((item, index) => <div key={item.src} className="relative w-20 shrink-0 sm:w-24 md:w-auto md:min-w-0">
+                <div className="flex min-w-0 gap-2 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-2" aria-label={t('artworks.reorderGalleryImages')}>
+                    {previewItems.map((item, index) => <div key={item.key} className="relative w-24 shrink-0 rounded-sm border border-border bg-paper p-1.5 sm:w-28 md:w-auto md:min-w-0">
                         <button type="button" onClick={() => setActivePreview(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activePreview === index} className={`block w-full overflow-hidden rounded-sm border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 ${activePreview === index ? 'border-terracotta' : 'border-border hover:border-ink/50'}`}>
                             <MediaImage src={item.src} alt="" className="aspect-[3/4] w-full" imageClassName="h-full w-full object-contain" loading="lazy" decoding="async" />
                         </button>
-                        {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-sm text-inverse shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">×</button>}
+                        <div className="mt-1.5 flex items-center justify-between gap-1">
+                            <span className="text-[11px] font-semibold tabular-nums text-muted">{index + 1}/{previewItems.length}</span>
+                            <div className="flex items-center gap-0.5">
+                                <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-8 w-8 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowUp size={15} aria-hidden="true" /></button>
+                                <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-8 w-8 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowDown size={15} aria-hidden="true" /></button>
+                            </div>
+                        </div>
+                        {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-sm text-inverse shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">×</button>}
                     </div>)}
                 </div>
             </div>
@@ -417,13 +453,11 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     );
 
     return <div className="w-full">
-        <PageHeader title={initialCreate ? t('artworks.createArtwork') : t('navigation.artworks')} description={t('artworks.newAndEditedArtworksAreResubmittedForAdministrat')} />
         <Container as="section" width="wide" className="space-y-6">
             {initialCreate && editorPanel()}
 
             {!initialCreate && <section id="submitted-artworks" className="space-y-4">
                 {message && <p role="status" className="border-s-2 border-success bg-surface-muted px-3 py-2 text-sm text-success">{message}</p>}
-                <SectionHeader title={t('navigation.artworks')} actions={<Button variant="outline" size="sm" onClick={() => artworksQuery.refetch()} disabled={loading}>{t('artworks.refresh')}</Button>} />
                 {loadError && <ErrorState title={t('artworks.couldNotLoadArtworks')} description={loadError} onRetry={() => { artworksQuery.refetch(); artworkTypesQuery.refetch(); }} />}
                 {loading ? <ArtworkStudioListSkeleton count={3} /> : artworks.length === 0 ? <EmptyState title={t('artworks.youHaveNotSubmittedAnyArtworksYet')} description={t('artworks.useTheFormAboveToSubmitYourFirstArtworkForRev')} /> :
                     <MediaCollection gridClassName="grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3" masonryClassName="gap-6 xl:columns-3" listClassName="gap-4" label="public.yourSubmittedArtworks">{artworks.map((item) => <article key={item.id} className="min-w-0 border-b border-border pb-6">
@@ -441,13 +475,17 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     <Button variant="outline" size="sm" disabled={loading || !hasMoreArtworks} onClick={() => setArtworkPage((current) => current + 1)}>{t('artworks.next')}</Button>
                 </nav>}
             </section>}
-            {!initialCreate && <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+            {!initialCreate && <Dialog open={editDialogOpen} onOpenChange={(open) => { setEditDialogOpen(open); if (!open) resetForm(); }}>
                 <DialogContent className="flex max-h-[min(88dvh,48rem)] w-full max-w-xl flex-col overflow-hidden p-0">
-                    <div className="shrink-0 border-b border-border px-5 py-4 sm:px-7">
-                        <DialogTitle>{t("artworks.editArtwork")}</DialogTitle>
-                        <DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription>
+                    <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
+                        <div className="min-w-0"><DialogTitle>{t("artworks.editArtwork")}</DialogTitle><DialogDescription>{t("artworks.requiredFieldsAreMarkedWith")}</DialogDescription></div>
+                        <Button type="button" variant="ghost" size="sm" onClick={resetForm} aria-label={t("artworks.closeEditDialog")} className="h-9 w-9 shrink-0 p-0"><X size={18} aria-hidden="true" /></Button>
                     </div>
-                    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-7">{editorPanel(true)}</div>
+                    <div className="relative min-h-0 flex-1">
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-5 bg-gradient-to-b from-paper to-transparent" />
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-5 bg-gradient-to-t from-paper to-transparent" />
+                        <div className="h-full overflow-y-auto overscroll-contain px-5 py-5 sm:px-7 sm:py-6">{editorPanel(true)}</div>
+                    </div>
                     <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-paper px-5 py-4 sm:px-7">
                         {message && <p role="alert" className="min-w-0 flex-1 text-sm text-danger">{message}</p>}
                         <div className="ms-auto flex items-center gap-2"><Button variant="outline" onClick={resetForm}>{t('artworks.cancelEditing')}</Button><Button type="submit" form="artwork-edit-form" disabled={busy || Boolean(imageError)} loading={busy}>{t('artworks.saveAndResubmitForReview')}</Button></div>
