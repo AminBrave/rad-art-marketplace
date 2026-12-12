@@ -88,14 +88,17 @@ export function Badge({ children, variant = 'neutral', className = '' }) {
     );
 }
 
-const controlClass = 'w-full min-h-11 border border-border-strong bg-paper px-3.5 py-2 font-sans text-sm text-ink transition-colors placeholder:text-subtle focus-visible:border-focus focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-65 aria-[invalid=true]:border-danger';
+const controlClass = 'w-full min-h-11 border border-border-strong bg-paper px-3.5 py-2 text-start font-sans text-sm text-ink transition-colors placeholder:text-start placeholder:text-subtle focus-visible:border-focus focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-65 aria-[invalid=true]:border-danger';
 
-export const TextInput = forwardRef(function TextInput({ className = '', ...props }, ref) {
-    return <input ref={ref} className={cn(controlClass, className)} {...props} />;
+export const TextInput = forwardRef(function TextInput({ className = '', dir, type = 'text', ...props }, ref) {
+    const { locale } = useLanguage();
+    const isLtrValue = ['email', 'number', 'tel', 'url'].includes(type);
+    return <input ref={ref} type={type} dir={dir ?? (isLtrValue || locale !== 'fa' ? 'ltr' : 'rtl')} className={cn(controlClass, className)} {...props} />;
 });
 
-export const TextareaField = forwardRef(function TextareaField({ className = '', rows = 4, ...props }, ref) {
-    return <textarea ref={ref} rows={rows} className={cn(controlClass, 'min-h-28 resize-y leading-copy', className)} {...props} />;
+export const TextareaField = forwardRef(function TextareaField({ className = '', rows = 4, dir, ...props }, ref) {
+    const { locale } = useLanguage();
+    return <textarea ref={ref} rows={rows} dir={dir ?? (locale === 'fa' ? 'rtl' : 'ltr')} className={cn(controlClass, 'min-h-28 resize-y leading-copy', className)} {...props} />;
 });
 
 export const FileInput = forwardRef(function FileInput({ className = '', ...props }, ref) {
@@ -172,7 +175,7 @@ export const SelectField = forwardRef(function SelectField({
         const hasEmptyOption = hasEmptySelectOption(children);
         return (
             <div className="relative w-full">
-                <select ref={ref} id={id} value={value === null ? '' : value} defaultValue={defaultValue === null ? '' : defaultValue}
+                <select ref={ref} id={id} dir={locale === 'fa' ? 'rtl' : 'ltr'} value={value === null ? '' : value} defaultValue={defaultValue === null ? '' : defaultValue}
                     onChange={onChange} name={name} required={required} disabled={disabled}
                     aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy} aria-invalid={ariaInvalid}
                     className={cn(controlClass, 'appearance-none pe-10 text-start', className)} {...props}>
@@ -201,6 +204,7 @@ export const SelectField = forwardRef(function SelectField({
             <AriaSelectButton
                 ref={ref}
                 id={id}
+                dir={locale === 'fa' ? 'rtl' : 'ltr'}
                 aria-invalid={ariaInvalid}
                 className={cn(controlClass, 'inline-flex appearance-none items-center justify-between gap-3 text-start', className)}
             >
