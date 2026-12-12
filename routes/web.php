@@ -108,6 +108,7 @@ Route::prefix('api/v1')->name('api.v1.')->group(function (): void {
             Route::get('/artworks', [ArtistArtworkController::class, 'mine'])->name('artworks.index');
             Route::post('/artworks', [ArtistArtworkController::class, 'store'])->middleware('throttle:10,1')->name('artworks.store');
             Route::patch('/artworks/{artwork}', [ArtistArtworkController::class, 'update'])->middleware('throttle:10,1')->name('artworks.update');
+            Route::delete('/artworks/{artwork}', [ArtistArtworkController::class, 'destroy'])->middleware('throttle:10,1')->name('artworks.destroy');
         });
     });
 
