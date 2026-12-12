@@ -51,11 +51,14 @@ class UpdateArtworkRequest extends FormRequest
                 foreach (array_keys($this->file('images', [])) as $index) $expected[] = 'new:'.$index;
                 $actual = $this->input('image_order');
                 $actual = is_array($actual) ? array_map('strval', $actual) : [];
-                if (count($actual) !== count($expected)
-                    || count(array_unique($actual)) !== count($expected)
-                    || array_diff($expected, $actual) !== []
-                    || array_diff($actual, $expected) !== []) {
-                    $validator->errors()->add('image_order', 'The gallery order must include each current and newly uploaded image exactly once.');
+                $newExpected = array_values(array_filter($expected, static fn (string $token): bool => str_starts_with($token, 'new:')));
+                $actualNew = array_values(array_filter($actual, static fn (string $token): bool => str_starts_with($token, 'new:')));
+                if (count($actual) < 1
+                    || count(array_unique($actual)) !== count($actual)
+                    || array_diff($actual, $expected) !== []
+                    || array_diff($newExpected, $actualNew) !== []
+                    || count($actualNew) !== count($newExpected)) {
+                    $validator->errors()->add('image_order', 'The gallery order must retain at least one image and include each newly uploaded image exactly once.');
                 }
             }
         });
