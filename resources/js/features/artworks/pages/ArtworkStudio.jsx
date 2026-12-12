@@ -461,6 +461,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     );
 
     return <div className="w-full">
+        <h1 className="sr-only">{initialCreate ? t("artworks.createArtwork") : t("navigation.artworks")}</h1>
         <Container as="section" width="wide" className="space-y-6">
             {initialCreate && editorPanel()}
 
