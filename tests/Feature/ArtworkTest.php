@@ -66,6 +66,43 @@ class ArtworkTest extends TestCase
         $this->assertSame(Artwork::STATUS_PENDING_REVIEW, $artwork->fresh()->status);
     }
 
+    public function test_artist_can_reorder_existing_and_new_gallery_images_when_editing(): void
+    {
+        [$artist, $profile] = $this->artistWithProfile('gallery-order@example.com');
+        $artwork = $profile->artworks()->create([
+            ...$this->validArtwork(),
+            'slug' => 'gallery-order-work',
+            'image_path' => 'artworks/gallery-order-primary.jpg',
+            'status' => Artwork::STATUS_APPROVED,
+        ]);
+        $secondImage = $artwork->media()->create([
+            'path' => 'artworks/gallery-order-second.jpg',
+            'sort_order' => 1,
+        ]);
+        Storage::disk('local')->put('artworks/gallery-order-primary.jpg', 'primary');
+        Storage::disk('local')->put('artworks/gallery-order-second.jpg', 'second');
+
+        $this->actingAs($artist)->post('/api/v1/artist/artworks/'.$artwork->id, [
+            '_method' => 'PATCH',
+            ...$this->validArtwork(),
+            'images' => [UploadedFile::fake()->image('gallery-order-new.jpg', 900, 700)],
+            'image_order' => [
+                'existing:'.$secondImage->id,
+                'new:0',
+                'existing:primary',
+            ],
+        ])->assertOk()->assertJsonCount(3, 'data.images');
+
+        $artwork->refresh();
+        $this->assertSame('artworks/gallery-order-second.jpg', $artwork->image_path);
+        $orderedMedia = $artwork->media()->orderBy('sort_order')->pluck('path')->all();
+        $this->assertCount(2, $orderedMedia);
+        $this->assertStringStartsWith('artworks/', $orderedMedia[0]);
+        $this->assertNotSame('artworks/gallery-order-primary.jpg', $orderedMedia[0]);
+        $this->assertSame('artworks/gallery-order-primary.jpg', $orderedMedia[1]);
+        $this->assertSame(Artwork::STATUS_PENDING_REVIEW, $artwork->status);
+    }
+
     public function test_artist_can_submit_artwork_and_image_is_stored_privately(): void
     {
         [$artist, $profile] = $this->artistWithProfile();
