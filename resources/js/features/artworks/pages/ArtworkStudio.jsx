@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Trash2, X } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link, useNavigate } from 'react-router-dom';
@@ -386,7 +386,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowLeft size={14} aria-hidden="true" /></button>
                                 <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowRight size={14} aria-hidden="true" /></button>
                             </div>
-                            {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="grid h-6 w-6 place-items-center rounded-full bg-ink text-sm leading-none text-inverse shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">×</button>}
+                            {!item.existing && <button type="button" onClick={() => removeImage(index)} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full bg-ink/90 text-inverse shadow-md transition-colors hover:bg-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={t('artworks.removeImageNumber', { number: index + 1 })}><Trash2 size={14} aria-hidden="true" /></button>}
                         </div>
                     </div>)}
                 </div>
