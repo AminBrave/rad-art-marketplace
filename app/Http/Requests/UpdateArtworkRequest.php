@@ -45,6 +45,19 @@ class UpdateArtworkRequest extends FormRequest
             if ($existing + $incoming > 5) {
                 $validator->errors()->add('images', 'artworks.maximumFiveImages');
             }
+            if ($this->exists('image_order')) {
+                $expected = ['existing:primary'];
+                foreach ($artwork->media()->pluck('id') as $id) $expected[] = 'existing:'.$id;
+                foreach (array_keys($this->file('images', [])) as $index) $expected[] = 'new:'.$index;
+                $actual = $this->input('image_order');
+                $actual = is_array($actual) ? array_map('strval', $actual) : [];
+                if (count($actual) !== count($expected)
+                    || count(array_unique($actual)) !== count($expected)
+                    || array_diff($expected, $actual) !== []
+                    || array_diff($actual, $expected) !== []) {
+                    $validator->errors()->add('image_order', 'The gallery order must include each current and newly uploaded image exactly once.');
+                }
+            }
         });
     }
 
@@ -82,6 +95,8 @@ class UpdateArtworkRequest extends FormRequest
             'replace_primary_image' => ['sometimes', 'boolean'],
             'images' => ['sometimes', 'array', 'max:5'],
             'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'dimensions:max_width=6000,max_height=6000', 'max:5120'],
+            'image_order' => ['sometimes', 'array', 'min:1', 'max:5'],
+            'image_order.*' => ['required', 'string', 'max:64'],
         ] + $specificationRules;
     }
 }
