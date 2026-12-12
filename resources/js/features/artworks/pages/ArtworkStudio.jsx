@@ -51,6 +51,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     const queryClient = useQueryClient();
     const navigate = useNavigate();
     const formRef = useRef(null);
+    const artworkUploadSectionRef = useRef(null);
     const savingArtworkRef = useRef(false);
     const [artworkPage, setArtworkPage] = useState(1);
     const [form, setForm] = useState(emptyArtwork);
@@ -188,7 +189,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     };
     const removeImage = (index) => {
         const item = previewItems[index];
-        if (!item || previewItems.length <= 1) return;
+        if (!item) return;
         if (item.existing) {
             setExistingImages((current) => current.filter((image) => `existing:${image.id}` !== item.key));
             setGalleryOrder((current) => current.filter((key) => key !== item.key));
@@ -201,7 +202,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 return currentIndex > fileIndex ? `new:${currentIndex - 1}` : key;
             }));
         }
-        setActivePreview((current) => current > index ? current - 1 : Math.min(current, previewItems.length - 2));
+        setActivePreview((current) => Math.max(0, Math.min(current > index ? current - 1 : current, previewItems.length - 2)));
         const input = document.getElementById('artwork-images');
         if (input) input.value = '';
     };
@@ -271,11 +272,16 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         if (!form.artwork_type) clientErrors.artwork_type = ['artworks.fieldRequired'];
         if (!form.title.trim()) clientErrors.title = ['artworks.fieldRequired'];
         if (!form.availability) clientErrors.availability = ['artworks.fieldRequired'];
-        if (!editingId && imageFiles.length === 0) clientErrors.images = ['artworks.imageRequired'];
+        if (previewItems.length === 0) clientErrors.images = ['artworks.imageRequired'];
         if (Object.keys(clientErrors).length > 0) {
             setErrors(clientErrors);
             setMessage(t('artworks.pleaseCorrectTheHighlightedErrors'));
             requestAnimationFrame(() => {
+                if (clientErrors.images) {
+                    artworkUploadSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    document.getElementById('artwork-images')?.focus?.({ preventScroll: true });
+                    return;
+                }
                 const firstInvalid = formRef.current?.querySelector('[aria-invalid="true"]');
                 firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 firstInvalid?.focus?.({ preventScroll: true });
@@ -440,7 +446,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     <>
                                         <form id={inDialog ? 'artwork-edit-form' : undefined} ref={formRef} onSubmit={saveArtwork} noValidate className="space-y-6">
 
-<section aria-labelledby="artwork-images-heading" className="space-y-3">
+<section ref={artworkUploadSectionRef} aria-labelledby="artwork-images-heading" className="space-y-3">
     <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepOne')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
     <div className="space-y-3">
         <p className="text-xs leading-5 text-muted">{t('artworks.galleryOrderingHint')}</p>
@@ -488,7 +494,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         <FileInput id="artwork-images" aria-invalid={Boolean(errors.images || errors.image)} multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="sr-only" />
         {previewItems.length === 0 && existingImages.length + imageFiles.length < 5 && (
             <div className="flex justify-center">
-                <label htmlFor="artwork-images" className="flex aspect-[3/4] w-full max-w-[14rem] cursor-pointer flex-col items-center justify-center gap-3 rounded-sm border-2 border-dashed border-border bg-surface-muted/40 p-5 text-center transition-colors hover:border-terracotta hover:bg-surface-muted focus-within:ring-2 focus-within:ring-focus">
+                <label htmlFor="artwork-images" className={`flex aspect-[3/4] w-full max-w-[14rem] cursor-pointer flex-col items-center justify-center gap-3 rounded-sm border-2 border-dashed ${errors.images?.length ? 'border-danger bg-danger/5' : 'border-border bg-surface-muted/40'} p-5 text-center transition-colors hover:border-terracotta hover:bg-surface-muted focus-within:ring-2 focus-within:ring-focus`}>
                     <span className="grid h-12 w-12 place-items-center rounded-full border border-border bg-paper text-terracotta-strong shadow-sm"><Plus size={22} aria-hidden="true" /></span>
                     <span className="text-sm font-bold text-ink">{t('artworks.uploadYourArtwork')}</span>
                     <span className="text-xs leading-5 text-muted">{t('artworks.imageGalleryUploadHelp')}</span>
