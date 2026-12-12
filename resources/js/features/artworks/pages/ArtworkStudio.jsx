@@ -375,14 +375,14 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     </div>
                 </div>
                 <div role="group" aria-label={t('artworks.reorderGalleryImages')} className="flex min-w-0 gap-2 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-2">
-                    {previewItems.map((item, index) => <div key={item.key} className="relative w-24 shrink-0 rounded-sm border border-border bg-paper p-1.5 sm:w-28 md:w-auto md:min-w-0">
+                    {previewItems.map((item, index) => <div key={item.key} className="relative w-28 shrink-0 rounded-sm border border-border bg-paper p-1.5 sm:w-32 md:w-auto md:min-w-0">
                         <button type="button" onClick={() => setActivePreview(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activePreview === index} className={`block w-full overflow-hidden rounded-sm border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 ${activePreview === index ? 'border-terracotta' : 'border-border hover:border-ink/50'}`}>
                             <MediaImage src={item.src} alt="" className="aspect-[3/4] w-full" imageClassName="h-full w-full object-contain" loading="lazy" decoding="async" />
                         </button>
                         <div className="mt-1.5 flex items-center justify-between gap-1">
                             <span className="text-[11px] font-semibold tabular-nums text-muted">{index + 1}/{previewItems.length}</span>
                             <div className="flex items-center gap-0.5">
-                                <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-8 w-8 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowUp size={15} aria-hidden="true" /></button>
+                                <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-9 w-9 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowUp size={15} aria-hidden="true" /></button>
                                 <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-8 w-8 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowDown size={15} aria-hidden="true" /></button>
                             </div>
                         </div>
