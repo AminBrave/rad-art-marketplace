@@ -24,7 +24,10 @@ class UpdateArtwork
         /** @var array<int, UploadedFile> $images */
         $images = $attributes['images'] ?? [];
         $replacePrimaryImage = (bool) ($attributes['replace_primary_image'] ?? false);
-        unset($attributes['images'], $attributes['image'], $attributes['replace_primary_image']);
+        $imageOrder = $attributes['image_order'] ?? null;
+        $orderedGallery = is_array($imageOrder) && $imageOrder !== [];
+        $existingMedia = $artwork->media()->get();
+        unset($attributes['images'], $attributes['image'], $attributes['replace_primary_image'], $attributes['image_order']);
         $storedPaths = [];
         $oldPrimaryPath = $artwork->image_path;
         $newPrimaryPath = null;
@@ -37,8 +40,16 @@ class UpdateArtwork
             }
 
             $newPrimaryPath = $replacePrimaryImage && $storedPaths !== [] ? array_shift($storedPaths) : null;
+            $orderedPaths = [];
+            if ($orderedGallery) {
+                $pathsByToken = ['existing:primary' => $oldPrimaryPath];
+                foreach ($existingMedia as $media) $pathsByToken['existing:'.$media->id] = $media->path;
+                foreach ($storedPaths as $index => $path) $pathsByToken['new:'.$index] = $path;
+                foreach ($imageOrder as $token) $orderedPaths[] = $pathsByToken[$token];
+                $newPrimaryPath = array_shift($orderedPaths);
+            }
 
-            DB::transaction(function () use ($artwork, $attributes, $storedPaths, $newPrimaryPath): void {
+            DB::transaction(function () use ($artwork, $attributes, $storedPaths, $newPrimaryPath, $orderedGallery, $orderedPaths): void {
                 $saved = $artwork->update([
                     ...$attributes,
                     'status' => Artwork::STATUS_PENDING_REVIEW,
@@ -49,20 +60,27 @@ class UpdateArtwork
                 ]);
                 if (! $saved) throw new RuntimeException('The artwork update was not persisted.');
 
-                $nextOrder = (int) $artwork->media()->max('sort_order') + 1;
-                foreach ($storedPaths as $index => $path) {
-                    $artwork->media()->create(['path' => $path, 'sort_order' => $nextOrder + $index]);
+                if ($orderedGallery) {
+                    $artwork->media()->delete();
+                    foreach ($orderedPaths as $index => $path) {
+                        $artwork->media()->create(['path' => $path, 'sort_order' => $index + 1]);
+                    }
+                } else {
+                    $nextOrder = (int) $artwork->media()->max('sort_order') + 1;
+                    foreach ($storedPaths as $index => $path) {
+                        $artwork->media()->create(['path' => $path, 'sort_order' => $nextOrder + $index]);
+                    }
                 }
             });
         } catch (Throwable $exception) {
-            foreach (array_filter([$newPrimaryPath ?? null, ...$storedPaths]) as $path) {
+            foreach (array_filter([...(!$orderedGallery ? [$newPrimaryPath] : []), ...$storedPaths]) as $path) {
                 $this->imageVariants->deleteForOriginal($path);
                 Storage::disk('local')->delete($path);
             }
             throw $exception;
         }
 
-        if ($newPrimaryPath !== null) {
+        if (! $orderedGallery && $newPrimaryPath !== null) {
             $this->imageVariants->generate($newPrimaryPath);
             if ($oldPrimaryPath !== null) {
                 $this->imageVariants->deleteForOriginal($oldPrimaryPath);
