@@ -40,12 +40,12 @@ export function AdminUsersPage() {
     const loading = usersQuery.isPending;
     const load = () => { setActionError(''); return usersQuery.refetch(); };
     const error = actionError || (usersQuery.isError
-        ? (usersQuery.error.response?.status === 403 ? t("admin.thisAccountCannotViewUsers") : t("admin.couldNotLoadTheUserListPleaseTryAgain"))
+        ? (usersQuery.error.response?.status === 403 ? '"admin.thisAccountCannotViewUsers"' : '"admin.couldNotLoadTheUserListPleaseTryAgain"')
         : '');
     const changePage = (next) => setParams(next > 1 ? { page: String(next) } : {});
     const updateRole = async (item) => {
         const role = drafts[item.id] ?? (item.role === 'buyer' ? '' : item.role);
-        if (!['artist', 'admin'].includes(role)) { setActionError(t("admin.chooseOneOfTheSupportedRoles")); return; }
+        if (!['artist', 'admin'].includes(role)) { setActionError("admin.chooseOneOfTheSupportedRoles"); return; }
         if (role === 'admin' && item.role !== 'admin' && confirmAdminId !== item.id) {
             setConfirmAdminId(item.id);
             return;
@@ -56,18 +56,18 @@ export function AdminUsersPage() {
             queryClient.setQueryData(queryKey, (current) => current ? { ...current, data: current.data.map((row) => row.id === item.id ? data.data : row) } : current);
             setDrafts((current) => { const next = { ...current }; delete next[item.id]; return next; });
             setConfirmAdminId(null);
-            setMessage(data.message ? t(data.message) : t('admin.userRoleUpdated'));
+            setMessage(data.message ?? 'admin.userRoleUpdated');
         } catch (e) {
-            setActionError(e.response?.status === 403 ? t("admin.theServerDidNotAuthorizeChangingThisAccountSRo") : t(e.response?.data?.errors?.role?.[0] ?? e.response?.data?.message ?? 'admin.userRoleUpdateFailed'));
+            setActionError(e.response?.status === 403 ? "admin.theServerDidNotAuthorizeChangingThisAccountSRo" : e.response?.data?.errors?.role?.[0] ?? e.response?.data?.message ?? 'admin.userRoleUpdateFailed');
         }
     };
     return <div className="w-full">
-        <PageHeader title={t("admin.users")} description={t("admin.viewAccountsAndManagePermittedRolesPromotingAnA")} actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("admin.refresh")}</Button>} />
+        <PageHeader title={"admin.users"} description={"admin.viewAccountsAndManagePermittedRolesPromotingAnA"} actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("admin.refresh")}</Button>} />
         <Container as="section" width="wide" className="space-y-6">
         <dl className="grid grid-cols-2 gap-4 border-y border-border py-4 sm:max-w-xl sm:gap-8"><div><dt className="text-xs text-muted">{t("admin.accountsOnThisPage")}</dt><dd className="mt-1 text-2xl font-black tabular-nums">{result?.data?.length?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</dd></div><div><dt className="text-xs text-muted">{t('admin.totalAccounts')}</dt><dd className="mt-1 text-2xl font-black tabular-nums">{result?.total?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</dd></div></dl>
         <p className="border-s-2 border-sand py-2 pe-4 text-xs leading-7 text-muted">{t("admin.availableRolesAreArtistAndAdministratorBuyersReg")}</p>
-        {message && <SuccessState title={message} />}{error && <ErrorState title={t('admin.operationFailed')} description={error} onRetry={load} />}
-        {loading ? <AdminUserCardsSkeleton count={4} /> : !result?.data?.length ? <EmptyState title={t("admin.noUsersToDisplay")} /> : <>
+        {message && <SuccessState title={message} />}{error && <ErrorState title={'admin.operationFailed'} description={error} onRetry={load} />}
+        {loading ? <AdminUserCardsSkeleton count={4} /> : !result?.data?.length ? <EmptyState title={"admin.noUsersToDisplay"} /> : <>
             <div className="grid gap-x-6 gap-y-2 xl:grid-cols-2">{result.data.map((item) => {
                 const selected = drafts[item.id] ?? (item.role === 'buyer' ? '' : item.role);
                 const selfAdmin = item.id === user?.id && item.role === 'admin';
