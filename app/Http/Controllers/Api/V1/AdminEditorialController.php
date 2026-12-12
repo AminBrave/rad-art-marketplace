@@ -32,7 +32,7 @@ class AdminEditorialController extends Controller
             ->with('artistProfile')->orderBy('title')->limit(200)->get()
             ->map(fn (Artwork $artwork) => ['id' => $artwork->id, 'title' => $artwork->title, 'artist' => $artwork->artistProfile->display_name]);
 
-        $artists = ArtistProfile::query()->where('is_public', true)->orderBy('display_name')->limit(200)->get(['id', 'display_name' 'slug']);
+        $artists = ArtistProfile::query()->where('is_public', true)->orderBy('display_name')->limit(200)->get(['id', 'display_name', 'slug']);
 
         return response()->json(['data' => ['artworks' => $artworks, 'artists' => $artists]]);
     }
