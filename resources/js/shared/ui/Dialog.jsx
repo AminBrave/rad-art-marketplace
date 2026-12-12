@@ -1,4 +1,4 @@
-import { Children, createContext, useContext, useId, useLayoutEffect, useState, useCallback, cloneElement, isValidElement } from 'react';
+import { Children, createContext, useContext, useId, useLayoutEffect, useEffect, useState, useCallback, cloneElement, isValidElement } from 'react';
 import {
     Dialog as AriaDialog,
     Heading as AriaHeading,
@@ -14,7 +14,7 @@ const hasChildType = (children, type) => Children.toArray(children).some((child)
     isValidElement(child) && (child.type === type || hasChildType(child.props.children, type))
 );
 
-export function Dialog({ open, defaultOpen = false, onOpenChange, children }) {
+export function Dialog({ open, defaultOpen = false, onOpenChange, autoCloseAfter, children }) {
     const [internalOpen, setInternalOpen] = useState(defaultOpen);
     const isOpen = open === undefined ? internalOpen : open;
     const id = cleanId(useId());
@@ -22,6 +22,11 @@ export function Dialog({ open, defaultOpen = false, onOpenChange, children }) {
         if (open === undefined) setInternalOpen(next);
         onOpenChange?.(next);
     }, [open, onOpenChange]);
+    useEffect(() => {
+        if (!isOpen || !Number.isFinite(autoCloseAfter) || autoCloseAfter <= 0) return undefined;
+        const timeoutId = window.setTimeout(() => setOpen(false), autoCloseAfter);
+        return () => window.clearTimeout(timeoutId);
+    }, [autoCloseAfter, isOpen, setOpen]);
     return <DialogContext.Provider value={{ open: isOpen, setOpen, id }}>{children}</DialogContext.Provider>;
 }
 
