@@ -39,7 +39,7 @@ class UpdateArtwork
                 $storedPaths[] = $path;
             }
 
-            $newPrimaryPath = $replacePrimaryImage && $storedPaths !== [] ? array_shift($storedPaths) : null;
+            $newPrimaryPath = ! $orderedGallery && $replacePrimaryImage && $storedPaths !== [] ? array_shift($storedPaths) : null;
             $orderedPaths = [];
             if ($orderedGallery) {
                 $pathsByToken = ['existing:primary' => $oldPrimaryPath];
