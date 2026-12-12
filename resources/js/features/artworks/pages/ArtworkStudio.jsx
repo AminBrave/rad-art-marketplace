@@ -361,7 +361,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     <div><p className="text-xs font-bold tracking-[.12em] text-terracotta-strong">{t('artworks.stepOne')}</p><h3 id="artwork-images-heading" className="mt-1 text-lg font-black">{t('artworks.artworkGallery')}</h3><p className="mt-1 text-sm leading-6 text-muted">{t('artworks.uploadUpToFiveImages')}</p></div>
     <div className="space-y-3">
         {previewItems.length > 0 && (
-            <div className="grid grid-cols-1 gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.45fr)_minmax(10rem,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(12rem,1fr)] md:items-start">
                 <div className="min-w-0">
                     <div className="mx-auto aspect-[3/4] w-full max-w-[30rem] overflow-hidden border border-border bg-surface-muted">
                         <MediaImage src={previewItems[Math.min(activePreview, previewItems.length - 1)]?.src} alt={previewItems[Math.min(activePreview, previewItems.length - 1)]?.name || t('artworks.selectedImagePreview')} className="h-full w-full" imageClassName="h-full w-full object-contain" loading="eager" />
@@ -373,8 +373,8 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         <Button size="sm" variant="outline" disabled={activePreview >= previewItems.length - 1} onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))}>{t('artworks.nextImage')}</Button>
                     </div>
                 </div>
-                <div role="group" aria-label={t('artworks.reorderGalleryImages')} className="flex min-w-0 gap-2 overflow-x-auto pb-2">
-                    {previewItems.map((item, index) => <div key={item.key} className="relative w-28 shrink-0 rounded-sm border border-border bg-paper p-1.5">
+                <div role="group" aria-label={t('artworks.reorderGalleryImages')} className="flex min-w-0 gap-2 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-2">
+                    {previewItems.map((item, index) => <div key={item.key} className="relative w-28 shrink-0 rounded-sm border border-border bg-paper p-1.5 sm:w-32 md:w-auto md:min-w-0">
                         <button type="button" onClick={() => setActivePreview(index)} aria-label={t('artworks.showImageNumber', { number: index + 1 })} aria-pressed={activePreview === index} className={`block w-full overflow-hidden rounded-sm border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 ${activePreview === index ? 'border-terracotta' : 'border-border hover:border-ink/50'}`}>
                             <MediaImage src={item.src} alt="" className="aspect-[3/4] w-full" imageClassName="h-full w-full object-contain" loading="lazy" decoding="async" />
                         </button>
