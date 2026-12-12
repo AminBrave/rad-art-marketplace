@@ -292,7 +292,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                 queryClient.invalidateQueries({ queryKey: ['artworks'] }),
             ]);
             setArtworkPage(1);
-            if (!wasEditing) navigate('/dashboard/artist/artworks', { replace: true, state: { artworkCreated: true } });
+            if (!wasEditing) navigate('/dashboard/artist/artworks', { replace: true });
         } catch (error) {
             if (error.response?.status === 422) {
                 const validationErrors = error.response.data.errors ?? {};
