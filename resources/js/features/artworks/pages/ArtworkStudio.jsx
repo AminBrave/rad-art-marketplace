@@ -406,7 +406,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             geometry.sourceWidth, geometry.sourceHeight, 0, 0, canvas.width, canvas.height);
         const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
         if (!blob) { setImageError(t('artworks.cropFailed')); return; }
-        const fileName = (cropSource.name || 'artwork-image').replace(/\\.[^.]+$/, '') + '-cropped.jpg';
+        const fileName = (cropSource.name || 'artwork-image').replace(/\.[^.]+$/, '') + '-cropped.jpg';
         const croppedFile = new File([blob], fileName, { type: 'image/jpeg', lastModified: Date.now() });
         if (cropSource.key.startsWith('existing:')) {
             const nextIndex = imageFiles.length;
@@ -593,7 +593,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                     </div>
                 </DialogContent>
             </Dialog>}
-            {!initialCreate && <Dialog open={cropDialogOpen} onOpenChange={(open) => { setCropDialogOpen(open); if (!open) { setCropSource(null); cropDragRef.current = null; } }}>
+            {cropDialogOpen && <Dialog open={cropDialogOpen} onOpenChange={(open) => { setCropDialogOpen(open); if (!open) { setCropSource(null); cropDragRef.current = null; } }}>
                 <DialogContent className="w-full max-w-lg p-5 sm:p-6">
                     <div className="space-y-2"><DialogTitle>{t('artworks.cropArtworkImage')}</DialogTitle><DialogDescription>{t('artworks.cropArtworkImageHelp')}</DialogDescription></div>
                     {cropSource && <div className="mt-4 flex flex-col items-center gap-4">
