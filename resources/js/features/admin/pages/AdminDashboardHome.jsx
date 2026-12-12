@@ -39,7 +39,7 @@ export function AdminDashboardHome() {
         enabled: user?.role === 'admin' && Boolean(user?.id),
     });
     const summary = dashboardQuery.data?.summary ?? { pending: null, users: null, reports: null, latest: null };
-    const errors = dashboardQuery.data?.errors ?? (dashboardQuery.isError ? [t('admin.couldNotLoadAdminStatistics')] : []);
+    const errors = dashboardQuery.data?.errors ?? (dashboardQuery.isError ? ['admin.couldNotLoadAdminStatistics'] : []);
     const loading = dashboardQuery.isPending;
     const load = () => dashboardQuery.refetch();
 
