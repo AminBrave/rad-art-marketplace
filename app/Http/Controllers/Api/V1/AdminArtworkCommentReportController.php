@@ -48,7 +48,6 @@ class AdminArtworkCommentReportController extends Controller
                         'artwork' => $report->comment->artwork ? [
                             'slug' => $report->comment->artwork->slug,
                             'title' => $report->comment->artwork->title,
-                            'title_en' => $report->comment->artwork->title_en,
                         ] : null,
                     ] : null,
                 ],
