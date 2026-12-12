@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Crop, Trash2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Crop, Plus, Trash2, X } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from '../../../shared/api/httpClient';
 import { Link, useNavigate } from 'react-router-dom';
@@ -459,7 +459,7 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                         </button>
                     </div>
                     <div className="mt-2 flex items-center justify-center gap-3">
-                        <Button size="sm" variant="outline" onClick={openCropEditor}><Crop size={14} aria-hidden="true" />{t('artworks.cropMainImage')}</Button>
+                        <Button size="sm" variant="outline" onClick={openCropEditor}><Crop size={14} aria-hidden="true" />{t('artworks.cropImage')}</Button>
                         <span className="text-xs font-bold tabular-nums" aria-live="polite">{activePreview + 1} / {previewItems.length}</span>
                         <span className="sr-only" aria-live="polite">{galleryAnnouncement}</span>
                     </div>
@@ -475,15 +475,28 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
                                 <button type="button" onClick={() => moveImage(index, -1)} disabled={index === 0} aria-label={t('artworks.moveImageEarlier', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowLeft size={14} aria-hidden="true" /></button>
                                 <button type="button" onClick={() => moveImage(index, 1)} disabled={index === previewItems.length - 1} aria-label={t('artworks.moveImageLater', { number: index + 1 })} className="grid h-7 w-7 shrink-0 place-items-center rounded-sm text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"><ArrowRight size={14} aria-hidden="true" /></button>
                             </div>
-                            <button type="button" onClick={() => removeImage(index)} disabled={previewItems.length <= 1} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full bg-white text-danger shadow-md ring-1 ring-danger/30 transition-colors hover:bg-danger hover:text-white disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={t('artworks.removeImageNumber', { number: index + 1 })}><Trash2 size={14} aria-hidden="true" /></button>
+                            <button type="button" onClick={() => removeImage(index)} disabled={previewItems.length <= 1} aria-label={t('artworks.removeImageNumber', { number: index + 1 })} className="absolute end-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-full border border-danger/30 bg-paper text-danger shadow-md transition-colors hover:border-danger hover:bg-danger hover:text-white disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" title={t('artworks.removeImageNumber', { number: index + 1 })}><Trash2 size={14} aria-hidden="true" /></button>
                         </div>
                     </div>)}
+                    {existingImages.length + imageFiles.length < 5 && <label htmlFor="artwork-images" className={`flex aspect-[3/4] shrink-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border-2 border-dashed border-border bg-surface-muted/40 p-2 text-center transition-colors hover:border-terracotta hover:bg-surface-muted focus-within:ring-2 focus-within:ring-focus ${inDialog ? "w-[calc((100vw-5rem)/3.5)] md:w-[5.5rem]" : "w-28 sm:w-32"}`}>
+                        <span className="grid h-9 w-9 place-items-center rounded-full border border-border bg-paper text-terracotta-strong shadow-sm"><Plus size={18} aria-hidden="true" /></span>
+                        <span className="text-xs font-bold leading-4 text-ink">{t('artworks.uploadYourArtwork')}</span>
+                    </label>}
                 </div>
             </div>
         )}
-        <div className="space-y-2 border-t border-border pt-3">
-            <label htmlFor="artwork-images" className="block text-sm font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</label>
-            <FileInput id="artwork-images" aria-invalid={Boolean(errors.images || errors.image)} multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="bg-canvas px-3 py-3 file:ms-3" />
+        <FileInput id="artwork-images" aria-invalid={Boolean(errors.images || errors.image)} multiple disabled={existingImages.length + imageFiles.length >= 5} accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required={!editingId && imageFiles.length === 0} onChange={chooseImages} aria-describedby="artwork-images-help" className="sr-only" />
+        {previewItems.length === 0 && existingImages.length + imageFiles.length < 5 && (
+            <div className="flex justify-center">
+                <label htmlFor="artwork-images" className="flex aspect-[3/4] w-full max-w-[14rem] cursor-pointer flex-col items-center justify-center gap-3 rounded-sm border-2 border-dashed border-border bg-surface-muted/40 p-5 text-center transition-colors hover:border-terracotta hover:bg-surface-muted focus-within:ring-2 focus-within:ring-focus">
+                    <span className="grid h-12 w-12 place-items-center rounded-full border border-border bg-paper text-terracotta-strong shadow-sm"><Plus size={22} aria-hidden="true" /></span>
+                    <span className="text-sm font-bold text-ink">{t('artworks.uploadYourArtwork')}</span>
+                    <span className="text-xs leading-5 text-muted">{t('artworks.imageGalleryUploadHelp')}</span>
+                </label>
+            </div>
+        )}
+        <div className="space-y-2 pt-2">
+            {previewItems.length > 0 && <p className="text-xs font-semibold text-ink">{t('artworks.artworkImages')} {!editingId && '*'}</p>}
             <p id="artwork-images-help" className="text-xs leading-6 text-muted">{t('artworks.imageGalleryUploadHelp')}</p>
             {fieldError('images')}{fieldError('image')}{imageError && <p role="alert" className="text-xs text-danger">{imageError}</p>}
         </div>
