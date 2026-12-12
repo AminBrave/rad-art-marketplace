@@ -352,9 +352,9 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
     }).filter(Boolean);
 
     const openCropEditor = () => {
-        const mainImage = previewItems[0];
-        if (!mainImage) return;
-        setCropSource({ key: mainImage.key, src: mainImage.src, name: mainImage.name || 'artwork-image' });
+        const selectedImage = previewItems[activePreview];
+        if (!selectedImage) return;
+        setCropSource({ key: selectedImage.key, src: selectedImage.src, name: selectedImage.name || 'artwork-image' });
         setCropNaturalSize({ width: 0, height: 0 });
         setCropZoom(1);
         setCropPan({ x: 0, y: 0 });
@@ -417,7 +417,8 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
             const fileIndex = Number(cropSource.key.slice(4));
             setImageFiles((current) => current.map((file, index) => index === fileIndex ? croppedFile : file));
         }
-        setCropDialogOpen(false); setCropSource(null);
+        setCropDialogOpen(false);
+        setCropSource(null);
     };
     const editorPanel = (inDialog = false) => (
             <section className="border-y border-border py-6 sm:py-8">
@@ -446,15 +447,21 @@ export default function ArtworkStudio({ user, hasProfile, profileLoading = false
         {previewItems.length > 0 && (
             <div className="grid grid-cols-1 gap-4">
                 <div className="min-w-0">
-                    <div className={`mx-auto overflow-hidden border border-border bg-surface-muted ${inDialog ? "aspect-[3/4] h-[min(30dvh,18rem)] w-[min(22.5dvh,13.5rem)] max-w-full" : "aspect-[3/4] w-full max-w-[30rem]"}`}>
-                        <MediaImage src={previewItems[Math.min(activePreview, previewItems.length - 1)]?.src} alt={previewItems[Math.min(activePreview, previewItems.length - 1)]?.name || t('artworks.selectedImagePreview')} className="h-full w-full" imageClassName="h-full w-full object-contain" loading="eager" />
+                    <div className="relative mx-auto flex w-full max-w-[34rem] items-center justify-center gap-2">
+                        <button type="button" onClick={() => setActivePreview((value) => Math.max(0, value - 1))} disabled={activePreview <= 0} aria-label={t('artworks.previousImage')} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border bg-paper text-ink shadow-sm transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                            <ArrowLeft size={18} aria-hidden="true" />
+                        </button>
+                        <div className={`overflow-hidden border border-border bg-surface-muted ${inDialog ? "aspect-[3/4] h-[min(30dvh,18rem)] w-[min(22.5dvh,13.5rem)] max-w-full" : "aspect-[3/4] w-full max-w-[30rem]"}`}>
+                            <MediaImage src={previewItems[Math.min(activePreview, previewItems.length - 1)]?.src} alt={previewItems[Math.min(activePreview, previewItems.length - 1)]?.name || t('artworks.selectedImagePreview')} className="h-full w-full" imageClassName="h-full w-full object-contain" loading="eager" />
+                        </div>
+                        <button type="button" onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))} disabled={activePreview >= previewItems.length - 1} aria-label={t('artworks.nextImage')} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border bg-paper text-ink shadow-sm transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                            <ArrowRight size={18} aria-hidden="true" />
+                        </button>
                     </div>
-                    <div className="mt-2 flex items-center justify-between gap-1">
-                        <Button size="sm" variant="outline" disabled={activePreview <= 0} onClick={() => setActivePreview((value) => Math.max(0, value - 1))}>{t('artworks.previousImage')}</Button>
-                        {activePreview === 0 && <Button size="sm" variant="outline" onClick={openCropEditor}><Crop size={14} aria-hidden="true" />{t('artworks.cropMainImage')}</Button>}
+                    <div className="mt-2 flex items-center justify-center gap-3">
+                        <Button size="sm" variant="outline" onClick={openCropEditor}><Crop size={14} aria-hidden="true" />{t('artworks.cropMainImage')}</Button>
                         <span className="text-xs font-bold tabular-nums" aria-live="polite">{activePreview + 1} / {previewItems.length}</span>
                         <span className="sr-only" aria-live="polite">{galleryAnnouncement}</span>
-                        <Button size="sm" variant="outline" disabled={activePreview >= previewItems.length - 1} onClick={() => setActivePreview((value) => Math.min(previewItems.length - 1, value + 1))}>{t('artworks.nextImage')}</Button>
                     </div>
                 </div>
                 <div role="group" aria-label={t('artworks.reorderGalleryImages')} className="flex w-full min-w-0 gap-2 overflow-x-auto pb-2">
