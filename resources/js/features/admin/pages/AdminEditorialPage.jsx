@@ -120,7 +120,7 @@ export function AdminEditorialPage() {
     return <div className="w-full">
         <PageHeader title={"admin.featuredCollectionsAndArtists"} description={"admin.onlyApprovedArtworksAndPublicProfilesAppearPubli"} />
         <Container as="section" width="wide" className="space-y-8">
-        {message && <SuccessState title={message} />}{error && <ErrorState title={"admin.actionFailed"} description={t(error)} onRetry={load} />}
+        {message && <SuccessState title={message} />}{error && <ErrorState title={"admin.actionFailed"} description={error} onRetry={load} />}
         {loading ? <AdminEditorialSkeleton /> : <>
             <section className="space-y-5 border-y border-border bg-transparent py-6 sm:py-8">
                 <SectionHeader title={editing ? t('admin.editCollection') : t('admin.createCollection')} className="border-0 pb-0" />
