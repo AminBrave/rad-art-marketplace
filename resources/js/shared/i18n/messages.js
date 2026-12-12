@@ -7,6 +7,7 @@ export const messages = {
         common: {
             brand: { name: 'ردّمن', tagline: 'هنر، هنرمندان و ارتباط', descriptor: 'ردّمن — گالری هنر مستقل معاصر' },
             cancel: 'لغو',
+            refresh: 'تازه‌سازی',
             actions: {
                 save: 'ذخیره',
                 cancel: 'لغو',
@@ -59,6 +60,7 @@ export const messages = {
         common: {
             brand: { name: 'Rademan', tagline: 'Art, artists, and connection', descriptor: 'Rademan — Contemporary independent art gallery' },
             cancel: 'Cancel',
+            refresh: 'Refresh',
             actions: {
                 save: 'Save',
                 cancel: 'Cancel',
