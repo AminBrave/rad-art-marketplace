@@ -41,7 +41,12 @@ class UpdateArtworkRequest extends FormRequest
             $artwork = $this->route('artwork');
             if (! $artwork instanceof Artwork) return;
             $incoming = count($this->file('images', []));
-            $existing = 1 + $artwork->media()->count() - ($this->boolean('replace_primary_image') ? 1 : 0);
+            $existing = $this->exists('image_order')
+                ? count(array_filter(
+                    is_array($this->input('image_order')) ? $this->input('image_order') : [],
+                    static fn ($token): bool => is_string($token) && str_starts_with($token, 'existing:'),
+                ))
+                : 1 + $artwork->media()->count() - ($this->boolean('replace_primary_image') ? 1 : 0);
             if ($existing + $incoming > 5) {
                 $validator->errors()->add('images', 'artworks.maximumFiveImages');
             }
