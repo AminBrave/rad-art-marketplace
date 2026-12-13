@@ -72,7 +72,13 @@ export function LanguageProvider({ children }) {
                 return interpolate(pluralMessage, { ...values, count: formatNumber(values.count) });
             }
         }
-        if (import.meta.env?.DEV) console.warn(`[i18n] Missing translation: ${locale}.${key}`);
+        // Components may pass already-localized labels through t() more than once.
+        // Only warn for semantic, dot-separated translation keys; render literal
+        // text (including Persian labels and placeholders) unchanged.
+        const looksLikeTranslationKey = /^[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)+$/.test(key);
+        if (looksLikeTranslationKey && import.meta.env?.DEV) {
+            console.warn(`[i18n] Missing translation: ${locale}.${key}`);
+        }
         return key;
     }, [locale, formatNumber]);
 
