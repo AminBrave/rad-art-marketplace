@@ -101,9 +101,9 @@ textarea {
     font: inherit;
 }
 
-/* Native file controls can retain an intrinsic width based on the selected
-   filename. Constrain them to their parent so they never widen the page. */
-input[type='file'] {
+/* Constrain visible native file controls without overriding the 1px
+   clipping geometry used by visually-hidden upload inputs (for example sr-only). */
+input[type='file']:not(.sr-only) {
     display: block;
     box-sizing: border-box;
     width: 100%;
