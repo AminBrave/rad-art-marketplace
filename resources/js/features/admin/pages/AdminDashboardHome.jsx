@@ -29,17 +29,17 @@ export function AdminDashboardHome() {
             if (responses[0].status === 'fulfilled') {
                 summary.pending = responses[0].value.data.total ?? null;
                 summary.latest = responses[0].value.data.data?.[0] ?? null;
-            } else errors.push(t('admin.couldNotLoadTheArtworkReviewQueue'));
+            } else errors.push('admin.couldNotLoadTheArtworkReviewQueue');
             if (responses[1].status === 'fulfilled') summary.users = responses[1].value.data.total ?? null;
-            else errors.push(t('admin.couldNotLoadTheUserCount'));
+            else errors.push('admin.couldNotLoadTheUserCount');
             if (responses[2].status === 'fulfilled') summary.reports = responses[2].value.data.total ?? null;
-            else errors.push(t('admin.couldNotLoadMessageReports'));
+            else errors.push('admin.couldNotLoadMessageReports');
             return { summary, errors };
         },
         enabled: user?.role === 'admin' && Boolean(user?.id),
     });
     const summary = dashboardQuery.data?.summary ?? { pending: null, users: null, reports: null, latest: null };
-    const errors = dashboardQuery.data?.errors ?? (dashboardQuery.isError ? [t('admin.couldNotLoadAdminStatistics')] : []);
+    const errors = dashboardQuery.data?.errors ?? (dashboardQuery.isError ? ['admin.couldNotLoadAdminStatistics'] : []);
     const loading = dashboardQuery.isPending;
     const load = () => dashboardQuery.refetch();
 
@@ -61,7 +61,7 @@ export function AdminDashboardHome() {
             />
 
             <Container as="section" width="wide" className="space-y-8">
-            {errors.length > 0 && <ErrorState title={t("admin.someInformationCouldNotBeLoaded")} description={errors.map(t).join(' ')} onRetry={load} />}
+            {errors.length > 0 && <ErrorState title="admin.someInformationCouldNotBeLoaded" description={errors} onRetry={load} />}
 
             <section aria-label={t("admin.operationalMetrics")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {loading ? <DashboardMetricSkeleton count={3} /> : <>
@@ -87,7 +87,7 @@ export function AdminDashboardHome() {
                             </div>
                         </div>
                     ) : (
-                        <p className="mt-5 text-sm leading-7 text-muted">{summary.pending === 0 ? t('admin.emptyReviewQueue') : t('admin.reviewQueueSampleUnavailable')}</p>
+                        <p className="mt-5 text-sm leading-7 text-muted">{summary.pending === null ? null : summary.pending === 0 ? t('admin.emptyReviewQueue') : t('admin.reviewQueueSampleUnavailable')}</p>
                     )}
                 </div>
 

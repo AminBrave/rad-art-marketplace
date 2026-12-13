@@ -20,13 +20,18 @@ class PublicArtworkController extends Controller
 {
     private const PUBLIC_SORTS = ['newest', 'oldest', 'title_asc', 'title_desc', 'year_desc', 'year_asc', 'price_asc', 'price_desc'];
 
+    public function types(): JsonResponse
+    {
+        return response()->json(['data' => collect(config('artwork_types', []))->map(fn (array $type, string $key): array => ['value' => $key, ...$type])->values()]);
+    }
+
     public function categories(): JsonResponse
     {
         return response()->json([
             'data' => Category::query()
                 ->where('is_active', true)
                 ->orderBy('name')
-                ->get(['id', 'name', 'name_en', 'slug']),
+                ->get(['id', 'name', 'slug']),
         ]);
     }
 
@@ -79,25 +84,20 @@ class PublicArtworkController extends Controller
         $query = Artwork::query()
             ->where('status', Artwork::STATUS_APPROVED)
             ->whereHas('artistProfile', fn ($artist) => $artist->where('is_public', true))
-            ->with(['category', 'artistProfile'])
+            ->with(['category', 'artistProfile', 'media'])
             ->withCount(['likes', 'comments'])
             ->when($request->user(), fn ($query) => $query->withExists(['likes as liked_by_me' => fn ($likes) => $likes->where('user_id', $request->user()->id)]))
             ->when(! empty($validated['q']), function ($query) use ($validated): void {
                 $term = $validated['q'];
                 $query->where(function ($nested) use ($term): void {
                     PersianSearch::whereLike($nested, 'title', $term);
-                    PersianSearch::whereLike($nested, 'title_en', $term, 'or');
                     PersianSearch::whereLike($nested, 'description', $term, 'or');
-                    PersianSearch::whereLike($nested, 'description_en', $term, 'or');
-                    PersianSearch::whereLike($nested, 'city', $term, 'or');
-                    PersianSearch::whereLike($nested, 'city_en', $term, 'or');
                     PersianSearch::whereLike($nested, 'medium', $term, 'or');
                     $nested->orWhereHas(
                         'artistProfile',
                         function ($artist) use ($term): void {
                             $artist->where(function ($nestedArtist) use ($term): void {
                                 PersianSearch::whereLike($nestedArtist, 'display_name', $term);
-                                PersianSearch::whereLike($nestedArtist, 'display_name_en', $term, 'or');
                             });
                         },
                     );
@@ -130,7 +130,7 @@ class PublicArtworkController extends Controller
     public function show(Request $request, Artwork $artwork): JsonResponse
     {
         $this->authorize('view', $artwork);
-        $artwork->load(['category', 'artistProfile'])->loadCount(['likes', 'comments']);
+        $artwork->load(['category', 'artistProfile', 'media'])->loadCount(['likes', 'comments']);
         $artwork->setAttribute('liked_by_me', $request->user()
             ? $artwork->likes()->where('user_id', $request->user()->id)->exists()
             : false);
@@ -166,14 +166,17 @@ class PublicArtworkController extends Controller
         $this->authorize('view', $artwork);
 
         $disk = Storage::disk('local');
-        abort_unless($disk->exists($artwork->image_path), 404);
+        $imagePath = (string) $artwork->image_path;
+        if ($request->filled('media_id')) {
+            $media = $artwork->media()->whereKey($request->integer('media_id'))->firstOrFail();
+            $imagePath = (string) $media->path;
+        }
+        abort_unless($disk->exists($imagePath), 404);
 
-        $variantPath = $variants->pathFor((string) $artwork->image_path, (string) $request->query('variant', ''));
-        $imagePath = $variantPath !== null && $disk->exists($variantPath)
-            ? $variantPath
-            : $artwork->image_path;
+        $variantPath = $variants->pathFor($imagePath, (string) $request->query('variant', ''));
+        $responsePath = $variantPath !== null && $disk->exists($variantPath) ? $variantPath : $imagePath;
 
-        return $disk->response($imagePath, null, [
+        return $disk->response($responsePath, null, [
             'Cache-Control' => 'private, max-age=60',
             'X-Content-Type-Options' => 'nosniff',
         ]);

@@ -36,7 +36,7 @@ export function AdminMessageReportsPage() {
     const loading = reportsQuery.isPending;
     const load = () => { setActionError(''); return reportsQuery.refetch(); };
     const error = actionError || (reportsQuery.isError
-        ? (reportsQuery.error.response?.status === 403 ? t("admin.youDoNotHavePermissionToAccessMessageReports") : t("admin.couldNotLoadReports"))
+        ? (reportsQuery.error.response?.status === 403 ? 'admin.youDoNotHavePermissionToAccessMessageReports' : 'admin.couldNotLoadReports')
         : '');
     const review = async (report, action) => {
         if (action === 'remove_message' && confirmRemovalId !== report.id) {
@@ -46,23 +46,23 @@ export function AdminMessageReportsPage() {
         setActionError(''); setMessage('');
         try {
             const { data } = await reviewMutation.mutateAsync({ report, action, note: (notes[report.id] ?? '').trim() || null });
-            setMessage(data.message ? t(data.message) : t("admin.decisionSaved"));
+            setMessage(data.message ?? "admin.decisionSaved");
             setConfirmRemovalId(null);
             setNotes((current) => { const next = { ...current }; delete next[report.id]; return next; });
             await queryClient.invalidateQueries({ queryKey: ['admin', 'message-reports', user?.id] });
         } catch (e) {
-            setActionError(t(e.response?.data?.message ?? 'errors.request'));
+            setActionError(e.response?.data?.message ?? 'errors.request');
         }
     };
     return <div className="w-full">
-        <PageHeader title={t("admin.messageReports")} description={t("admin.reviewReportsInTheContextOfTheirConversationsDe")} actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("admin.refresh")}</Button>} />
+        <PageHeader title={"admin.messageReports"} description={"admin.reviewReportsInTheContextOfTheirConversationsDe"} actions={<Button variant="outline" size="sm" onClick={load} loading={loading}>{t("admin.refresh")}</Button>} />
         <Container as="section" width="wide" className="space-y-6">
         <div className="grid gap-3 sm:grid-cols-2">
             <div className="border-y border-border bg-transparent py-4"><p className="text-xs text-muted">{t("admin.reportsOnThisPage")}</p><p className="mt-2 text-2xl font-black tabular-nums">{result?.data?.length?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</p></div>
             <div className="border border-border bg-paper p-4"><p className="text-xs text-muted">{t("admin.totalReports")}</p><p className="mt-2 text-2xl font-black tabular-nums">{result?.total?.toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-US') ?? '—'}</p></div>
         </div>
-        {message && <SuccessState title={message} />}{error && <ErrorState title={t("admin.actionFailed")} description={error} onRetry={load} />}
-        {loading ? <MessageReportsSkeleton count={3} /> : !result?.data?.length ? <EmptyState title={t("admin.noReportsToDisplay")} description={t("admin.newReportsAppearHereAfterAParticipantSubmitsThe")} /> : <>
+        {message && <SuccessState title={message} />}{error && <ErrorState title={"admin.actionFailed"} description={error} onRetry={load} />}
+        {loading ? <MessageReportsSkeleton count={3} /> : reportsQuery.isError ? null : !result?.data?.length ? <EmptyState title={"admin.noReportsToDisplay"} description={"admin.newReportsAppearHereAfterAParticipantSubmitsThe"} /> : <>
             <div className="space-y-4">{result.data.map((report) => {
                 const isOpen = report.status === 'open';
                 const confirmingRemoval = confirmRemovalId === report.id;
