@@ -57,7 +57,6 @@
  * can reach the viewport edges. Reading measures are inner content constraints.
  */
 .rd-page-frame {
-    width: 100%;
     min-width: 0;
     max-width: none;
     margin: 0;
