@@ -102,7 +102,7 @@ export const TextareaField = forwardRef(function TextareaField({ className = '',
 });
 
 export const FileInput = forwardRef(function FileInput({ className = '', ...props }, ref) {
-    return <input ref={ref} type="file" className={cn(controlClass, 'block w-full min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap cursor-pointer file:ms-3 file:max-w-[calc(100%-0.75rem)] file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:font-semibold', className)} {...props} />;
+    return <input ref={ref} type="file" className={cn(controlClass.replace(/^w-full\\s+/, ''), 'block min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap cursor-pointer file:ms-3 file:max-w-[calc(100%-0.75rem)] file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:font-semibold', className)} {...props} />;
 });
 
 function translateSelectLabel(content, translate) {
