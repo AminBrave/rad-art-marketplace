@@ -22,13 +22,11 @@ class Artwork extends Model
         'category_id',
         'slug',
         'title',
-        'title_en',
         'description',
-        'description_en',
-        'city',
-        'city_en',
         'medium',
         'dimensions',
+        'artwork_type',
+        'specifications',
         'year',
         'price',
         'availability',
@@ -43,6 +41,7 @@ class Artwork extends Model
     {
         return [
             'year' => 'integer',
+            'specifications' => 'array',
             'price' => 'decimal:2',
             'reviewed_at' => 'datetime',
         ];
@@ -56,6 +55,11 @@ class Artwork extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function media(): HasMany
+    {
+        return $this->hasMany(ArtworkMedia::class)->orderBy('sort_order')->orderBy('id');
     }
 
     public function likes(): HasMany

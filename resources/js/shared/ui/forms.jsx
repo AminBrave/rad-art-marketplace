@@ -7,24 +7,31 @@ export function FormField({ id, label, hint, error, required = false, children, 
     const { t } = useLanguage();
     const generatedId = useId();
     const fieldId = id ?? generatedId;
+    const hasError = Boolean(error);
+    const isRequired = required || (isValidElement(children) && Boolean(children.props.required));
     const describedBy = [
         hint ? `${fieldId}-hint` : null,
-        error ? `${fieldId}-error` : null,
+        hasError ? `${fieldId}-error` : null,
     ].filter(Boolean).join(' ') || undefined;
     const control = isValidElement(children)
         ? cloneElement(children, {
             id: fieldId,
-            'aria-invalid': error ? true : children.props['aria-invalid'],
+            required: isRequired ? true : children.props.required,
+            'aria-invalid': hasError ? true : children.props['aria-invalid'],
             'aria-describedby': describedBy ?? children.props['aria-describedby'],
             'aria-labelledby': children.props['aria-labelledby'] ?? `${fieldId}-label`,
         })
         : children;
 
     return (
-        <div className={cn('grid gap-2', className)}>
+        <div
+            className={cn('grid gap-2', className)}
+            data-field-required={isRequired ? 'true' : undefined}
+            data-field-invalid={hasError ? 'true' : undefined}
+        >
             <label id={`${fieldId}-label`} htmlFor={fieldId} className="text-sm font-semibold text-ink">
                 {t(label)}
-                {required && <span aria-hidden="true" className="ms-1 text-danger">*</span>}
+                {isRequired && <span aria-hidden="true" className="ms-1 text-danger">*</span>}
             </label>
             {control}
             {hint && <p id={`${fieldId}-hint`} className="text-xs leading-relaxed text-muted">{t(hint)}</p>}

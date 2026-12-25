@@ -3,5 +3,5 @@ import { ArtworkStudio } from '../../artworks';
 
 export default function ArtistArtworkPage({ initialCreate = false }) {
     const { user, hasProfile, profileLoading } = useOutletContext();
-    return <ArtworkStudio user={user} hasProfile={hasProfile} profileLoading={profileLoading} initialCreate={initialCreate} />;
+    return <ArtworkStudio key={initialCreate ? 'create-artwork' : 'artworks-list'} user={user} hasProfile={hasProfile} profileLoading={profileLoading} initialCreate={initialCreate} />;
 }

@@ -89,6 +89,7 @@ Route::prefix('api/v1')->name('api.v1.')->group(function (): void {
     Route::get('/featured-artists', [PublicEditorialController::class, 'featuredArtists'])->name('featured-artists.index');
 
     Route::get('/categories', [PublicArtworkController::class, 'categories'])->name('categories.index');
+    Route::get('/artwork-types', [PublicArtworkController::class, 'types'])->name('artworks.types');
     Route::get('/artwork-filters', [PublicArtworkController::class, 'filters'])->name('artworks.filters');
     Route::get('/artworks', [PublicArtworkController::class, 'index'])->name('artworks.index');
     Route::get('/artworks/{artwork:slug}/image', [PublicArtworkController::class, 'image'])->name('artworks.image');
@@ -107,6 +108,7 @@ Route::prefix('api/v1')->name('api.v1.')->group(function (): void {
             Route::get('/artworks', [ArtistArtworkController::class, 'mine'])->name('artworks.index');
             Route::post('/artworks', [ArtistArtworkController::class, 'store'])->middleware('throttle:10,1')->name('artworks.store');
             Route::patch('/artworks/{artwork}', [ArtistArtworkController::class, 'update'])->middleware('throttle:10,1')->name('artworks.update');
+            Route::delete('/artworks/{artwork}', [ArtistArtworkController::class, 'destroy'])->middleware('throttle:10,1')->name('artworks.destroy');
         });
     });
 

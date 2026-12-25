@@ -46,17 +46,13 @@ class DemoDatabaseSeeder extends Seeder
         ]);
 
         $categories = [];
-        $categoryNamesEn = [
-            'painting' => 'Painting', 'photography' => 'Photography', 'sculpture' => 'Sculpture',
-            'digital-art' => 'Digital art', 'calligraphy' => 'Calligraphy', 'other' => 'Other',
-        ];
         foreach ([
             'painting' => 'نقاشی', 'photography' => 'عکاسی', 'sculpture' => 'مجسمه‌سازی',
             'digital-art' => 'هنر دیجیتال', 'calligraphy' => 'خوشنویسی', 'other' => 'سایر',
         ] as $slug => $name) {
-            $categories[$slug] = Category::query()->updateOrCreate(['slug' => $slug], ['name' => $name, 'name_en' => $categoryNamesEn[$slug], 'is_active' => true]);
+            $categories[$slug] = Category::query()->updateOrCreate(['slug' => $slug], ['name' => $name, 'is_active' => true]);
         }
-        Category::query()->updateOrCreate(['slug' => 'demo-inactive'], ['name' => 'دسته آزمایشی غیرفعال', 'name_en' => 'Inactive demo category', 'is_active' => false]);
+        Category::query()->updateOrCreate(['slug' => 'demo-inactive'], ['name' => 'دسته آزمایشی غیرفعال', 'is_active' => false]);
 
         $artistData = [
             ['artist', 'آرمان رضایی', 'تهران', 'نقاشی معاصر'],
@@ -85,9 +81,6 @@ class DemoDatabaseSeeder extends Seeder
             $artists[] = $user->artistProfile()->updateOrCreate([], [
                 'slug' => $key === 'artist' ? 'arman-rezaei' : $key,
                 'display_name' => $name,
-                'display_name_en' => $i % 5 === 0 ? null : ['Arman Rezaei', 'Sara Nikpey', 'Nima Farahmand', 'Raha Karimi', 'Mani Parsa', 'Yalda Ahmadi', 'Kian Mousavi', 'Taraneh Sadeghi', 'Parsa Sharifi', 'Mahtab Heydari', 'Saman Rafiei', 'Hasti Mohammadi', 'Ava Moradi', 'Bardia Zamani'][$i],
-                'bio_en' => $i % 4 === 0 ? null : 'An independent artist exploring '.$specialty.' through a distinctive contemporary practice. This profile is part of the Rademan demo collection.',
-                'city_en' => $i % 6 === 0 ? null : ['Tehran', 'Isfahan', 'Shiraz', 'Tabriz', 'Rasht', 'Tehran', 'Mashhad', 'Karaj', 'Yazd', 'Qazvin', 'Ahvaz', 'Kashan', 'Sanandaj', 'Bandar Abbas'][$i],
                 'avatar_path' => $i % 4 === 3 ? null : 'artist-avatars/demo/'.$key.'.svg',
                 'bio' => $name.' هنرمندی فعال در حوزه '.$specialty.' است. این پروفایل برای آزمایش امکانات بازار هنر رادمان ساخته شده است.',
                 'city' => $city,

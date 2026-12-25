@@ -98,7 +98,11 @@ class AdminArtworkModerationController extends Controller
             'status' => $artwork->status,
             'rejection_note' => $artwork->rejection_note,
             'image_url' => route('api.v1.artworks.image', $artwork->slug),
-            'category' => ['id' => $artwork->category->id, 'name' => $artwork->category->name, 'slug' => $artwork->category->slug],
+            'category' => $artwork->category ? [
+                'id' => $artwork->category->id,
+                'name' => $artwork->category->name,
+                'slug' => $artwork->category->slug,
+            ] : null,
             'artist' => [
                 'display_name' => $artwork->artistProfile->display_name,
                 'slug' => $artwork->artistProfile->slug,

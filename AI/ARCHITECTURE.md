@@ -31,7 +31,7 @@ Route screens still implemented in `resources/js/app/` include the homepage, aut
 
 ## Feature ownership
 
-- `resources/js/features/artworks/` — artwork catalogue/detail/studio/gallery, artwork components, API functions and query keys.
+- `resources/js/features/artworks/` — artwork catalogue/detail/studio/gallery, artwork components, API functions and query keys. Artwork type definitions are server-owned in `config/artwork_types.php`, exposed through `GET /api/v1/artwork-types`, and stored with each artwork as a type key plus validated JSON specifications; the studio renders one localized, type-driven page from that schema. Eight types are defined, each with at least ten relevant fields; text fields can opt into a paired English value. The legacy category foreign key remains nullable for old records and compatibility, but is no longer part of the artist editor.
 - `resources/js/features/artists/` — public artist directory/profile, artist components, API functions and query keys.
 - `resources/js/features/artist/` — artist workspace overview, profile settings and artwork route composition.
 - `resources/js/features/buyer/` — buyer workspace experience.
@@ -70,7 +70,7 @@ Feature consumers should use each feature's public `index.js` entry point. Cross
 - `resources/css/app.css` imports tokens and owns global/base/application styles.
 - `--rd-container-gutter` is the shared responsive inline gutter; `--rd-section-space-block` is the shared page-section block rhythm. `Container` owns width/gutters, while `Section` and `Container as="section"` opt into section rhythm. `PageHeader` owns hero spacing.
 - `tailwind.config.js` maps utilities to canonical tokens; it must not become a competing token source.
-- Artwork media uses the 3:4 artwork ratio and `object-contain` where the complete artwork should remain visible. Cropping is role-specific (for example, avatars).
+- Artwork media uses the 3:4 artwork ratio and `object-contain` where the complete artwork should remain visible. Each artwork has one primary image plus up to four additional `artwork_media` records; the public detail view presents them in an accessible, dependency-free carousel with thumbnails. Cropping is role-specific (for example, avatars).
 
 See [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) for token and component usage.
 

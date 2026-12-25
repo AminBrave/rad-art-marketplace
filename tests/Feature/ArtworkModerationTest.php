@@ -49,6 +49,33 @@ class ArtworkModerationTest extends TestCase
         $this->assertSame(Artwork::STATUS_APPROVED, $approved->fresh()->status);
     }
 
+    public function test_admin_can_load_legacy_artworks_without_a_category(): void
+    {
+        $artist = $this->makeUser('legacy-artist@example.com');
+        $profile = $artist->artistProfile()->create([
+            'slug' => 'legacy-artist',
+            'display_name' => 'هنرمند قدیمی',
+            'is_public' => true,
+        ]);
+        $artwork = $profile->artworks()->create([
+            'title' => 'اثر بدون دسته‌بندی',
+            'description' => 'اثر قدیمی با دسته‌بندی خالی',
+            'slug' => 'legacy-without-category',
+            'image_path' => 'artworks/legacy-without-category.jpg',
+            'status' => Artwork::STATUS_PENDING_REVIEW,
+            'availability' => 'available',
+            'category_id' => null,
+        ]);
+        $admin = $this->makeUser('admin-legacy@example.com', User::ROLE_ADMIN);
+
+        $this->actingAs($admin)
+            ->getJson('/api/v1/admin/artworks?status=pending_review')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $artwork->id)
+            ->assertJsonPath('data.0.category', null)
+            ->assertJsonPath('data.0.artist.display_name', 'هنرمند قدیمی');
+    }
+
     public function test_admin_must_include_a_note_when_rejecting_or_requesting_changes(): void
     {
         [, $rejected] = $this->makeArtwork('rejected-work');
